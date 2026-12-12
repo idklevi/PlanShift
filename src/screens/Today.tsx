@@ -10,7 +10,7 @@ import { Sheet } from '../components/Sheet';
 import { Timeline } from '../components/Timeline';
 import { SAMPLE_FIXTURES } from '../data/seed';
 import { nextActionFor, progressOf, activityAt } from '../domain/planner';
-import { primaryAttention } from '../domain/attention';
+import { primaryAttention, unansweredTransportAttention } from '../domain/attention';
 import { downstreamImpacts } from '../domain/transport';
 import { detectConflicts } from '../domain/validate';
 import { addDaysLocal, formatDuration, formatLongDate, formatRange, formatTime, localDateOf } from '../domain/time';
@@ -58,7 +58,11 @@ export function TodayScreen() {
   const undo = store.undoCheck();
 
   const current = plan ? activityAt(plan, now) : null;
-  const checkin = plan && (prefs?.proactiveCheckins ?? true) ? primaryAttention(plan, now) : null;
+  const primaryCheckin = plan && (prefs?.proactiveCheckins ?? true) ? primaryAttention(plan, now) : null;
+  const journeyFollowUp = plan && (prefs?.proactiveCheckins ?? true) ? unansweredTransportAttention(plan, now) : null;
+  // A passed departure is essential recovery, but never outranks a cancellation
+  // or diversion. It does outrank a routine activity-start prompt.
+  const checkin = journeyFollowUp && (!primaryCheckin || primaryCheckin.urgency <= 90) ? journeyFollowUp : primaryCheckin;
   const checkinActivity = checkin && plan ? plan.activities.find((a) => a.id === checkin.activityId) ?? null : null;
   const connectionImpacts =
     plan && (prefs?.connectionWarnings ?? true)
@@ -350,6 +354,17 @@ export function TodayScreen() {
         </div>
       ) : null}
 
+      {plan && plan.activities.length > 0 ? (
+        <section className="today-create" aria-label="Create">
+          <button type="button" className="btn btn-secondary" onClick={() => void openNewActivity()}>
+            <Icon name="plus" width={18} height={18} aria-hidden="true" /> Add activity
+          </button>
+          <button type="button" className="btn btn-secondary" onClick={() => void openJourney()}>
+            <Icon name="forward" width={18} height={18} aria-hidden="true" /> Plan a journey
+          </button>
+        </section>
+      ) : null}
+
       {checkin && checkinActivity ? <CheckinCard plan={plan!} activity={checkinActivity} item={checkin} now={now} /> : null}
 
       {plan && plan.activities.length > 0 ? (
@@ -487,12 +502,6 @@ export function TodayScreen() {
                   hour12={app.settings?.hour12 ?? false}
                 />
                 <div className="btn-row">
-                  <button type="button" className="btn btn-secondary" onClick={() => void openNewActivity()}>
-                    <Icon name="plus" width={18} height={18} aria-hidden="true" /> Add activity
-                  </button>
-                  <button type="button" className="btn btn-secondary" onClick={() => void openJourney()}>
-                    Plan a journey
-                  </button>
                   <button type="button" className="btn btn-ghost" onClick={() => setConfirmDeleteDay(true)}>
                     Clear this day
                   </button>

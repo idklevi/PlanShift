@@ -279,6 +279,7 @@ function transportAttention(a: Activity, now: number, reduced = false): Attentio
                 { id: 'missed', label: 'I missed it.', kind: 'recovery', disruption: 'missed' },
                 { id: 'waiting', label: 'I’m still waiting.', kind: 'status', response: 'waiting' },
                 { id: 'on-way', label: 'I’m on my way.', kind: 'status', response: 'on-my-way' },
+                { id: 'delayed', label: 'It is delayed.', kind: 'recovery', disruption: 'delay' },
                 { id: 'snooze', label: 'Answer later.', kind: 'snooze' },
               ]
             : [
@@ -286,6 +287,7 @@ function transportAttention(a: Activity, now: number, reduced = false): Attentio
                 { id: 'missed', label: 'I missed it.', kind: 'recovery', disruption: 'missed' },
                 { id: 'waiting', label: 'I’m still waiting.', kind: 'status', response: 'waiting' },
                 { id: 'on-way', label: 'I’m on my way.', kind: 'status', response: 'on-my-way' },
+                { id: 'delayed', label: 'It is delayed.', kind: 'recovery', disruption: 'delay' },
                 { id: 'snooze', label: 'Answer later.', kind: 'snooze' },
               ],
         };
@@ -304,6 +306,7 @@ function transportAttention(a: Activity, now: number, reduced = false): Attentio
           { id: 'missed', label: 'I missed it.', kind: 'recovery', disruption: 'missed' },
           { id: 'waiting', label: 'I’m still waiting.', kind: 'status', response: 'waiting' },
           { id: 'on-way', label: 'I’m on my way.', kind: 'status', response: 'on-my-way' },
+          { id: 'delayed', label: 'It is delayed.', kind: 'recovery', disruption: 'delay' },
           { id: 'snooze', label: 'Answer later.', kind: 'snooze' },
         ],
       };
@@ -411,6 +414,46 @@ export function deriveAttention(plan: Plan, now: number): AttentionItem[] {
 
 export function primaryAttention(plan: Plan, now: number): AttentionItem | null {
   return deriveAttention(plan, now)[0] ?? null;
+}
+
+/**
+ * A journey whose scheduled departure has passed still needs an explicit
+ * answer, even when another activity is the highest-urgency prompt or the
+ * normal boarding window has closed. Time passing is never treated as proof
+ * that the person missed the train.
+ */
+export function unansweredTransportAttention(plan: Plan, now: number, excludeActivityId?: string): AttentionItem | null {
+  const candidates = plan.activities
+    .filter((activity) => {
+      if (!activity.transport || !isOpen(activity) || activity.id === excludeActivityId) return false;
+      if (snoozed(activity, now)) return false;
+      const response = activity.checkin?.response;
+      if (response === 'boarded' || response === 'missed' || response === 'arrived') return false;
+      const departure = effectiveDeparture(activity.transport);
+      return departure !== null && now >= departure && now <= departure + minutes(6 * HOUR);
+    })
+    .sort((a, b) => (effectiveDeparture(a.transport!) ?? 0) - (effectiveDeparture(b.transport!) ?? 0));
+  const activity = candidates[0];
+  if (!activity?.transport) return null;
+  const transport = activity.transport;
+  const noun = transportNoun(transport.mode);
+  const service = transport.serviceNumber ? `${transport.serviceNumber} ` : '';
+  const place = `${service}${noun} to ${transport.to.name}`.replace(/\s+/g, ' ').trim();
+  return {
+    id: `${activity.id}:follow-up`,
+    activityId: activity.id,
+    kind: 'transport-catch',
+    urgency: 90,
+    title: `What happened with your ${place}?`,
+    message: 'The scheduled departure has passed. That does not prove you missed it. Tell PlanShift what is actually happening; nothing changes until you approve a new plan.',
+    actions: [
+      { id: 'boarded', label: 'I boarded.', kind: 'status', response: 'boarded', primary: true },
+      { id: 'missed', label: 'I missed it.', kind: 'recovery', disruption: 'missed' },
+      { id: 'waiting', label: 'I’m still waiting.', kind: 'status', response: 'waiting' },
+      { id: 'delayed', label: 'It is delayed.', kind: 'recovery', disruption: 'delay' },
+      { id: 'snooze', label: 'Answer later.', kind: 'snooze' },
+    ],
+  };
 }
 
 export function categoryLabel(category: Category): string {

@@ -80,6 +80,22 @@ details > summary {
   gap: 8px;
 }
 
+.today-create {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 0 12px;
+  padding: 10px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  background: var(--surface, var(--paper));
+}
+
+.today-create .btn {
+  flex: 1 1 150px;
+  min-height: 44px;
+}
+
 .something-changed {
   width: 100%;
   min-height: 48px;

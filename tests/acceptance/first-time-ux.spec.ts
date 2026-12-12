@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const OUT = path.resolve('qa/artifacts/planshift-2.5');
+const OUT = path.resolve('qa/artifacts/planshift-2.5.1');
 const results: Array<Record<string, unknown>> = [];
 
 const capabilities = {
@@ -71,12 +71,10 @@ async function measureFlow(page: Page, mode: 'standard' | 'calm' | 'one-step') {
     await tap(page.getByRole('button', { name: 'Back to the day' }));
   }
 
-  if (!(await page.getByRole('button', { name: 'Plan a journey' }).first().isVisible().catch(() => false))) {
-    await tap(page.getByText(/View full day \(\d+ activities?\)/).first());
-    metrics.navigation += 1;
-    metrics.terminologyIssues.push('After adding an activity, "Plan a journey" is hidden inside the collapsed "View full day" section; a first-time user must discover the disclosure to add a train.');
-  }
-  await tap(page.getByRole('button', { name: 'Plan a journey' }).first());
+  const journeyAction = page.getByRole('button', { name: 'Plan a journey' });
+  await expect(journeyAction).toHaveCount(1);
+  await expect(journeyAction).toBeVisible();
+  await tap(journeyAction);
   await expect(page.getByRole('heading', { name: 'Plan a journey' })).toBeVisible();
   await type(page.getByLabel('Train number or name'), 'Chennai');
   const identity = page.getByRole('button', { name: /12602 · Mangalore Mail/ }).first();
@@ -90,10 +88,7 @@ async function measureFlow(page: Page, mode: 'standard' | 'calm' | 'one-step') {
   await type(page.getByLabel('Scheduled departure'), '10:00');
   await type(page.getByLabel('Scheduled arrival'), '10:30');
   await page.getByLabel(/Team meeting/).check();
-  await type(page.getByLabel('Station exit (min)'), '5');
-  await type(page.getByLabel('Walking time (min)'), '5');
-  await type(page.getByLabel('Road transfer (min)'), '0');
-  await type(page.getByLabel('Accessibility / mobility buffer (min)'), '0');
+  await type(page.getByLabel('Total time from station to final destination (min)'), '10');
   await tap(page.getByRole('button', { name: 'Add journey to today' }));
   await expect(page.getByRole('heading', { name: /12602 Train: Kasaragod/ }).last()).toBeVisible();
 
@@ -102,9 +97,10 @@ async function measureFlow(page: Page, mode: 'standard' | 'calm' | 'one-step') {
   metrics.navigation += 1;
   await expect(page.getByText('Your day', { exact: true })).toBeVisible();
   const missed = page.getByRole('button', { name: 'I missed it' }).first();
-  if (!(await missed.isVisible().catch(() => false))) {
-    metrics.terminologyIssues.push('The missed-train action was not visible after departure without opening another surface.');
-  }
+  await expect(missed).toBeVisible();
+  await expect(page.getByRole('button', { name: 'I boarded.' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'I’m still waiting.' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Answer later.' })).toBeVisible();
   await tap(missed);
   await expect(page.getByRole('heading', { name: 'Find another train' })).toBeVisible();
   await expect(page.getByText(/Using Loko directly from this browser/)).toBeVisible();
@@ -131,7 +127,7 @@ async function measureFlow(page: Page, mode: 'standard' | 'calm' | 'one-step') {
 
   results.push({ mode, completed: true, ...metrics, fixtureData: 'Loko route response mocked; identity, app state and recovery logic are real.' });
   fs.mkdirSync(OUT, { recursive: true });
-  fs.writeFileSync(path.join(OUT, 'first-time-ux-2.5.json'), `${JSON.stringify({ release: '2.5', measuredAt: new Date().toISOString(), base: page.url(), note: 'Clean Playwright browser contexts; no saved storage. Loko route response mocked only to make the recovery fixture deterministic.', results }, null, 2)}\n`);
+  fs.writeFileSync(path.join(OUT, 'first-time-ux-2.5.1.json'), `${JSON.stringify({ release: '2.5.1', measuredAt: new Date().toISOString(), base: page.url(), note: 'Clean Playwright browser contexts; no saved storage. Loko route response mocked only to make the recovery fixture deterministic.', results }, null, 2)}\n`);
 }
 
 test.beforeEach(async ({ page }) => {

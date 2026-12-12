@@ -57,7 +57,7 @@ async function createManualTrain(page: Page) {
   await page.getByLabel('Scheduled departure').fill('19:00');
   await page.getByLabel('Scheduled arrival').fill('20:00');
   await page.getByLabel('Boarding buffer (min)').fill('10');
-  await page.getByLabel('Transfer buffer after arrival (min)').fill('0');
+  await page.getByLabel('Total time from station to final destination (min)').fill('0');
   await page.getByLabel('Reservation').selectOption('not-required');
   await page.getByRole('button', { name: 'Add journey to today' }).click();
   await expect(page.getByRole('heading', { name: /12602 Train: Kasaragod/ }).last()).toBeVisible();

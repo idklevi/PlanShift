@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { add, at, makePlan, NOW, resetIds } from '../fixtures/build';
-import { attentionFor, deriveAttention, primaryAttention, transportFreshness } from '../../src/domain/attention';
+import { attentionFor, deriveAttention, primaryAttention, transportFreshness, unansweredTransportAttention } from '../../src/domain/attention';
 import {
   catchability,
   crossesLocalDay,
@@ -50,6 +50,29 @@ const legs: TransportLeg[] = [
 beforeEach(() => resetIds());
 
 describe('time-aware attention', () => {
+  it('keeps an unanswered journey recoverable after its boarding window and arrival', () => {
+    const { plan, id } = planWithTrain({
+      scheduledDeparture: at('10:00'),
+      scheduledArrival: at('10:30'),
+    });
+    for (const time of ['10:35', '10:45', '11:30']) {
+      const item = unansweredTransportAttention(plan, at(time));
+      expect(item?.activityId).toBe(id);
+      expect(item?.title).toContain('What happened');
+      expect(item?.actions.map((action) => action.label)).toEqual(
+        expect.arrayContaining(['I boarded.', 'I missed it.', 'I’m still waiting.', 'It is delayed.', 'Answer later.']),
+      );
+    }
+  });
+
+  it('does not repeat a journey follow-up after an explicit boarding or missed report', () => {
+    const { plan } = planWithTrain({ scheduledDeparture: at('10:00'), scheduledArrival: at('10:30') });
+    plan.activities[0].checkin = { response: 'boarded', at: at('10:05') };
+    expect(unansweredTransportAttention(plan, at('10:35'))).toBeNull();
+    plan.activities[0].checkin = { response: 'missed', at: at('10:35') };
+    expect(unansweredTransportAttention(plan, at('10:35'))).toBeNull();
+  });
+
   it('does not raise a question hours before departure', () => {
     const { plan } = planWithTrain();
     expect(primaryAttention(plan, NOW)).toBeNull();

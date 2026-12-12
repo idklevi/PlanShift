@@ -46,7 +46,7 @@ A zero user buffer no longer implies a zero transfer. A seven-minute station mar
 - Known chain: exit 5 + walk 5 + road 0 = **10 minutes**
 - Latest safe station arrival: **19:57**
 
-The 20:00 arrival is **10 minutes too late** for the final destination. It may still be a valid arrival at the station, but PlanShift does not call the appointment reachable.
+The 20:00 arrival is **3 minutes too late** for the final destination: the latest safe station arrival is 19:57 and the train arrives at 20:00. It may still be a valid arrival at the station, but PlanShift does not call the appointment reachable. The 10-minute chain is the transfer time, not the lateness.
 
 ### 3.2 Station-only deadline
 
@@ -79,7 +79,15 @@ The chain is complete and the latest safe station arrival is 20:00. The candidat
 | `src/domain/schemas.ts` | Optional `stationExitMin`, `walkToDestinationMin`, `roadTransferMin`, `accessibilityBufferMin`. |
 | `src/domain/railCandidates.ts` | `deadlineBasis`, `arrivalChain`, `latestStationArrival`, `arrivalChainTotalMin`; unknown chain handling; station deadline preserved. |
 | `src/components/TransportRecoveryPanel.tsx` | Builds the chain from saved fields; shows final-destination vs station deadline, latest safe station arrival and unknown-transfer warning. |
-| `src/screens/JourneyPlanner.tsx` | Editable arrival-chain fields; blank means unknown; saves only entered values. |
+| `src/screens/JourneyPlanner.tsx` | Standard view asks for one plain-language total and an explicit “No transfer needed” option; Advanced keeps the detailed exit/walk/road/accessibility breakdown. Blank means unknown; saves only entered values; zero is explicit. |
+
+### 4.1 Data-source distinctions
+
+| Mode | What it means | What it does not mean |
+|---|---|---|
+| Loko dated timetable search | A user-initiated search of the published timetable for a specific date and exact station pair. | Continuous tracking or proof that the train is running. |
+| Loko running-status check | A separate user-initiated check of the current reported running status for one saved service. The result is timestamped, cached briefly and labelled live or not live. | Background polling, automatic monitoring or a guarantee of the next platform. |
+| Continuous live tracking | Real-time position updates without the person asking. | **Not implemented.** PlanShift does not poll providers or promise background notifications. |
 
 ## 5. Tests
 

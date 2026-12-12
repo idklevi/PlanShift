@@ -1,9 +1,9 @@
-# PlanShift 2.5 — First-time usability report
+# PlanShift 2.5.1 — First-time usability report
 
-**Release:** 2.5  
+**Release:** 2.5.1 (targeted patch on deployed 2.5 runtime `ff5fc16`)  
 **Date:** 13 December 2026  
 **Method:** Clean Playwright browser contexts with no saved storage; real app state, real identity search and real recovery logic. Only the Loko route response is mocked so the replacement fixture is deterministic.  
-**Modes:** Standard, Calm and One-Step.
+**Modes:** Standard, Calm and One-Step, plus explicit D-037/D-038 checks in Advanced.
 
 ## 1. Task
 
@@ -19,19 +19,21 @@ A first-time person had to:
 8. Find the next action.
 9. Undo.
 
-The script is `tests/acceptance/first-time-ux.spec.ts`. Raw measurements are in `qa/artifacts/planshift-2.5/first-time-ux-2.5.json`.
+The script is `tests/acceptance/first-time-ux.spec.ts`. Raw measurements are in `qa/artifacts/planshift-2.5.1/first-time-ux-2.5.1.json`.
 
 ## 2. Results
 
 | Measure | Standard | Calm | One-Step |
 |---|---:|---:|---:|
 | Completed all nine steps | Yes | Yes | Yes |
-| Taps | 12 | 13 | 14 |
-| Typed characters | 38 | 38 | 38 |
+| Taps | 11 | 12 | 13 |
+| Typed characters | 36 | 36 | 36 |
 | Explicit decisions | 3 | 3 | 3 |
 | Repeated questions | 0 | 0 | 0 |
-| Navigation steps | 3 | 3 | 4 |
-| Terminology issues | 1 | 2 | 1 |
+| Navigation steps | 2 | 2 | 3 |
+| Terminology issues | 0 | 0 | 0 |
+
+Compared with the 2.5 measurement (Standard 12 taps/3 navigation, Calm 13/3, One-Step 14/4), every mode removed the **View full day** disclosure tap and one navigation step. Calm now matches Standard for navigation.
 
 All three modes reached **“Plan updated”**, showed **“Your next step”**, and restored the original journey after **Undo**. The approval was explicit; nothing was committed before it.
 
@@ -42,23 +44,34 @@ All three modes reached **“Plan updated”**, showed **“Your next step”**,
 - The recovery panel showed a recommended replacement, the reason it was recommended, the final-destination deadline and the latest safe station arrival.
 - The review screen showed exactly what would change before approval.
 - The replacement was staged, then committed atomically; Undo restored the original journey.
-- The 10-minute arrival chain (exit 5 + walk 5 + road 0) was visible and editable; the replacement arrived exactly at the latest safe station arrival.
+- Standard now asks for **one total time from the station to the destination**; the detailed exit/walk/road/accessibility breakdown remains available in Advanced.
+- At 10:35, a passed-departure journey keeps a direct question with **I boarded**, **I missed it**, **I’m still waiting**, **It is delayed** and **Answer later** in every mode.
 
-## 4. Friction found
+## 4. Defects found and fixed
 
-### D-037 — “Plan a journey” is hidden after an activity exists (P3, open)
+### D-037 — Journey creation was hidden on a populated day (P2, fixed)
 
-Once the day has an activity, the main day surface no longer shows the empty-state journey action. The only path is to discover and expand **“View full day”**. Every measured flow needed one extra disclosure and one extra navigation step. This is not a data-loss or safety defect, but it is a real first-time discoverability problem. Recommendation: add a compact **Add journey** action to the main day surface without removing the advanced toolbar.
+The only visible journey path was inside the collapsed **View full day** section. The primary surface now has one compact **Add activity / Plan a journey** row outside that disclosure. It is keyboard reachable (the regression test opens it with Enter), screen-reader named, visible in Standard, Calm, One-Step and Advanced, and supports adding two journeys in the same day. The duplicate journey button inside the advanced toolbar was removed.
 
-### D-038 — Calm mode did not consistently expose “I missed it” after departure (P3, open)
+Evidence: `qa/artifacts/planshift-2.5.1/before-2.5-d037-populated.png` and `after-2.5.1-d037-populated.png`.
 
-In the Calm run, the missed-train action was not visible after reloading at 10:35 for a 10:00–10:30 journey; Standard and One-Step exposed it. The flow still completed after opening the relevant surface. Recommendation: keep the missed action on the Calm journey card when departure has passed.
+### D-038 — Calm missed-train recovery was not deterministic (P1, fixed)
 
-### Minor terminology observations
+At 10:35 the ordinary catch prompt could render, but the old measurement checked visibility without waiting, so the Calm run recorded a false negative. More importantly, recovery depended on one time-windowed prompt: after the four-hour catch window there was no stable journey follow-up, and delay reporting was not on the primary journey card.
 
-- “View full day” is a disclosure label, not a journey action; a first-time user may not connect it to adding a train.
-- Provider/date language is present but is not repeated excessively: no flow hit the repeated-question threshold.
-- One-Step focus mode is understandable (“Back to the day”), but it adds one navigation step to the same task.
+The fix adds `unansweredTransportAttention`, a deterministic follow-up from the scheduled departure through six hours, with all five actions. It outranks routine activity prompts but never a cancellation or diversion. Time passing is explicitly **not** proof that the train was missed. A check-in for boarding or a missed report stops the question repeating.
+
+Evidence: `qa/artifacts/planshift-2.5.1/before-2.5-d038-calm-recovery.png` and `after-2.5.1-d038-calm-recovery.png`; `tests/acceptance/experience-parity-2.5.1.spec.ts`.
+
+The explicit regressions cover 09:59, 10:00, 10:01, 10:31 and 11:30; Standard, Calm, One-Step and Advanced; reload; background resume; offline; two unresolved journeys; and answered-check-in deduplication.
+
+### D-039 — Arrival-chain entry required scheduling expertise (P2, fixed)
+
+Standard no longer shows four expert fields plus a separate buffer. It asks one plain-language total, offers **No transfer needed — the station is my final destination**, and leaves a blank as unknown. Entering 0 is explicit. Advanced retains the detailed breakdown and personal buffer. The domain calculation is unchanged, and the 19 arrival/candidate unit tests and 28-case matrix still pass.
+
+### D-040 — Arrival-deadline report wording (P3, fixed)
+
+The report now states that a 20:00 arrival with a 10-minute chain against a 20:07 appointment is **3 minutes too late**, with latest safe station arrival **19:57**. It no longer confuses the 10-minute transfer duration with lateness. The report also distinguishes a Loko dated timetable search, a user-initiated running-status check and continuous live tracking (not implemented).
 
 ## 5. Safety behaviours preserved
 
@@ -67,7 +80,8 @@ In the Calm run, the missed-train action was not visible after reloading at 10:3
 - Safe cancellation: “Keep my original plan” remained available.
 - Correct Undo: the original journey reappeared after Undo.
 - Protected/completed activities: the review showed what changed and kept the meeting’s protected/fixed status explicit.
-- Unknown transfer: a blank exit/walk field makes the final destination uncertain, not reachable.
+- Unknown transfer: a blank total makes the final destination uncertain, not reachable; the app does not invent a duration.
+- Explicit no-transfer: checking the option saves zeros deliberately, not as a fallback for missing data.
 - Honest reservation requirement: the replacement remained a dated timetable, not a seat or ticket.
 
 ## 6. Accessibility and devices
@@ -78,5 +92,6 @@ No physical Android/iPhone, TalkBack or VoiceOver session and no human participa
 
 - The test is a scripted clean-profile flow, not a moderated usability study.
 - The Loko route response is mocked; identity matching, app state, review and Undo are real.
-- The 38 typed characters include the activity name, start time, partial train name and four arrival-chain numbers.
+- The 36 typed characters include the activity name, start time, partial train name and one arrival total.
 - Tap counts are a proxy for effort, not a complete cognitive-load measure.
+- Physical-device and assistive-technology validation remains explicitly pending.

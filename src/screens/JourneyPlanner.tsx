@@ -39,6 +39,7 @@ export function JourneyPlanner() {
   const app = useApp();
   const plan = app.plan;
   const tz = plan?.timeZone ?? app.settings?.timeZone ?? 'UTC';
+  const advanced = app.settings?.defaultPreferences.experience === 'advanced';
   const [caps, setCaps] = useState<TransportCapabilities | null>(null);
   const [providerState, setProviderState] = useState<RailProviderState | null>(null);
   const [capsError, setCapsError] = useState('');
@@ -81,6 +82,8 @@ export function JourneyPlanner() {
   const [walkToDestination, setWalkToDestination] = useState('');
   const [roadTransfer, setRoadTransfer] = useState('');
   const [accessibilityBuffer, setAccessibilityBuffer] = useState('');
+  const [simpleArrivalTotal, setSimpleArrivalTotal] = useState('');
+  const [noTransferNeeded, setNoTransferNeeded] = useState(false);
   const [downstreamIds, setDownstreamIds] = useState<string[]>([]);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
@@ -568,11 +571,19 @@ export function JourneyPlanner() {
         multimodalReasons: connectionAssessment.reasons,
       } : {}),
       boardingBufferMin: Math.max(0, Math.min(180, Number(buffer) || 0)),
-      transferBufferMin: Math.max(0, Math.min(180, Number(transfer) || 0)),
-      ...(stationExit.trim() !== '' ? { stationExitMin: Math.max(0, Math.min(180, Number(stationExit) || 0)) } : {}),
-      ...(walkToDestination.trim() !== '' ? { walkToDestinationMin: Math.max(0, Math.min(180, Number(walkToDestination) || 0)) } : {}),
-      ...(roadTransfer.trim() !== '' ? { roadTransferMin: Math.max(0, Math.min(180, Number(roadTransfer) || 0)) } : {}),
-      ...(accessibilityBuffer.trim() !== '' ? { accessibilityBufferMin: Math.max(0, Math.min(180, Number(accessibilityBuffer) || 0)) } : {}),
+      ...(advanced
+        ? {
+            ...(transfer.trim() !== '' ? { transferBufferMin: Math.max(0, Math.min(180, Number(transfer) || 0)) } : {}),
+            ...(stationExit.trim() !== '' ? { stationExitMin: Math.max(0, Math.min(180, Number(stationExit) || 0)) } : {}),
+            ...(walkToDestination.trim() !== '' ? { walkToDestinationMin: Math.max(0, Math.min(180, Number(walkToDestination) || 0)) } : {}),
+            ...(roadTransfer.trim() !== '' ? { roadTransferMin: Math.max(0, Math.min(180, Number(roadTransfer) || 0)) } : {}),
+            ...(accessibilityBuffer.trim() !== '' ? { accessibilityBufferMin: Math.max(0, Math.min(180, Number(accessibilityBuffer) || 0)) } : {}),
+          }
+        : noTransferNeeded
+          ? { transferBufferMin: 0, stationExitMin: 0, walkToDestinationMin: 0, roadTransferMin: 0, accessibilityBufferMin: 0 }
+          : simpleArrivalTotal.trim() !== ''
+            ? { transferBufferMin: Math.max(0, Math.min(180, Number(simpleArrivalTotal) || 0)) }
+            : {}),
       ...(downstreamIds.length ? { downstreamActivityIds: downstreamIds } : {}),
     };
     const prefix = (selected?.serviceNumber ?? serviceNumber.trim()).trim();
@@ -992,20 +1003,43 @@ export function JourneyPlanner() {
           <div className="field"><label htmlFor="coach">Coach (optional)</label><input id="coach" value={coach} maxLength={10} onChange={(e) => setCoach(e.target.value)} /></div>
           <div className="field"><label htmlFor="seat">Seat (optional)</label><input id="seat" value={seat} maxLength={12} onChange={(e) => setSeat(e.target.value)} /></div>
         </div>
-        <div className="grid-2">
-          <div className="field"><label htmlFor="boardingBuffer">Boarding buffer (min)</label><input id="boardingBuffer" type="number" min={0} max={180} value={buffer} onChange={(e) => setBuffer(e.target.value)} /></div>
-          <div className="field"><label htmlFor="transferBuffer">Transfer buffer after arrival (min)</label><input id="transferBuffer" type="number" min={0} max={180} value={transfer} onChange={(e) => setTransfer(e.target.value)} /></div>
+        <div className={advanced ? 'grid-2' : 'field'}>
+          <div className="field"><label htmlFor="boardingBuffer">Boarding buffer (min)</label><input id="boardingBuffer" type="number" min={0} max={180} value={buffer} onChange={(e) => setBuffer(e.target.value)} /><span className="field-help">Time you want at the station before departure.</span></div>
+          {advanced ? <div className="field"><label htmlFor="transferBuffer">Personal buffer after arrival (min)</label><input id="transferBuffer" type="number" min={0} max={180} value={transfer} onChange={(e) => setTransfer(e.target.value)} /><span className="field-help">Extra time beyond the detailed breakdown below.</span></div> : null}
         </div>
-        <fieldset>
-          <legend>Arrival to final destination</legend>
-          <p className="field-help">Optional. Enter the time after the train reaches the platform. Leave a field blank if you do not know; PlanShift will treat the final destination as uncertain rather than assume it is reachable.</p>
-          <div className="grid-2">
-            <div className="field"><label htmlFor="stationExit">Station exit (min)</label><input id="stationExit" type="number" min={0} max={180} value={stationExit} onChange={(e) => setStationExit(e.target.value)} /></div>
-            <div className="field"><label htmlFor="walkToDestination">Walking time (min)</label><input id="walkToDestination" type="number" min={0} max={180} value={walkToDestination} onChange={(e) => setWalkToDestination(e.target.value)} /></div>
-            <div className="field"><label htmlFor="roadTransfer">Road transfer (min)</label><input id="roadTransfer" type="number" min={0} max={180} value={roadTransfer} onChange={(e) => setRoadTransfer(e.target.value)} /></div>
-            <div className="field"><label htmlFor="accessibilityBuffer">Accessibility / mobility buffer (min)</label><input id="accessibilityBuffer" type="number" min={0} max={180} value={accessibilityBuffer} onChange={(e) => setAccessibilityBuffer(e.target.value)} /></div>
-          </div>
-        </fieldset>
+        {advanced ? (
+            <fieldset>
+              <legend>Detailed arrival breakdown</legend>
+              <p className="field-help">Enter the time after the train reaches the platform. Leave a field blank if you do not know; PlanShift will treat the final destination as uncertain rather than assume it is reachable. Enter 0 only when you mean no time is needed.</p>
+              <div className="grid-2">
+                <div className="field"><label htmlFor="stationExit">Station exit (min)</label><input id="stationExit" type="number" min={0} max={180} value={stationExit} onChange={(e) => setStationExit(e.target.value)} /></div>
+                <div className="field"><label htmlFor="walkToDestination">Walking to destination (min)</label><input id="walkToDestination" type="number" min={0} max={180} value={walkToDestination} onChange={(e) => setWalkToDestination(e.target.value)} /></div>
+                <div className="field"><label htmlFor="roadTransfer">Road transfer (min)</label><input id="roadTransfer" type="number" min={0} max={180} value={roadTransfer} onChange={(e) => setRoadTransfer(e.target.value)} /></div>
+                <div className="field"><label htmlFor="accessibilityBuffer">Accessibility / mobility buffer (min)</label><input id="accessibilityBuffer" type="number" min={0} max={180} value={accessibilityBuffer} onChange={(e) => setAccessibilityBuffer(e.target.value)} /></div>
+              </div>
+            </fieldset>
+        ) : (
+          <fieldset>
+            <legend>Getting from the station to your destination</legend>
+            <p className="field-help">One number is enough. Include leaving the station, walking, any road transfer and extra time you need.</p>
+            <div className="field">
+              <label htmlFor="simpleArrivalTotal">Total time from station to final destination (min)</label>
+              <input id="simpleArrivalTotal" type="number" min={0} max={180} disabled={noTransferNeeded} value={simpleArrivalTotal} onChange={(e) => setSimpleArrivalTotal(e.target.value)} />
+              <span className="field-help">Leave blank if you do not know. PlanShift will not guess.</span>
+            </div>
+            <label className="checkbox">
+              <input
+                type="checkbox"
+                checked={noTransferNeeded}
+                onChange={(e) => {
+                  setNoTransferNeeded(e.target.checked);
+                  if (e.target.checked) setSimpleArrivalTotal('');
+                }}
+              />
+              <span>No transfer needed — the station is my final destination.</span>
+            </label>
+          </fieldset>
+        )}
         {others.length > 0 ? (
           <fieldset>
             <legend>What comes after this journey?</legend>

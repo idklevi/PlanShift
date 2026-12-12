@@ -298,7 +298,7 @@ test('manual journey entry still works offline', async ({ page, context }) => {
   await context.setOffline(true);
   await page.getByRole('button', { name: 'Bus' }).click();
   await page.getByLabel('Boarding station / stop').fill('Kakkanad');
-  await page.getByLabel('Destination').fill('Infopark');
+  await page.locator('#toName').fill('Infopark');
   await page.getByLabel('Scheduled departure').fill('10:00');
   await page.getByLabel('Scheduled arrival').fill('10:20');
   await page.getByRole('button', { name: 'Add journey to today' }).click();
