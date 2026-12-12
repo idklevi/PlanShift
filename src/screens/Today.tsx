@@ -312,12 +312,12 @@ export function TodayScreen() {
 
       {!completion && undo.allowed ? (
         <div className="undo-strip">
-          <span className="undo-strip-label">Last change can be undone</span>
+          <span className="undo-strip-label">Undo available</span>
           <button type="button" className="btn btn-sm btn-secondary" onClick={() => void store.undo()}>
             Undo
           </button>
           <details className="undo-help">
-            <summary>What undo does</summary>
+            <summary aria-label="What undo does">i</summary>
             <p>Your completed work is protected while you undo. The previous plan version is restored.</p>
           </details>
         </div>

@@ -112,3 +112,28 @@ test('notifications occupy their own in-flow row and never cover navigation', as
   expect(geometry.bottom).toBeLessThan(geometry.navTop);
   expect(geometry.scrollY).toBeLessThan(80);
 });
+
+test('Undo stays a compact action with safety details behind disclosure', async ({ page }) => {
+  await startClean(page, 390);
+  await page.getByRole('button', { name: 'Try an example day' }).click();
+  const dialog = page.getByRole('dialog');
+  const sample = dialog.locator('.card', { has: page.getByText('Lecture runs 45 minutes over', { exact: true }) });
+  await sample.getByRole('button', { name: 'Start this example' }).click();
+
+  const longer = page.getByRole('button', { name: /This is taking longer/ });
+  if (await longer.isVisible().catch(() => false)) await longer.click();
+  await page.getByRole('button', { name: 'Find a way forward' }).click();
+  await page.getByRole('button', { name: /Use this (partial )?plan/ }).click();
+  await expect(page.getByText('Plan updated', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'View my updated day' }).click();
+
+  const strip = page.locator('.undo-strip');
+  await expect(strip).toBeVisible();
+  await expect(strip.getByRole('button', { name: 'Undo', exact: true })).toBeVisible();
+  const summary = strip.getByLabel('What undo does');
+  await expect(summary).toBeVisible();
+  await summary.click();
+  await expect(strip.getByText(/Your completed work is protected/)).toBeVisible();
+  await strip.getByRole('button', { name: 'Undo', exact: true }).click();
+  await expect(strip).toHaveCount(0);
+});

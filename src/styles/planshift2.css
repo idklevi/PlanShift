@@ -132,7 +132,7 @@ details > summary {
 }
 
 .undo-strip-label {
-  flex: 1 1 150px;
+  flex: 1 1 auto;
   font-size: var(--text-sm);
   font-weight: 650;
 }
@@ -146,16 +146,29 @@ details > summary {
 }
 
 .undo-help summary {
+  width: 44px;
   min-height: 44px;
   display: flex;
   align-items: center;
-  padding-inline: 4px;
+  justify-content: center;
+  padding: 0;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 50%;
   color: var(--text-muted);
   font-size: var(--text-sm);
+  font-weight: 700;
+  list-style: none;
+}
+
+.undo-help summary::-webkit-details-marker {
+  display: none;
+}
+
+.undo-help[open] {
+  flex: 1 1 100%;
 }
 
 .undo-help p {
-  flex-basis: 100%;
   margin: 4px 0 6px;
   color: var(--text-muted);
   font-size: var(--text-sm);
