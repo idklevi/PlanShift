@@ -1,0 +1,9 @@
+{
+  "measuredAt": "2026-12-12T19:52:48.632Z",
+  "base": "http://127.0.0.1:4176/",
+  "directBrowserRequests": [
+    "POST https://lokox.devh.in/api/v1/train/live/status"
+  ],
+  "uiState": "verified",
+  "note": "One user-initiated live-status action. Train-wide location is not treated as proof of boarding at the user station."
+}

@@ -1,0 +1,141 @@
+{
+  "measured": true,
+  "release": "2.5",
+  "measuredAt": "2026-12-12T20:11:19.734Z",
+  "source": "tests/e2e/silent-selection-2.5.spec.ts driving the actual production UI",
+  "method": "After Interpret description, no service row may be marked selected, no chosen-identity card may appear and the service-number field must stay empty. A route may only be prefilled when the query explicitly names both stations.",
+  "cases": [
+    {
+      "query": "I missed Chennai Mail.",
+      "routeExpected": false,
+      "selectedResults": 0,
+      "chosenCard": 0,
+      "serviceValue": "",
+      "fromValue": "",
+      "toValue": "",
+      "wrongSilentSelection": false
+    },
+    {
+      "query": "Chennai",
+      "routeExpected": false,
+      "selectedResults": 0,
+      "chosenCard": 0,
+      "serviceValue": "",
+      "fromValue": "",
+      "toValue": "",
+      "wrongSilentSelection": false
+    },
+    {
+      "query": "Kannur ninn Kozhikode",
+      "routeExpected": true,
+      "selectedResults": 0,
+      "chosenCard": 0,
+      "serviceValue": "",
+      "fromValue": "Kannur (Cannanore)",
+      "toValue": "Kozhikode (Calicut)",
+      "wrongSilentSelection": false
+    },
+    {
+      "query": "vande bharat",
+      "routeExpected": false,
+      "selectedResults": 0,
+      "chosenCard": 0,
+      "serviceValue": "",
+      "fromValue": "",
+      "toValue": "",
+      "wrongSilentSelection": false
+    },
+    {
+      "query": "I don't remember the train name.",
+      "routeExpected": false,
+      "selectedResults": 0,
+      "chosenCard": 0,
+      "serviceValue": "",
+      "fromValue": "",
+      "toValue": "",
+      "wrongSilentSelection": false
+    },
+    {
+      "query": "Malabar to Calicut",
+      "routeExpected": false,
+      "selectedResults": 0,
+      "chosenCard": 0,
+      "serviceValue": "",
+      "fromValue": "",
+      "toValue": "",
+      "wrongSilentSelection": false
+    },
+    {
+      "query": "Jan Shatabdi",
+      "routeExpected": false,
+      "selectedResults": 0,
+      "chosenCard": 0,
+      "serviceValue": "",
+      "fromValue": "",
+      "toValue": "",
+      "wrongSilentSelection": false
+    },
+    {
+      "query": "Mavli",
+      "routeExpected": false,
+      "selectedResults": 0,
+      "chosenCard": 0,
+      "serviceValue": "",
+      "fromValue": "",
+      "toValue": "",
+      "wrongSilentSelection": false
+    },
+    {
+      "query": "parsuram",
+      "routeExpected": false,
+      "selectedResults": 0,
+      "chosenCard": 0,
+      "serviceValue": "",
+      "fromValue": "",
+      "toValue": "",
+      "wrongSilentSelection": false
+    },
+    {
+      "query": "eranad",
+      "routeExpected": false,
+      "selectedResults": 0,
+      "chosenCard": 0,
+      "serviceValue": "",
+      "fromValue": "",
+      "toValue": "",
+      "wrongSilentSelection": false
+    },
+    {
+      "query": "Kasaragod to Kozhikode",
+      "routeExpected": true,
+      "selectedResults": 0,
+      "chosenCard": 0,
+      "serviceValue": "",
+      "fromValue": "Kasaragod",
+      "toValue": "Kozhikode (Calicut)",
+      "wrongSilentSelection": false
+    },
+    {
+      "query": "I missed my train from Ernakulam Junction",
+      "routeExpected": false,
+      "selectedResults": 0,
+      "chosenCard": 0,
+      "serviceValue": "",
+      "fromValue": "",
+      "toValue": "",
+      "wrongSilentSelection": false
+    },
+    {
+      "query": "express",
+      "routeExpected": false,
+      "selectedResults": 0,
+      "chosenCard": 0,
+      "serviceValue": "",
+      "fromValue": "",
+      "toValue": "",
+      "wrongSilentSelection": false
+    }
+  ],
+  "casesMeasured": 13,
+  "wrongSilentSelections": 0
+}

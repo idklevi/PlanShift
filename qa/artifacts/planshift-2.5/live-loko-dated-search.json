@@ -1,0 +1,12 @@
+{
+  "measuredAt": "2026-12-12T19:52:36.650Z",
+  "base": "http://127.0.0.1:4176/",
+  "servedBundle": "/assets/index-wCu0ldnM.js",
+  "directBrowserRequests": [
+    "POST https://lokox.devh.in/api/v1/search/route"
+  ],
+  "resultCount": 21,
+  "selectedResult": "00:35 12618 Mangala Lakshadweep Express Kasaragod → Kozhikode Main · arrives 03:32 · feasible 2 hr 57 min",
+  "journeySaved": true,
+  "note": "One user-initiated dated Loko route search from the deployed planner. No proxy, polling or bulk lookup."
+}

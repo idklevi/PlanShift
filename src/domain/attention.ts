@@ -228,10 +228,13 @@ function transportAttention(a: Activity, now: number, reduced = false): Attentio
         title: `Your ${place} is delayed${delay}`,
         message: 'The expected time comes from the current report. It can change again; PlanShift has not moved anything.',
         actions: [
-          { id: 'waiting', label: 'I’m waiting', kind: 'status', response: 'waiting', primary: true },
-          { id: 'boarded', label: 'I’m on board', kind: 'status', response: 'boarded' },
+          { id: 'waiting', label: 'I’m still waiting', kind: 'status', response: 'waiting', primary: true },
+          { id: 'on-way', label: 'I’m on my way', kind: 'status', response: 'on-my-way' },
+          { id: 'boarded', label: 'I’m already aboard', kind: 'status', response: 'boarded' },
+          { id: 'missed', label: 'I can’t catch it', kind: 'recovery', disruption: 'missed' },
+          { id: 'unknown', label: 'I’m not sure when it will arrive', kind: 'recovery', disruption: 'delay' },
           { id: 'alternatives', label: 'Show my other options', kind: 'recovery', disruption: 'delay' },
-          { id: 'snooze', label: 'Ask me later', kind: 'snooze' },
+          { id: 'snooze', label: 'Answer later', kind: 'snooze' },
         ],
       };
     }
@@ -266,20 +269,24 @@ function transportAttention(a: Activity, now: number, reduced = false): Attentio
           activityId: a.id,
           kind: 'transport-board',
           urgency: 92,
-          title: boardingQuestion ? `Ready to board the ${place}?` : `Are you on your way for the ${place}?`,
+          title: boardingQuestion ? 'Were you able to board your train?' : `Are you on your way for the ${place}?`,
           message: boardingQuestion
             ? 'Tell PlanShift what is actually happening. The departure time alone will not change your status.'
             : 'Scheduled departure is shown on the card. Times may change; check the station display.',
           actions: boardingQuestion
             ? [
-                { id: 'boarded', label: 'I’ve boarded', kind: 'status', response: 'boarded', primary: true },
-                { id: 'waiting', label: 'Still waiting', kind: 'status', response: 'waiting' },
-                { id: 'missed', label: 'I missed it', kind: 'recovery', disruption: 'missed' },
+                { id: 'boarded', label: 'Yes, I boarded.', kind: 'status', response: 'boarded', primary: true },
+                { id: 'missed', label: 'I missed it.', kind: 'recovery', disruption: 'missed' },
+                { id: 'waiting', label: 'I’m still waiting.', kind: 'status', response: 'waiting' },
+                { id: 'on-way', label: 'I’m on my way.', kind: 'status', response: 'on-my-way' },
+                { id: 'snooze', label: 'Answer later.', kind: 'snooze' },
               ]
             : [
-                { id: 'on-way', label: 'On my way', kind: 'status', response: 'on-my-way', primary: true },
-                { id: 'waiting', label: 'Already at the station', kind: 'status', response: 'waiting' },
-                { id: 'missed', label: 'I missed it', kind: 'recovery', disruption: 'missed' },
+                { id: 'boarded', label: 'Yes, I boarded.', kind: 'status', response: 'boarded', primary: true },
+                { id: 'missed', label: 'I missed it.', kind: 'recovery', disruption: 'missed' },
+                { id: 'waiting', label: 'I’m still waiting.', kind: 'status', response: 'waiting' },
+                { id: 'on-way', label: 'I’m on my way.', kind: 'status', response: 'on-my-way' },
+                { id: 'snooze', label: 'Answer later.', kind: 'snooze' },
               ],
         };
       }
@@ -290,12 +297,14 @@ function transportAttention(a: Activity, now: number, reduced = false): Attentio
         activityId: a.id,
         kind: 'transport-catch',
         urgency: 90,
-        title: `Did you catch the ${place}?`,
+        title: 'Were you able to board your train?',
         message: 'PlanShift has not marked it missed. A late departure does not prove you caught it either.',
         actions: [
-          { id: 'boarded', label: 'Yes, I’m on it', kind: 'status', response: 'boarded', primary: true },
-          { id: 'missed', label: 'No, I missed it', kind: 'recovery', disruption: 'missed' },
-          { id: 'snooze', label: 'Ask me later', kind: 'snooze' },
+          { id: 'boarded', label: 'Yes, I boarded.', kind: 'status', response: 'boarded', primary: true },
+          { id: 'missed', label: 'I missed it.', kind: 'recovery', disruption: 'missed' },
+          { id: 'waiting', label: 'I’m still waiting.', kind: 'status', response: 'waiting' },
+          { id: 'on-way', label: 'I’m on my way.', kind: 'status', response: 'on-my-way' },
+          { id: 'snooze', label: 'Answer later.', kind: 'snooze' },
         ],
       };
     }

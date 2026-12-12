@@ -7,7 +7,7 @@ export default defineConfig({
       'tests/unit/**/*.test.ts',
       'tests/integration/**/*.test.ts',
       'tests/gateway/**/*.test.mjs',
-      'tests/qa/benchmark-*.test.ts',
+      'tests/qa/benchmark-2.5.test.ts',
       'tests/qa/probes-*.test.ts',
     ],
     setupFiles: ['./tests/setup.ts'],

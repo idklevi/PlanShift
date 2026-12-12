@@ -27,7 +27,12 @@ export interface TransportMeta {
   provider: string;
   fetchedAt: number;
   cached: boolean;
-  dataKind: 'live' | 'cached' | 'schedule';
+  dataKind: 'live' | 'cached' | 'schedule' | 'timetable';
+  sourceUpdatedAt?: number | null;
+  cacheAgeMs?: number;
+  expiresAt?: number;
+  quality?: 'dated-timetable' | 'live-status' | 'schedule' | 'identity';
+  uncertainty?: string;
 }
 
 export interface ApiStation {
@@ -71,6 +76,9 @@ export interface TrainService {
   sourceUrl?: string;
   feasible?: boolean;
   reasons?: string[];
+  serviceOriginDateConfirmed?: boolean;
+  providerUpdatedAt?: number | null;
+  dataQuality?: 'dated-timetable' | 'live-status' | 'schedule';
 }
 
 export interface TrainLiveStatus {
@@ -86,12 +94,21 @@ export interface TrainLiveStatus {
   currentLocation: { code?: string; name?: string; status?: string } | null;
   nextHalt: ApiStation | null;
   segment:
-    | { valid: true; boarding: Record<string, unknown>; destination: Record<string, unknown> }
+    | {
+        valid: true;
+        boarding: Record<string, unknown>;
+        destination: Record<string, unknown>;
+        boardingStatus?: 'departed' | 'at-station' | 'unknown';
+      }
     | { valid: false; reason: string }
     | null;
   exceptions: { type: string; message: string }[];
   route: Record<string, unknown>[];
   sourceUrl: string;
+  sourceUpdatedAt?: number | null;
+  retrievedAt?: number;
+  lastReportedStation?: { code?: string; name?: string } | null;
+  nextReportedStation?: { code?: string; name?: string } | null;
 }
 
 export interface ScheduleStop {

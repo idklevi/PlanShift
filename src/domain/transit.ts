@@ -35,6 +35,8 @@ export interface MultimodalLeg {
   to: string;
   departure: number | null;
   arrival: number | null;
+  /** Latest departure in a published frequency window, when applicable. */
+  departureLatest?: number | null;
   walkingMin?: number | null;
   transferMin?: number | null;
   boardingBufferMin?: number | null;
@@ -279,12 +281,29 @@ export function assessMultimodal(legs: MultimodalLeg[]): MultimodalAssessment {
     if (i > 0) {
       const previous = legs[i - 1];
       if (previous.arrival === null) { unknownFields.push(`leg ${i} arrival`); continue; }
+      const unknownBuffer = leg.boardingBufferMin == null || leg.transferMin == null || leg.walkingMin == null;
       if (leg.boardingBufferMin == null) unknownFields.push(`leg ${i + 1} boarding buffer`);
       if (leg.transferMin == null) unknownFields.push(`leg ${i + 1} transfer time`);
       if (leg.walkingMin == null) unknownFields.push(`leg ${i + 1} walking time`);
-      const buffer = (leg.boardingBufferMin ?? 0) + (leg.transferMin ?? 0) + (leg.walkingMin ?? 0);
+      const buffer = unknownBuffer
+        ? null
+        : (leg.boardingBufferMin ?? 0) + (leg.transferMin ?? 0) + (leg.walkingMin ?? 0);
       const available = leg.departure - previous.arrival;
+      if (available < 0) {
+        reasons.push(`Leg ${i + 1} departs before the previous leg arrives.`);
+        return { feasible: 'infeasible', totalMin: total, waitMin: available, reasons, unknownFields };
+      }
+      if (buffer === null) {
+        // Unknown is not zero. Keep the connection unknown even if the
+        // earliest departure happens to leave a large gap.
+        continue;
+      }
       if (available < buffer) {
+        const latestAvailable = leg.departureLatest != null ? leg.departureLatest - previous.arrival : null;
+        if (latestAvailable != null && latestAvailable >= buffer) {
+          unknownFields.push(`leg ${i + 1} frequency departure window`);
+          continue;
+        }
         reasons.push(`Only ${Math.max(0, available)} minutes between legs ${i} and ${i + 1}; ${buffer} minutes are required.`);
         return { feasible: 'infeasible', totalMin: total, waitMin: available, reasons, unknownFields };
       }

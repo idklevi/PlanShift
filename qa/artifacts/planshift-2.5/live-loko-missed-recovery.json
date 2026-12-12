@@ -1,0 +1,11 @@
+{
+  "measuredAt": "2026-12-12T19:52:42.093Z",
+  "base": "http://127.0.0.1:4176/",
+  "directBrowserRequests": [
+    "POST https://lokox.devh.in/api/v1/search/route"
+  ],
+  "replacementStaged": true,
+  "approved": true,
+  "undoRestored": true,
+  "note": "Controlled missed report on a labelled example, then one permitted browser-direct Loko route lookup. Nothing changed before approval."
+}

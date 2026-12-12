@@ -124,4 +124,62 @@ describe('multimodal transfer feasibility', () => {
     expect(omitted.feasible).toBe('unknown');
     expect(omitted.unknownFields.join(' ')).toContain('walking');
   });
+
+  it('recovers a missed metro connection by using a later railway departure', () => {
+    const later = assessMultimodal([
+      { mode: 'metro', from: 'ALVA', to: 'ERSH', departure: 520, arrival: 556, boardingBufferMin: 3 },
+      { mode: 'train', from: 'ERS', to: 'TVC', departure: 586, arrival: 766, transferMin: 8, walkingMin: 7, boardingBufferMin: 15 },
+    ]);
+    expect(later.feasible).toBe('feasible');
+    expect(later.waitMin).toBe(30);
+
+    const missed = assessMultimodal([
+      { mode: 'metro', from: 'ALVA', to: 'ERSH', departure: 500, arrival: 534, boardingBufferMin: 3 },
+      { mode: 'train', from: 'ERS', to: 'TVC', departure: 550, arrival: 730, transferMin: 8, walkingMin: 7, boardingBufferMin: 15 },
+    ]);
+    expect(missed.feasible).toBe('infeasible');
+    expect(missed.reasons.join(' ')).toMatch(/minutes between legs/i);
+  });
+
+  it('protects a Water Metro connection after a delayed railway arrival', () => {
+    const delayed = assessMultimodal([
+      { mode: 'train', from: 'TVC', to: 'ERS', departure: 840, arrival: 1025 },
+      { mode: 'water-metro', from: 'HighCourt', to: 'Vypin', departure: 1040, arrival: 1056, transferMin: 10, walkingMin: 8, boardingBufferMin: 5 },
+    ]);
+    expect(delayed.feasible).toBe('infeasible');
+
+    const nextBoat = assessMultimodal([
+      { mode: 'train', from: 'TVC', to: 'ERS', departure: 840, arrival: 1025 },
+      { mode: 'water-metro', from: 'HighCourt', to: 'Vypin', departure: 1100, arrival: 1116, transferMin: 10, walkingMin: 8, boardingBufferMin: 5 },
+    ]);
+    expect(nextBoat.feasible).toBe('feasible');
+    expect(nextBoat.waitMin).toBe(75);
+  });
+
+  it('handles railway-to-railway transfers with explicit station buffers', () => {
+    const result = assessMultimodal([
+      { mode: 'train', from: 'KGQ', to: 'SRR', departure: 360, arrival: 540 },
+      { mode: 'train', from: 'SRR', to: 'CLT', departure: 565, arrival: 640, transferMin: 10, walkingMin: 5, boardingBufferMin: 5 },
+    ]);
+    expect(result.feasible).toBe('feasible');
+    expect(result.waitMin).toBe(25);
+  });
+
+  it('keeps a walking transfer unknown when no walking duration is published', () => {
+    const result = assessMultimodal([
+      { mode: 'train', from: 'ERS', to: 'ERSH', departure: 600, arrival: 620 },
+      { mode: 'metro', from: 'ERSH', to: 'ALVA', departure: 640, arrival: 700, transferMin: 5, walkingMin: null, boardingBufferMin: 3 },
+    ]);
+    expect(result.feasible).toBe('unknown');
+    expect(result.unknownFields.join(' ')).toContain('walking time');
+  });
+
+  it('uses the latest frequency-window departure instead of rejecting a tight earliest time', () => {
+    const result = assessMultimodal([
+      { mode: 'train', from: 'ERS', to: 'ERSH', departure: 600, arrival: 620 },
+      { mode: 'metro', from: 'ERSH', to: 'VYTA', departure: 625, departureLatest: 640, arrival: 650, transferMin: 5, walkingMin: 5, boardingBufferMin: 5 },
+    ]);
+    expect(result.feasible).toBe('unknown');
+    expect(result.unknownFields.join(' ')).toContain('frequency departure window');
+  });
 });

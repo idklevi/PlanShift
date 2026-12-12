@@ -6,7 +6,7 @@ import { transportFreshness } from '../domain/attention';
 import type { Activity, Plan } from '../domain/schemas';
 import { formatRange, formatTime } from '../domain/time';
 import { Icon } from './Icon';
-import { fetchTrainStatus } from '../integrations/transport';
+import { fetchRailLiveStatus } from '../integrations/providerManager';
 
 interface Props {
   plan: Plan;
@@ -67,7 +67,7 @@ export function CheckinCard({ plan, activity, item, now }: Props) {
     setChecking(true);
     setStatusError('');
     try {
-      const res = await fetchTrainStatus(transport.serviceNumber, transport.serviceStartDate ?? plan.localDate, {
+      const res = await fetchRailLiveStatus(transport.serviceNumber, transport.serviceStartDate ?? plan.localDate, {
         from: transport.from.code,
         to: transport.to.code,
       });
@@ -75,10 +75,15 @@ export function CheckinCard({ plan, activity, item, now }: Props) {
       const destination = (res.status.segment && 'destination' in res.status.segment ? res.status.segment.destination : null) as Record<string, unknown> | null;
       const readTime = (source: Record<string, unknown> | null, key: string): number | undefined => {
         const value = source?.[key];
+        if (typeof value === 'number' && Number.isFinite(value)) return value;
         if (typeof value !== 'string') return undefined;
         const n = Date.parse(value);
         return Number.isNaN(n) ? undefined : n;
       };
+      const boardingStatus = res.status.segment && 'boardingStatus' in res.status.segment
+        ? res.status.segment.boardingStatus
+        : undefined;
+      const uncertainty = res.status.exceptions.map((entry) => entry.message).join(' ');
       const updated = await store.updateActivity(
         {
           ...activity,
@@ -91,16 +96,32 @@ export function CheckinCard({ plan, activity, item, now }: Props) {
             actualDeparture: readTime(boarding, 'actualDeparture'),
             actualArrival: readTime(destination, 'actualArrival'),
             platform: typeof boarding?.platform === 'string' ? boarding.platform : transport.platform,
-            provenance: res.meta.cached || res.degraded ? 'cached-provider' : 'live-provider',
+            provenance: res.meta.cached || !res.status.isLive ? 'cached-provider' : 'live-provider',
             fetchedAt: res.meta.fetchedAt,
-            validUntil: res.meta.fetchedAt + 90_000,
+            validUntil: res.meta.expiresAt ?? res.meta.fetchedAt + 90_000,
             sourceUrl: res.status.sourceUrl,
+            providerTimestamp: res.meta.sourceUpdatedAt ?? res.status.sourceUpdatedAt ?? null,
+            cacheAgeMs: res.meta.cacheAgeMs ?? 0,
+            cacheExpiresAt: res.meta.expiresAt,
+            dataQuality: 'live-status',
+            serviceOriginDateConfirmed: res.status.serviceStartDate === (transport.serviceStartDate ?? plan.localDate),
+            boardingStatus: boardingStatus ?? 'unknown',
+            lastReportedStation: res.status.lastReportedStation?.name,
+            nextReportedStation: res.status.nextReportedStation?.name,
+            liveStatusCheckedAt: Date.now(),
+            liveStatusSource: res.provider,
+            liveStatusIsLive: res.status.isLive,
+            statusSourceTimestamp: res.status.sourceUpdatedAt ?? res.meta.sourceUpdatedAt ?? null,
+            statusRetrievedAt: res.meta.fetchedAt,
+            statusFreshnessMs: res.meta.cacheAgeMs ?? 0,
+            statusUncertainty: uncertainty || undefined,
           },
         },
         { allowConflicts: true },
       );
       if (!updated) setStatusError('The updated status could not be saved.');
-      if (res.degraded) setStatusError('Showing saved status, not a live update. Check the official source before travelling.');
+      if (res.meta.cached) setStatusError('Showing saved status, not a live update. Check the official source before travelling.');
+      if (!res.status.isLive) setStatusError('The provider returned a timetable but no confirmed live movement. Do not treat this as live tracking.');
     } catch (err) {
       setStatusError(err instanceof Error ? err.message : 'Status check failed. Check the official source.');
     } finally {
@@ -144,6 +165,36 @@ export function CheckinCard({ plan, activity, item, now }: Props) {
             {transport.delayMin ? ` · ${transport.delayMin} min late` : ''}
             {freshness ? ` · ${freshness.label}` : ''}
           </p>
+          {transport.liveStatusCheckedAt ? (
+            <div className="transport-status-detail">
+              <p>
+                <strong>Live check:</strong> {transport.liveStatusSource ?? transport.provider ?? 'provider'}
+                {' · '}{transport.liveStatusIsLive ? 'provider reports movement' : 'no confirmed live movement'}
+                {' · '}checked {formatTime(transport.liveStatusCheckedAt, plan.timeZone)}
+              </p>
+              <p className="muted">
+                Scheduled departure {transport.scheduledDeparture ? formatTime(transport.scheduledDeparture, plan.timeZone) : 'unknown'}
+                {' · '}expected {transport.expectedDeparture ? formatTime(transport.expectedDeparture, plan.timeZone) : 'not reported'}
+                {' · '}actual {transport.actualDeparture ? formatTime(transport.actualDeparture, plan.timeZone) : 'not reported'}
+              </p>
+              <p className="muted">
+                Scheduled arrival {transport.scheduledArrival ? formatTime(transport.scheduledArrival, plan.timeZone) : 'unknown'}
+                {' · '}expected {transport.expectedArrival ? formatTime(transport.expectedArrival, plan.timeZone) : 'not reported'}
+                {' · '}actual {transport.actualArrival ? formatTime(transport.actualArrival, plan.timeZone) : 'not reported'}
+              </p>
+              <p className="muted">
+                Last reported station {transport.lastReportedStation ?? 'not reported'}
+                {' · '}next {transport.nextReportedStation ?? 'not reported'}
+                {' · '}boarding at {transport.from.name}: {transport.boardingStatus === 'departed' ? 'departure reported' : transport.boardingStatus === 'at-station' ? 'at station, departure not confirmed' : 'unknown'}
+              </p>
+              <p className="faint">
+                Provider timestamp {transport.statusSourceTimestamp ? new Date(transport.statusSourceTimestamp).toLocaleString() : 'not returned'}
+                {' · '}retrieved {transport.statusRetrievedAt ? new Date(transport.statusRetrievedAt).toLocaleString() : 'unknown'}
+                {transport.statusFreshnessMs ? ` · cache age ${Math.round(transport.statusFreshnessMs / 60000)} min` : ' · fresh response'}
+              </p>
+              {transport.statusUncertainty ? <p className="banner banner-warn" role="status">{transport.statusUncertainty}</p> : null}
+            </div>
+          ) : null}
           {transport.reservation?.status && transport.reservation.status !== 'not-required' ? (
             <p className="faint">
               Reservation: {transport.reservation.status}

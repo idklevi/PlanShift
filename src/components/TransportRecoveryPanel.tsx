@@ -1,10 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { navigate } from '../app/router';
 import { store } from '../app/store';
 import { formatTime } from '../domain/time';
 import { transportModeLabel } from '../domain/transport';
+import { assessRailCandidates, type RailCandidateAssessment } from '../domain/railCandidates';
+import { assessMultimodal, type MultimodalLeg } from '../domain/transit';
 import type { Activity, Plan } from '../domain/schemas';
-import { searchTrainJourneys, type TrainService } from '../integrations/transport';
+import type { TrainService, TransportMeta } from '../integrations/transport';
+import { getRailProviderState, searchRailReplacements, type RailProviderState } from '../integrations/providerManager';
+import { usePlanNow } from '../hooks/usePlanNow';
 
 function epoch(value: string | null): number | null {
   if (!value) return null;
@@ -12,28 +16,48 @@ function epoch(value: string | null): number | null {
   return Number.isNaN(n) ? null : n;
 }
 
-export function TransportRecoveryPanel({ plan, activity }: { plan: Plan; activity: Activity }) {
+function assessmentClass(assessment: RailCandidateAssessment): string {
+  if (assessment.outcome === 'appears-feasible') return 'is-good';
+  if (assessment.outcome === 'conditionally-feasible') return 'is-warn';
+  return 'is-stale';
+}
+
+export function TransportRecoveryPanel({
+  plan,
+  activity,
+  kind,
+}: {
+  plan: Plan;
+  activity: Activity;
+  kind?: 'missed' | 'delay' | 'cancelled';
+}) {
   const t = activity.transport;
+  const now = usePlanNow();
   const [loading, setLoading] = useState(false);
   const [searched, setSearched] = useState(false);
   const [alternatives, setAlternatives] = useState<TrainService[]>([]);
-  const [cached, setCached] = useState(false);
+  const [meta, setMeta] = useState<TransportMeta | null>(null);
+  const [providerState, setProviderState] = useState<RailProviderState | null>(null);
   const [error, setError] = useState('');
   const [applying, setApplying] = useState('');
   const [notice, setNotice] = useState('');
+  const autoStarted = useRef(false);
 
-  if (!t) return null;
-  const downstream = plan.activities.filter((a) => a.id !== activity.id && (a.dependencyIds.includes(activity.id) || (t.downstreamActivityIds ?? []).includes(a.id)));
+  const downstream = plan.activities.filter((a) => a.id !== activity.id && (a.dependencyIds.includes(activity.id) || (t?.downstreamActivityIds ?? []).includes(a.id)));
   const earliest = downstream
     .map((a) => a.scheduled?.start ?? null)
     .filter((n): n is number => n !== null)
     .sort((a, b) => a - b)[0] ?? null;
-  const transfer = (t.transferBufferMin ?? 0) * 60000;
+  const transfer = (t?.transferBufferMin ?? 0) * 60000;
   const mustArriveBy = earliest !== null ? earliest - transfer : activity.deadline;
-  const date = plan.localDate;
+  const boardingDate = plan.localDate;
 
-  const search = async () => {
-    if (!t.from.code || !t.to.code) {
+  useEffect(() => {
+    void getRailProviderState().then(setProviderState);
+  }, []);
+
+  const search = async (reason: 'button' | 'missed' = 'button') => {
+    if (!t?.from.code || !t.to.code) {
       setError('This journey does not have station codes, so a provider search is not possible. Edit the journey or check the official enquiry link.');
       return;
     }
@@ -41,29 +65,97 @@ export function TransportRecoveryPanel({ plan, activity }: { plan: Plan; activit
     setError('');
     setNotice('');
     try {
-      const res = await searchTrainJourneys({
+      const state = providerState ?? await getRailProviderState();
+      setProviderState(state);
+      const res = await searchRailReplacements({
         from: t.from.code,
         to: t.to.code,
-        date,
+        date: boardingDate,
         mustArriveBy,
         boardingBufferMin: t.boardingBufferMin ?? 30,
-      });
+      }, state);
       setAlternatives(res.trains);
-      setCached(res.meta.cached || res.degraded);
+      setMeta(res.meta);
       setSearched(true);
+      if (res.trains.length === 0) {
+        setNotice(reason === 'missed'
+          ? 'No dated direct replacement was returned for today. Keep the rest of the day unchanged, try another boarding station, or use the official enquiry link.'
+          : 'No dated direct replacement was returned for today.');
+      }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not search for alternatives.');
+      setError(err instanceof Error ? err.message : 'Could not search for alternatives. Manual recovery is still available.');
       setSearched(true);
     } finally {
       setLoading(false);
     }
   };
 
+  useEffect(() => {
+    if (kind !== 'missed' || autoStarted.current || !t?.from.code || !t.to.code) return;
+    autoStarted.current = true;
+    void search('missed');
+    // The explicit "I missed it" action starts exactly one permitted provider
+    // search. Provider state is intentionally read inside that action.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [kind, t?.from.code, t?.to.code]);
+
+  if (!t) return null;
+
+  const assessments = assessRailCandidates(alternatives, {
+    now,
+    fromCode: t.from.code ?? '',
+    toCode: t.to.code ?? '',
+    boardingDate,
+    serviceStartDate: boardingDate,
+    mustArriveBy,
+    boardingBufferMin: t.boardingBufferMin ?? 30,
+    accessMin: 10,
+    reachStationMin: 0,
+    ticketStatus: t.reservation?.status ?? 'unknown',
+    confirmedMissedOriginal: kind === 'missed',
+    originalServiceNumber: t.serviceNumber ?? null,
+    originalServiceStartDate: t.serviceStartDate ?? null,
+    transfers: 0,
+    meta,
+  });
+  const recommended = assessments.find((entry) => entry.assessment.recommended) ?? null;
+  const otherFeasible = assessments.filter((entry) => entry !== recommended && entry.assessment.recommended);
+  const uncertain = assessments.filter((entry) => entry.assessment.outcome === 'uncertain');
+  const excluded = assessments.filter((entry) => entry.assessment.outcome === 'infeasible');
+  const connectionFor = (candidate: TrainService) => {
+    const arrival = candidate.arrival ? Date.parse(candidate.arrival) : NaN;
+    if (!Number.isFinite(arrival)) return null;
+    const legs: MultimodalLeg[] = [{
+      mode: 'train',
+      from: candidate.from.name,
+      to: candidate.to.name,
+      departure: candidate.departure ? Date.parse(candidate.departure) : null,
+      arrival,
+      boardingBufferMin: t.boardingBufferMin ?? 30,
+    }];
+    for (const activity of downstream) {
+      if (!activity.scheduled) continue;
+      legs.push({
+        mode: activity.transport?.mode === 'metro' || activity.transport?.mode === 'water-metro' || activity.transport?.mode === 'bus'
+          ? activity.transport.mode
+          : 'walk',
+        from: candidate.to.name,
+        to: activity.title,
+        departure: activity.scheduled.start,
+        arrival: activity.scheduled.end,
+        walkingMin: null,
+        transferMin: null,
+        boardingBufferMin: null,
+      });
+    }
+    return assessMultimodal(legs);
+  };
+
   const useAlternative = async (candidate: TrainService) => {
     setApplying(candidate.id);
     setError('');
     try {
-      const staged = store.stageTransportAlternative(candidate, activity, cached);
+      const staged = store.stageTransportAlternative(candidate, activity, Boolean(meta?.cached), meta);
       if (!staged) return;
       setNotice('Replacement staged. Nothing is saved until you approve the reviewed plan.');
       navigate('/review');
@@ -72,44 +164,101 @@ export function TransportRecoveryPanel({ plan, activity }: { plan: Plan; activit
     }
   };
 
+  const card = (entry: { candidate: TrainService; assessment: RailCandidateAssessment }, primary: boolean) => {
+    const { candidate, assessment } = entry;
+    return (
+      <div key={candidate.id} className={`upcoming-row journey-result${primary ? ' journey-result--recommended' : ''}`}>
+        <span className="upcoming-time">{candidate.departure ? formatTime(epoch(candidate.departure)!, plan.timeZone) : '—'}</span>
+        <span className="upcoming-title">
+          <strong>{candidate.serviceNumber} {candidate.serviceName}</strong>
+          <span className="field-help" style={{ display: 'block' }}>
+            Arrives {candidate.arrival ? formatTime(epoch(candidate.arrival)!, plan.timeZone) : 'unknown'}
+            {mustArriveBy ? ` · deadline ${formatTime(mustArriveBy, plan.timeZone)}` : ''}
+          </span>
+          <span className={`transport-freshness ${assessmentClass(assessment)}`}>{assessment.label}</span>
+          {assessment.reasons.slice(0, 3).map((reason) => (
+            <span key={reason} className="field-help" style={{ display: 'block' }}>{reason}</span>
+          ))}
+          {candidate.serviceOriginDateConfirmed === false ? (
+            <span className="field-help" style={{ display: 'block' }}>Origin date is derived from the provider day number; confirm the run before travel.</span>
+          ) : null}
+        </span>
+        <button type="button" className={`btn btn-sm ${primary ? 'btn-primary' : 'btn-secondary'}`} disabled={Boolean(applying)} onClick={() => void useAlternative(candidate)}>
+          {applying === candidate.id ? 'Staging…' : primary ? 'Review this replacement' : 'Review'}
+        </button>
+      </div>
+    );
+  };
+
   return (
     <section className="card card-flat stack-sm" aria-labelledby="transport-recovery-heading">
-      <p className="eyebrow">Real alternatives</p>
+      <p className="eyebrow">{kind === 'missed' ? 'Missed-train recovery' : 'Live disruption recovery'}</p>
       <h2 id="transport-recovery-heading">Find another {transportModeLabel(t.mode).toLowerCase()}</h2>
       <p className="muted">
-        Searching {t.from.name} → {t.to.name} on {date}
+        Reusing this journey: {t.from.name} → {t.to.name} on {boardingDate}
         {mustArriveBy ? `, arriving by ${formatTime(mustArriveBy, plan.timeZone)}` : ''}.
-        Only services returned by the provider for that date are shown. PlanShift will not invent a timetable or reservation.
+        PlanShift checks each provider result independently; a dated timetable is never presented as a guaranteed seat or a live train.
       </p>
+      {providerState?.preferred === 'loko' ? (
+        <p className="faint">Using Loko directly from this browser because the RailRadar server key is not configured. No proxy, background polling or bulk lookup is used.</p>
+      ) : null}
       <button type="button" className="btn btn-secondary" disabled={loading} onClick={() => void search()}>
-        {loading ? 'Searching real services…' : 'Search for alternatives'}
+        {loading ? 'Searching real services…' : searched ? 'Search again' : 'Search for alternatives'}
       </button>
-      {cached ? <p className="transport-freshness is-stale">These are saved results, not live. Refresh when you have a connection.</p> : null}
+      {meta?.cached ? <p className="transport-freshness is-stale">These are cached provider results from {new Date(meta.fetchedAt).toLocaleString()}; they are not live. Refresh when you have a connection.</p> : null}
+      {meta && !meta.cached ? (
+        <p className="transport-freshness is-good">
+          {meta.provider === 'loko' ? 'Loko' : 'RailRadar'} returned this dated timetable at {new Date(meta.fetchedAt).toLocaleTimeString()}.
+          {meta.sourceUpdatedAt ? ` Provider timestamp ${new Date(meta.sourceUpdatedAt).toLocaleTimeString()}.` : ' No provider update timestamp was returned.'}
+        </p>
+      ) : null}
       {error ? <div className="banner banner-warn" role="status">{error}</div> : null}
       {notice ? <div className="banner banner-info" role="status">{notice}</div> : null}
       {searched && !loading && alternatives.length === 0 && !error ? (
         <p className="muted">No direct service was returned. Check the official enquiry link, another station pair, or keep the rest of the day unchanged.</p>
       ) : null}
-      {alternatives.length > 0 ? (
+      {recommended ? (
         <div className="stack-sm" aria-live="polite">
-          {alternatives.slice(0, 5).map((candidate) => (
-            <div key={candidate.id} className="upcoming-row journey-result">
-              <span className="upcoming-time">{candidate.departure ? formatTime(epoch(candidate.departure)!, plan.timeZone) : '—'}</span>
-              <span className="upcoming-title">
-                <strong>{candidate.serviceNumber} {candidate.serviceName}</strong>
-                <span className="field-help" style={{ display: 'block' }}>
-                  Arrives {candidate.arrival ? formatTime(epoch(candidate.arrival)!, plan.timeZone) : 'unknown'}
-                  {candidate.feasible ? ' · feasible' : ` · ${candidate.reasons?.[0] ?? 'not feasible'}`}
-                </span>
-              </span>
-              <button type="button" className="btn btn-sm btn-primary" disabled={!candidate.feasible || Boolean(applying)} onClick={() => void useAlternative(candidate)}>
-                {applying === candidate.id ? 'Adding…' : 'Use this'}
-              </button>
+          <h3>Recommended replacement</h3>
+          {card(recommended, true)}
+          {(() => {
+            const connection = connectionFor(recommended.candidate);
+            if (!connection) return null;
+            return (
+              <div className={`banner ${connection.feasible === 'infeasible' ? 'banner-warn' : 'banner-info'}`} role="status">
+                <strong>Downstream connection: {connection.feasible}.</strong>{' '}
+                {connection.reasons.join(' ')}
+                {connection.unknownFields.length > 0 ? ` Unknown: ${connection.unknownFields.join(', ')}.` : ''}
+              </div>
+            );
+          })()}
+          {otherFeasible.length > 0 ? (
+            <details>
+              <summary>Other practical options ({otherFeasible.length})</summary>
+              <div className="stack-sm">{otherFeasible.slice(0, 4).map((entry) => card(entry, false))}</div>
+            </details>
+          ) : null}
+          {uncertain.length > 0 ? (
+            <details>
+              <summary>Uncertain options ({uncertain.length}) — not recommended</summary>
+              <div className="stack-sm">
+                {uncertain.slice(0, 4).map((entry) => (
+                  <p key={entry.candidate.id} className="field-help">
+                    {entry.candidate.serviceNumber} {entry.candidate.serviceName}: {entry.assessment.reasons.join(' ')}
+                  </p>
+                ))}
+              </div>
+            </details>
+          ) : null}
+          {excluded.length > 0 ? <p className="faint">{excluded.length} departed, unreachable or otherwise ineligible service(s) excluded.</p> : null}
+          {downstream.length > 0 ? (
+            <div className="banner banner-info" role="status">
+              <strong>Downstream impact:</strong> {downstream.map((a) => a.title).join(', ')} will be recalculated in review. Nothing changes until you approve.
             </div>
-          ))}
+          ) : null}
         </div>
       ) : null}
-      <p className="faint">A replacement is saved as a fixed, locked travel activity. The original is marked missed only after you choose a replacement.</p>
+      <p className="faint">The replacement is staged, then committed atomically only after you approve. The original is preserved in revision history, and Undo restores it.</p>
     </section>
   );
 }

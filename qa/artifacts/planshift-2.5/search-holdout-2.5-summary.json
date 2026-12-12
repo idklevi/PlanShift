@@ -1,0 +1,286 @@
+{
+  "generatedAt": "2026-12-12T20:10:18.201Z",
+  "implementation": "local 36-service catalog plus national index available lazily in the UI; benchmark measures domain identity/intent only",
+  "denominator": 30,
+  "pass": 30,
+  "fail": 0,
+  "byType": {
+    "train_name_or_number": {
+      "total": 10,
+      "pass": 10,
+      "fail": 0,
+      "top1": 10,
+      "top3": 10,
+      "intentApplicable": 0,
+      "intentCorrect": 0,
+      "stationApplicable": 0,
+      "stationTop1": 0,
+      "stationTop3": 0,
+      "serviceApplicable": 10,
+      "serviceTop1": 10,
+      "serviceTop3": 10,
+      "noResultApplicable": 0,
+      "noResultCorrect": 0
+    },
+    "station_alias": {
+      "total": 6,
+      "pass": 6,
+      "fail": 0,
+      "top1": 6,
+      "top3": 6,
+      "intentApplicable": 0,
+      "intentCorrect": 0,
+      "stationApplicable": 6,
+      "stationTop1": 6,
+      "stationTop3": 6,
+      "serviceApplicable": 0,
+      "serviceTop1": 0,
+      "serviceTop3": 0,
+      "noResultApplicable": 0,
+      "noResultCorrect": 0
+    },
+    "station_multilingual": {
+      "total": 3,
+      "pass": 3,
+      "fail": 0,
+      "top1": 3,
+      "top3": 3,
+      "intentApplicable": 0,
+      "intentCorrect": 0,
+      "stationApplicable": 3,
+      "stationTop1": 3,
+      "stationTop3": 3,
+      "serviceApplicable": 0,
+      "serviceTop1": 0,
+      "serviceTop3": 0,
+      "noResultApplicable": 0,
+      "noResultCorrect": 0
+    },
+    "english_natural_language": {
+      "total": 7,
+      "pass": 7,
+      "fail": 0,
+      "top1": 7,
+      "top3": 7,
+      "intentApplicable": 7,
+      "intentCorrect": 7,
+      "stationApplicable": 5,
+      "stationTop1": 5,
+      "stationTop3": 5,
+      "serviceApplicable": 3,
+      "serviceTop1": 3,
+      "serviceTop3": 3,
+      "noResultApplicable": 0,
+      "noResultCorrect": 0
+    },
+    "search_normalization": {
+      "total": 2,
+      "pass": 2,
+      "fail": 0,
+      "top1": 0,
+      "top3": 0,
+      "intentApplicable": 0,
+      "intentCorrect": 0,
+      "stationApplicable": 0,
+      "stationTop1": 0,
+      "stationTop3": 0,
+      "serviceApplicable": 0,
+      "serviceTop1": 0,
+      "serviceTop3": 0,
+      "noResultApplicable": 2,
+      "noResultCorrect": 2
+    },
+    "malayalam_train": {
+      "total": 1,
+      "pass": 1,
+      "fail": 0,
+      "top1": 1,
+      "top3": 1,
+      "intentApplicable": 1,
+      "intentCorrect": 1,
+      "stationApplicable": 0,
+      "stationTop1": 0,
+      "stationTop3": 0,
+      "serviceApplicable": 1,
+      "serviceTop1": 1,
+      "serviceTop3": 1,
+      "noResultApplicable": 0,
+      "noResultCorrect": 0
+    },
+    "manglish_natural_language": {
+      "total": 1,
+      "pass": 1,
+      "fail": 0,
+      "top1": 1,
+      "top3": 1,
+      "intentApplicable": 1,
+      "intentCorrect": 1,
+      "stationApplicable": 1,
+      "stationTop1": 1,
+      "stationTop3": 1,
+      "serviceApplicable": 0,
+      "serviceTop1": 0,
+      "serviceTop3": 0,
+      "noResultApplicable": 0,
+      "noResultCorrect": 0
+    }
+  },
+  "intentAccuracy": {
+    "correct": 9,
+    "denominator": 9
+  },
+  "stationTop1": {
+    "correct": 15,
+    "denominator": 15
+  },
+  "serviceTop3": {
+    "correct": 14,
+    "denominator": 14
+  },
+  "noResultIntegrity": {
+    "correct": 2,
+    "denominator": 2
+  },
+  "selectionMeasurement": {
+    "measured": true,
+    "release": "2.5",
+    "measuredAt": "2026-12-12T20:08:10.154Z",
+    "source": "tests/e2e/silent-selection-2.5.spec.ts driving the actual production UI",
+    "method": "After Interpret description, no service row may be marked selected, no chosen-identity card may appear and the service-number field must stay empty. A route may only be prefilled when the query explicitly names both stations.",
+    "cases": [
+      {
+        "query": "I missed Chennai Mail.",
+        "routeExpected": false,
+        "selectedResults": 0,
+        "chosenCard": 0,
+        "serviceValue": "",
+        "fromValue": "",
+        "toValue": "",
+        "wrongSilentSelection": false
+      },
+      {
+        "query": "Chennai",
+        "routeExpected": false,
+        "selectedResults": 0,
+        "chosenCard": 0,
+        "serviceValue": "",
+        "fromValue": "",
+        "toValue": "",
+        "wrongSilentSelection": false
+      },
+      {
+        "query": "Kannur ninn Kozhikode",
+        "routeExpected": true,
+        "selectedResults": 0,
+        "chosenCard": 0,
+        "serviceValue": "",
+        "fromValue": "Kannur (Cannanore)",
+        "toValue": "Kozhikode (Calicut)",
+        "wrongSilentSelection": false
+      },
+      {
+        "query": "vande bharat",
+        "routeExpected": false,
+        "selectedResults": 0,
+        "chosenCard": 0,
+        "serviceValue": "",
+        "fromValue": "",
+        "toValue": "",
+        "wrongSilentSelection": false
+      },
+      {
+        "query": "I don't remember the train name.",
+        "routeExpected": false,
+        "selectedResults": 0,
+        "chosenCard": 0,
+        "serviceValue": "",
+        "fromValue": "",
+        "toValue": "",
+        "wrongSilentSelection": false
+      },
+      {
+        "query": "Malabar to Calicut",
+        "routeExpected": false,
+        "selectedResults": 0,
+        "chosenCard": 0,
+        "serviceValue": "",
+        "fromValue": "",
+        "toValue": "",
+        "wrongSilentSelection": false
+      },
+      {
+        "query": "Jan Shatabdi",
+        "routeExpected": false,
+        "selectedResults": 0,
+        "chosenCard": 0,
+        "serviceValue": "",
+        "fromValue": "",
+        "toValue": "",
+        "wrongSilentSelection": false
+      },
+      {
+        "query": "Mavli",
+        "routeExpected": false,
+        "selectedResults": 0,
+        "chosenCard": 0,
+        "serviceValue": "",
+        "fromValue": "",
+        "toValue": "",
+        "wrongSilentSelection": false
+      },
+      {
+        "query": "parsuram",
+        "routeExpected": false,
+        "selectedResults": 0,
+        "chosenCard": 0,
+        "serviceValue": "",
+        "fromValue": "",
+        "toValue": "",
+        "wrongSilentSelection": false
+      },
+      {
+        "query": "eranad",
+        "routeExpected": false,
+        "selectedResults": 0,
+        "chosenCard": 0,
+        "serviceValue": "",
+        "fromValue": "",
+        "toValue": "",
+        "wrongSilentSelection": false
+      },
+      {
+        "query": "Kasaragod to Kozhikode",
+        "routeExpected": true,
+        "selectedResults": 0,
+        "chosenCard": 0,
+        "serviceValue": "",
+        "fromValue": "Kasaragod",
+        "toValue": "Kozhikode (Calicut)",
+        "wrongSilentSelection": false
+      },
+      {
+        "query": "I missed my train from Ernakulam Junction",
+        "routeExpected": false,
+        "selectedResults": 0,
+        "chosenCard": 0,
+        "serviceValue": "",
+        "fromValue": "",
+        "toValue": "",
+        "wrongSilentSelection": false
+      },
+      {
+        "query": "express",
+        "routeExpected": false,
+        "selectedResults": 0,
+        "chosenCard": 0,
+        "serviceValue": "",
+        "fromValue": "",
+        "toValue": "",
+        "wrongSilentSelection": false
+      }
+    ],
+    "casesMeasured": 13,
+    "wrongSilentSelections": 0
+  },
+  "wrongSilentSelections": 0
+}

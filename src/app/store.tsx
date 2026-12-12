@@ -28,7 +28,7 @@ import type {
 import { DEFAULT_PREFERENCES } from '../domain/schemas';
 import type { Capabilities, InterpretResult } from '../integrations/ai';
 import { fetchCapabilities } from '../integrations/ai';
-import type { TrainService } from '../integrations/transport';
+import type { TrainService, TransportMeta } from '../integrations/transport';
 import type { ValidationIssue } from '../domain/validate';
 
 export type MessageKind = 'info' | 'error' | 'success';
@@ -660,7 +660,7 @@ export class PlanShiftStore {
    * plan mutation: no activity, status, dependency or revision is written
    * until acceptSelectedProposal commits the single proposal transaction.
    */
-  stageTransportAlternative(candidate: TrainService, original: Activity, cached: boolean): boolean {
+  stageTransportAlternative(candidate: TrainService, original: Activity, cached: boolean, meta?: TransportMeta | null): boolean {
     const plan = this.state.plan;
     if (!plan || !original.transport) {
       this.toast('This journey is no longer part of the open day.', 'error');
@@ -678,6 +678,8 @@ export class PlanShiftStore {
     }
 
     const now = this.nowForPlan(plan);
+    const fetchedAt = meta?.fetchedAt ?? Date.now();
+    const dataIsCached = cached || Boolean(meta?.cached);
     const replacementId = this.idGen();
     const t = original.transport;
     const downstream = plan.activities.filter(
@@ -711,12 +713,28 @@ export class PlanShiftStore {
           scheduledArrival: arrival,
           status: 'scheduled',
           reservation: { status: 'unknown' },
-          provenance: cached ? 'cached-provider' : 'live-provider',
+          provenance: dataIsCached ? 'cached-provider' : 'live-provider',
           provider: candidate.provider,
           providerServiceId: candidate.id,
-          fetchedAt: Date.now(),
-          validUntil: Date.now() + 15 * 60000,
+          fetchedAt,
+          validUntil: meta?.expiresAt ?? fetchedAt + 15 * 60000,
           sourceUrl: candidate.sourceUrl,
+          scheduleQuality: candidate.dataQuality === 'dated-timetable' ? 'dated-provider' : 'manual',
+          scheduleVersion: meta?.provider ?? candidate.provider,
+          dataRetrievedAt: fetchedAt,
+          serviceReference: candidate.id,
+          attribution: `${candidate.provider} dated provider response${dataIsCached ? ' (cached)' : ''}`,
+          stale: dataIsCached || Boolean(meta?.cacheAgeMs && meta.cacheAgeMs > 15 * 60000),
+          providerTimestamp: meta?.sourceUpdatedAt ?? candidate.providerUpdatedAt ?? null,
+          cacheAgeMs: meta?.cacheAgeMs ?? 0,
+          cacheExpiresAt: meta?.expiresAt ?? fetchedAt + 15 * 60000,
+          dataQuality: candidate.dataQuality ?? 'dated-timetable',
+          serviceOriginDateConfirmed: candidate.serviceOriginDateConfirmed ?? candidate.serviceStartDate === candidate.boardingDate,
+          uncertaintyNote: meta?.uncertainty
+            ?? (candidate.serviceOriginDateConfirmed === false
+              ? 'Service-origin date is derived from the provider day number. Confirm the run before travel.'
+              : 'Dated timetable only; this is not live tracking or a seat guarantee.'),
+          candidateFeasibility: candidate.feasible ? 'conditionally-feasible' : 'uncertain',
           boardingBufferMin: t.boardingBufferMin ?? 30,
           transferBufferMin: t.transferBufferMin ?? 0,
           downstreamActivityIds: downstream.map((a) => a.id),

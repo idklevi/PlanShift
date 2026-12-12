@@ -643,7 +643,11 @@ export function RecoveryScreen() {
       ) : null}
 
       {transportTarget && (form.kind === 'missed' || form.kind === 'cancelled' || form.kind === 'delay') ? (
-        <TransportRecoveryPanel plan={plan} activity={transportTarget} />
+        <TransportRecoveryPanel
+          plan={plan}
+          activity={transportTarget}
+          kind={form.kind === 'delay' ? 'delay' : form.kind === 'cancelled' ? 'cancelled' : 'missed'}
+        />
       ) : null}
 
       {guidanceView}

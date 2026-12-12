@@ -1,0 +1,213 @@
+[WebServer] node_modules/zod/v4/core/regexes.js (74:0): A comment
+[WebServer] 
+[WebServer] "/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+[WebServer]  * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+[WebServer]  * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+[WebServer] 
+[WebServer] in "node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+[WebServer] node_modules/zod/v4/core/util.js (400:0): A comment
+[WebServer] 
+[WebServer] "// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+[WebServer] 
+[WebServer] in "node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+[WebServer] [plugin vite:reporter] 
+[WebServer] (!) /home/ubuntu/planshift/src/app/pwa.ts is dynamically imported by /home/ubuntu/planshift/src/app/App.tsx but also statically imported by /home/ubuntu/planshift/src/app/App.tsx, /home/ubuntu/planshift/src/hooks/useInstall.ts, dynamic import will not move module into another chunk.
+[WebServer] 
+[WebServer] [plugin vite:reporter] 
+[WebServer] (!) /home/ubuntu/planshift/src/app/background.ts is dynamically imported by /home/ubuntu/planshift/src/app/App.tsx but also statically imported by /home/ubuntu/planshift/src/screens/Settings.tsx, dynamic import will not move module into another chunk.
+[WebServer] 
+[WebServer] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+Running 23 tests using 1 worker
+
+[WebServer] 8:07:11 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:07:12 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+  ✓   1 [webkit] › tests/e2e/app.spec.ts:38:1 › welcomes a new person, starts a sample day, and persists it (2.3s)
+[WebServer] 8:07:13 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+  ✓   2 [webkit] › tests/e2e/app.spec.ts:53:1 › guided recovery shows one plan, applies it, and can be undone (2.5s)
+[WebServer] 8:07:16 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+  ✓   3 [webkit] › tests/e2e/app.spec.ts:72:1 › unknown duration shows guidance instead of invented times (2.1s)
+[WebServer] 8:07:18 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+  ✓   4 [webkit] › tests/e2e/app.spec.ts:85:1 › one-step gives one main action and no countdown (2.0s)
+[WebServer] 8:07:20 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:07:20 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+  ✓   5 [webkit] › tests/e2e/app.spec.ts:98:1 › calm mode turns off decoration and persists (1.4s)
+[WebServer] 8:07:21 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+  ✓   6 [webkit] › tests/e2e/app.spec.ts:108:1 › serves the manifest, icons and service worker (753ms)
+[WebServer] 8:07:22 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+  ✓   7 [webkit] › tests/e2e/app.spec.ts:126:1 › works offline after the first visit (6.9s)
+[WebServer] 8:07:29 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:07:30 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+  ✓   8 [webkit] › tests/e2e/app.spec.ts:149:1 › shows history with the recovery revision (2.4s)
+[WebServer] 8:07:31 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+  ✓   9 [webkit] › tests/e2e/app.spec.ts:161:3 › fits a 320px wide screen without sideways scrolling (1.8s)
+[WebServer] 8:07:33 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+  ✓  10 [webkit] › tests/e2e/app.spec.ts:161:3 › fits a 390px wide screen without sideways scrolling (1.7s)
+[WebServer] 8:07:35 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+  ✓  11 [webkit] › tests/e2e/app.spec.ts:161:3 › fits a 430px wide screen without sideways scrolling (1.7s)
+[WebServer] 8:07:36 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+  ✓  12 [webkit] › tests/e2e/app.spec.ts:161:3 › fits a 768px wide screen without sideways scrolling (1.9s)
+[WebServer] 8:07:38 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+  ✓  13 [webkit] › tests/e2e/app.spec.ts:161:3 › fits a 1280px wide screen without sideways scrolling (2.5s)
+[WebServer] 8:07:41 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:07:45 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+  ✓  14 [webkit] › tests/e2e/app.spec.ts:170:1 › has no serious automated accessibility violations on main screens (6.3s)
+[WebServer] 8:07:47 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:07:47 PM [vite] http proxy error: /api/transport/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+  ✓  15 [webkit] › tests/e2e/app.spec.ts:187:1 › creates a manual metro journey without a provider key (2.9s)
+[WebServer] 8:07:50 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:07:50 PM [vite] http proxy error: /api/transport/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+  ✓  16 [webkit] › tests/e2e/app.spec.ts:206:1 › adds a Kochi Metro journey from the official timetable with ticket and source labels (2.4s)
+[WebServer] 8:07:52 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+  ✓  17 [webkit] › tests/e2e/app.spec.ts:225:1 › provider identity search hydrates a dated schedule without committing a plan (1.7s)
+[WebServer] 8:07:54 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+  ✓  18 [webkit] › tests/e2e/app.spec.ts:280:1 › shows one proactive check-in for an activity starting now (1.5s)
+[WebServer] 8:07:55 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+  ✓  19 [webkit] › tests/e2e/app.spec.ts:295:1 › manual journey entry still works offline (2.0s)
+[WebServer] 8:07:57 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+  ✓  20 [webkit] › tests/e2e/app.spec.ts:309:1 › train-delay demo shows a reported delay and a protected connection (2.9s)
+[WebServer] 8:08:00 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:01 PM [vite] http proxy error: /api/transport/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:01 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:02 PM [vite] http proxy error: /api/transport/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:02 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:03 PM [vite] http proxy error: /api/transport/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:03 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:03 PM [vite] http proxy error: /api/transport/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:04 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:04 PM [vite] http proxy error: /api/transport/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:05 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:05 PM [vite] http proxy error: /api/transport/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:05 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:05 PM [vite] http proxy error: /api/transport/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:06 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:06 PM [vite] http proxy error: /api/transport/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:07 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:07 PM [vite] http proxy error: /api/transport/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:07 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:07 PM [vite] http proxy error: /api/transport/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:08 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:08 PM [vite] http proxy error: /api/transport/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:09 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:09 PM [vite] http proxy error: /api/transport/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:09 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+[WebServer] 8:08:09 PM [vite] http proxy error: /api/transport/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+  ✓  21 [webkit] › tests/e2e/silent-selection-2.5.spec.ts:31:1 › measures silent selection from the production journey planner across ambiguous railway queries (10.7s)
+[WebServer] 8:08:11 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+  ✓  22 [webkit] › tests/e2e/transport-2.5.spec.ts:66:1 › missed-train recovery uses Loko when RailRadar is unavailable and stays atomic (3.4s)
+[WebServer] 8:08:14 PM [vite] http proxy error: /api/capabilities
+[WebServer] Error: connect ECONNREFUSED 127.0.0.1:8787
+[WebServer]     at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16)
+  ✓  23 [webkit] › tests/e2e/transport-2.5.spec.ts:123:1 › live-status button uses Loko through the manager and shows explicit unknowns (2.1s)
+
+  23 passed (1.4m)

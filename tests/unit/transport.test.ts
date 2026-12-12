@@ -60,14 +60,14 @@ describe('time-aware attention', () => {
     const item = attentionFor(plan.activities[0], at('17:10'));
     expect(item?.kind).toBe('transport-board');
     expect(item?.activityId).toBe(id);
-    expect(item?.actions.map((a) => a.label)).toContain('On my way');
+    expect(item?.actions.map((a) => a.label)).toContain('I’m on my way.');
   });
 
   it('advances to a boarding question after an on-my-way check-in', () => {
     const { plan } = planWithTrain();
     plan.activities[0].checkin = { response: 'on-my-way', at: at('17:45') };
     const item = attentionFor(plan.activities[0], at('17:46'));
-    expect(item?.title).toMatch(/Ready to board/);
+    expect(item?.title).toBe('Were you able to board your train?');
     expect(item?.actions.some((a) => a.response === 'boarded')).toBe(true);
   });
 

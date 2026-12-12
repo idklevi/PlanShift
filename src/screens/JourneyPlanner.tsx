@@ -9,13 +9,17 @@ import { RAIL_CATALOG, type RailService } from '../data/railCatalog';
 import { interpretRailQuery, searchServices, serviceDirectionLabel, stationForCode } from '../domain/railSearch';
 import { assessMultimodal, searchKochiMetro, searchWaterMetro, transitSnapshotInfo, transitStations, type MultimodalLeg, type TransitDeparture } from '../domain/transit';
 import { loadNationalIndex, nationalTrainStops, searchNationalStations, searchNationalTrains, type NationalIndex, type NationalIndexStatus, type NationalTrain } from '../data/nationalIndex';
-import { lokoSearchJourneys, lokoSearchTrainIdentities, lokoSchedule } from '../integrations/loko';
 import type { ReservationStatus, TransportDetails, TransportMode, TransportStatus } from '../domain/schemas';
 import {
-  fetchTrainSchedule,
-  fetchTransportCapabilities,
-  searchTrainIdentities,
-  searchTrainJourneys,
+  fetchRailSchedule,
+  getRailProviderState,
+  getTransportCapabilities,
+  hasRailProvider,
+  searchRailIdentities,
+  searchRailJourneys,
+  type RailProviderState,
+} from '../integrations/providerManager';
+import {
   type ProviderTrainIdentity,
   type TrainService,
   type TransportCapabilities,
@@ -36,6 +40,7 @@ export function JourneyPlanner() {
   const plan = app.plan;
   const tz = plan?.timeZone ?? app.settings?.timeZone ?? 'UTC';
   const [caps, setCaps] = useState<TransportCapabilities | null>(null);
+  const [providerState, setProviderState] = useState<RailProviderState | null>(null);
   const [capsError, setCapsError] = useState('');
   const [mode, setMode] = useState<TransportMode>('train');
   const [fromCode, setFromCode] = useState('');
@@ -104,17 +109,23 @@ export function JourneyPlanner() {
 
   useEffect(() => {
     let live = true;
-    fetchTransportCapabilities()
-      .then((c) => live && setCaps(c))
+    Promise.all([getTransportCapabilities(), getRailProviderState()])
+      .then(([capabilities, state]) => {
+        if (!live) return;
+        if (capabilities) setCaps(capabilities);
+        setProviderState(state);
+        if (!capabilities && state.capabilitiesError) setCapsError(state.capabilitiesError);
+      })
       .catch((err: Error) => live && setCapsError(err.message));
     return () => {
       live = false;
     };
   }, []);
 
-  const configured = Boolean(caps?.transportEnabled && caps.providers.some((p) => p.id === 'railradar' && p.configured));
-  const attribution = caps?.providers.find((p) => p.id === 'railradar')?.attribution;
-  const lokoAvailable = Boolean(caps?.providers.some((p) => p.id === 'loko' && p.configured));
+  const configured = Boolean(providerState?.railradarConfigured);
+  const attribution = providerState?.attribution ?? caps?.providers.find((p) => p.id === 'loko')?.attribution;
+  const lokoAvailable = providerState?.lokoAvailable ?? true;
+  const anyRailProvider = providerState ? hasRailProvider(providerState) : lokoAvailable;
   const others = useMemo(() => plan?.activities.filter((a) => !a.transport) ?? [], [plan]);
   const identityMatches = useMemo(() => (trainQuery.trim().length >= 2 ? searchServices(trainQuery) : []), [trainQuery]);
   const nationalStations = useMemo(
@@ -133,7 +144,7 @@ export function JourneyPlanner() {
 
   useEffect(() => {
     const q = trainQuery.trim();
-    if ((!configured && !lokoAvailable) || q.length < 3) {
+    if (!anyRailProvider || q.length < 3) {
       setRemoteIdentities([]);
       setRemoteIdentityMeta(null);
       setRemoteIdentityError('');
@@ -144,11 +155,12 @@ export function JourneyPlanner() {
     const timer = window.setTimeout(() => {
       setRemoteIdentityLoading(true);
       setRemoteIdentityError('');
-      (configured ? searchTrainIdentities(q) : lokoSearchTrainIdentities(q))
+      searchRailIdentities(q, providerState ?? undefined)
         .then((result) => {
           if (cancelled) return;
           setRemoteIdentities(result.trains);
           setRemoteIdentityMeta(result.meta);
+          setIdentityProvider(result.provider);
         })
         .catch((err: Error) => {
           if (!cancelled) setRemoteIdentityError(err.message);
@@ -161,7 +173,7 @@ export function JourneyPlanner() {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [configured, lokoAvailable, trainQuery]);
+  }, [anyRailProvider, providerState, trainQuery]);
 
   const routeMatches = useMemo(
     () => (routeSearched && fromCode && toCode ? searchServices('', { from: fromCode, to: toCode, limit: 10 }) : []),
@@ -230,16 +242,17 @@ export function JourneyPlanner() {
     }
     setSearching(true);
     try {
-      if (!configured && !lokoAvailable) {
+      if (!anyRailProvider) {
         setError('No dated train provider is available. Enter the journey manually.');
         return;
       }
-      const res = configured
-        ? await searchTrainJourneys({ from: fromCode.toUpperCase(), to: toCode.toUpperCase(), date })
-        : await lokoSearchJourneys(fromCode.toUpperCase(), toCode.toUpperCase(), date);
+      const res = await searchRailJourneys(
+        { from: fromCode.toUpperCase(), to: toCode.toUpperCase(), date },
+        providerState ?? undefined,
+      );
       setResults(res.trains);
       setMeta(res.meta);
-      setDegraded('degraded' in res ? Boolean(res.degraded) : false);
+      setDegraded(Boolean(res.degraded));
       if (res.trains.length === 0) setError('No direct service was returned for this date. Try another station pair, or enter the journey manually.');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Search failed. You can still enter the journey manually.');
@@ -287,10 +300,8 @@ export function JourneyPlanner() {
     setError('');
     setRemoteIdentityError('');
     try {
-      const provider = identity.provider === 'loko' || !configured ? 'loko' : 'railradar';
-      const result = provider === 'loko'
-        ? await lokoSchedule(identity.number, date)
-        : await fetchTrainSchedule(identity.number, date);
+      const result = await fetchRailSchedule(identity.number, date, {}, providerState ?? undefined);
+      const provider = result.provider;
       const stops = result.schedule.stops.map((stop) => stop.from).filter((stop) => Boolean(stop.code));
       const first = stops[0];
       const last = stops[stops.length - 1];
@@ -504,7 +515,7 @@ export function JourneyPlanner() {
         ...(coach.trim() ? { coach: coach.trim().slice(0, 10) } : {}),
         ...(seat.trim() ? { seat: seat.trim().slice(0, 12) } : {}),
       },
-      provenance: selectedTransit ? 'official-static' : selected ? (degraded || meta?.cached ? 'cached-provider' : 'live-provider') : 'manual',
+      provenance: selectedTransit ? 'official-static' : selected ? (meta?.cached ? 'cached-provider' : 'live-provider') : 'manual',
       ...(selected ? {
         provider: selected.provider,
         providerServiceId: selected.id,
@@ -885,7 +896,7 @@ export function JourneyPlanner() {
                 <button type="button" className="btn btn-secondary" disabled={searching || (!configured && !lokoAvailable)} onClick={() => void search()}>{searching ? 'Searching…' : configured ? 'Check provider schedules' : 'Check dated Loko schedules'}</button>
               {attribution ? <p className="faint">Data: <a href={attribution.url} target="_blank" rel="noreferrer">{attribution.name}</a>. {attribution.note}</p> : null}
               {!configured && lokoAvailable ? <p className="faint">Data: <a href="https://loko.devh.in" target="_blank" rel="noreferrer">Loko</a>, called directly by this browser only after you press the button. No server proxy or background polling.</p> : null}
-              {meta ? <p className={`transport-freshness ${degraded ? 'is-stale' : ''}`}>{degraded ? 'Showing saved search results — not live. ' : meta.cached ? 'Cached provider result. ' : 'Fresh provider result. '}Updated {formatTime(meta.fetchedAt, tz)}.</p> : null}
+              {meta ? <p className={`transport-freshness ${meta.cached ? 'is-stale' : ''}`}>{meta.cached ? 'Cached provider result — not live. ' : 'Fresh provider result. '}Updated {formatTime(meta.fetchedAt, tz)}.</p> : null}
               {results.length > 0 ? (
                 <div className="stack-sm" aria-live="polite">
                   {results.map((t) => (

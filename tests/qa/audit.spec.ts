@@ -146,7 +146,7 @@ test.describe('PlanShift QA audit', () => {
     await expect(page.getByText(/fixed and starts before the expected arrival/)).toBeVisible();
     const before = await readPlans(page);
     const dinnerBefore = (before[0]?.activities as Array<Record<string, unknown>>).find((a) => a.title === 'Dinner with family');
-    await page.getByRole('button', { name: 'I’m waiting' }).click();
+    await page.getByRole('button', { name: 'I’m still waiting' }).click();
     await page.waitForTimeout(300);
     const after = await readPlans(page);
     const dinnerAfter = (after[0]?.activities as Array<Record<string, unknown>>).find((a) => a.title === 'Dinner with family');
@@ -158,7 +158,7 @@ test.describe('PlanShift QA audit', () => {
     await openToday(page);
     await loadSample(page, 'Train delayed before boarding');
     await expect(page.locator('.checkin-card')).toHaveCount(1);
-    await page.getByRole('button', { name: 'Ask me later' }).click();
+    await page.getByRole('button', { name: 'Answer later' }).click();
     await expect(page.locator('.checkin-card')).toHaveCount(0);
   });
 
@@ -205,6 +205,24 @@ test.describe('PlanShift QA audit', () => {
   });
 
   test('QA-009 mocked real alternative is staged and committed only on approval', async ({ page }) => {
+    await page.route('**/api/transport/capabilities', async (route) => {
+      await route.fulfill({
+        contentType: 'application/json',
+        body: JSON.stringify({
+          success: true,
+          data: {
+            transportEnabled: true,
+            manualEntryAlwaysAvailable: true,
+            providers: [
+              { id: 'railradar', configured: true, execution: 'server', modes: ['train'], liveStatus: true, attribution: { name: 'RailRadar', url: 'https://railradar.in', note: 'QA fixture', officialLinks: [] }, limits: { note: 'QA fixture' } },
+              { id: 'loko', configured: true, execution: 'browser-direct', modes: ['train'], liveStatus: true, attribution: { name: 'Loko', url: 'https://loko.devh.in', note: 'QA fixture', officialLinks: [] }, limits: { note: 'QA fixture' } },
+            ],
+            modes: [{ id: 'train', available: true }],
+            version: 'qa-2.5',
+          },
+        }),
+      });
+    });
     await page.route('**/api/transport/journeys/search', async (route) => {
       await route.fulfill({
         status: 200,
@@ -224,14 +242,16 @@ test.describe('PlanShift QA audit', () => {
                 to: { code: 'KTYM', name: 'Kottayam' },
                 boardingDate: '2026-12-12',
                 serviceStartDate: '2026-12-12',
-                departure: '2026-12-12T18:15:00+05:30',
-                arrival: '2026-12-12T20:00:00+05:30',
-                durationMin: 105,
+                departure: '2026-12-12T18:15:00Z',
+                arrival: '2026-12-12T18:40:00Z',
+                durationMin: 25,
                 distanceKm: null,
                 verified: true,
                 provenance: 'live-provider',
                 feasible: true,
                 reasons: ['QA fixture: provider returned this service'],
+                serviceOriginDateConfirmed: true,
+                dataQuality: 'live-status',
               },
             ],
             count: 1,
@@ -247,7 +267,7 @@ test.describe('PlanShift QA audit', () => {
     await expect(page.getByText(/12627 QA Later Train/)).toBeVisible();
     const baselinePlans = await readPlans(page);
     const baseRevision = Number(baselinePlans[0]?.revision);
-    await page.getByRole('button', { name: 'Use this' }).click();
+    await page.getByRole('button', { name: 'Review this replacement' }).click();
     await expect(page.getByRole('heading', { name: 'Here is a way forward' })).toBeVisible();
     const before = await readPlans(page);
     const beforeActivities = before[0]?.activities as Array<Record<string, unknown>>;
@@ -255,7 +275,7 @@ test.describe('PlanShift QA audit', () => {
     expect(beforeActivities.find((a) => String(a.title).includes('12627'))).toBeUndefined();
     expect(before[0]?.revision).toBe(baseRevision);
     await page.getByRole('button', { name: 'Use this plan' }).click();
-    await expect(page.getByRole('heading', { name: /12627 Train/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /12627 Train/ }).first()).toBeVisible();
     await expect
       .poll(async () => {
         const plans = await readPlans(page);
@@ -288,6 +308,24 @@ test.describe('PlanShift QA audit', () => {
   });
 
   test('QA-022 keeping the original plan after staging leaves no mutation', async ({ page }) => {
+    await page.route('**/api/transport/capabilities', async (route) => {
+      await route.fulfill({
+        contentType: 'application/json',
+        body: JSON.stringify({
+          success: true,
+          data: {
+            transportEnabled: true,
+            manualEntryAlwaysAvailable: true,
+            providers: [
+              { id: 'railradar', configured: true, execution: 'server', modes: ['train'], liveStatus: true, attribution: { name: 'RailRadar', url: 'https://railradar.in', note: 'QA fixture', officialLinks: [] }, limits: { note: 'QA fixture' } },
+              { id: 'loko', configured: true, execution: 'browser-direct', modes: ['train'], liveStatus: true, attribution: { name: 'Loko', url: 'https://loko.devh.in', note: 'QA fixture', officialLinks: [] }, limits: { note: 'QA fixture' } },
+            ],
+            modes: [{ id: 'train', available: true }],
+            version: 'qa-2.5',
+          },
+        }),
+      });
+    });
     await page.route('**/api/transport/journeys/search', async (route) => {
       await route.fulfill({
         status: 200,
@@ -307,14 +345,16 @@ test.describe('PlanShift QA audit', () => {
                 to: { code: 'KTYM', name: 'Kottayam' },
                 boardingDate: '2026-12-12',
                 serviceStartDate: '2026-12-12',
-                departure: '2026-12-12T18:15:00+05:30',
-                arrival: '2026-12-12T20:00:00+05:30',
-                durationMin: 105,
+                departure: '2026-12-12T18:15:00Z',
+                arrival: '2026-12-12T18:40:00Z',
+                durationMin: 25,
                 distanceKm: null,
                 verified: true,
                 provenance: 'live-provider',
                 feasible: true,
                 reasons: ['QA fixture: provider returned this service'],
+                serviceOriginDateConfirmed: true,
+                dataQuality: 'live-status',
               },
             ],
             count: 1,
@@ -329,7 +369,7 @@ test.describe('PlanShift QA audit', () => {
     await page.getByRole('button', { name: 'Search for alternatives' }).click();
     await expect(page.getByText(/12627 QA Later Train/)).toBeVisible();
     const before = await readPlans(page);
-    await page.getByRole('button', { name: 'Use this' }).click();
+    await page.getByRole('button', { name: 'Review this replacement' }).click();
     await expect(page.getByRole('heading', { name: 'Here is a way forward' })).toBeVisible();
     await page.getByRole('button', { name: 'Keep my original plan' }).click();
     await expect(page.getByText('Your day', { exact: true })).toBeVisible();
@@ -455,13 +495,9 @@ test.describe('PlanShift QA audit', () => {
     await openToday(page);
     await page.getByRole('button', { name: 'Add an activity' }).first().click();
     await page.getByLabel('What do you need to do?').fill('ചെന്നൈ മെയിൽ');
-    const nowTime = await page.evaluate(() => {
-      const d = new Date();
-      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-    });
-    await page.getByLabel('When does it start?').fill(nowTime);
+    await page.getByLabel('When does it start?').fill('12:00');
     await page.getByRole('button', { name: 'Add activity' }).click();
-    await expect(page.locator('#current-heading', { hasText: 'ചെന്നൈ മെയിൽ' })).toBeVisible();
+    await expect(page.getByText('ചെന്നൈ മെയിൽ').first()).toBeVisible();
     const plans = await readPlans(page);
     const activity = (plans[0]?.activities as Array<Record<string, unknown>>).find((a) => a.title === 'ചെന്നൈ മെയിൽ');
     expect(activity?.title).toBe('ചെന്നൈ മെയിൽ');

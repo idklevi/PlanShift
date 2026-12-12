@@ -278,14 +278,13 @@ test('provider identity search hydrates a dated schedule without committing a pl
 });
 
 test('shows one proactive check-in for an activity starting now', async ({ page }) => {
+  // The app stores wall-clock activity times; use a fixed browser-local clock
+  // (UTC in CI) five minutes before the activity so every engine agrees.
+  await page.clock.install({ time: new Date('2026-12-12T11:55:00Z') });
   await openToday(page);
   await page.getByRole('button', { name: 'Add an activity' }).first().click();
   await page.getByLabel('What do you need to do?').fill('Team meeting');
-  const nowTime = await page.evaluate(() => {
-    const d = new Date();
-    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-  });
-  await page.getByLabel('When does it start?').fill(nowTime);
+  await page.getByLabel('When does it start?').fill('12:00');
   await page.getByRole('button', { name: 'Add activity' }).click();
   await expect(page.getByText('Quick check-in · one question')).toBeVisible();
   await expect(page.getByRole('heading', { name: /meeting starting|Has the meeting started/ })).toBeVisible();
