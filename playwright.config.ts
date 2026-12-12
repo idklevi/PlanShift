@@ -17,7 +17,13 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     viewport: { width: 390, height: 844 },
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 } } }],
+  projects: process.env.CROSS_BROWSER === '1'
+    ? [
+        { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 } } },
+        { name: 'firefox', use: { ...devices['Desktop Firefox'], viewport: { width: 390, height: 844 } } },
+        { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: { width: 390, height: 844 } } },
+      ]
+    : [{ name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 } } }],
   webServer: process.env.E2E_BASE_URL
     ? undefined
     : {

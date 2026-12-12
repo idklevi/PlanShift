@@ -29,13 +29,13 @@ This is an honest list of what PlanShift does not do, what was not tested, and w
 
 ## PWA and platforms
 
-- **Tested only in Chromium (headless).** No Firefox, Safari, iOS or physical Android device testing. Do not claim verified physical installation.
+- **Browser coverage is headless.** Chromium, Firefox 162 and WebKit 27.2 pass the 20-case implementation suite in 2.4. No physical Android device, iPhone or branded Safari run has been performed, so physical installation remains unverified.
 - **Install prompt** depends on browser support and engagement heuristics; the app shows manual install instructions when the prompt is unavailable.
 - **Service worker requires HTTPS** (or localhost). The public preview is served through an HTTPS tunnel.
 - **Updates are prompt-based.** A new version waits for the user to tap "Reload"; there is no silent reload.
 - **No push service.** Background reminders are limited to optional periodic sync on supported browsers; there is no server push and no closed-app guarantee.
 - **Offline API calls fail** rather than returning cached HTML. A normalized transport result may be served from the bounded local cache and is labelled cached; AI is unavailable offline.
-- **Bundle size** is about 931 KB raw / 273 KB gzip in one chunk. There is no route-level code splitting yet; first load on slow networks may be noticeable. Workbox precaches 21 entries (~1,132 KiB).
+- **Bundle size** is recorded from the 2.4 production build in `qa/artifacts/planshift-2.4/performance-2.4.json`. The national index is a separate lazy gzip artifact and is not precached or included in the main bundle.
 - **Browser storage persistence** (`navigator.storage.persist`) is not requested.
 
 ## AI
@@ -53,7 +53,7 @@ This is an honest list of what PlanShift does not do, what was not tested, and w
 ## Accessibility and UX
 
 - **Automated accessibility checks, not a formal audit.** Playwright + axe scans Today, Recovery, Review, Settings and the manual Journey Planner with WCAG 2.0/2.1/2.2 A/AA tags and reports no serious or critical violations. No screen-reader session, disabled-user study or manual WCAG conformance audit has been completed.
-- **Keyboard and zoom are covered by implementation and layout tests, not a full manual journey.** Focus moves to main on route change, dialogs trap focus and Escape closes them, and layouts are checked at 320, 390, 430, 768 and 1280 px. 200% text zoom and all browser/OS combinations are not exhaustively tested.
+- **Keyboard and zoom are covered by implementation and layout tests, not a full manual journey.** Focus moves to main on route change, dialogs trap focus and Escape closes them. The 2.4 journey-form regression checks 200% text zoom at 320, 390 and 768 px with no horizontal overflow. All browser/OS and assistive-technology combinations are not exhaustively tested.
 - **Calm mode is a visual and information-reduction option.** It is not a clinical intervention and has not been evaluated for anxiety, attention or fatigue.
 - **One-Step is a route, not a separate saved experience.** It always opens on the current step and does not keep its own plan or history.
 - **Unknown values stay unknown.** When a duration or return time is missing, PlanShift shows conditional guidance rather than producing a complete schedule. A person who wants an exact new plan must supply the missing value.
@@ -62,14 +62,16 @@ This is an honest list of what PlanShift does not do, what was not tested, and w
 - **English-only UI** in this build.
 - **12-hour clock** is a setting; default is 24-hour.
 
-## Proactive check-ins and transport (2.1)
+## Proactive check-ins and transport (2.4)
 
-- **Live railway lookup is not configured on the deployed site.** The container gateway is implemented, but no `RAILRADAR_API_KEY` was provided. The UI says live lookup is unavailable; manual entry and official links work.
-- **The transport gateway is fixture-tested, not credential-tested.** Schedule, live-status, segment, date, rate-limit and failure paths are tested against deterministic mocks. No real RailRadar response was exercised in this environment.
+- **RailRadar remains unconfigured.** No `RAILRADAR_API_KEY` was provided. The RailRadar server adapter is preserved, but dated RailRadar searches return an explicit unavailable state.
+- **Loko provides keyless, browser-direct identity and dated route search.** It is called only after an explicit user action, with a client-side 4-request-per-second guard. PlanShift does not proxy, poll, mirror or scrape Loko. Live status is implemented in the adapter but is not exposed as a production action in this release.
+- **The RailRadar gateway is fixture-tested, not credential-tested.** No real RailRadar response was exercised in this environment. Loko received one bounded, user-initiated route request during QA.
 - **The gateway is server-mounted, not a static fallback.** `worker/transport-gateway.mjs` and `server/demo-server.mjs` are part of the container image, and `/api/*` is routed before the SPA fallback. Without a key it returns explicit JSON 503 responses.
 - **RailRadar is not an official Indian Railways API.** It is an independent aggregator; reservation data is not authoritative. Verify travel with NTES/IRCTC and at the station.
 - **No booking, fare payment, PNR enrichment or seat availability.** The app records a PNR if you enter one but does not query it.
 - **No live Kochi transit feed.** Official static Kochi Metro and Water Metro timetables are integrated with attribution. Metro results are frequency-derived because exact 2026 trip times are not published; the GTFS service dates are stale and labelled. KSRTC and private buses remain manual-only.
+- **The national index is historical.** It contains 8,990 station identities and 5,208 train identities from a pinned CC0 DataMeet snapshot gathered in 2016. It is identity and route evidence only; dated operation comes from Loko or a configured provider.
 - **No background train tracking.** Status refreshes only while the app is open or resumed and a provider is configured. Optional periodic check-ins cover saved activities, not train positions.
 - **No automatic fleet-wide event ingestion.** The adapter normalizes cancellations, diversions, reschedules and skipped stations when returned for the requested service; there is no independent live test of every provider event shape.
 - **No ticket or platform guarantees.** A platform or expected time is displayed only when supplied; it can change.

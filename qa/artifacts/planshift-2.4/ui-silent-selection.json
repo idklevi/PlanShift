@@ -1,0 +1,70 @@
+{
+  "measured": true,
+  "measuredAt": "2026-12-12T18:13:38.215Z",
+  "source": "tests/qa/silent-selection-2.4.spec.ts driving the actual production UI",
+  "method": "After Interpret description, no service row may be marked selected, no chosen-identity card may appear and the service-number field must stay empty.",
+  "cases": [
+    {
+      "query": "I missed Chennai Mail.",
+      "routeExpected": false,
+      "selectedResults": 0,
+      "chosenCard": 0,
+      "serviceValue": "",
+      "fromValue": "",
+      "toValue": "",
+      "wrongSilentSelection": false
+    },
+    {
+      "query": "Chennai",
+      "routeExpected": false,
+      "selectedResults": 0,
+      "chosenCard": 0,
+      "serviceValue": "",
+      "fromValue": "",
+      "toValue": "",
+      "wrongSilentSelection": false
+    },
+    {
+      "query": "Kannur ninn Kozhikode",
+      "routeExpected": true,
+      "selectedResults": 0,
+      "chosenCard": 0,
+      "serviceValue": "",
+      "fromValue": "Kannur (Cannanore)",
+      "toValue": "Kozhikode (Calicut)",
+      "wrongSilentSelection": false
+    },
+    {
+      "query": "vande bharat",
+      "routeExpected": false,
+      "selectedResults": 0,
+      "chosenCard": 0,
+      "serviceValue": "",
+      "fromValue": "",
+      "toValue": "",
+      "wrongSilentSelection": false
+    },
+    {
+      "query": "I don't remember the train name.",
+      "routeExpected": false,
+      "selectedResults": 0,
+      "chosenCard": 0,
+      "serviceValue": "",
+      "fromValue": "",
+      "toValue": "",
+      "wrongSilentSelection": false
+    },
+    {
+      "query": "Malabar to Calicut",
+      "routeExpected": false,
+      "selectedResults": 0,
+      "chosenCard": 0,
+      "serviceValue": "",
+      "fromValue": "",
+      "toValue": "",
+      "wrongSilentSelection": false
+    }
+  ],
+  "casesMeasured": 6,
+  "wrongSilentSelections": 0
+}

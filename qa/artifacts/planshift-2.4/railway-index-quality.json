@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-12-12T17:49:11.627Z",
+  "source": {
+    "name": "DataMeet / Indian Railways",
+    "url": "https://github.com/datameet/railways",
+    "commit": "e0c538a1e41ae5eace454d2818902e1065608e16",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "retrievedAt": "2026-12-12T17:49:11.627Z",
+    "note": "Historical identity and route snapshot gathered in 2016. Not a current timetable, running-status, availability or booking feed."
+  },
+  "counts": {
+    "stations": 8990,
+    "trains": 5208,
+    "scheduleRows": 417080,
+    "trainRouteStops": 417079
+  },
+  "stationCoverage": {
+    "withCoordinates": 8697,
+    "missingCoordinates": 293,
+    "withState": 4397,
+    "withZone": 4458,
+    "duplicateRowsRemoved": 0,
+    "missingCodes": 0
+  },
+  "trainCoverage": {
+    "withRoute": 5208,
+    "withOneOrNoStop": 0,
+    "withDistance": 5208,
+    "duplicateNumbersRemoved": 0,
+    "trainRowsWithoutSchedule": 0
+  },
+  "integrity": {
+    "sortedAndUniqueStationCodes": true,
+    "sortedAndUniqueTrainNumbers": true,
+    "routeEndpointsPresentInStationIndex": true
+  },
+  "artifact": {
+    "file": "public/data/railway-index.v1.json.gz",
+    "bytes": 3977860,
+    "rawBytes": 17456390,
+    "sha256": "a4ce6356d5e9ddfce08f726d06924874bc6f4e9da64dddd420079132064e1556"
+  },
+  "limitations": [
+    "Source was gathered in 2016 and does not establish current train operation.",
+    "Schedule rows may include historical, seasonal or special services; they are identity evidence only.",
+    "No fares, availability, platform allocations, live delays or booking status are included."
+  ]
+}

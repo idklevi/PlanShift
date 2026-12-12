@@ -1,0 +1,46 @@
+{
+  "measuredAt": "2026-12-12T18:13:40.262Z",
+  "direction": "reverse",
+  "transport": {
+    "mode": "metro",
+    "from": {
+      "name": "Tripunithura"
+    },
+    "to": {
+      "name": "Aluva"
+    },
+    "serviceName": "Kochi Metro Rail Limited Aluva ↔ Tripunithura",
+    "operator": "Kochi Metro Rail Limited",
+    "serviceStartDate": "2026-12-12",
+    "scheduledDeparture": 1797066000000,
+    "scheduledArrival": 1797069300000,
+    "expectedDepartureEarliest": 1797066000000,
+    "expectedDepartureLatest": 1797066420000,
+    "expectedArrivalEarliest": 1797069300000,
+    "expectedArrivalLatest": 1797069720000,
+    "status": "scheduled",
+    "reservation": {
+      "status": "not-required"
+    },
+    "provenance": "official-static",
+    "provider": "Kochi Metro Rail Limited",
+    "providerServiceId": "kmrl:reverse:TPHT:ALVA:540",
+    "fetchedAt": 1797093060000,
+    "sourceUrl": "https://kochimetro.org/train-time-table/",
+    "scheduleQuality": "official-frequency-derived",
+    "scheduleVersion": "2026-12-12.km1",
+    "dataRetrievedAt": 1797093060000,
+    "serviceReference": "kmrl:reverse:TPHT:ALVA:540",
+    "attribution": "Contains data provided by Kochi Metro Rail Limited. Kochi Water Metro schedule used with attribution.",
+    "stale": true,
+    "uncertaintyNote": "Frequency-derived departure. The exact train may leave within a 7-minute window; this is not live tracking.",
+    "userModified": true,
+    "multimodalFeasibility": "feasible",
+    "multimodalUnknownFields": [],
+    "multimodalReasons": [
+      "Times and stated buffers fit. This is a timetable check, not a guarantee."
+    ],
+    "boardingBufferMin": 30,
+    "transferBufferMin": 15
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "measuredAt": "2026-12-12T18:11:00+05:30",
+  "bundle": "assets/index-DoEdELHM.js",
+  "rawBytes": 950515,
+  "gzipBytes": 279164,
+  "css": "assets/index-BFw0MIKg.css",
+  "precacheEntries": 21,
+  "precacheKiB": 1151.72,
+  "nationalIndex": {
+    "path": "data/railway-index.v1.json.gz",
+    "compressedBytes": 3977860,
+    "sha256": "a4ce6356d5e9ddfce08f726d06924874bc6f4e9da64dddd420079132064e1556",
+    "inMainBundle": false,
+    "inPrecache": false,
+    "load": "lazy after explicit nationwide search"
+  },
+  "note": "Single main chunk remains above Vite 500 kB warning threshold. National index is not part of first load."
+}

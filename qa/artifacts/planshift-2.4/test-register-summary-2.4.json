@@ -1,0 +1,57 @@
+{
+  "release": "2.4",
+  "generatedAt": "2026-12-12T18:15:00+05:30",
+  "suites": {
+    "vitest": {
+      "tests": 171,
+      "files": 13,
+      "status": "PASS"
+    },
+    "chromium_e2e": {
+      "tests": 20,
+      "status": "PASS"
+    },
+    "cross_browser_e2e": {
+      "executions": 60,
+      "chromium": 20,
+      "firefox": 20,
+      "webkit": 20,
+      "beyond_chromium": 40,
+      "engines": [
+        "Chromium",
+        "Firefox 162",
+        "WebKit 27.2"
+      ],
+      "status": "PASS"
+    },
+    "local_qa": {
+      "tests": 27,
+      "status": "PASS"
+    },
+    "benchmark": {
+      "queries": 237,
+      "pass": 237,
+      "status": "PASS"
+    },
+    "holdout": {
+      "queries": 30,
+      "pass": 30,
+      "status": "PASS"
+    },
+    "silent_selection": {
+      "cases": 6,
+      "wrong": 0,
+      "measured": true,
+      "status": "PASS"
+    }
+  },
+  "blocked": [
+    "RailRadar live credential absent",
+    "No licensed current KSRTC/private bus feed",
+    "No human screen-reader/participant session",
+    "No physical Android/iOS device run",
+    "No guaranteed background push scheduler",
+    "Loko live-status adapter has no production UI action"
+  ],
+  "note": "Counts are suite executions, not a deduplicated total. Evidence files are in this directory."
+}

@@ -1,0 +1,15 @@
+{
+  "measuredAt": "2026-12-12T18:13:33.734Z",
+  "lazyRequestsBeforeOpen": 0,
+  "indexRequests": [
+    "http://127.0.0.1:4176/data/railway-index.v1.json.gz"
+  ],
+  "searchTerms": [
+    "Kollam",
+    "12625"
+  ],
+  "stationResult": "QLN · Kollam Junction",
+  "trainResult": "12625",
+  "mainBundleContainsIndex": false,
+  "note": "The compressed index is fetched only when the person opens national search and is then cached in IndexedDB."
+}

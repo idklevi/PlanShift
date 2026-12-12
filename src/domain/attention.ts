@@ -428,6 +428,7 @@ export function categoryLabel(category: Category): string {
 export function transportFreshness(t: TransportDetails, now: number): { label: string; stale: boolean } {
   if (t.provenance === 'manual') return { label: 'Entered by you', stale: false };
   if (t.provenance === 'synthetic') return { label: 'Example data', stale: false };
+  if (t.provenance === 'official-static') return { label: 'Official timetable — not live', stale: Boolean(t.stale) };
   if (!t.fetchedAt) return { label: 'Cached — time unknown', stale: true };
   const ageMin = Math.max(0, Math.round((now - t.fetchedAt) / MINUTE));
   const stale = Boolean(t.validUntil && t.validUntil < now) || ageMin > 30;

@@ -6,8 +6,10 @@ import { StationPicker } from '../components/StationPicker';
 import { addDaysLocal, formatDuration, formatTime, wallToEpoch } from '../domain/time';
 import { transportModeLabel } from '../domain/transport';
 import { RAIL_CATALOG, type RailService } from '../data/railCatalog';
-import { searchServices, serviceDirectionLabel, stationForCode } from '../domain/railSearch';
-import { searchKochiMetro, searchWaterMetro, transitSnapshotInfo, transitStations, type TransitDeparture } from '../domain/transit';
+import { interpretRailQuery, searchServices, serviceDirectionLabel, stationForCode } from '../domain/railSearch';
+import { assessMultimodal, searchKochiMetro, searchWaterMetro, transitSnapshotInfo, transitStations, type MultimodalLeg, type TransitDeparture } from '../domain/transit';
+import { loadNationalIndex, nationalTrainStops, searchNationalStations, searchNationalTrains, type NationalIndex, type NationalIndexStatus, type NationalTrain } from '../data/nationalIndex';
+import { lokoSearchJourneys, lokoSearchTrainIdentities, lokoSchedule } from '../integrations/loko';
 import type { ReservationStatus, TransportDetails, TransportMode, TransportStatus } from '../domain/schemas';
 import {
   fetchTrainSchedule,
@@ -49,7 +51,8 @@ export function JourneyPlanner() {
   const [remoteIdentityMeta, setRemoteIdentityMeta] = useState<TransportMeta | null>(null);
   const [remoteIdentityLoading, setRemoteIdentityLoading] = useState(false);
   const [remoteIdentityError, setRemoteIdentityError] = useState('');
-  const [identitySource, setIdentitySource] = useState<'local' | 'provider' | null>(null);
+  const [identitySource, setIdentitySource] = useState<'local' | 'national' | 'provider' | null>(null);
+  const [identityProvider, setIdentityProvider] = useState<string | null>(null);
   const [routeSearched, setRouteSearched] = useState(false);
   const [results, setResults] = useState<TrainService[]>([]);
   const [meta, setMeta] = useState<TransportMeta | null>(null);
@@ -77,6 +80,13 @@ export function JourneyPlanner() {
   const [transitEarliest, setTransitEarliest] = useState('');
   const [transitResults, setTransitResults] = useState<TransitDeparture[]>([]);
   const [transitError, setTransitError] = useState('');
+  const [selectedTransit, setSelectedTransit] = useState<TransitDeparture | null>(null);
+  const [naturalQuery, setNaturalQuery] = useState('');
+  const [naturalPreview, setNaturalPreview] = useState('');
+  const [nationalIndex, setNationalIndex] = useState<NationalIndex | null>(null);
+  const [nationalStatus, setNationalStatus] = useState<NationalIndexStatus>('idle');
+  const [nationalError, setNationalError] = useState('');
+  const [nationalQuery, setNationalQuery] = useState('');
 
   useEffect(() => {
     if (plan) {
@@ -104,12 +114,26 @@ export function JourneyPlanner() {
 
   const configured = Boolean(caps?.transportEnabled && caps.providers.some((p) => p.id === 'railradar' && p.configured));
   const attribution = caps?.providers.find((p) => p.id === 'railradar')?.attribution;
+  const lokoAvailable = Boolean(caps?.providers.some((p) => p.id === 'loko' && p.configured));
   const others = useMemo(() => plan?.activities.filter((a) => !a.transport) ?? [], [plan]);
   const identityMatches = useMemo(() => (trainQuery.trim().length >= 2 ? searchServices(trainQuery) : []), [trainQuery]);
+  const nationalStations = useMemo(
+    () => (nationalIndex && nationalQuery.trim() ? searchNationalStations(nationalIndex, nationalQuery, 6) : []),
+    [nationalIndex, nationalQuery],
+  );
+  const nationalTrains = useMemo(
+    () => (nationalIndex && nationalQuery.trim() ? searchNationalTrains(nationalIndex, nationalQuery, 6) : []),
+    [nationalIndex, nationalQuery],
+  );
+  const nationalNames = useMemo(() => {
+    if (!nationalIndex) return new Map<string, string>();
+    return new Map(nationalIndex.stations.map((station) => [station.code, station.name]));
+  }, [nationalIndex]);
+  const displayStationName = (code: string) => stationForCode(code)?.name ?? nationalNames.get(code) ?? code;
 
   useEffect(() => {
     const q = trainQuery.trim();
-    if (!configured || q.length < 3) {
+    if ((!configured && !lokoAvailable) || q.length < 3) {
       setRemoteIdentities([]);
       setRemoteIdentityMeta(null);
       setRemoteIdentityError('');
@@ -120,7 +144,7 @@ export function JourneyPlanner() {
     const timer = window.setTimeout(() => {
       setRemoteIdentityLoading(true);
       setRemoteIdentityError('');
-      searchTrainIdentities(q)
+      (configured ? searchTrainIdentities(q) : lokoSearchTrainIdentities(q))
         .then((result) => {
           if (cancelled) return;
           setRemoteIdentities(result.trains);
@@ -137,15 +161,15 @@ export function JourneyPlanner() {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [configured, trainQuery]);
+  }, [configured, lokoAvailable, trainQuery]);
 
   const routeMatches = useMemo(
     () => (routeSearched && fromCode && toCode ? searchServices('', { from: fromCode, to: toCode, limit: 10 }) : []),
     [routeSearched, fromCode, toCode],
   );
   const knownStops = useMemo(
-    () => chosenIdentity?.stops.filter((code) => Boolean(stationForCode(code))) ?? [],
-    [chosenIdentity],
+    () => chosenIdentity?.stops.filter((code) => Boolean(stationForCode(code)) || nationalNames.has(code)) ?? [],
+    [chosenIdentity, nationalNames],
   );
   const chosenFromIndex = chosenIdentity ? knownStops.indexOf(fromCode) : -1;
   const destinationStops = chosenFromIndex >= 0 ? knownStops.slice(chosenFromIndex + 1) : knownStops;
@@ -162,6 +186,36 @@ export function JourneyPlanner() {
     return null;
   }, [plan, manual, date, depTime, arrivalDayOffset, arrTime, selected, tz]);
 
+  const connectionAssessment = useMemo(() => {
+    const dep = manual ? wallToEpoch(date, depTime, tz).epoch : parseIso(selected?.departure);
+    const arr = manual ? wallToEpoch(addDaysLocal(date, arrivalDayOffset), arrTime, tz).epoch : parseIso(selected?.arrival);
+    if (!dep || !arr) return null;
+    const journeyMode = selectedTransit?.mode ?? (mode === 'train' || mode === 'bus' || mode === 'metro' || mode === 'water-metro' ? mode : 'walk');
+    const legs: MultimodalLeg[] = [{
+      mode: journeyMode,
+      from: fromName,
+      to: toName,
+      departure: dep,
+      arrival: arr,
+      boardingBufferMin: Math.max(0, Math.min(180, Number(buffer) || 0)),
+    }];
+    for (const id of downstreamIds) {
+      const activity = plan?.activities.find((a) => a.id === id);
+      if (!activity?.scheduled) continue;
+      legs.push({
+        mode: 'walk',
+        from: toName,
+        to: activity.title,
+        departure: activity.scheduled.start,
+        arrival: activity.scheduled.end,
+        walkingMin: null,
+        transferMin: null,
+        boardingBufferMin: null,
+      });
+    }
+    return assessMultimodal(legs);
+  }, [manual, date, depTime, arrivalDayOffset, arrTime, selected, tz, selectedTransit, mode, fromName, toName, buffer, downstreamIds, plan]);
+
   const search = async () => {
     setError('');
     setResults([]);
@@ -176,10 +230,16 @@ export function JourneyPlanner() {
     }
     setSearching(true);
     try {
-      const res = await searchTrainJourneys({ from: fromCode.toUpperCase(), to: toCode.toUpperCase(), date });
+      if (!configured && !lokoAvailable) {
+        setError('No dated train provider is available. Enter the journey manually.');
+        return;
+      }
+      const res = configured
+        ? await searchTrainJourneys({ from: fromCode.toUpperCase(), to: toCode.toUpperCase(), date })
+        : await lokoSearchJourneys(fromCode.toUpperCase(), toCode.toUpperCase(), date);
       setResults(res.trains);
       setMeta(res.meta);
-      setDegraded(res.degraded);
+      setDegraded('degraded' in res ? Boolean(res.degraded) : false);
       if (res.trains.length === 0) setError('No direct service was returned for this date. Try another station pair, or enter the journey manually.');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Search failed. You can still enter the journey manually.');
@@ -190,6 +250,7 @@ export function JourneyPlanner() {
 
   const choose = (t: TrainService) => {
     setSelected(t);
+    setSelectedTransit(null);
     setManual(false);
     setFromCode(t.from.code ?? fromCode);
     setFromName(t.from.name);
@@ -208,6 +269,7 @@ export function JourneyPlanner() {
     setChosenIdentity(service);
     setIdentitySource('local');
     setSelected(null);
+    setSelectedTransit(null);
     setManual(true);
     setTrainQuery(`${service.number} ${service.name}`);
     setServiceNumber(service.number);
@@ -225,7 +287,10 @@ export function JourneyPlanner() {
     setError('');
     setRemoteIdentityError('');
     try {
-      const result = await fetchTrainSchedule(identity.number, date);
+      const provider = identity.provider === 'loko' || !configured ? 'loko' : 'railradar';
+      const result = provider === 'loko'
+        ? await lokoSchedule(identity.number, date)
+        : await fetchTrainSchedule(identity.number, date);
       const stops = result.schedule.stops.map((stop) => stop.from).filter((stop) => Boolean(stop.code));
       const first = stops[0];
       const last = stops[stops.length - 1];
@@ -242,7 +307,9 @@ export function JourneyPlanner() {
         aliases: [],
       });
       setIdentitySource('provider');
+      setIdentityProvider(provider);
       setSelected(null);
+      setSelectedTransit(null);
       setManual(true);
       setTrainQuery(`${identity.number} ${identity.name}`);
       setServiceNumber(identity.number);
@@ -260,7 +327,7 @@ export function JourneyPlanner() {
       setArrTime(clock(arr));
       setArrivalDayOffset(dep && arr && arr > dep ? Math.max(0, Math.floor((arr - dep) / 86_400_000)) : 0);
       setMeta(result.meta);
-      setDegraded(result.degraded);
+      setDegraded('degraded' in result ? Boolean(result.degraded) : false);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not load that provider schedule. Enter the journey manually.');
     }
@@ -271,8 +338,8 @@ export function JourneyPlanner() {
       setError('Choose a boarding station and a destination after the train identity.');
       return;
     }
-    setFromName(stationForCode(fromCode)?.name ?? fromName);
-    setToName(stationForCode(toCode)?.name ?? toName);
+    setFromName(displayStationName(fromCode));
+    setToName(displayStationName(toCode));
     setServiceNumber(chosenIdentity.number);
     setServiceName(chosenIdentity.name);
     document.getElementById('journey-details-heading')?.scrollIntoView({ block: 'start' });
@@ -313,9 +380,90 @@ export function JourneyPlanner() {
     setServiceNumber('');
     setServiceName(`${departure.operator} ${departure.route}`);
     setSelected(null);
+    setSelectedTransit(departure);
     setManual(true);
     setTransitError('');
     document.getElementById('journey-details-heading')?.scrollIntoView({ block: 'start' });
+  };
+
+  const openNationalIndex = () => {
+    if (nationalStatus === 'ready' || nationalStatus === 'loading') return;
+    setNationalStatus('loading');
+    setNationalError('');
+    loadNationalIndex()
+      .then((index) => {
+        setNationalIndex(index);
+        setNationalStatus('ready');
+      })
+      .catch((err: Error) => {
+        setNationalError(err.message);
+        setNationalStatus('error');
+      });
+  };
+
+  const chooseNationalTrain = (train: NationalTrain) => {
+    const stops = nationalTrainStops(train);
+    if (stops.length < 2) {
+      setError('That national identity has no usable station order. Enter the journey manually.');
+      return;
+    }
+    const lastStop = stops[stops.length - 1];
+    setChosenIdentity({
+      number: train.number,
+      name: train.name,
+      description: `${nationalNames.get(stops[0]) ?? stops[0]} → ${nationalNames.get(lastStop) ?? lastStop}`,
+      type: train.type ?? 'Train',
+      stops,
+      aliases: [],
+    });
+    setIdentitySource('national');
+    setSelected(null);
+    setSelectedTransit(null);
+    setManual(true);
+    setTrainQuery(`${train.number} ${train.name}`);
+    setServiceNumber(train.number);
+    setServiceName(train.name);
+    setFromCode(stops[0]);
+    setFromName(nationalNames.get(stops[0]) ?? stops[0]);
+    setToCode(lastStop);
+    setToName(nationalNames.get(lastStop) ?? lastStop);
+    setDepTime('');
+    setArrTime('');
+    setError('');
+  };
+
+  const useNationalStation = (code: string, name: string, end: 'from' | 'to') => {
+    if (end === 'from') {
+      setFromCode(code);
+      setFromName(name);
+    } else {
+      setToCode(code);
+      setToName(name);
+    }
+    setRouteSearched(false);
+  };
+
+  const applyNaturalLanguage = () => {
+    const text = naturalQuery.trim();
+    if (!text) return;
+    const result = interpretRailQuery(text);
+    const firstTwo = result.stations.slice(0, 2);
+    const ambiguousCity = Boolean(firstTwo.length === 2 && firstTwo[0].group && firstTwo[0].group === firstTwo[1].group);
+    setNaturalPreview(`Understood: ${result.intent}${result.requestedTime ? `, around ${result.requestedTime}` : ''}. ${result.stations.length ? `Stations: ${result.stations.map((s) => s.id).join(', ')}.` : 'No station pair was assumed.'}${ambiguousCity ? ` ${firstTwo[0].group} has multiple stations; choose the right one instead of accepting a guess.` : ''} Choose a result; nothing is selected silently.`);
+    if (result.intent === 'route' && result.stations.length >= 2 && !ambiguousCity) {
+      setFromCode(result.stations[0].id);
+      setFromName(result.stations[0].station.name);
+      setToCode(result.stations[1].id);
+      setToName(result.stations[1].station.name);
+      setSearchMode('route');
+      setRouteSearched(true);
+    } else {
+      setTrainQuery(result.trainQuery || text);
+      setSearchMode('identity');
+    }
+    if (result.mode === 'metro') setMode('metro');
+    else if (result.mode === 'bus') setMode('bus');
+    else setMode('train');
   };
 
   const build = (): { ok: boolean; message?: string; transport?: TransportDetails; title?: string } => {
@@ -332,6 +480,13 @@ export function JourneyPlanner() {
 
     const from = { ...(fromCode.trim() ? { code: fromCode.trim().toUpperCase() } : {}), name: fromName.trim() || fromCode.trim().toUpperCase() || 'Boarding station' };
     const to = { ...(toCode.trim() ? { code: toCode.trim().toUpperCase() } : {}), name: toName.trim() || toCode.trim().toUpperCase() || 'Destination' };
+    const snapshot = transitSnapshotInfo();
+    const clockValue = (value: number) => `${String(Math.floor((value % 1440) / 60)).padStart(2, '0')}:${String(value % 60).padStart(2, '0')}`;
+    const transitEarliest = selectedTransit ? wallToEpoch(date, clockValue(selectedTransit.departure), tz).epoch : null;
+    const transitLatest = selectedTransit?.departureWindowEnd != null
+      ? wallToEpoch(addDaysLocal(date, Math.floor(selectedTransit.departureWindowEnd / 1440)), clockValue(selectedTransit.departureWindowEnd), tz).epoch
+      : transitEarliest;
+    const windowMin = transitEarliest && transitLatest ? Math.round((transitLatest - transitEarliest) / 60000) : 0;
     const transport: TransportDetails = {
       mode,
       from,
@@ -349,8 +504,46 @@ export function JourneyPlanner() {
         ...(coach.trim() ? { coach: coach.trim().slice(0, 10) } : {}),
         ...(seat.trim() ? { seat: seat.trim().slice(0, 12) } : {}),
       },
-      provenance: selected ? 'live-provider' : 'manual',
-      ...(selected ? { provider: 'railradar', providerServiceId: selected.id, fetchedAt: meta?.fetchedAt ?? Date.now(), sourceUrl: selected.sourceUrl } : {}),
+      provenance: selectedTransit ? 'official-static' : selected ? (degraded || meta?.cached ? 'cached-provider' : 'live-provider') : 'manual',
+      ...(selected ? {
+        provider: selected.provider,
+        providerServiceId: selected.id,
+        fetchedAt: meta?.fetchedAt ?? Date.now(),
+        sourceUrl: selected.sourceUrl,
+        scheduleQuality: 'dated-provider' as const,
+        scheduleVersion: meta?.provider ?? selected.provider,
+        dataRetrievedAt: meta?.fetchedAt ?? Date.now(),
+        serviceReference: selected.id,
+        attribution: `${selected.provider} dated provider response`,
+        stale: false,
+      } : {}),
+      ...(selectedTransit ? {
+        operator: selectedTransit.operator,
+        provider: selectedTransit.operator,
+        providerServiceId: selectedTransit.id,
+        fetchedAt: Date.parse(snapshot.retrievedAt),
+        sourceUrl: selectedTransit.source,
+        scheduleQuality: selectedTransit.scheduleQuality,
+        scheduleVersion: selectedTransit.mode === 'metro' ? snapshot.metro : snapshot.water,
+        dataRetrievedAt: Date.parse(snapshot.retrievedAt),
+        serviceReference: selectedTransit.id,
+        attribution: snapshot.attribution,
+        stale: snapshot.stale,
+        expectedDepartureEarliest: transitEarliest,
+        expectedDepartureLatest: transitLatest,
+        expectedArrivalEarliest: arr,
+        expectedArrivalLatest: arr !== null ? arr + windowMin * 60000 : null,
+        uncertaintyNote: selectedTransit.scheduleQuality === 'official-exact'
+          ? 'Official published exact time; operations and weather can still change it.'
+          : `Frequency-derived departure. The exact train may leave within a ${windowMin}-minute window; this is not live tracking.`,
+      } : {}),
+      scheduleQuality: selectedTransit ? selectedTransit.scheduleQuality : selected ? 'dated-provider' : 'manual',
+      userModified: manual,
+      ...(connectionAssessment ? {
+        multimodalFeasibility: connectionAssessment.feasible,
+        multimodalUnknownFields: connectionAssessment.unknownFields,
+        multimodalReasons: connectionAssessment.reasons,
+      } : {}),
       boardingBufferMin: Math.max(0, Math.min(180, Number(buffer) || 0)),
       transferBufferMin: Math.max(0, Math.min(180, Number(transfer) || 0)),
       ...(downstreamIds.length ? { downstreamActivityIds: downstreamIds } : {}),
@@ -497,11 +690,24 @@ export function JourneyPlanner() {
         <section className="card card-flat stack-sm" aria-labelledby="train-search-heading">
           <h2 id="train-search-heading">Find your train</h2>
           <p className="field-help">Choose the path that fits what you know. Station codes and exact train names are not required.</p>
-          {!configured && caps ? (
+          {!configured && caps && !lokoAvailable ? (
             <div className="banner banner-info" role="status">
               <div><p className="banner-title">Live provider schedules are not configured</p><p>Dated train and station identity search still works, and manual journey entry is always available. Times must be confirmed before you rely on them.</p></div>
             </div>
           ) : null}
+          {!configured && caps && lokoAvailable ? (
+            <div className="banner banner-info" role="status">
+              <div><p className="banner-title">RailRadar server key is not configured</p><p>Loko browser-direct lookup is available for lookups you start. PlanShift never proxies or polls it. Manual entry always works.</p></div>
+            </div>
+          ) : null}
+          <div className="card card-flat stack-sm">
+            <label htmlFor="naturalJourney">Describe the journey in your own words</label>
+            <div className="grid-2">
+              <input id="naturalJourney" type="text" value={naturalQuery} onChange={(e) => setNaturalQuery(e.target.value)} placeholder="I need to reach Kottayam from Ernakulam before 6 pm" />
+              <button type="button" className="btn btn-secondary" onClick={applyNaturalLanguage}>Interpret description</button>
+            </div>
+            {naturalPreview ? <p className="field-help" role="status">{naturalPreview}</p> : null}
+          </div>
           <div className="search-tabs" role="tablist" aria-label="Train search method">
             <button type="button" role="tab" aria-selected={searchMode === 'identity'} className={searchMode === 'identity' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-secondary'} onClick={() => setSearchMode('identity')}>I know my train</button>
             <button type="button" role="tab" aria-selected={searchMode === 'route'} className={searchMode === 'route' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-secondary'} onClick={() => setSearchMode('route')}>Find a train</button>
@@ -545,7 +751,7 @@ export function JourneyPlanner() {
                   </div>
                 )
               ) : null}
-              {configured ? (
+              {(configured || lokoAvailable) ? (
                 <div className="identity-results" aria-live="polite">
                   <p className="field-help">
                     {remoteIdentityLoading
@@ -559,14 +765,53 @@ export function JourneyPlanner() {
                     <button key={`provider-${identity.number}`} type="button" className="identity-result" onClick={() => void chooseProviderIdentity(identity)}>
                       <strong>{identity.number} · {identity.name}</strong>
                       <span>{identity.source?.name ?? 'Origin'} → {identity.destination?.name ?? 'Destination'}{identity.type ? ` · ${identity.type}` : ''}</span>
-                      <span className="faint">Provider identity. The dated route is loaded before any times can be used.</span>
+                      <span className="faint">{identity.provider === 'loko' || !configured ? 'Loko browser-direct identity. ' : 'RailRadar provider identity. '}The dated route is loaded before any times can be used.</span>
                     </button>
                   ))}
                   {remoteIdentityMeta ? <p className="transport-freshness">{remoteIdentityMeta.cached ? 'Cached provider identity index. ' : 'Fresh provider identity index. '}Updated {formatTime(remoteIdentityMeta.fetchedAt, tz)}.</p> : null}
                 </div>
-              ) : (
-                <p className="field-help">Provider-wide discovery needs an owner-configured server-side RAILRADAR_API_KEY. The dated local identity index remains available offline.</p>
-              )}
+              ) : null}
+              <details className="card card-flat" onToggle={(event) => { if ((event.target as HTMLDetailsElement).open) openNationalIndex(); }}>
+                <summary>Search the national identity index — 8,990 stations and 5,208 trains</summary>
+                <div className="stack-sm">
+                  <p className="field-help">CC0 DataMeet snapshot gathered in 2016. This is historical identity and route evidence, not proof that a train runs today.</p>
+                  {nationalStatus === 'loading' ? <p role="status">Loading the compressed national index…</p> : null}
+                  {nationalError ? <p className="banner banner-warn" role="status">{nationalError}</p> : null}
+                  {nationalStatus === 'ready' ? (
+                    <>
+                      <label htmlFor="nationalQuery">Any Indian station, station code or train</label>
+                      <input id="nationalQuery" type="text" value={nationalQuery} onChange={(e) => setNationalQuery(e.target.value)} placeholder="Kollam, QLN, 12625" autoComplete="off" />
+                      {nationalStations.length > 0 ? (
+                        <div className="identity-results" aria-live="polite">
+                          <p className="field-help">Stations</p>
+                          {nationalStations.map((station) => (
+                            <div key={station.code} className="identity-result">
+                              <strong>{station.code} · {station.name}</strong>
+                              <span>{station.state ?? 'State not recorded'}{station.zone ? ` · ${station.zone}` : ''}{station.lat !== null ? ` · ${station.lat.toFixed(3)}, ${station.lon?.toFixed(3)}` : ' · no coordinates'}</span>
+                              <span className="btn-row">
+                                <button type="button" className="btn btn-sm btn-secondary" onClick={() => useNationalStation(station.code, station.name, 'from')}>Use as from</button>
+                                <button type="button" className="btn btn-sm btn-secondary" onClick={() => useNationalStation(station.code, station.name, 'to')}>Use as to</button>
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      ) : null}
+                      {nationalTrains.length > 0 ? (
+                        <div className="identity-results" aria-live="polite">
+                          <p className="field-help">Train identities</p>
+                          {nationalTrains.map((train) => (
+                            <button key={train.number} type="button" className="identity-result" onClick={() => chooseNationalTrain(train)}>
+                              <strong>{train.number} · {train.name}</strong>
+                              <span>{nationalNames.get(train.from ?? '') ?? train.from ?? 'Origin'} → {nationalNames.get(train.to ?? '') ?? train.to ?? 'Destination'} · {train.route.length} route stops</span>
+                              <span className="faint">Historical route identity. Times are not a current timetable.</span>
+                            </button>
+                          ))}
+                        </div>
+                      ) : null}
+                    </>
+                  ) : null}
+                </div>
+              </details>
             </div>
           ) : (
             <div role="tabpanel" className="stack-sm" aria-label="Find a train">
@@ -616,12 +861,14 @@ export function JourneyPlanner() {
               <p className="transport-freshness">
                 Chosen identity: {chosenIdentity.number} {chosenIdentity.name}.{' '}
                 {identitySource === 'provider'
-                  ? 'Provider identity and dated schedule loaded; confirm times and ticket status before travel.'
-                  : `Dated route index ${RAIL_CATALOG.version}, retrieved ${RAIL_CATALOG.retrievedAt}. Not a timetable.`}
+                  ? `${identityProvider === 'loko' ? 'Loko' : 'RailRadar'} identity and dated schedule loaded; confirm times and ticket status before travel.`
+                  : identitySource === 'national'
+                    ? 'National historical identity loaded. Its 2016 route proves neither current operation nor a current timetable.'
+                    : `Dated route index ${RAIL_CATALOG.version}, retrieved ${RAIL_CATALOG.retrievedAt}. Not a timetable.`}
               </p>
               <div className="grid-2">
-                <div className="field"><label htmlFor="identityFrom">Boarding station on this route</label><select id="identityFrom" value={fromCode} onChange={(event) => { const code = event.target.value; setFromCode(code); setFromName(stationForCode(code)?.name ?? code); if (chosenIdentity.stops.indexOf(toCode) <= chosenIdentity.stops.indexOf(code)) { const next = chosenIdentity.stops.slice(chosenIdentity.stops.indexOf(code) + 1).find((stop) => stationForCode(stop)) ?? ''; setToCode(next); setToName(stationForCode(next)?.name ?? next); } }}>{knownStops.map((code) => <option key={code} value={code}>{stationForCode(code)?.name ?? code}</option>)}</select></div>
-                <div className="field"><label htmlFor="identityTo">Destination after boarding</label><select id="identityTo" value={toCode} onChange={(event) => { const code = event.target.value; setToCode(code); setToName(stationForCode(code)?.name ?? code); }}>{destinationStops.map((code) => <option key={code} value={code}>{stationForCode(code)?.name ?? code}</option>)}</select></div>
+                <div className="field"><label htmlFor="identityFrom">Boarding station on this route</label><select id="identityFrom" value={fromCode} onChange={(event) => { const code = event.target.value; setFromCode(code); setFromName(displayStationName(code)); if (chosenIdentity.stops.indexOf(toCode) <= chosenIdentity.stops.indexOf(code)) { const next = chosenIdentity.stops.slice(chosenIdentity.stops.indexOf(code) + 1).find((stop) => Boolean(stationForCode(stop)) || nationalNames.has(stop)) ?? ''; setToCode(next); setToName(displayStationName(next)); } }}>{knownStops.map((code) => <option key={code} value={code}>{displayStationName(code)}</option>)}</select></div>
+                <div className="field"><label htmlFor="identityTo">Destination after boarding</label><select id="identityTo" value={toCode} onChange={(event) => { const code = event.target.value; setToCode(code); setToName(displayStationName(code)); }}>{destinationStops.map((code) => <option key={code} value={code}>{displayStationName(code)}</option>)}</select></div>
               </div>
               <button type="button" className="btn btn-secondary" onClick={useIdentityDetails}>Use this identity and enter times</button>
             </div>
@@ -635,8 +882,9 @@ export function JourneyPlanner() {
                 <div className="field"><label htmlFor="fromCode">Boarding station code</label><input id="fromCode" value={fromCode} maxLength={10} onChange={(e) => setFromCode(e.target.value.toUpperCase())} placeholder="ERS" autoComplete="off" /></div>
                 <div className="field"><label htmlFor="toCode">Destination station code</label><input id="toCode" value={toCode} maxLength={10} onChange={(e) => setToCode(e.target.value.toUpperCase())} placeholder="KTYM" autoComplete="off" /></div>
               </div>
-              <button type="button" className="btn btn-secondary" disabled={searching || !configured} onClick={() => void search()}>{searching ? 'Searching…' : 'Check live schedules'}</button>
+                <button type="button" className="btn btn-secondary" disabled={searching || (!configured && !lokoAvailable)} onClick={() => void search()}>{searching ? 'Searching…' : configured ? 'Check provider schedules' : 'Check dated Loko schedules'}</button>
               {attribution ? <p className="faint">Data: <a href={attribution.url} target="_blank" rel="noreferrer">{attribution.name}</a>. {attribution.note}</p> : null}
+              {!configured && lokoAvailable ? <p className="faint">Data: <a href="https://loko.devh.in" target="_blank" rel="noreferrer">Loko</a>, called directly by this browser only after you press the button. No server proxy or background polling.</p> : null}
               {meta ? <p className={`transport-freshness ${degraded ? 'is-stale' : ''}`}>{degraded ? 'Showing saved search results — not live. ' : meta.cached ? 'Cached provider result. ' : 'Fresh provider result. '}Updated {formatTime(meta.fetchedAt, tz)}.</p> : null}
               {results.length > 0 ? (
                 <div className="stack-sm" aria-live="polite">
@@ -659,6 +907,14 @@ export function JourneyPlanner() {
         <h2 id="journey-details-heading">{selected ? 'Selected service' : 'Journey details'}</h2>
         {selected ? (
           <p className="transport-freshness">Provider verified for {selected.boardingDate}; service started {selected.serviceStartDate}. <button type="button" className="link-btn" onClick={() => { setSelected(null); setManual(true); }}>Enter manually instead</button></p>
+        ) : null}
+        {selectedTransit ? (
+          <div className="banner banner-info" role="status">
+            <div>
+              <p className="banner-title">{selectedTransit.operator} · {selectedTransit.scheduleQuality === 'official-exact' ? 'published exact time' : 'frequency-derived window'}</p>
+              <p>{selectedTransit.notes[0]} {selectedTransit.scheduleQuality === 'official-frequency-derived' ? `The departure window ends about ${Math.max(1, (selectedTransit.departureWindowEnd ?? selectedTransit.departure + 1) - selectedTransit.departure)} minutes after the first possible train.` : ''} Not live tracking.</p>
+            </div>
+          </div>
         ) : null}
         <div className="grid-2">
           <div className="field"><label htmlFor="fromName">Boarding station / stop</label><input id="fromName" value={fromName} maxLength={120} onChange={(e) => setFromName(e.target.value)} placeholder="Ernakulam Junction" /></div>
@@ -725,6 +981,15 @@ export function JourneyPlanner() {
               ))}
             </div>
           </fieldset>
+        ) : null}
+        {connectionAssessment ? (
+          <div className={`banner ${connectionAssessment.feasible === 'feasible' ? 'banner-info' : 'banner-warn'}`} role="status">
+            <div>
+              <p className="banner-title">Connection check: {connectionAssessment.feasible}</p>
+              <p>{connectionAssessment.reasons.join(' ')}</p>
+              {connectionAssessment.unknownFields.length > 0 ? <p className="faint">Unknown, not assumed zero: {connectionAssessment.unknownFields.join(', ')}. This uncertainty is saved with the journey.</p> : null}
+            </div>
+          </div>
         ) : null}
       </section>
 

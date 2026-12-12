@@ -1,0 +1,1338 @@
+[
+  {
+    "path": "/api/health",
+    "status": 200,
+    "ms": 3016,
+    "cors": "*",
+    "content_type": "application/json",
+    "body": {
+      "status": "ok"
+    }
+  },
+  {
+    "path": "/api/v1/search/train?q=Chennai%20Mail",
+    "status": 200,
+    "ms": 2929,
+    "cors": "*",
+    "content_type": "application/json",
+    "body": [
+      {
+        "12602": "Mangaluru Ctrl - MGR Chennai Ctrl Mail"
+      },
+      {
+        "12839": "M.G.R Chennai Central Mail"
+      },
+      {
+        "12601": "MGR Chennai Ctrl - Mangaluru Ctrl Mail"
+      },
+      {
+        "12623": "MGR Chennai Ctrl - Thiruvananthapuram Ctrl Mail"
+      },
+      {
+        "12624": "Thiruvananthapuram Ctrl - MGR Chennai Ctrl Mail"
+      },
+      {
+        "12657": "MGR Chennai Ctrl - KSR Bengaluru SF Mail"
+      },
+      {
+        "12658": "KSR Bengaluru - MGR Chennai Ctrl SF Mail"
+      },
+      {
+        "12840": "MGR Chennai Ctrl - Howrah Mail"
+      },
+      {
+        "14613": "SAS Nagar Mohali - Firozpur Cantt Express"
+      },
+      {
+        "14614": "Firozpur Cantt - SAS Nagar Mohali Express"
+      }
+    ]
+  },
+  {
+    "path": "/api/v1/search/train?q=malbar",
+    "status": 200,
+    "ms": 3009,
+    "cors": "*",
+    "content_type": "application/json",
+    "body": [
+      {
+        "16229": "TVC MALABAR EXP"
+      },
+      {
+        "16230": "MAQ MALABAR EXP"
+      },
+      {
+        "16629": "Malabar Express"
+      },
+      {
+        "16630": "Malabar Express"
+      },
+      {
+        "63550": "Andal - Barddhaman MEMU"
+      },
+      {
+        "74615": "Banihal - Baramula DEMU"
+      },
+      {
+        "74623": "Banihal - Baramula DEMU"
+      },
+      {
+        "74625": "Banihal - Baramula DEMU"
+      }
+    ]
+  },
+  {
+    "path": "/api/v1/search/train?q=12483",
+    "status": 200,
+    "ms": 2998,
+    "cors": "*",
+    "content_type": "application/json",
+    "body": [
+      {
+        "12483": "Thiruvananthapuram North (Kochuveli) - Amritsar SF Express"
+      },
+      {
+        "12480": "Suryanagari SF Express"
+      },
+      {
+        "12481": "Delhi - Shri Ganganagar Intercity Express"
+      },
+      {
+        "12482": "Shri Ganganagar - Delhi Intercity Express"
+      },
+      {
+        "12484": "Amritsar - Thiruvananthapuram North (Kochuveli) Weekly SF Express"
+      },
+      {
+        "12485": "Hazur Sahib Nanded - Shri Ganganagar SF Express (via Abohar)"
+      },
+      {
+        "12486": "Shri Ganganagar - Hazur Sahib Nanded SF Express (via Abohar)"
+      },
+      {
+        "12487": "Seemanchal Express"
+      },
+      {
+        "12488": "Seemanchal Express"
+      },
+      {
+        "12489": "Shri Ganganagar - Dadar Western SF Express"
+      }
+    ]
+  },
+  {
+    "path": "/api/v1/search/station?q=Calicut",
+    "status": 200,
+    "ms": 2614,
+    "cors": "*",
+    "content_type": "application/json",
+    "body": [
+      {
+        "code": "CLT",
+        "name": "Kozhikode Main"
+      },
+      {
+        "code": "FK",
+        "name": "Ferok"
+      },
+      {
+        "code": "HWH",
+        "name": "Howrah Jn"
+      },
+      {
+        "code": "CLX",
+        "name": "Chirala"
+      },
+      {
+        "code": "KOAA",
+        "name": "Kolkata"
+      },
+      {
+        "code": "SDAH",
+        "name": "Sealdah"
+      },
+      {
+        "code": "SHM",
+        "name": "Shalimar"
+      },
+      {
+        "code": "SRC",
+        "name": "Santragachi Jn"
+      },
+      {
+        "code": "RMGM",
+        "name": "Ramanagaram"
+      },
+      {
+        "code": "ATC",
+        "name": "Arts College"
+      },
+      {
+        "code": "CCRL",
+        "name": "Calcutta Chord Link East Cabin"
+      },
+      {
+        "code": "CKI",
+        "name": "Chalakudi"
+      },
+      {
+        "code": "CLDR",
+        "name": "Chilikidara"
+      },
+      {
+        "code": "CLG",
+        "name": "Kahalgaon"
+      },
+      {
+        "code": "CLJ",
+        "name": "ColonelGanj"
+      },
+      {
+        "code": "CLKA",
+        "name": "Chilka"
+      },
+      {
+        "code": "DAVJ",
+        "name": "DAV College Jalandhar Halt"
+      },
+      {
+        "code": "BWPL",
+        "name": "Balwantpura Chelasi"
+      },
+      {
+        "code": "CHLK",
+        "name": "Chavalkhede"
+      },
+      {
+        "code": "CKW",
+        "name": "Chaulkhowa"
+      }
+    ]
+  },
+  {
+    "path": "/api/v1/search/station?q=Kochi",
+    "status": 200,
+    "ms": 2476,
+    "cors": "*",
+    "content_type": "application/json",
+    "body": [
+      {
+        "code": "ERS",
+        "name": "Ernakulam Jn"
+      },
+      {
+        "code": "ERN",
+        "name": "Ernakulam Town"
+      },
+      {
+        "code": "KRX",
+        "name": "Kurud"
+      },
+      {
+        "code": "VGLJ",
+        "name": "VGL Jhansi Jn"
+      },
+      {
+        "code": "STA",
+        "name": "Satna Jn"
+      },
+      {
+        "code": "KGG",
+        "name": "Khagaria Jn"
+      },
+      {
+        "code": "KPG",
+        "name": "Kopargaon"
+      },
+      {
+        "code": "KYQ",
+        "name": "Kamakhya Jn"
+      },
+      {
+        "code": "KASR",
+        "name": "Kanas Road"
+      },
+      {
+        "code": "KK",
+        "name": "Khadki"
+      },
+      {
+        "code": "KLK",
+        "name": "Kalka"
+      },
+      {
+        "code": "KMC",
+        "name": "Kamareddi"
+      },
+      {
+        "code": "KMZ",
+        "name": "Katni Murwara Jn"
+      },
+      {
+        "code": "KOJ",
+        "name": "Kokrajhar"
+      },
+      {
+        "code": "KSNG",
+        "name": "Kesinga"
+      },
+      {
+        "code": "KVZ",
+        "name": "Kavali"
+      },
+      {
+        "code": "BHKH",
+        "name": "Baghoi Kusa"
+      },
+      {
+        "code": "CI",
+        "name": "Chhapra Kacheri"
+      },
+      {
+        "code": "DKZ",
+        "name": "Delhi Kishan Ganj"
+      },
+      {
+        "code": "HDK",
+        "name": "Handia Khas"
+      }
+    ]
+  },
+  {
+    "path": "/api/v1/search/route",
+    "status": 200,
+    "ms": 6678,
+    "cors": "*",
+    "content_type": "application/json",
+    "body": {
+      "count": 21,
+      "date": "2026-12-13",
+      "from": "KGQ",
+      "to": "CLT",
+      "trains": [
+        {
+          "number": "16649",
+          "name": "Parasuram Express",
+          "type": 6,
+          "off_name": "PARASURAM EXP",
+          "hindi_name": "परशुराम एक्सप्रेस",
+          "zone": 14,
+          "return_number": "16650",
+          "rake": "LOCO-SLR-UR-UR-UR-UR-UR-UR-UR-UR-UR- ur C2-C1-D3-D2-D1-UR-UR-UR-UR-UR-UR-SLR",
+          "pantry": 6,
+          "pantry_note": "➡️ Very good food. Cold drinks, Samosa Paazham pori, Vada , tea and coffee are available.; ➡️ E-Catering is available at TCR, AWY, ERN, KTYM, TRVL, QLN, TVC & NCJ.",
+          "linen_bedding": 1,
+          "from_code": "MAQ",
+          "from_name": "Mangaluru Ctrl",
+          "to_code": "CAPE",
+          "to_name": "Kanniyakumari",
+          "departure_days": 127,
+          "classes_offered": 517,
+          "dep_time": "05:40",
+          "arr_time": "08:27",
+          "duration": "2h 47m",
+          "distance_km": 175,
+          "from_stop": {
+            "stn_code": "KGQ",
+            "stn_name": "Kasaragod",
+            "arr_time": 339,
+            "dep_time": 340,
+            "day_num": 1,
+            "km": 46,
+            "platform": "1",
+            "halt_min": 1,
+            "type": 0,
+            "track_type": 3
+          },
+          "to_stop": {
+            "stn_code": "CLT",
+            "stn_name": "Kozhikode Main",
+            "arr_time": 507,
+            "dep_time": 510,
+            "day_num": 1,
+            "km": 221,
+            "platform": "1",
+            "halt_min": 3,
+            "type": 0,
+            "track_type": 3
+          },
+          "runs_today": true
+        },
+        {
+          "number": "16610",
+          "name": "Mangaluru Ctrl - Palakkad Jn. Express",
+          "type": 6,
+          "hindi_name": "मंगलूरु सेन्ट्रल - पालक्काड जं. एक्सप्रेस",
+          "zone": 14,
+          "return_number": "16611",
+          "rake": "SLRD GEN GEN GEN GEN GEN GEN GEN GEN GEN GEN GEN GEN GEN SLRD",
+          "linen_bedding": 1,
+          "from_code": "MAQ",
+          "from_name": "Mangaluru Ctrl",
+          "to_code": "PGT",
+          "to_name": "Palakkad Jn",
+          "departure_days": 127,
+          "classes_offered": 512,
+          "dep_time": "06:02",
+          "arr_time": "10:07",
+          "duration": "4h 5m",
+          "distance_km": 175,
+          "from_stop": {
+            "stn_code": "KGQ",
+            "stn_name": "Kasaragod",
+            "arr_time": 361,
+            "dep_time": 362,
+            "day_num": 1,
+            "km": 46,
+            "platform": "1",
+            "halt_min": 1,
+            "type": 0,
+            "track_type": 3
+          },
+          "to_stop": {
+            "stn_code": "CLT",
+            "stn_name": "Kozhikode Main",
+            "arr_time": 607,
+            "dep_time": 610,
+            "day_num": 1,
+            "km": 221,
+            "platform": "2",
+            "halt_min": 3,
+            "type": 0,
+            "track_type": 3
+          },
+          "runs_today": true
+        },
+        {
+          "number": "20631",
+          "name": "Mangaluru Ctrl - Thiruvananthapuram Ctrl Vande Bharat Express",
+          "type": 32,
+          "off_name": "MAQ TVC VB EXP",
+          "hindi_name": "मंगलुरु सेंट्रल - तिरुवनंतपुरम सेंट्रल वंदे भारत एक्सप्रेस",
+          "zone": 14,
+          "return_number": "20632",
+          "rake": "C18 C17 C16 C15 C14 C13 C12 E2 E1 C11 C10 C9 C8 C7 C6 C5 C4 C3 C2 C1 L",
+          "pantry": 6,
+          "pantry_note": "E-Catering AVBL @ MAQ, CLT, TCR, ERS, QLN & TVC.",
+          "from_code": "MAQ",
+          "from_name": "Mangaluru Ctrl",
+          "to_code": "TVC",
+          "to_name": "Thiruvananthapuram Ctrl",
+          "departure_days": 119,
+          "classes_offered": 12,
+          "dep_time": "07:00",
+          "arr_time": "08:57",
+          "duration": "1h 57m",
+          "distance_km": 175,
+          "from_stop": {
+            "stn_code": "KGQ",
+            "stn_name": "Kasaragod",
+            "arr_time": 418,
+            "dep_time": 420,
+            "day_num": 1,
+            "km": 46,
+            "platform": "1",
+            "halt_min": 2,
+            "type": 0,
+            "track_type": 3
+          },
+          "to_stop": {
+            "stn_code": "CLT",
+            "stn_name": "Kozhikode Main",
+            "arr_time": 537,
+            "dep_time": 539,
+            "day_num": 1,
+            "km": 221,
+            "platform": "0",
+            "halt_min": 2,
+            "type": 0,
+            "track_type": 3
+          },
+          "runs_today": true
+        },
+        {
+          "number": "16160",
+          "name": "Mangaluru Ctrl - Chennai Egmore Express",
+          "type": 6,
+          "off_name": "MAQ CHENNAI EXP",
+          "hindi_name": "मंगलूरु सेन्ट्रल - चेन्नै एषुंबूर एक्सप्रेस",
+          "zone": 14,
+          "return_number": "16159",
+          "rake": "OCV SLRD GEN GEN D2 D1 S12 S11 S10 S9 S8 S7 S6 S5 S4 S3 S2 S1 B2 B1 A1 GEN GEN SLRD",
+          "rake_notes": "TPJ",
+          "pantry": 6,
+          "pantry_note": "E-Catering is Available at CLT, PGT, CBE, TUP, ED & TPJ.",
+          "linen_bedding": 2,
+          "from_code": "MAQ",
+          "from_name": "Mangaluru Ctrl",
+          "to_code": "MS",
+          "to_name": "Chennai Egmore",
+          "departure_days": 127,
+          "classes_offered": 595,
+          "dep_time": "07:30",
+          "arr_time": "10:30",
+          "duration": "3h 0m",
+          "distance_km": 175,
+          "from_stop": {
+            "stn_code": "KGQ",
+            "stn_name": "Kasaragod",
+            "arr_time": 449,
+            "dep_time": 450,
+            "day_num": 1,
+            "km": 46,
+            "platform": "1",
+            "halt_min": 1,
+            "type": 0,
+            "track_type": 3
+          },
+          "to_stop": {
+            "stn_code": "CLT",
+            "stn_name": "Kozhikode Main",
+            "arr_time": 630,
+            "dep_time": 635,
+            "day_num": 1,
+            "km": 221,
+            "platform": "1",
+            "halt_min": 5,
+            "type": 0,
+            "note": "Remote Location Quota Starting and Charting Station",
+            "track_type": 3
+          },
+          "runs_today": true
+        },
+        {
+          "number": "16605",
+          "name": "Ernad Express",
+          "type": 6,
+          "off_name": "ERNAD EXPRESS",
+          "hindi_name": "एर्नाड एक्सप्रेस",
+          "zone": 14,
+          "return_number": "16606",
+          "rake": "LOCO SLR GN GN GN GN GN GN GN D1 D2 D3 D4 D5 C1 C2 GN GN GN GN GN GN SLR",
+          "pantry": 4,
+          "pantry_note": "E-catering is available at CLT, TIR, TCR, AWY, ERS, QLN & TVC.",
+          "linen_bedding": 1,
+          "from_code": "MAQ",
+          "from_name": "Mangaluru Ctrl",
+          "to_code": "TVC",
+          "to_name": "Thiruvananthapuram Ctrl",
+          "departure_days": 127,
+          "classes_offered": 517,
+          "dep_time": "08:05",
+          "arr_time": "11:07",
+          "duration": "3h 2m",
+          "distance_km": 175,
+          "from_stop": {
+            "stn_code": "KGQ",
+            "stn_name": "Kasaragod",
+            "arr_time": 484,
+            "dep_time": 485,
+            "day_num": 1,
+            "km": 46,
+            "platform": "0",
+            "halt_min": 1,
+            "type": 0,
+            "track_type": 3
+          },
+          "to_stop": {
+            "stn_code": "CLT",
+            "stn_name": "Kozhikode Main",
+            "arr_time": 667,
+            "dep_time": 670,
+            "day_num": 1,
+            "km": 221,
+            "platform": "0",
+            "halt_min": 3,
+            "type": 0,
+            "track_type": 3
+          },
+          "runs_today": true
+        },
+        {
+          "number": "16324",
+          "name": "Mangaluru Ctrl - Coimbatore Express",
+          "type": 6,
+          "off_name": "MAQ CBE EXPRESS",
+          "hindi_name": "मंगलुरू सेंट्रल - कोयम्बत्तूर एक्सप्रेस",
+          "zone": 14,
+          "return_number": "16323",
+          "rake": "SLRD GEN GEN GEN GEN GEN GEN GEN GEN GEN GEN GEN GEN GEN SLRD",
+          "pantry_note": "Food only available at station vendors.",
+          "linen_bedding": 1,
+          "from_code": "MAQ",
+          "from_name": "Mangaluru Ctrl",
+          "to_code": "CBE",
+          "to_name": "Coimbatore Jn",
+          "departure_days": 127,
+          "classes_offered": 512,
+          "dep_time": "10:00",
+          "arr_time": "13:30",
+          "duration": "3h 30m",
+          "distance_km": 175,
+          "from_stop": {
+            "stn_code": "KGQ",
+            "stn_name": "Kasaragod",
+            "arr_time": 598,
+            "dep_time": 600,
+            "day_num": 1,
+            "km": 46,
+            "platform": "1",
+            "halt_min": 2,
+            "type": 0,
+            "track_type": 3
+          },
+          "to_stop": {
+            "stn_code": "CLT",
+            "stn_name": "Kozhikode Main",
+            "arr_time": 810,
+            "dep_time": 815,
+            "day_num": 1,
+            "km": 221,
+            "platform": "0",
+            "halt_min": 5,
+            "type": 0,
+            "track_type": 3
+          },
+          "runs_today": true
+        },
+        {
+          "number": "20633",
+          "name": "Kasaragod - Thiruvananthapuram Ctrl Vande Bharat Express",
+          "type": 32,
+          "off_name": "TVC VANDEBHARAT",
+          "hindi_name": "कासरगोड - तिरुवनंतपुरम सेंट्रल वंदे भारत एक्सप्रेस",
+          "zone": 14,
+          "return_number": "20634",
+          "rake": "C18 C17 C16 C15 C14 C13 C12 E2 E1 C11 C10 C9 C8 C7 C6 C5 C4 C3 C2 C1",
+          "pantry": 6,
+          "pantry_note": "E-Catering is available at CAN, CLT, SRR, TCR, ERN, KTYM, QLN & TVC.",
+          "from_code": "KGQ",
+          "from_name": "Kasaragod",
+          "to_code": "TVC",
+          "to_name": "Thiruvananthapuram Ctrl",
+          "departure_days": 111,
+          "classes_offered": 12,
+          "dep_time": "14:30",
+          "arr_time": "16:28",
+          "duration": "1h 58m",
+          "distance_km": 175,
+          "from_stop": {
+            "stn_code": "KGQ",
+            "stn_name": "Kasaragod",
+            "arr_time": 0,
+            "dep_time": 870,
+            "day_num": 1,
+            "km": 0,
+            "platform": "3",
+            "halt_min": 870,
+            "type": 0,
+            "track_type": 3
+          },
+          "to_stop": {
+            "stn_code": "CLT",
+            "stn_name": "Kozhikode Main",
+            "arr_time": 988,
+            "dep_time": 990,
+            "day_num": 1,
+            "km": 175,
+            "platform": "3",
+            "halt_min": 2,
+            "type": 0,
+            "note": "Remote Location Quota Starting & Charting Station",
+            "track_type": 3
+          },
+          "runs_today": true
+        },
+        {
+          "number": "12602",
+          "name": "Mangaluru Ctrl - MGR Chennai Ctrl Mail",
+          "type": 24,
+          "off_name": "MAQ CHENNAI MAIL",
+          "local_name": "2 Mail",
+          "hindi_name": "मंगलूरु सेन्ट्रल - एम.जी.आर चेन्नै सेन्ट्रल मेल",
+          "zone": 14,
+          "return_number": "12601",
+          "rake": "L EOG UR UR S9 S8 S7 S6 S5 S4 S3 S2 S1 B5 B4 B3 B2 B1 A1 HA1 UR UR SLR L",
+          "rake_type": 1,
+          "pantry": 4,
+          "linen_bedding": 2,
+          "from_code": "MAQ",
+          "from_name": "Mangaluru Ctrl",
+          "to_code": "MAS",
+          "to_name": "MGR Chennai Ctrl",
+          "departure_days": 127,
+          "classes_offered": 722,
+          "dep_time": "14:35",
+          "arr_time": "17:27",
+          "duration": "2h 52m",
+          "distance_km": 175,
+          "from_stop": {
+            "stn_code": "KGQ",
+            "stn_name": "Kasaragod",
+            "arr_time": 873,
+            "dep_time": 875,
+            "day_num": 1,
+            "km": 46,
+            "platform": "1",
+            "halt_min": 2,
+            "type": 0,
+            "track_type": 3
+          },
+          "to_stop": {
+            "stn_code": "CLT",
+            "stn_name": "Kozhikode Main",
+            "arr_time": 1047,
+            "dep_time": 1050,
+            "day_num": 1,
+            "km": 221,
+            "platform": "1",
+            "halt_min": 3,
+            "type": 0,
+            "note": "Remote Location Quota Starting and Charting Station",
+            "track_type": 3
+          },
+          "runs_today": true
+        },
+        {
+          "number": "16348",
+          "name": "Mangaluru Ctrl - Thiruvananthapuram Ctrl Express",
+          "type": 6,
+          "off_name": "TRIVANDRUM EXP",
+          "hindi_name": "मंगलूरु सेंट्रल - तिरुवनंतपुरम सेंट्रल एक्सप्रेस",
+          "zone": 14,
+          "return_number": "16347",
+          "rake": "LOCO EOG GEN GEN A2 A1 M2 M1 B4 B3 B2 B1 S8 S7 S6 S5 S4 S3 S2 S1 GEN GEN SLRD",
+          "rake_type": 1,
+          "rake_notes": "1 Rake Have Same CC.<br />☆ 2 Rakes Have Different CC.<br />▪︎ L EOG UR UR A2 A1 B4 B3 B2 B1 M2 M1 S8 S7 S6 S5 S4 S3 S2 S1 UR UR SLR.<br />▪︎ L EOG UR UR M2 M1 A2 A1 B4 B3 B2 B1 S8 S7 S6 S5 S4 S3 S2 S1 UR UR SLR.",
+          "pantry": 6,
+          "linen_bedding": 2,
+          "from_code": "MAQ",
+          "from_name": "Mangaluru Ctrl",
+          "to_code": "TVC",
+          "to_name": "Thiruvananthapuram Ctrl",
+          "departure_days": 127,
+          "classes_offered": 850,
+          "dep_time": "15:05",
+          "arr_time": "18:22",
+          "duration": "3h 17m",
+          "distance_km": 175,
+          "from_stop": {
+            "stn_code": "KGQ",
+            "stn_name": "Kasaragod",
+            "arr_time": 903,
+            "dep_time": 905,
+            "day_num": 1,
+            "km": 46,
+            "platform": "0",
+            "halt_min": 2,
+            "type": 0,
+            "track_type": 3
+          },
+          "to_stop": {
+            "stn_code": "CLT",
+            "stn_name": "Kozhikode Main",
+            "arr_time": 1102,
+            "dep_time": 1105,
+            "day_num": 1,
+            "km": 221,
+            "halt_min": 3,
+            "type": 0,
+            "note": "Remote Location Quota Starting and Charting Station.",
+            "track_type": 3
+          },
+          "runs_today": true
+        },
+        {
+          "number": "16858",
+          "name": "Mangaluru Ctrl - Puducherry Express (Via Tiruchchirappalli)",
+          "type": 6,
+          "off_name": "MAQ PDY EXPRESS",
+          "hindi_name": "मंगलूरु सेन्ट्रल - पुदुच्चेरी साप्ताहिक एक्सप्रेस (तिरुच्चिराप्पल्लि के रास्ते)",
+          "zone": 14,
+          "return_number": "16857",
+          "rake": "LOCO SLR GS GS S9 S8 S7 S6 S5 S4 S3 S2 S1 B2 B1 A1 GS GS EOG",
+          "rake_type": 1,
+          "pantry": 6,
+          "pantry_note": "E-Catering available at MAQ, CAN, CLT, SRR, PGT & VM.",
+          "linen_bedding": 2,
+          "from_code": "MAQ",
+          "from_name": "Mangaluru Ctrl",
+          "to_code": "PDY",
+          "to_name": "Puducherry",
+          "departure_days": 1,
+          "classes_offered": 594,
+          "dep_time": "17:15",
+          "arr_time": "20:05",
+          "duration": "2h 50m",
+          "distance_km": 175,
+          "from_stop": {
+            "stn_code": "KGQ",
+            "stn_name": "Kasaragod",
+            "arr_time": 1033,
+            "dep_time": 1035,
+            "day_num": 1,
+            "km": 46,
+            "platform": "1",
+            "halt_min": 2,
+            "type": 0,
+            "track_type": 3
+          },
+          "to_stop": {
+            "stn_code": "CLT",
+            "stn_name": "Kozhikode Main",
+            "arr_time": 1205,
+            "dep_time": 1210,
+            "day_num": 1,
+            "km": 221,
+            "platform": "0",
+            "halt_min": 5,
+            "type": 0,
+            "track_type": 3
+          },
+          "runs_today": true
+        },
+        {
+          "number": "12686",
+          "name": "Mangaluru Ctrl - MGR Chennai Ctrl SF Express",
+          "type": 24,
+          "off_name": "MAQ MAS SF EXP",
+          "hindi_name": "मंगलूरु सेन्ट्रल - एम. जी. आर. चेन्नै सेन्ट्रल सुपरफास्ट एक्सप्रेस",
+          "zone": 14,
+          "return_number": "12685",
+          "rake": "L EOG UR UR H1 A1 A2 B1 B2 B3 B4 M1 M2 S1 S2 S3 S4 S5 S6 S7 UR UR SLR L",
+          "rake_type": 1,
+          "pantry": 6,
+          "pantry_note": "Catering Available upto PGT",
+          "linen_bedding": 2,
+          "from_code": "MAQ",
+          "from_name": "Mangaluru Ctrl",
+          "to_code": "MAS",
+          "to_name": "MGR Chennai Ctrl",
+          "departure_days": 127,
+          "classes_offered": 978,
+          "dep_time": "17:35",
+          "arr_time": "20:27",
+          "duration": "2h 52m",
+          "distance_km": 175,
+          "from_stop": {
+            "stn_code": "KGQ",
+            "stn_name": "Kasaragod",
+            "arr_time": 1053,
+            "dep_time": 1055,
+            "day_num": 1,
+            "km": 46,
+            "platform": "1",
+            "halt_min": 2,
+            "type": 0,
+            "track_type": 3
+          },
+          "to_stop": {
+            "stn_code": "CLT",
+            "stn_name": "Kozhikode Main",
+            "arr_time": 1227,
+            "dep_time": 1230,
+            "day_num": 1,
+            "km": 221,
+            "platform": "4",
+            "halt_min": 3,
+            "type": 0,
+            "track_type": 3
+          },
+          "runs_today": true
+        },
+        {
+          "number": "16603",
+          "name": "Dibrugarh MAVELI EXPRESS",
+          "type": 6,
+          "off_name": "MAVELI EXPRESS",
+          "hindi_name": "मावेली एक्सप्रेस",
+          "zone": 14,
+          "return_number": "16604",
+          "rake": "LOCO SLR GS GS GS HA1 A1 B1 B2 B3 B4 B5 SE1 S1 S2 S3 S4 S5 S6 S7 S8 S9 GS GS SLR",
+          "pantry": 6,
+          "linen_bedding": 2,
+          "from_code": "MAQ",
+          "from_name": "Mangaluru Ctrl",
+          "to_code": "TVC",
+          "to_name": "Thiruvananthapuram Ctrl",
+          "departure_days": 127,
+          "classes_offered": 722,
+          "dep_time": "18:20",
+          "arr_time": "21:32",
+          "duration": "3h 12m",
+          "distance_km": 175,
+          "from_stop": {
+            "stn_code": "KGQ",
+            "stn_name": "Kasaragod",
+            "arr_time": 1098,
+            "dep_time": 1100,
+            "day_num": 1,
+            "km": 46,
+            "platform": "1",
+            "halt_min": 2,
+            "type": 0,
+            "track_type": 3
+          },
+          "to_stop": {
+            "stn_code": "CLT",
+            "stn_name": "Kozhikode Main",
+            "arr_time": 1292,
+            "dep_time": 1295,
+            "day_num": 1,
+            "km": 221,
+            "platform": "3",
+            "halt_min": 3,
+            "type": 0,
+            "track_type": 3
+          },
+          "runs_today": true
+        },
+        {
+          "number": "16630",
+          "name": "Malabar Express",
+          "type": 6,
+          "off_name": "MALABAR EXPRESS",
+          "hindi_name": "मलाबार एक्सप्रेस",
+          "zone": 14,
+          "return_number": "16629",
+          "rake": "LOCO-SLR-UR-UR-UR-HA1-A1-B1-B2-B3-B4-B5-S1-S2-S3-S4-S5-S6-S7-S8-S9-UR-UR-SLR",
+          "pantry": 6,
+          "linen_bedding": 2,
+          "from_code": "MAQ",
+          "from_name": "Mangaluru Ctrl",
+          "to_code": "TVC",
+          "to_name": "Thiruvananthapuram Ctrl",
+          "departure_days": 127,
+          "classes_offered": 722,
+          "dep_time": "19:10",
+          "arr_time": "22:25",
+          "duration": "3h 15m",
+          "distance_km": 175,
+          "from_stop": {
+            "stn_code": "KGQ",
+            "stn_name": "Kasaragod",
+            "arr_time": 1149,
+            "dep_time": 1150,
+            "day_num": 1,
+            "km": 46,
+            "platform": "0",
+            "halt_min": 1,
+            "type": 0,
+            "track_type": 3
+          },
+          "to_stop": {
+            "stn_code": "CLT",
+            "stn_name": "Kozhikode Main",
+            "arr_time": 1345,
+            "dep_time": 1350,
+            "day_num": 1,
+            "km": 221,
+            "platform": "0",
+            "halt_min": 5,
+            "type": 0,
+            "track_type": 3
+          },
+          "runs_today": true
+        },
+        {
+          "number": "16356",
+          "name": "Mangaluru Jn. - Thiruvananthapuram North Antyodaya Express (via Alappuzha)",
+          "type": 30,
+          "hindi_name": "मंगलूरु जंक्शन - तिरुवनंतपुरम उत्तर अंत्योदय एक्सप्रेस (वाया आलप्पुऴा)",
+          "zone": 14,
+          "return_number": "16355",
+          "rake": "LPR GEN GEN GEN GEN GEN GEN GEN GEN GEN GEN GEN GEN GEN GEN GEN GEN SLRD",
+          "rake_type": 1,
+          "linen_bedding": 1,
+          "from_code": "MAJN",
+          "from_name": "Mangaluru Jn",
+          "to_code": "TVCN",
+          "to_name": "Thiruvananthapuram North",
+          "departure_days": 33,
+          "classes_offered": 512,
+          "dep_time": "20:48",
+          "arr_time": "23:15",
+          "duration": "2h 27m",
+          "distance_km": 175,
+          "from_stop": {
+            "stn_code": "KGQ",
+            "stn_name": "Kasaragod",
+            "arr_time": 1247,
+            "dep_time": 1248,
+            "day_num": 1,
+            "km": 47,
+            "platform": "0",
+            "halt_min": 1,
+            "type": 0,
+            "track_type": 3
+          },
+          "to_stop": {
+            "stn_code": "CLT",
+            "stn_name": "Kozhikode Main",
+            "arr_time": 1395,
+            "dep_time": 1400,
+            "day_num": 1,
+            "km": 222,
+            "platform": "0",
+            "halt_min": 5,
+            "type": 0,
+            "track_type": 3
+          },
+          "runs_today": true
+        },
+        {
+          "number": "10215",
+          "name": "Madgaon - Ernakulam Jn. SF Express",
+          "type": 24,
+          "off_name": "MADGAON ERS EXP",
+          "hindi_name": "मडगाँव - एरणाकुलम जंक्शन सुपरफास्ट एक्सप्रेस",
+          "zone": 17,
+          "return_number": "10216",
+          "rake": "L SLR GS GS M2 M1 B4 B3 B2 B1 A1 S8 S7 S6 S5 S4 S3 S2 S1 GS GS EOG L",
+          "rake_type": 1,
+          "pantry": 7,
+          "pantry_note": "E-Catering is available at MAO & ERS.",
+          "linen_bedding": 2,
+          "from_code": "MAO",
+          "from_name": "Madgaon Jn",
+          "to_code": "ERS",
+          "to_name": "Ernakulam Jn",
+          "departure_days": 1,
+          "classes_offered": 850,
+          "dep_time": "03:45",
+          "arr_time": "06:07",
+          "duration": "2h 22m",
+          "distance_km": 175,
+          "from_stop": {
+            "stn_code": "KGQ",
+            "stn_name": "Kasaragod",
+            "arr_time": 1664,
+            "dep_time": 1665,
+            "day_num": 2,
+            "km": 360,
+            "platform": "1",
+            "halt_min": 1,
+            "type": 0,
+            "track_type": 3
+          },
+          "to_stop": {
+            "stn_code": "CLT",
+            "stn_name": "Kozhikode Main",
+            "arr_time": 1807,
+            "dep_time": 1810,
+            "day_num": 2,
+            "km": 535,
+            "platform": "1",
+            "halt_min": 3,
+            "type": 0,
+            "note": "Remote Location Quota Starting and Charting Station",
+            "track_type": 3
+          },
+          "runs_today": true
+        },
+        {
+          "number": "16345",
+          "name": "Netravati Express",
+          "type": 6,
+          "off_name": "NETRAVATI EXP",
+          "hindi_name": "नेत्रावती एक्सप्रेस",
+          "zone": 14,
+          "return_number": "16346",
+          "rake": "Loco-EOG-GS-GS-S1-S2-S3-S4-S5-S6-S7-PC-S8-B1-B2-B3-B4-M1-A1-A2-GS-GS-SLR-HCPV",
+          "rake_type": 1,
+          "rake_notes": "▪︎ One Rake Has Same CC.<br />▪︎ 2 Rakes are Running With Different CC.<br />▪︎ L HCPV EOG GS GS S1 S2 S3 S4 S5 S6 S7 PC S8 A1 A2 B1 B2 B3 B4 M1 GS GS SLR.<br />▪︎ L HCPV EOG GS GS A2 A1 B4 B3 B2 B1 M1 S8 PC S7 S6 S5 S4 S3 S2 S1 GS GS SLR.",
+          "pantry": 7,
+          "pantry_note": "E-Catering is available at TNA, PNVL, CHI, RN, MAO, TCR, AWY, ERS, QLN & TVC.",
+          "linen_bedding": 2,
+          "from_code": "LTT",
+          "from_name": "Mumbai LTT",
+          "to_code": "TVC",
+          "to_name": "Thiruvananthapuram Ctrl",
+          "departure_days": 127,
+          "classes_offered": 850,
+          "dep_time": "06:35",
+          "arr_time": "09:42",
+          "duration": "3h 7m",
+          "distance_km": 175,
+          "from_stop": {
+            "stn_code": "KGQ",
+            "stn_name": "Kasaragod",
+            "arr_time": 1834,
+            "dep_time": 1835,
+            "day_num": 2,
+            "km": 924,
+            "platform": "1",
+            "halt_min": 1,
+            "type": 0,
+            "track_type": 3
+          },
+          "to_stop": {
+            "stn_code": "CLT",
+            "stn_name": "Kozhikode Main",
+            "arr_time": 2022,
+            "dep_time": 2025,
+            "day_num": 2,
+            "km": 1099,
+            "platform": "1",
+            "halt_min": 3,
+            "type": 0,
+            "track_type": 3
+          },
+          "runs_today": true
+        },
+        {
+          "number": "16511",
+          "name": "K.S.R Bengaluru - Kozhikode Express",
+          "type": 6,
+          "off_name": "SBC CLT EXPRESS",
+          "hindi_name": "क्रा.सं.रा बेंगलुरु - कोष़िक्कोड एक्सप्रेस",
+          "zone": 13,
+          "return_number": "16512",
+          "rake": "LOCO EOG GS GS H1 A1 A2 B1 B2 B3 B4 S1 S2 S3 S4 S5 S6 S7 GS GS EOG",
+          "rake_type": 1,
+          "rake_notes": "2 Rakes running with the above mentioned CC and the other 2 rakes have different CC as mentioned below :<br />LOCO EOG GS GS S1 S2 S3 S4 S5 S6 S7 B1 B2 B3 B4 H1 A1 A2 GS GS EOG",
+          "pantry": 6,
+          "linen_bedding": 2,
+          "from_code": "SBC",
+          "from_name": "KSR Bengaluru City Jn",
+          "to_code": "CLT",
+          "to_name": "Kozhikode Main",
+          "departure_days": 127,
+          "classes_offered": 722,
+          "dep_time": "08:23",
+          "arr_time": "12:40",
+          "duration": "4h 17m",
+          "distance_km": 175,
+          "from_stop": {
+            "stn_code": "KGQ",
+            "stn_name": "Kasaragod",
+            "arr_time": 1941,
+            "dep_time": 1943,
+            "day_num": 2,
+            "km": 415,
+            "platform": "1",
+            "halt_min": 2,
+            "type": 0,
+            "track_type": 3
+          },
+          "to_stop": {
+            "stn_code": "CLT",
+            "stn_name": "Kozhikode Main",
+            "arr_time": 2200,
+            "dep_time": 0,
+            "day_num": 2,
+            "km": 590,
+            "platform": "0",
+            "halt_min": 0,
+            "type": 0,
+            "track_type": 3
+          },
+          "runs_today": true
+        },
+        {
+          "number": "22150",
+          "name": "Pune - Ernakulam Jn. SF Express",
+          "type": 24,
+          "off_name": "PUNE ERS SF EXP",
+          "local_name": "Poorna Express (Via Konkan)",
+          "hindi_name": "पुणे - एरणाकुलम जंक्शन सुपरफास्ट एक्सप्रेस",
+          "zone": 1,
+          "return_number": "22149",
+          "rake": "L EOG GS GS A2 A1 BE1 B4 B3 B2 B1 PC S7 S6 S5 S4 S3 S2 S1 GS GS SLR",
+          "rake_type": 1,
+          "rake_notes": "PNVL",
+          "pantry": 6,
+          "pantry_note": "E-Catering Available at PUNE, PNVL, MAJN, CAN, CLT, TIR, TCR, ERS.",
+          "linen_bedding": 2,
+          "from_code": "PUNE",
+          "from_name": "Pune Jn",
+          "to_code": "ERS",
+          "to_name": "Ernakulam Jn",
+          "departure_days": 9,
+          "classes_offered": 594,
+          "dep_time": "14:20",
+          "arr_time": "16:57",
+          "duration": "2h 37m",
+          "distance_km": 176,
+          "from_stop": {
+            "stn_code": "KGQ",
+            "stn_name": "Kasaragod",
+            "arr_time": 2299,
+            "dep_time": 2300,
+            "day_num": 2,
+            "km": 994,
+            "platform": "1",
+            "halt_min": 1,
+            "type": 0,
+            "track_type": 3
+          },
+          "to_stop": {
+            "stn_code": "CLT",
+            "stn_name": "Kozhikode Main",
+            "arr_time": 2457,
+            "dep_time": 2460,
+            "day_num": 2,
+            "km": 1170,
+            "platform": "3",
+            "halt_min": 3,
+            "type": 0,
+            "track_type": 3
+          },
+          "runs_today": true
+        },
+        {
+          "number": "12432",
+          "name": "Hazrat Nizamuddin - Thiruvananthapuram Ctrl Rajdhani Express",
+          "type": 2,
+          "off_name": "TVC RAJDHANI",
+          "local_name": "Trivandrum Rajdhani, Kerala Rajdhani",
+          "hindi_name": "हज़रत निज़ामुद्दीन - तिरुवनंतपुरम सेन्ट्रल राजधानी एक्सप्रेस",
+          "zone": 9,
+          "return_number": "12431",
+          "rake": "L EOG B1 B2 B3 B4 B5 B6 B7 B8 B9 B10 B11 B12 PC A1 A2 A3 A4 A5 H1 H2 EOG L",
+          "rake_type": 1,
+          "pantry": 7,
+          "pantry_note": "E Catering is available at NZM,KOTA,RTM,BRC,ST,BSR,PNVL,MAO,MAJN,CAN,CLT,SRR,TCR,ERS,ALLP,QLN",
+          "linen_bedding": 2,
+          "from_code": "NZM",
+          "from_name": "Hazrat Nizamuddin",
+          "to_code": "TVC",
+          "to_name": "Thiruvananthapuram Ctrl",
+          "departure_days": 13,
+          "classes_offered": 208,
+          "dep_time": "14:50",
+          "arr_time": "17:32",
+          "duration": "2h 42m",
+          "distance_km": 175,
+          "from_stop": {
+            "stn_code": "KGQ",
+            "stn_name": "Kasaragod",
+            "arr_time": 2329,
+            "dep_time": 2330,
+            "day_num": 2,
+            "km": 2271,
+            "platform": "1",
+            "halt_min": 1,
+            "type": 0,
+            "track_type": 3
+          },
+          "to_stop": {
+            "stn_code": "CLT",
+            "stn_name": "Kozhikode Main",
+            "arr_time": 2492,
+            "dep_time": 2495,
+            "day_num": 2,
+            "km": 2446,
+            "platform": "3",
+            "halt_min": 3,
+            "type": 0,
+            "note": "Remote Location Quota Starting and Charting Station.",
+            "track_type": 3
+          },
+          "runs_today": true
+        },
+        {
+          "number": "12618",
+          "name": "Mangala Lakshadweep Express",
+          "type": 24,
+          "off_name": "MNGLA LKSDP EXP",
+          "local_name": "Mangladweep Express",
+          "hindi_name": "मंगला लक्षद्वीप एक्सप्रेस",
+          "zone": 14,
+          "return_number": "12617",
+          "rake": "LOCO-SLR-GS-GS-A1-A2-M1-M2-B1-B2-B3-B4-S1-PC-S2-S3-S4-S5-S6-S7-GS-GS-EOG",
+          "rake_type": 1,
+          "rake_notes": "1 Rake Has EOG In Front And SLR In Rear.<br />2 Rakes Are Completely Running in Opposite CC.<br />L EOG GS GS S7 S6 S5 S4 S3 S2 PC S1 B4 B3 B2 B1 M2 M1 A2 A1 GS GS SLR<br />L EOG GS GS A1 A2 M1 M2 B1 B2 B3 B4 S1 PC S2 S3 S4 S5 S6 S7 GS GS SLR.",
+          "pantry": 7,
+          "pantry_note": "Samosa/Dal wada(Per piece 10/-); Chicken curry with Paranthas 100/-; Egg curry with Paranthas 90/-; Special Veg curry with Paranthas 80/-; Chicken Biryani 100/-; Egg Biryani 70/-; Veg Biryani/Pulav 60/-; Upma 40/-; Veg Cutlet 40/-;",
+          "linen_bedding": 2,
+          "from_code": "NZM",
+          "from_name": "Hazrat Nizamuddin",
+          "to_code": "ERS",
+          "to_name": "Ernakulam Jn",
+          "departure_days": 127,
+          "classes_offered": 850,
+          "dep_time": "00:35",
+          "arr_time": "03:32",
+          "duration": "2h 57m",
+          "distance_km": 175,
+          "from_stop": {
+            "stn_code": "KGQ",
+            "stn_name": "Kasaragod",
+            "arr_time": 2913,
+            "dep_time": 2915,
+            "day_num": 3,
+            "km": 2392,
+            "platform": "1",
+            "halt_min": 2,
+            "type": 0,
+            "track_type": 3
+          },
+          "to_stop": {
+            "stn_code": "CLT",
+            "stn_name": "Kozhikode Main",
+            "arr_time": 3092,
+            "dep_time": 3095,
+            "day_num": 3,
+            "km": 2567,
+            "platform": "1",
+            "halt_min": 3,
+            "type": 0,
+            "note": "Remote Location Quota Starting and Charting Station",
+            "track_type": 3
+          },
+          "runs_today": true
+        },
+        {
+          "number": "12484",
+          "name": "Amritsar - Thiruvananthapuram North (Kochuveli) Weekly SF Express",
+          "type": 24,
+          "off_name": "ASR KCVL SF EXP",
+          "hindi_name": "अमृतसर - तिरुवनंतपुरम उत्तर (कोच्चुवेली) साप्ताहिक सुपरफास्ट एक्सप्रेस",
+          "zone": 9,
+          "return_number": "12483",
+          "rake": "LPR GEN GEN S7 S6 S5 S4 S3 S2 S1 PC B5 B4 B3 B2 B1 A1 A2 H1 GEN GEN SLRD",
+          "rake_type": 1,
+          "pantry": 7,
+          "pantry_note": "E-Catering available at UMB, NDLS, NZM, KOTA, CHI, RN, MAO, TCR, ERS, QLN.",
+          "linen_bedding": 2,
+          "from_code": "ASR",
+          "from_name": "Amritsar Jn",
+          "to_code": "TVCN",
+          "to_name": "Thiruvananthapuram North",
+          "departure_days": 1,
+          "classes_offered": 722,
+          "dep_time": "01:55",
+          "arr_time": "04:32",
+          "duration": "2h 37m",
+          "distance_km": 175,
+          "from_stop": {
+            "stn_code": "KGQ",
+            "stn_name": "Kasaragod",
+            "arr_time": 2994,
+            "dep_time": 2995,
+            "day_num": 3,
+            "km": 2727,
+            "platform": "1",
+            "halt_min": 1,
+            "type": 0,
+            "track_type": 3
+          },
+          "to_stop": {
+            "stn_code": "CLT",
+            "stn_name": "Kozhikode Main",
+            "arr_time": 3152,
+            "dep_time": 3155,
+            "day_num": 3,
+            "km": 2902,
+            "platform": "3",
+            "halt_min": 3,
+            "type": 0,
+            "track_type": 3
+          },
+          "runs_today": true
+        }
+      ]
+    }
+  }
+]

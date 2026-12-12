@@ -5,7 +5,7 @@
 import { memoryLimiter } from './gateway.mjs';
 import { createRailRadarAdapter, ProviderError, providerAttribution, istToday } from './providers/railradar.mjs';
 
-export const TRANSPORT_VERSION = '1.0.0';
+export const TRANSPORT_VERSION = '1.1.0';
 const MAX_BODY = 8 * 1024;
 const NUMBER_RE = /^[0-9A-Za-z _/-]{1,20}$/;
 const CODE_RE = /^[A-Za-z0-9]{1,10}$/;
@@ -59,8 +59,23 @@ export function capabilities(env, adapter) {
       manualEntryAlwaysAvailable: true,
       providers: [
         {
+          id: 'loko',
+          configured: true,
+          execution: 'browser-direct',
+          modes: ['train'],
+          liveStatus: true,
+          attribution: {
+            name: 'Loko',
+            url: 'https://loko.devh.in',
+            note: 'Keyless, direct browser requests only after a person acts. 4 requests/second. Not proxied or polled by PlanShift.',
+            officialLinks: [{ label: 'Loko API documentation', url: 'https://loko.devh.in/docs' }],
+          },
+          limits: { note: 'User-initiated requests only. PlanShift does not proxy, scrape, mirror or poll this provider.' },
+        },
+        {
           id: 'railradar',
           configured,
+          execution: 'server',
           modes: ['train'],
           liveStatus: configured,
           attribution: providerAttribution,
@@ -70,7 +85,7 @@ export function capabilities(env, adapter) {
         },
       ],
       modes: [
-        { id: 'train', available: configured, reason: configured ? 'Provider configured' : 'No server provider key configured' },
+        { id: 'train', available: true, reason: configured ? 'RailRadar server provider configured; Loko browser fallback also available.' : 'Loko browser-direct provider available; no server key needed.' },
         { id: 'metro', available: true, liveStatus: false, scheduleKind: 'official-static', reason: 'Official KMRL timetable snapshot. No live metro feed is configured.' },
         { id: 'water-metro', available: true, liveStatus: false, scheduleKind: 'official-static', reason: 'Official Kochi Water Metro schedule snapshot. No live feed is configured.' },
         { id: 'bus', available: false, reason: 'No current licensed KSRTC/private-bus feed is configured. Manual entry only.' },

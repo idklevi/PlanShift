@@ -1,0 +1,32 @@
+requirement_id,requirement,source,test_ids,status,evidence,gap,release_gate
+R-01,Deployed site identity and bundle match the reviewed commit,2.4 brief,DEPLOY-2.4,PENDING,Deployment receipt,Awaiting publish,Release smoke
+R-02,Resolve real train identities by number and name,2.4 brief,BENCH-237; HOLDOUT-30,PASS,237/237 and 30/30,Curated plus national identity coverage,Search gate
+R-03,Return direct dated services for station pairs,2.4 brief,LOKO-LIVE; E2E,PASS,Loko live 22 results for one bounded query,RailRadar still unconfigured; Loko direct path works,Live rail gate
+R-04,"Partial, typo, alias and multilingual matching",2.4 brief,BENCH-237,PASS,All frozen categories pass,National index is historical identity only,Search gate
+R-05,Autocomplete and ambiguity handling,2.4 brief,QA-015; SILENT-6,PASS,6/6 silent-selection cases,None for tested cases,Search gate
+R-06,Direction ranking and wrong-direction prevention,2.4 brief,BENCH service rows,PASS,Service top-3 141/141,No current-operation claim,Search gate
+R-07,Journey entry persists with provenance,2.4 brief,PROVENANCE; E2E,PASS,Transit provenance E2E,Manual free text remains possible,Data gate
+R-08,Early and overnight journeys have clear horizon guidance,2.4 brief,QA-004,PASS,Inline warning evidence,Overnight multi-day remains unsupported,Usability gate
+R-09,Recovery changes require explicit approval,2.4 brief,QA-009; QA-022,PASS,Zero pre-approval writes,None,Recovery gate
+R-10,Delay warning does not silently move protected activities,2.4 brief,QA-005,PASS,Screenshot evidence,Deterministic example,Recovery gate
+R-11,Snooze hides current check-in without losing plan,2.4 brief,QA-006,PASS,Local QA pass,None,Demo gate
+R-12,"Live running status, delay, platform and cancellation verified",2.4 brief,LOKO adapter tests,PARTIAL,Sanitized status fixture/live probe,No production live-status action; RailRadar key absent,Live rail gate
+R-13,"Kochi Metro, Water Metro, KSRTC and bus feeds integrated",2.4 brief,Transit tests,PARTIAL,Official static metro/water data,No licensed current bus feed,Multimodal gate
+R-14,Automated WCAG 2.2 A/AA serious/critical violations zero,2.4 brief,QA-010; E2E-014,PASS,Axe scans pass,Human audit absent,Accessibility gate
+R-15,No horizontal reflow at 320 px and 200% text zoom,WCAG 1.4.10/1.4.4,QA-018; QA-023,PASS,320/390/768 pass,Other OS text scaling not tested,Accessibility gate
+R-16,"PWA manifest, service worker and offline shell work",2.4 brief,QA-014; E2E-007/017,PASS,Local QA and E2E,Physical install unverified,Offline gate
+R-17,Security headers and privacy posture are production-appropriate,2.4 brief,QA-011; DEPLOY-2.4,PENDING,2.3 live pass; 2.4 receipt pending,CSP allows only the Loko origin,Security gate
+R-18,First load is usable on a mobile connection,2.4 brief,QA-012,PARTIAL,Build/performance artifact,Single main chunk remains,Performance gate
+R-19,Plans remain local and privacy statement reachable,2.4 brief,QA-021,PASS,Local QA pass,No independent privacy review,Privacy gate
+R-20,Every public route is listed in the route manifest,2.4 brief,QA-002; QA-019/020,PASS,Manifest tests,None,Release gate
+R-21,"Schema migration, backup and stale-write handling tested",2.4 brief,Repository Vitest,PASS,171 Vitest tests,No live multi-tab sync,Data gate
+R-22,Cross-browser and physical-device behavior verified,2.4 brief,CROSS-40,PARTIAL,Chromium/Firefox/WebKit 40/40,No physical device,Public release gate
+R-23,Disabled participants evaluate cognitive accessibility,2.4 brief,None,NOT TESTED,No participants,External capacity,Public release gate
+R-24,Background tracking and push alerts work while closed,2.4 brief,QA-005/006,NOT IMPLEMENTED,Best-effort periodic sync only,No scheduler/push,Reliability gate
+R-25,"Fare, seat, PNR and ticket status are authoritative",2.4 brief,None,NOT IMPLEMENTED,"PNR is stored, never queried",No ticketing provider,Ticketing gate
+R-26,National offline identity index has provenance and licence,2.4 brief,INDEX-UI; QUALITY,PASS,"8,990 stations; CC0 pinned commit",2016 historical data,National identity gate
+R-27,Frequency windows remain windows and provenance persists,2.4 brief,PROVENANCE,PASS,Reverse metro evidence,None,Provenance gate
+R-28,Reverse metro calculations are correct,2.4 brief,600 ordered pairs,PASS,All pairs pass,None,Transit gate
+R-29,Unknown multimodal buffers remain unknown,2.4 brief,Transit unit tests,PASS,Null-safe tests,No map routing,Multimodal gate
+R-30,Loko calls follow client-only user-initiated policy,2.4 brief,LOKO-LIVE; code review,PASS,"One direct browser request, zero proxy requests",Live status not exposed,Provider policy gate
+R-31,Benchmark methodology and silent-selection measurement are strict,2.4 brief,BENCH-237; HOLDOUT-30; SILENT-6,PASS,Strict denominators; measured true; zero wrong,None,Benchmark gate

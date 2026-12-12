@@ -6,6 +6,7 @@ import {
   searchWaterMetro,
   transitSnapshotInfo,
 } from '../../src/domain/transit';
+import metroData from '../../data/transit/kochi-metro.json';
 
 const MONDAY = '2026-12-14';
 const SUNDAY = '2026-12-13';
@@ -69,6 +70,23 @@ describe('official Kochi transit timetable', () => {
     expect(info.metro).toContain('2026-12-12');
     expect(info.attribution).toContain('Kochi Metro Rail Limited');
   });
+
+  it('computes positive directional runtimes for all 600 ordered station pairs', () => {
+    const stations = metroData.stations;
+    expect(stations).toHaveLength(25);
+    let checked = 0;
+    for (const from of stations) {
+      for (const to of stations) {
+        if (from.id === to.id) continue;
+        const result = searchKochiMetro({ from: from.id, to: to.id, date: MONDAY, earliest: '09:00', limit: 1 });
+        expect(result.direction, `${from.id}->${to.id}`).toBe(stations.findIndex((s) => s.id === from.id) < stations.findIndex((s) => s.id === to.id) ? 'forward' : 'reverse');
+        expect(result.runtimeMin, `${from.id}->${to.id}`).toBeGreaterThan(0);
+        expect(result.departures[0]?.arrival, `${from.id}->${to.id}`).toBe(result.departures[0]?.departure + result.runtimeMin);
+        checked += 1;
+      }
+    }
+    expect(checked).toBe(600);
+  });
 });
 
 describe('multimodal transfer feasibility', () => {
@@ -96,5 +114,14 @@ describe('multimodal transfer feasibility', () => {
     ]);
     expect(unknown.feasible).toBe('unknown');
     expect(unknown.unknownFields.length).toBeGreaterThan(0);
+  });
+
+  it('treats omitted optional walking or transfer durations as unknown, not zero', () => {
+    const omitted = assessMultimodal([
+      { mode: 'metro', from: 'ALVA', to: 'ERSH', departure: 480, arrival: 534 },
+      { mode: 'walk', from: 'ERSH', to: 'Hotel', departure: 560, arrival: 570 },
+    ]);
+    expect(omitted.feasible).toBe('unknown');
+    expect(omitted.unknownFields.join(' ')).toContain('walking');
   });
 });

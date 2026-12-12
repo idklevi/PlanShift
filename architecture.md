@@ -1,20 +1,25 @@
 # PlanShift — Architecture
 
-React 19 + TypeScript (strict) + Vite 7 single-page app, built as an offline-first PWA. The full component-level description lives in `docs/architecture.md`; this root file describes the structure the hosting workflow needs.
+React 19 + TypeScript (strict) + Vite 7 single-page PWA with a Node container for the transport gateway. The component-level description lives in `docs/architecture.md`.
 
 ## Layers
 
-- **Domain** (`src/domain/`): pure TypeScript. Activity and day models, three recovery strategies, an independent validator that checks every proposal, and ICS serialization. No I/O, no framework.
-- **Repository** (`src/data/`): Dexie/IndexedDB persistence with revisions, undo, and JSON backup. All user data stays on the device.
-- **Gateway client** (`src/gateway/`): optional, typed client for the AI worker. Fails gracefully with a clear "unavailable" state when no gateway exists — as on the static hosted site.
-- **UI** (`src/app/`, `src/screens/`, `src/components/`): screens for Today, plan editing, disruption entry, recovery review, focus, routines, history, settings, install help, and privacy, plus a small custom history router.
-- **PWA**: `vite-plugin-pwa` (Workbox) in prompt mode; generated manifest and service worker served from the site root; navigation fallback to `index.html` with `/api/` excluded.
-- **Optional worker** (`worker/`): Cloudflare-style gateway source for self-hosting AI suggestions. Not deployed by this static publication.
+- **Domain** (`src/domain/`): pure TypeScript. Activity and day models, three recovery strategies, an independent validator, railway identity/intent parsing, transit assessment and ICS serialization. No framework.
+- **Repository** (`src/data/`): Dexie/IndexedDB persistence with revisions, undo, JSON backup and lazy national-index cache. User plans stay on the device.
+- **Integrations** (`src/integrations/`): typed RailRadar server-gateway client and the keyless, browser-direct Loko adapter. Loko is called only after an explicit user action.
+- **National identity index** (`src/data/nationalIndex.ts`): a 3.98 MB gzip artifact generated from pinned DataMeet CC0 data. It is fetched only when nationwide search is opened, decompressed with `DecompressionStream`, validated for provenance and cached in IndexedDB.
+- **UI** (`src/app/`, `src/screens/`, `src/components/`): Today, journey planner, disruption entry, recovery review, focus, routines, history, settings, install help and privacy.
+- **Server** (`server/`, `worker/`): Node demo/production server and transport gateway. `/api/*` and `/health` are routed before the SPA. Unconfigured provider searches return explicit JSON errors, not HTML fallback.
+- **PWA**: `vite-plugin-pwa` (Workbox) in prompt mode with an application-owned manifest and service worker.
 
 ## Hosting shape
 
-Static build output in `dist/` (`index.html`, hashed assets, `icons/`, `manifest.webmanifest`, `sw.js`, `manus-routes.json`). The host serves it as a single-page app with fallback for the routes listed in `public/manus-routes.json`; there is no server runtime and no database. The app is PWA `application_owned`: it supplies its own manifest link, manifest, icons, and service worker.
+The Webdev project publishes a container. The Docker image installs dependencies, builds the Vite application and starts `server/demo-server.mjs`. Published routes send `/api/*` and `/health` to the server, then all other paths to the server's static SPA handler. The health path is `/health`.
 
 ## Data flow
 
-User input → domain engine produces candidate plans → validator rejects invalid ones → review screen shows diffs → explicit apply → repository writes a new revision. AI suggestions, when a gateway is configured, are advisory only and pass through the same validator and explicit-apply path.
+User input → deterministic domain engine → validator → review diff → explicit apply → repository revision. Natural-language input may prefill a journey form, but never commits a selection. Provider results are normalized and stored with provenance. Loko requests go directly from the browser under its client-only terms; RailRadar requests go through the server only when a secret is configured.
+
+## Provenance
+
+Journey records carry operator/provider, source, retrieval time, schedule version, service reference, exact-versus-frequency-derived status, expected windows, uncertainty, staleness and user-modified fields. The national index carries a pinned source commit, CC0 licence and `currentOperation: false`.

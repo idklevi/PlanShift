@@ -197,8 +197,9 @@ test.describe('PlanShift QA audit', () => {
   test('QA-008 UI explains unavailable live lookup and keeps manual entry usable', async ({ page }) => {
     await openToday(page);
     await page.getByRole('button', { name: 'Plan a journey' }).first().click();
-    await expect(page.getByText('Live provider schedules are not configured')).toBeVisible();
-    await expect(page.getByText(/manual/i).first()).toBeVisible();
+    await expect(page.getByText('RailRadar server key is not configured')).toBeVisible();
+    await expect(page.getByText(/Loko browser-direct lookup is available/i)).toBeVisible();
+    await expect(page.getByText(/Manual entry always works/i)).toBeVisible();
     await expect(page.getByLabel('Boarding station / stop')).toBeEnabled();
     await page.screenshot({ path: path.join(artifacts, 'screenshots', 'qa-008-live-unavailable.png'), fullPage: true });
   });

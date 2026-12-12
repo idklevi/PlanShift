@@ -13,6 +13,7 @@ export interface TransportCapabilities {
   providers: {
     id: string;
     configured: boolean;
+    execution?: 'server' | 'browser-direct';
     modes: string[];
     liveStatus: boolean;
     attribution: ProviderAttribution;
@@ -39,6 +40,7 @@ export interface ApiStation {
 export interface ProviderTrainIdentity {
   number: string;
   name: string;
+  provider?: string;
   type: string | null;
   source: { code: string; name: string } | null;
   destination: { code: string; name: string } | null;

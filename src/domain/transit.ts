@@ -192,7 +192,10 @@ export function searchKochiMetro(input: {
   const lastMin = clockToMin(pattern.last);
   const fromOffset = ordered[fromIndex].offsetMin;
   const toOffset = ordered[toIndex].offsetMin;
-  const runtimeMin = Math.max(1, toOffset - fromOffset);
+  // The GTFS snapshot publishes one cumulative offset per station. Reverse
+  // services use the same station-order run times, so the directional runtime
+  // is the absolute offset difference. Never clamp a negative value to 1 min.
+  const runtimeMin = Math.abs(toOffset - fromOffset);
   const departures: TransitDeparture[] = [];
   for (let t = clockToMin(pattern.first) + fromOffset; t <= lastMin - runtimeMin; t += 1) {
     const headway = pattern.headwayMin ?? (isPeak(t) ? pattern.peakHeadwayMin ?? 8 : pattern.offPeakHeadwayMin ?? 9);
@@ -276,9 +279,9 @@ export function assessMultimodal(legs: MultimodalLeg[]): MultimodalAssessment {
     if (i > 0) {
       const previous = legs[i - 1];
       if (previous.arrival === null) { unknownFields.push(`leg ${i} arrival`); continue; }
-      if (leg.boardingBufferMin === null) unknownFields.push(`leg ${i + 1} boarding buffer`);
-      if (leg.transferMin === null) unknownFields.push(`leg ${i + 1} transfer time`);
-      if (leg.walkingMin === null) unknownFields.push(`leg ${i + 1} walking time`);
+      if (leg.boardingBufferMin == null) unknownFields.push(`leg ${i + 1} boarding buffer`);
+      if (leg.transferMin == null) unknownFields.push(`leg ${i + 1} transfer time`);
+      if (leg.walkingMin == null) unknownFields.push(`leg ${i + 1} walking time`);
       const buffer = (leg.boardingBufferMin ?? 0) + (leg.transferMin ?? 0) + (leg.walkingMin ?? 0);
       const available = leg.departure - previous.arrival;
       if (available < buffer) {
@@ -296,8 +299,8 @@ export function assessMultimodal(legs: MultimodalLeg[]): MultimodalAssessment {
   return { feasible: 'feasible', totalMin: total, waitMin: wait, reasons, unknownFields };
 }
 
-export function transitSnapshotInfo(): { metro: string; water: string; retrievedAt: string; attribution: string } {
-  return { metro: metro.version, water: water.version, retrievedAt: metro.retrievedAt, attribution: 'Contains data provided by Kochi Metro Rail Limited. Kochi Water Metro schedule used with attribution.' };
+export function transitSnapshotInfo(): { metro: string; water: string; retrievedAt: string; stale: boolean; attribution: string } {
+  return { metro: metro.version, water: water.version, retrievedAt: metro.retrievedAt, stale: metro.gtfs.stale, attribution: 'Contains data provided by Kochi Metro Rail Limited. Kochi Water Metro schedule used with attribution.' };
 }
 
 export const _test = { clockToMin, minToClock, metroPattern, isPeak };

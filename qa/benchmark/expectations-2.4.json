@@ -1,0 +1,4674 @@
+{
+  "version": "2.4.0",
+  "frozenAt": "2026-12-12",
+  "originalCorpus": "qa/artifacts/search-benchmark.csv",
+  "holdoutNote": "Holdouts were written independently after the corpus and are never tuned against output.",
+  "rows": [
+    {
+      "case_id": "SRCH-001",
+      "query": "Chennai Mail",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Chennai Mail",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-002",
+      "query": "MGR Chennai Central Mail",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Chennai Mail",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-003",
+      "query": "MGR Central Mail",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Chennai Mail",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-004",
+      "query": "MGR mail",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Chennai Mail",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-005",
+      "query": "Chennai",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Chennai Mail",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-006",
+      "query": "Chennai mail train",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Chennai Mail",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-007",
+      "query": "Chennai mal",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Chennai Mail",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-008",
+      "query": "Chenai Mail",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Chennai Mail",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-009",
+      "query": "Chennnai Mail",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Chennai Mail",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-010",
+      "query": "chennai mai",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Chennai Mail",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-011",
+      "query": "chennai m",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Chennai Mail",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-012",
+      "query": "12602",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Chennai Mail",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-013",
+      "query": "Train 12602",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Chennai Mail",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-014",
+      "query": "1260",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Chennai Mail",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-015",
+      "query": "12602 mail",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Chennai Mail",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-016",
+      "query": "MAS Mail",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Chennai Mail",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-017",
+      "query": "Mangalore Chennai Mail",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Chennai Mail",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-018",
+      "query": "Mangaluru Chennai Mail",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Chennai Mail",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-019",
+      "query": "Chennai central train",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Chennai Mail",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-020",
+      "query": "Malabar",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Malabar Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16629",
+        "16630"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-021",
+      "query": "Malabar Express",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Malabar Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16629",
+        "16630"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-022",
+      "query": "Malabar exp",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Malabar Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16629",
+        "16630"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-023",
+      "query": "malbar",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Malabar Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16629",
+        "16630"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-024",
+      "query": "malabar expres",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Malabar Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16629",
+        "16630"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-025",
+      "query": "malbr",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Malabar Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16629",
+        "16630"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-026",
+      "query": "Malabar train",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Malabar Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16629",
+        "16630"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-027",
+      "query": "16629",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Malabar Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16629",
+        "16630"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-028",
+      "query": "16630",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Malabar Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16629",
+        "16630"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-029",
+      "query": "1663",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Malabar Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16629",
+        "16630"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-030",
+      "query": "malabar to calicut",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Malabar Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16629",
+        "16630"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": {
+        "to": "CLT"
+      },
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-031",
+      "query": "malabar to trivandrum",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Malabar Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16629",
+        "16630"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": {
+        "to": "TVC"
+      },
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-032",
+      "query": "Maveli",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Maveli Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16603",
+        "16604"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-033",
+      "query": "Maveli Express",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Maveli Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16603",
+        "16604"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-034",
+      "query": "Mavli",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Maveli Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16603",
+        "16604"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-035",
+      "query": "Mavely",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Maveli Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16603",
+        "16604"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-036",
+      "query": "Maveli exp",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Maveli Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16603",
+        "16604"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-037",
+      "query": "maveli train",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Maveli Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16603",
+        "16604"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-038",
+      "query": "16603",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Maveli Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16603",
+        "16604"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-039",
+      "query": "16604",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Maveli Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16603",
+        "16604"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-040",
+      "query": "Parasuram",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Parasuram Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16649",
+        "16650"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-041",
+      "query": "Parasuram Express",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Parasuram Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16649",
+        "16650"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-042",
+      "query": "Parashuram",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Parasuram Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16649",
+        "16650"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-043",
+      "query": "Parshuram",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Parasuram Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16649",
+        "16650"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-044",
+      "query": "Parsuram",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Parasuram Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16649",
+        "16650"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-045",
+      "query": "parasram",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Parasuram Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16649",
+        "16650"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-046",
+      "query": "parasuram exp",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Parasuram Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16649",
+        "16650"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-047",
+      "query": "16649",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Parasuram Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16649",
+        "16650"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-048",
+      "query": "16650",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Parasuram Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16649",
+        "16650"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-049",
+      "query": "Ernad",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Ernad Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16605",
+        "16606"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-050",
+      "query": "Eranad",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Ernad Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16605",
+        "16606"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-051",
+      "query": "Ernadu",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Ernad Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16605",
+        "16606"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-052",
+      "query": "Ernad Express",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Ernad Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16605",
+        "16606"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-053",
+      "query": "eranad exp",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Ernad Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16605",
+        "16606"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-054",
+      "query": "16605",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Ernad Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16605",
+        "16606"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-055",
+      "query": "16606",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Ernad Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16605",
+        "16606"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-056",
+      "query": "Netravati",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Netravati Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16345",
+        "16346"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-057",
+      "query": "Netravathi",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Netravati Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16345",
+        "16346"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-058",
+      "query": "Nethravathi",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Netravati Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16345",
+        "16346"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-059",
+      "query": "Netravathy",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Netravati Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16345",
+        "16346"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-060",
+      "query": "Netrawati",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Netravati Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16345",
+        "16346"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-061",
+      "query": "Netravati Express",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Netravati Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16345",
+        "16346"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-062",
+      "query": "netra",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Netravati Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16345",
+        "16346"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-063",
+      "query": "16345",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Netravati Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16345",
+        "16346"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-064",
+      "query": "16346",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Netravati Express",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16345",
+        "16346"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-065",
+      "query": "Jan Shatabdi",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Jan Shatabdi",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12075",
+        "12076",
+        "12081",
+        "12082"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-066",
+      "query": "Janshatabdi",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Jan Shatabdi",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12075",
+        "12076",
+        "12081",
+        "12082"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-067",
+      "query": "Jan Shat",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Jan Shatabdi",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12075",
+        "12076",
+        "12081",
+        "12082"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-068",
+      "query": "Janashatabdi",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Jan Shatabdi",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12075",
+        "12076",
+        "12081",
+        "12082"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-069",
+      "query": "jan shatabdi exp",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Jan Shatabdi",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12075",
+        "12076",
+        "12081",
+        "12082"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-070",
+      "query": "janshat",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Jan Shatabdi",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12075",
+        "12076",
+        "12081",
+        "12082"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-071",
+      "query": "shatabdi",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Jan Shatabdi",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12075",
+        "12076",
+        "12081",
+        "12082"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-072",
+      "query": "12075",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Jan Shatabdi",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12075",
+        "12076",
+        "12081",
+        "12082"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-073",
+      "query": "12076",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Jan Shatabdi",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12075",
+        "12076",
+        "12081",
+        "12082"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-074",
+      "query": "12081",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Jan Shatabdi",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12075",
+        "12076",
+        "12081",
+        "12082"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-075",
+      "query": "12082",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Jan Shatabdi",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12075",
+        "12076",
+        "12081",
+        "12082"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-076",
+      "query": "Vande Bharat",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Vande Bharat",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "20631",
+        "20632",
+        "20633",
+        "20634"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-077",
+      "query": "Vandhe Bharat",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Vande Bharat",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "20631",
+        "20632",
+        "20633",
+        "20634"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-078",
+      "query": "Vande Bharath",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Vande Bharat",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "20631",
+        "20632",
+        "20633",
+        "20634"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-079",
+      "query": "Vande",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Vande Bharat",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "20631",
+        "20632",
+        "20633",
+        "20634"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-080",
+      "query": "vandebharat",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Vande Bharat",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "20631",
+        "20632",
+        "20633",
+        "20634"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-081",
+      "query": "vande bhar",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Vande Bharat",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "20631",
+        "20632",
+        "20633",
+        "20634"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-082",
+      "query": "VB",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Vande Bharat",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "20631",
+        "20632",
+        "20633",
+        "20634"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-083",
+      "query": "VB train",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Vande Bharat",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "20631",
+        "20632",
+        "20633",
+        "20634"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-084",
+      "query": "vande to kozhikode",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Vande Bharat",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "20631",
+        "20632",
+        "20633",
+        "20634"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": {
+        "to": "CLT"
+      },
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-085",
+      "query": "vande from kasargod",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Vande Bharat",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "20631",
+        "20632",
+        "20633",
+        "20634"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": {
+        "from": "KGQ"
+      },
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-086",
+      "query": "vande to trivandrum",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Vande Bharat",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "20631",
+        "20632",
+        "20633",
+        "20634"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": {
+        "to": "TVC"
+      },
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-087",
+      "query": "20631",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Vande Bharat",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "20631",
+        "20632",
+        "20633",
+        "20634"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-088",
+      "query": "20632",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Vande Bharat",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "20631",
+        "20632",
+        "20633",
+        "20634"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-089",
+      "query": "20633",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Vande Bharat",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "20631",
+        "20632",
+        "20633",
+        "20634"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-090",
+      "query": "20634",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Vande Bharat",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "20631",
+        "20632",
+        "20633",
+        "20634"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-091",
+      "query": "Executive",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Executive/Intercity",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16305",
+        "16306",
+        "16307",
+        "16308"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-092",
+      "query": "Executive Express",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Executive/Intercity",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16305",
+        "16306",
+        "16307",
+        "16308"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-093",
+      "query": "Kannur Executive",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Executive/Intercity",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16305",
+        "16306",
+        "16307",
+        "16308"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-094",
+      "query": "Alleppey Executive",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Executive/Intercity",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16305",
+        "16306",
+        "16307",
+        "16308"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-095",
+      "query": "Kannur Alappuzha",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Executive/Intercity",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16305",
+        "16306",
+        "16307",
+        "16308"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-096",
+      "query": "Intercity",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Executive/Intercity",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16305",
+        "16306",
+        "16307",
+        "16308"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-097",
+      "query": "Inter City",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Executive/Intercity",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16305",
+        "16306",
+        "16307",
+        "16308"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-098",
+      "query": "Kannur Intercity",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Executive/Intercity",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16305",
+        "16306",
+        "16307",
+        "16308"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-099",
+      "query": "Ernakulam Intercity",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Executive/Intercity",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16305",
+        "16306",
+        "16307",
+        "16308"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-100",
+      "query": "ekm kannur",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Executive/Intercity",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16305",
+        "16306",
+        "16307",
+        "16308"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-101",
+      "query": "16305",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Executive/Intercity",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16305",
+        "16306",
+        "16307",
+        "16308"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-102",
+      "query": "16306",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Executive/Intercity",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16305",
+        "16306",
+        "16307",
+        "16308"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-103",
+      "query": "16307",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Executive/Intercity",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16305",
+        "16306",
+        "16307",
+        "16308"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-104",
+      "query": "16308",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Executive/Intercity",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16305",
+        "16306",
+        "16307",
+        "16308"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-105",
+      "query": "Mangala",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Other trains",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12617",
+        "12618",
+        "22637",
+        "22638",
+        "16347",
+        "16348",
+        "12685",
+        "12686"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-106",
+      "query": "Mangla",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Other trains",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12617",
+        "12618",
+        "22637",
+        "22638",
+        "16347",
+        "16348",
+        "12685",
+        "12686"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-107",
+      "query": "Mangala Express",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Other trains",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12617",
+        "12618",
+        "22637",
+        "22638",
+        "16347",
+        "16348",
+        "12685",
+        "12686"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-108",
+      "query": "12617",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Other trains",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12617",
+        "12618",
+        "22637",
+        "22638",
+        "16347",
+        "16348",
+        "12685",
+        "12686"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-109",
+      "query": "12618",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Other trains",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12617",
+        "12618",
+        "22637",
+        "22638",
+        "16347",
+        "16348",
+        "12685",
+        "12686"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-110",
+      "query": "West Coast",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Other trains",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12617",
+        "12618",
+        "22637",
+        "22638",
+        "16347",
+        "16348",
+        "12685",
+        "12686"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-111",
+      "query": "Westcoast",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Other trains",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12617",
+        "12618",
+        "22637",
+        "22638",
+        "16347",
+        "16348",
+        "12685",
+        "12686"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-112",
+      "query": "Westcost",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Other trains",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12617",
+        "12618",
+        "22637",
+        "22638",
+        "16347",
+        "16348",
+        "12685",
+        "12686"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-113",
+      "query": "west coast exp",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Other trains",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12617",
+        "12618",
+        "22637",
+        "22638",
+        "16347",
+        "16348",
+        "12685",
+        "12686"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-114",
+      "query": "22637",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Other trains",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12617",
+        "12618",
+        "22637",
+        "22638",
+        "16347",
+        "16348",
+        "12685",
+        "12686"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-115",
+      "query": "22638",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Other trains",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12617",
+        "12618",
+        "22637",
+        "22638",
+        "16347",
+        "16348",
+        "12685",
+        "12686"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-116",
+      "query": "Mangalore Express",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Other trains",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12617",
+        "12618",
+        "22637",
+        "22638",
+        "16347",
+        "16348",
+        "12685",
+        "12686"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-117",
+      "query": "Mangaluru Express",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Other trains",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12617",
+        "12618",
+        "22637",
+        "22638",
+        "16347",
+        "16348",
+        "12685",
+        "12686"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-118",
+      "query": "Chennai Superfast",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Other trains",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12617",
+        "12618",
+        "22637",
+        "22638",
+        "16347",
+        "16348",
+        "12685",
+        "12686"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-119",
+      "query": "Chennai SF",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Other trains",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12617",
+        "12618",
+        "22637",
+        "22638",
+        "16347",
+        "16348",
+        "12685",
+        "12686"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-120",
+      "query": "12685",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Other trains",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12617",
+        "12618",
+        "22637",
+        "22638",
+        "16347",
+        "16348",
+        "12685",
+        "12686"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-121",
+      "query": "12686",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "Other trains",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12617",
+        "12618",
+        "22637",
+        "22638",
+        "16347",
+        "16348",
+        "12685",
+        "12686"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-122",
+      "query": " Chennai Mail ",
+      "query_type": "search_normalization",
+      "expected_relevant": "Chennai Mail / 12602 or honest empty result",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-123",
+      "query": "CHENNAI MAIL",
+      "query_type": "search_normalization",
+      "expected_relevant": "Chennai Mail / 12602 or honest empty result",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-124",
+      "query": "chennai-mail",
+      "query_type": "search_normalization",
+      "expected_relevant": "Chennai Mail / 12602 or honest empty result",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-125",
+      "query": "ChennaiMail",
+      "query_type": "search_normalization",
+      "expected_relevant": "Chennai Mail / 12602 or honest empty result",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-126",
+      "query": "12602 Chennai",
+      "query_type": "search_normalization",
+      "expected_relevant": "Chennai Mail / 12602 or honest empty result",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-127",
+      "query": "12602/12601",
+      "query_type": "search_normalization",
+      "expected_relevant": "Chennai Mail / 12602 or honest empty result",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-128",
+      "query": "99999",
+      "query_type": "search_normalization",
+      "expected_relevant": "Chennai Mail / 12602 or honest empty result",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [],
+      "expected_no_result": true,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-129",
+      "query": "00000",
+      "query_type": "search_normalization",
+      "expected_relevant": "Chennai Mail / 12602 or honest empty result",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [],
+      "expected_no_result": true,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-130",
+      "query": "train",
+      "query_type": "search_normalization",
+      "expected_relevant": "Chennai Mail / 12602 or honest empty result",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-131",
+      "query": "express",
+      "query_type": "search_normalization",
+      "expected_relevant": "Chennai Mail / 12602 or honest empty result",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-132",
+      "query": "asdfghjkl",
+      "query_type": "search_normalization",
+      "expected_relevant": "Chennai Mail / 12602 or honest empty result",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [],
+      "expected_no_result": true,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-133",
+      "query": "🚆 Chennai",
+      "query_type": "search_normalization",
+      "expected_relevant": "Chennai Mail / 12602 or honest empty result",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-134",
+      "query": "ചെന്നൈ മെയിൽ",
+      "query_type": "malayalam_train",
+      "expected_relevant": "Matching Malayalam train name",
+      "expected_intent": "identity",
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-135",
+      "query": "മലബാർ എക്സ്പ്രസ്",
+      "query_type": "malayalam_train",
+      "expected_relevant": "Matching Malayalam train name",
+      "expected_intent": "identity",
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16629",
+        "16630"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-136",
+      "query": "മാവേലി",
+      "query_type": "malayalam_train",
+      "expected_relevant": "Matching Malayalam train name",
+      "expected_intent": "identity",
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16603",
+        "16604"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-137",
+      "query": "പരശുറാം",
+      "query_type": "malayalam_train",
+      "expected_relevant": "Matching Malayalam train name",
+      "expected_intent": "identity",
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16649",
+        "16650"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-138",
+      "query": "ഏറനാട്",
+      "query_type": "malayalam_train",
+      "expected_relevant": "Matching Malayalam train name",
+      "expected_intent": "identity",
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16605",
+        "16606"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-139",
+      "query": "വന്ദേ ഭാരത്",
+      "query_type": "malayalam_train",
+      "expected_relevant": "Matching Malayalam train name",
+      "expected_intent": "identity",
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "20631",
+        "20632",
+        "20633",
+        "20634"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-140",
+      "query": "ജനശതാബ്ദി",
+      "query_type": "malayalam_train",
+      "expected_relevant": "Matching Malayalam train name",
+      "expected_intent": "identity",
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12075",
+        "12076",
+        "12081",
+        "12082"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-141",
+      "query": "നേത്രാവതി",
+      "query_type": "malayalam_train",
+      "expected_relevant": "Matching Malayalam train name",
+      "expected_intent": "identity",
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16345",
+        "16346"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-142",
+      "query": "മലബാർ train",
+      "query_type": "malayalam_train",
+      "expected_relevant": "Matching Malayalam train name",
+      "expected_intent": "identity",
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16629",
+        "16630"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-143",
+      "query": "vande ട്രെയിൻ",
+      "query_type": "malayalam_train",
+      "expected_relevant": "Matching Malayalam train name",
+      "expected_intent": "identity",
+      "expected_station_codes": [],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-144",
+      "query": "train miss aayi",
+      "query_type": "manglish_natural_language",
+      "expected_relevant": "Relevant train or recovery intent",
+      "expected_intent": "missed",
+      "expected_station_codes": [],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-145",
+      "query": "malabar miss aayi",
+      "query_type": "manglish_natural_language",
+      "expected_relevant": "Relevant train or recovery intent",
+      "expected_intent": "missed",
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16629",
+        "16630"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-146",
+      "query": "chennai mail kittiyilla",
+      "query_type": "manglish_natural_language",
+      "expected_relevant": "Relevant train or recovery intent",
+      "expected_intent": "missed",
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-147",
+      "query": "train poyi",
+      "query_type": "manglish_natural_language",
+      "expected_relevant": "Relevant train or recovery intent",
+      "expected_intent": "missed",
+      "expected_station_codes": [],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-148",
+      "query": "train late aanu",
+      "query_type": "manglish_natural_language",
+      "expected_relevant": "Relevant train or recovery intent",
+      "expected_intent": "delayed",
+      "expected_station_codes": [],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-149",
+      "query": "kozhikode pokanam",
+      "query_type": "manglish_natural_language",
+      "expected_relevant": "Relevant train or recovery intent",
+      "expected_intent": "route",
+      "expected_station_codes": [
+        "CLT"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-150",
+      "query": "kannur ninn kozhikode",
+      "query_type": "manglish_natural_language",
+      "expected_relevant": "Relevant train or recovery intent",
+      "expected_intent": "route",
+      "expected_station_codes": [
+        "CLT",
+        "CAN"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": {
+        "from": "CAN",
+        "to": "CLT"
+      },
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-151",
+      "query": "ekm ninn train undo",
+      "query_type": "manglish_natural_language",
+      "expected_relevant": "Relevant train or recovery intent",
+      "expected_intent": "route",
+      "expected_station_codes": [
+        "ERS"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-152",
+      "query": "next train eppo",
+      "query_type": "manglish_natural_language",
+      "expected_relevant": "Relevant train or recovery intent",
+      "expected_intent": "next",
+      "expected_station_codes": [],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-153",
+      "query": "train vannilla",
+      "query_type": "manglish_natural_language",
+      "expected_relevant": "Relevant train or recovery intent",
+      "expected_intent": "delayed",
+      "expected_station_codes": [],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-154",
+      "query": "metro miss aayi",
+      "query_type": "manglish_natural_language",
+      "expected_relevant": "Relevant train or recovery intent",
+      "expected_intent": "missed",
+      "expected_station_codes": [],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-155",
+      "query": "bus kittiyilla",
+      "query_type": "manglish_natural_language",
+      "expected_relevant": "Relevant train or recovery intent",
+      "expected_intent": "missed",
+      "expected_station_codes": [],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-156",
+      "query": "I missed Chennai Mail.",
+      "query_type": "english_natural_language",
+      "expected_relevant": "Relevant recovery or search result",
+      "expected_intent": "missed",
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-157",
+      "query": "I missed the Malabar.",
+      "query_type": "english_natural_language",
+      "expected_relevant": "Relevant recovery or search result",
+      "expected_intent": "missed",
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16629",
+        "16630"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-158",
+      "query": "My train left without me.",
+      "query_type": "english_natural_language",
+      "expected_relevant": "Relevant recovery or search result",
+      "expected_intent": "missed",
+      "expected_station_codes": [],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-159",
+      "query": "My 3 PM train is gone.",
+      "query_type": "english_natural_language",
+      "expected_relevant": "Relevant recovery or search result",
+      "expected_intent": "missed",
+      "expected_station_codes": [],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-160",
+      "query": "I don't remember the train name.",
+      "query_type": "english_natural_language",
+      "expected_relevant": "Relevant recovery or search result",
+      "expected_intent": "help",
+      "expected_station_codes": [],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-161",
+      "query": "I need to get to Kozhikode.",
+      "query_type": "english_natural_language",
+      "expected_relevant": "Relevant recovery or search result",
+      "expected_intent": "route",
+      "expected_station_codes": [
+        "CLT"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-162",
+      "query": "I am at Kannur station and missed my train.",
+      "query_type": "english_natural_language",
+      "expected_relevant": "Relevant recovery or search result",
+      "expected_intent": "missed",
+      "expected_station_codes": [
+        "CAN"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-163",
+      "query": "My train hasn't arrived.",
+      "query_type": "english_natural_language",
+      "expected_relevant": "Relevant recovery or search result",
+      "expected_intent": "delayed",
+      "expected_station_codes": [],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-164",
+      "query": "I think my train is delayed.",
+      "query_type": "english_natural_language",
+      "expected_relevant": "Relevant recovery or search result",
+      "expected_intent": "delayed",
+      "expected_station_codes": [],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-165",
+      "query": "Is there another train to Calicut?",
+      "query_type": "english_natural_language",
+      "expected_relevant": "Relevant recovery or search result",
+      "expected_intent": "next",
+      "expected_station_codes": [
+        "CLT"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-166",
+      "query": "Can I still catch the Vande Bharat?",
+      "query_type": "english_natural_language",
+      "expected_relevant": "Relevant recovery or search result",
+      "expected_intent": "identity",
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "20631",
+        "20632",
+        "20633",
+        "20634"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-167",
+      "query": "I need to reach home before 8.",
+      "query_type": "english_natural_language",
+      "expected_relevant": "Relevant recovery or search result",
+      "expected_intent": "deadline",
+      "expected_station_codes": [],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-168",
+      "query": "I missed the train, what do I do now?",
+      "query_type": "english_natural_language",
+      "expected_relevant": "Relevant recovery or search result",
+      "expected_intent": "missed",
+      "expected_station_codes": [],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-169",
+      "query": "Calicut",
+      "query_type": "station_alias",
+      "expected_relevant": "Kozhikode (CLT)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "CLT"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-170",
+      "query": "Kozhikode",
+      "query_type": "station_alias",
+      "expected_relevant": "Kozhikode (CLT)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "CLT"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-171",
+      "query": "Kozhikkode",
+      "query_type": "station_alias",
+      "expected_relevant": "Kozhikode (CLT)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "CLT"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-172",
+      "query": "Calicut Main",
+      "query_type": "station_alias",
+      "expected_relevant": "Kozhikode (CLT)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "CLT"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-173",
+      "query": "Kasargod",
+      "query_type": "station_alias",
+      "expected_relevant": "Kasaragod (KGQ)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "KGQ"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-174",
+      "query": "Kasaragod",
+      "query_type": "station_alias",
+      "expected_relevant": "Kasaragod (KGQ)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "KGQ"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-175",
+      "query": "Kasargode",
+      "query_type": "station_alias",
+      "expected_relevant": "Kasaragod (KGQ)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "KGQ"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-176",
+      "query": "Kannur",
+      "query_type": "station_alias",
+      "expected_relevant": "Kannur (CAN)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "CAN"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-177",
+      "query": "Cannanore",
+      "query_type": "station_alias",
+      "expected_relevant": "Kannur (CAN)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "CAN"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-178",
+      "query": "Kannanur",
+      "query_type": "station_alias",
+      "expected_relevant": "Kannur (CAN)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "CAN"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-179",
+      "query": "Ernakulam South",
+      "query_type": "station_alias",
+      "expected_relevant": "Ernakulam Junction (ERS)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "ERS"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-180",
+      "query": "Ernakulam Jn",
+      "query_type": "station_alias",
+      "expected_relevant": "Ernakulam Junction (ERS)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "ERS"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-181",
+      "query": "EKM South",
+      "query_type": "station_alias",
+      "expected_relevant": "Ernakulam Junction (ERS)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "ERS"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-182",
+      "query": "Ernakulam North",
+      "query_type": "station_alias",
+      "expected_relevant": "Ernakulam Town (ERN)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "ERN"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-183",
+      "query": "Ernakulam Town",
+      "query_type": "station_alias",
+      "expected_relevant": "Ernakulam Town (ERN)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "ERN"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-184",
+      "query": "EKM North",
+      "query_type": "station_alias",
+      "expected_relevant": "Ernakulam Town (ERN)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "ERN"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-185",
+      "query": "Shoranur",
+      "query_type": "station_alias",
+      "expected_relevant": "Shoranur Junction (SRR)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "SRR"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-186",
+      "query": "Shornur",
+      "query_type": "station_alias",
+      "expected_relevant": "Shoranur Junction (SRR)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "SRR"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-187",
+      "query": "Shoranur Jn",
+      "query_type": "station_alias",
+      "expected_relevant": "Shoranur Junction (SRR)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "SRR"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-188",
+      "query": "Trichur",
+      "query_type": "station_alias",
+      "expected_relevant": "Thrissur (TCR)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "TCR"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-189",
+      "query": "Trissur",
+      "query_type": "station_alias",
+      "expected_relevant": "Thrissur (TCR)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "TCR"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-190",
+      "query": "Thrissur",
+      "query_type": "station_alias",
+      "expected_relevant": "Thrissur (TCR)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "TCR"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-191",
+      "query": "Aluva",
+      "query_type": "station_alias",
+      "expected_relevant": "Aluva (AWY)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "AWY"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-192",
+      "query": "Alwaye",
+      "query_type": "station_alias",
+      "expected_relevant": "Aluva (AWY)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "AWY"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-193",
+      "query": "Alway",
+      "query_type": "station_alias",
+      "expected_relevant": "Aluva (AWY)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "AWY"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-194",
+      "query": "Trivandrum",
+      "query_type": "station_alias",
+      "expected_relevant": "Thiruvananthapuram Central (TVC)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "TVC"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-195",
+      "query": "TVM Central",
+      "query_type": "station_alias",
+      "expected_relevant": "Thiruvananthapuram Central (TVC)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "TVC"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-196",
+      "query": "Thiruvananthapuram",
+      "query_type": "station_alias",
+      "expected_relevant": "Thiruvananthapuram Central (TVC)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "TVC"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-197",
+      "query": "Palghat",
+      "query_type": "station_alias",
+      "expected_relevant": "Palakkad Junction (PGT)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "PGT"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-198",
+      "query": "Palakkad",
+      "query_type": "station_alias",
+      "expected_relevant": "Palakkad Junction (PGT)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "PGT"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-199",
+      "query": "Palakkad Jn",
+      "query_type": "station_alias",
+      "expected_relevant": "Palakkad Junction (PGT)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "PGT"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-200",
+      "query": "Alleppey",
+      "query_type": "station_alias",
+      "expected_relevant": "Alappuzha (ALLP)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "ALLP"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-201",
+      "query": "Alappuzha",
+      "query_type": "station_alias",
+      "expected_relevant": "Alappuzha (ALLP)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "ALLP"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-202",
+      "query": "Aleppey",
+      "query_type": "station_alias",
+      "expected_relevant": "Alappuzha (ALLP)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "ALLP"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-203",
+      "query": "Kottayam",
+      "query_type": "station_alias",
+      "expected_relevant": "Kottayam (KTYM)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "KTYM"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-204",
+      "query": "Kotayam",
+      "query_type": "station_alias",
+      "expected_relevant": "Kottayam (KTYM)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "KTYM"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-205",
+      "query": "Mangalore",
+      "query_type": "station_alias",
+      "expected_relevant": "Mangaluru Central (MAQ)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "MAQ"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-206",
+      "query": "Mangaluru",
+      "query_type": "station_alias",
+      "expected_relevant": "Mangaluru Central (MAQ)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "MAQ"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-207",
+      "query": "Mangalore Central",
+      "query_type": "station_alias",
+      "expected_relevant": "Mangaluru Central (MAQ)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "MAQ"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-208",
+      "query": "Mangalore Jn",
+      "query_type": "station_alias",
+      "expected_relevant": "Mangaluru Junction (MAJN)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "MAJN"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-209",
+      "query": "Mangaluru Junction",
+      "query_type": "station_alias",
+      "expected_relevant": "Mangaluru Junction (MAJN)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "MAJN"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-210",
+      "query": "Chennai Central",
+      "query_type": "station_alias",
+      "expected_relevant": "MGR Chennai Central (MAS)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "MAS"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-211",
+      "query": "Madras Central",
+      "query_type": "station_alias",
+      "expected_relevant": "MGR Chennai Central (MAS)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "MAS"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-212",
+      "query": "MGR Central",
+      "query_type": "station_alias",
+      "expected_relevant": "MGR Chennai Central (MAS)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "MAS"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-213",
+      "query": "Egmore",
+      "query_type": "station_alias",
+      "expected_relevant": "Chennai Egmore (MS)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "MS"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-214",
+      "query": "Chennai Egmore",
+      "query_type": "station_alias",
+      "expected_relevant": "Chennai Egmore (MS)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "MS"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-215",
+      "query": "Tirur",
+      "query_type": "station_alias",
+      "expected_relevant": "Tirur (TIR)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "TIR"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-216",
+      "query": "Thirur",
+      "query_type": "station_alias",
+      "expected_relevant": "Tirur (TIR)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "TIR"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-217",
+      "query": "Vadakara",
+      "query_type": "station_alias",
+      "expected_relevant": "Vadakara (BDJ)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "BDJ"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-218",
+      "query": "Vatakara",
+      "query_type": "station_alias",
+      "expected_relevant": "Vadakara (BDJ)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "BDJ"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-219",
+      "query": "Badagara",
+      "query_type": "station_alias",
+      "expected_relevant": "Vadakara (BDJ)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "BDJ"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-220",
+      "query": "Payyoli",
+      "query_type": "station_alias",
+      "expected_relevant": "Payyoli (PYOL)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "PYOL"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-221",
+      "query": "Payoli",
+      "query_type": "station_alias",
+      "expected_relevant": "Payyoli (PYOL)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "PYOL"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-222",
+      "query": "Kanhangad",
+      "query_type": "station_alias",
+      "expected_relevant": "Kanhangad (KZE)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "KZE"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-223",
+      "query": "Kanjangad",
+      "query_type": "station_alias",
+      "expected_relevant": "Kanhangad (KZE)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "KZE"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-224",
+      "query": "Thalassery",
+      "query_type": "station_alias",
+      "expected_relevant": "Thalassery (TLY)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "TLY"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-225",
+      "query": "Tellicherry",
+      "query_type": "station_alias",
+      "expected_relevant": "Thalassery (TLY)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "TLY"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-226",
+      "query": "Kollam",
+      "query_type": "station_alias",
+      "expected_relevant": "Kollam Junction (QLN)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "QLN"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-227",
+      "query": "Quilon",
+      "query_type": "station_alias",
+      "expected_relevant": "Kollam Junction (QLN)",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "QLN"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-228",
+      "query": "കോഴിക്കോട്",
+      "query_type": "station_multilingual",
+      "expected_relevant": "Matching Kerala station",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "CLT"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-229",
+      "query": "കാസർഗോഡ്",
+      "query_type": "station_multilingual",
+      "expected_relevant": "Matching Kerala station",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "KGQ"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-230",
+      "query": "കണ്ണൂർ",
+      "query_type": "station_multilingual",
+      "expected_relevant": "Matching Kerala station",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "CAN"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-231",
+      "query": "എറണാകുളം",
+      "query_type": "station_multilingual",
+      "expected_relevant": "Matching Kerala station",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "ERS"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-232",
+      "query": "ഷൊർണൂർ",
+      "query_type": "station_multilingual",
+      "expected_relevant": "Matching Kerala station",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "SRR"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-233",
+      "query": "പാലക്കാട്",
+      "query_type": "station_multilingual",
+      "expected_relevant": "Matching Kerala station",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "PGT"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-234",
+      "query": "തിരുവനന്തപുരം",
+      "query_type": "station_multilingual",
+      "expected_relevant": "Matching Kerala station",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "TVC"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-235",
+      "query": "ആലപ്പുഴ",
+      "query_type": "station_multilingual",
+      "expected_relevant": "Matching Kerala station",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "ALLP"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-236",
+      "query": "തൃശ്ശൂർ",
+      "query_type": "station_multilingual",
+      "expected_relevant": "Matching Kerala station",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "TCR"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    },
+    {
+      "case_id": "SRCH-237",
+      "query": "ആലുവ",
+      "query_type": "station_multilingual",
+      "expected_relevant": "Matching Kerala station",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "AWY"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": true,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen 2.4 independent labels derived from the original corpus, curated railway family lists and Malayalam aliases. Not generated from search output."
+    }
+  ],
+  "holdouts": [
+    {
+      "case_id": "HOLD-001",
+      "query": "Vande Bharat to Ernakulam",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "independent holdout",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "20631",
+        "20632",
+        "20633",
+        "20634"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-002",
+      "query": "MGR Chennai Central Mail 12602",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "independent holdout",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12602"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-003",
+      "query": "Parasuram from Kasaragod",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "independent holdout",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16649",
+        "16650"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": {
+        "from": "KGQ"
+      },
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-004",
+      "query": "Netravati to Mangaluru",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "independent holdout",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16345",
+        "16346"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": {
+        "to": "MAQ"
+      },
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-005",
+      "query": "Jan Shatabdi Ernakulam",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "independent holdout",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12075",
+        "12076",
+        "12081",
+        "12082"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-006",
+      "query": "Ernad Express 16605",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "independent holdout",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16605"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-007",
+      "query": "Maveli to Alappuzha",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "independent holdout",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "16603",
+        "16604"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": {
+        "to": "ALLP"
+      },
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-008",
+      "query": "West Coast 22637",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "independent holdout",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "22637"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-009",
+      "query": "Mangala Express 12617",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "independent holdout",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12617"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-010",
+      "query": "Chennai Superfast 12685",
+      "query_type": "train_name_or_number",
+      "expected_relevant": "independent holdout",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12685"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-011",
+      "query": "Kozhikode Main",
+      "query_type": "station_alias",
+      "expected_relevant": "independent holdout",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "CLT"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-012",
+      "query": "Cannanore",
+      "query_type": "station_alias",
+      "expected_relevant": "independent holdout",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "CAN"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-013",
+      "query": "Trichur",
+      "query_type": "station_alias",
+      "expected_relevant": "independent holdout",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "TCR"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-014",
+      "query": "Quilon",
+      "query_type": "station_alias",
+      "expected_relevant": "independent holdout",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "QLN"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-015",
+      "query": "Ernakulam Town",
+      "query_type": "station_alias",
+      "expected_relevant": "independent holdout",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "ERN"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-016",
+      "query": "ഷൊർണൂർ",
+      "query_type": "station_multilingual",
+      "expected_relevant": "independent holdout",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "SRR"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-017",
+      "query": "ആലപ്പുഴ",
+      "query_type": "station_multilingual",
+      "expected_relevant": "independent holdout",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "ALLP"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-018",
+      "query": "എറണാകുളം",
+      "query_type": "station_multilingual",
+      "expected_relevant": "independent holdout",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "ERS"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-019",
+      "query": "I missed Vande Bharat at Kasaragod",
+      "query_type": "english_natural_language",
+      "expected_relevant": "independent holdout",
+      "expected_intent": "missed",
+      "expected_station_codes": [
+        "KGQ"
+      ],
+      "expected_service_numbers": [
+        "20631",
+        "20632",
+        "20633",
+        "20634"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-020",
+      "query": "Chennai Mail is late by 40 minutes",
+      "query_type": "english_natural_language",
+      "expected_relevant": "independent holdout",
+      "expected_intent": "delayed",
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-021",
+      "query": "Next train to Kottayam",
+      "query_type": "english_natural_language",
+      "expected_relevant": "independent holdout",
+      "expected_intent": "next",
+      "expected_station_codes": [
+        "KTYM"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": {
+        "to": "KTYM"
+      },
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-022",
+      "query": "I need to reach Alappuzha before 18:00",
+      "query_type": "english_natural_language",
+      "expected_relevant": "independent holdout",
+      "expected_intent": "deadline",
+      "expected_station_codes": [
+        "ALLP"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-023",
+      "query": "Kannur to Kozhikode tomorrow",
+      "query_type": "english_natural_language",
+      "expected_relevant": "independent holdout",
+      "expected_intent": "route",
+      "expected_station_codes": [
+        "CAN",
+        "CLT"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": {
+        "from": "CAN",
+        "to": "CLT"
+      },
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-024",
+      "query": "Which train goes to Thrissur?",
+      "query_type": "english_natural_language",
+      "expected_relevant": "independent holdout",
+      "expected_intent": "route",
+      "expected_station_codes": [
+        "TCR"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-025",
+      "query": "Vande Bharath delayed",
+      "query_type": "english_natural_language",
+      "expected_relevant": "independent holdout",
+      "expected_intent": "delayed",
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "20631",
+        "20632",
+        "20633",
+        "20634"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-026",
+      "query": "99998",
+      "query_type": "search_normalization",
+      "expected_relevant": "independent holdout",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [],
+      "expected_no_result": true,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-027",
+      "query": "zzzzzzzz",
+      "query_type": "search_normalization",
+      "expected_relevant": "independent holdout",
+      "expected_intent": null,
+      "expected_station_codes": [],
+      "expected_service_numbers": [],
+      "expected_no_result": true,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-028",
+      "query": "Kochuveli",
+      "query_type": "station_alias",
+      "expected_relevant": "independent holdout",
+      "expected_intent": null,
+      "expected_station_codes": [
+        "KCVL"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-029",
+      "query": "ചെന്നൈ മെയിൽ",
+      "query_type": "malayalam_train",
+      "expected_relevant": "independent holdout",
+      "expected_intent": "identity",
+      "expected_station_codes": [],
+      "expected_service_numbers": [
+        "12601",
+        "12602",
+        "12623",
+        "12624"
+      ],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": null,
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    },
+    {
+      "case_id": "HOLD-030",
+      "query": "Kannur ninn Kottayam",
+      "query_type": "manglish_natural_language",
+      "expected_relevant": "independent holdout",
+      "expected_intent": "route",
+      "expected_station_codes": [
+        "CAN",
+        "KTYM"
+      ],
+      "expected_service_numbers": [],
+      "expected_no_result": false,
+      "expected_any_result": false,
+      "expected_direction": {
+        "from": "CAN",
+        "to": "KTYM"
+      },
+      "forbidden_service_numbers": [],
+      "expectation_source": "Frozen hand-authored 2.4 holdout. Not present in the original 237-query corpus."
+    }
+  ]
+}

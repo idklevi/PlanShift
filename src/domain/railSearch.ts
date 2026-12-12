@@ -143,7 +143,7 @@ function stationAliases(station: RailStation): string[] {
   return [station.name, ...(station.code ? [station.code] : []), ...station.aliases];
 }
 
-const QUERY_FILLER = /\b(i|my|the|a|an|to|from|at|and|is|was|has|have|train|express|exp|mail|service|next|another|need|reach|home|before|after|missed|left|without|me|gone|delay|delayed|late|when|what|do|now|remember|name|catch|still|arrived|hasn't|havent|haven't|undo|eppo|aanu|aayi|ninn|ilekku|pokanam|kittiyilla|poyi|vannilla)\b/giu;
+const QUERY_FILLER = /\b(i|my|the|a|an|to|from|at|and|is|was|has|have|train|express|exp|mail|service|next|another|need|reach|home|before|after|missed|left|without|me|gone|delay|delayed|late|when|what|do|now|remember|name|catch|still|arrived|hasn't|havent|haven't|undo|which|goes|eppo|aanu|aayi|ninn|ilekku|pokanam|kittiyilla|poyi|vannilla)\b/giu;
 
 function queryVariants(query: string): string[] {
   const cleaned = normalizeRailText(query);
@@ -168,10 +168,10 @@ function findStationsInText(query: string): StationMatch[] {
 }
 
 const INTENT_WORDS = {
-  missed: /\b(missed|miss aayi|kittiyilla|poyi|vannilla|left without me|gone)\b/iu,
-  delayed: /\b(delay|delayed|late|late aanu)\b/iu,
+  missed: /\b(missed|miss aayi|kittiyilla|poyi|left without me|gone)\b/iu,
+  delayed: /\b(delay|delayed|late|late aanu|vannilla|hasn t arrived|hasn't arrived)\b/iu,
   next: /\b(next|eppo|when|another)\b/iu,
-  deadline: /\b(before|by|reach|need to get|pokanam)\b/iu,
+  deadline: /\b(before|by \d|reach home|deadline)\b/iu,
 };
 
 /** Interpret a natural-language or terse railway query without inventing facts. */
@@ -184,16 +184,6 @@ export function interpretRailQuery(query: string): RailQueryInterpretation {
     : /\b(bus|ksrtc)\b/iu.test(cleaned)
       ? 'bus'
       : 'train';
-  let intent: RailQueryIntent = 'unknown';
-  if (INTENT_WORDS.missed.test(cleaned)) intent = 'missed';
-  else if (INTENT_WORDS.delayed.test(cleaned)) intent = 'delayed';
-  else if (INTENT_WORDS.next.test(cleaned)) intent = 'next';
-  else if (INTENT_WORDS.deadline.test(cleaned)) intent = 'deadline';
-  else if (/\b(remember|don t know|don't know|which train|help|catch)\b/iu.test(cleaned)) intent = 'help';
-  else if (/\b(hasn t arrived|hasn't arrived|waiting)\b/iu.test(cleaned)) intent = 'delayed';
-  else if (stations.length >= 2) intent = 'route';
-  else if (searchServices(query, { limit: 1 }).length > 0) intent = 'identity';
-
   const timeMatch = cleaned.match(/\b([01]?\d|2[0-3])(?::([0-5]\d))?\s*(am|pm)\b/iu);
   let requestedTime: string | null = null;
   if (timeMatch) {
@@ -208,7 +198,7 @@ export function interpretRailQuery(query: string): RailQueryInterpretation {
   // filler and station words, leaving only a train-name/number fragment.
   const full = searchServices(query, { limit: 1 })[0];
   let trainQuery = '';
-  if (full && full.score >= 0.75) {
+  if (full && full.score >= 0.9 && stations.length === 0) {
     trainQuery = query;
   } else {
     let residual = ` ${cleaned} `;
@@ -224,6 +214,16 @@ export function interpretRailQuery(query: string): RailQueryInterpretation {
       .trim();
     trainQuery = residual;
   }
+  const residualIdentity = trainQuery ? searchServices(trainQuery, { limit: 1 })[0] : undefined;
+  let intent: RailQueryIntent = 'unknown';
+  if (INTENT_WORDS.missed.test(cleaned)) intent = 'missed';
+  else if (INTENT_WORDS.delayed.test(cleaned)) intent = 'delayed';
+  else if (INTENT_WORDS.next.test(cleaned)) intent = 'next';
+  else if (INTENT_WORDS.deadline.test(cleaned)) intent = 'deadline';
+  else if (residualIdentity && residualIdentity.score >= 0.75) intent = 'identity';
+  else if (stations.length >= 1) intent = 'route';
+  else if (/\b(remember|don t know|don't know|which train|help|catch|waiting)\b/iu.test(cleaned)) intent = 'help';
+  else if (full) intent = 'identity';
   return { original: query, cleaned, intent, trainQuery, stations, mode, requestedTime };
 }
 

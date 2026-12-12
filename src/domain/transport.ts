@@ -192,7 +192,7 @@ export interface AlternativeCandidate {
   departure: number | null;
   arrival: number | null;
   verified: boolean;
-  provenance: 'live-provider' | 'cached-provider' | 'manual' | 'synthetic';
+  provenance: 'live-provider' | 'cached-provider' | 'official-static' | 'manual' | 'synthetic';
   legs?: TransportLeg[];
   seatsStatus?: string;
   reservationStatus?: string;
@@ -236,6 +236,10 @@ export function rankAlternatives(candidates: AlternativeCandidate[], criteria: A
       if (c.provenance === 'manual' && !criteria.allowManual) {
         feasible = false;
         reasons.push('Manual alternatives are hidden in this recovery.');
+      }
+      if (c.provenance === 'official-static') {
+        feasible = false;
+        reasons.push('This is a published timetable, not confirmation that the service runs today.');
       }
       if (c.departure === null) {
         feasible = false;

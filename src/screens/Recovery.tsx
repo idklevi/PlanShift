@@ -8,6 +8,7 @@ import { DISRUPTION_LABELS, validateDisruption } from '../domain/disruptions';
 import { newActivity } from '../domain/factory';
 import { unknownDurationGuidance, unknownResourceGuidance, type ConditionalGuidance } from '../domain/guidance';
 import { interpretOffline, type OfflineInterpretation } from '../domain/interpret';
+import { interpretRailQuery, searchServices } from '../domain/railSearch';
 import { activityAt } from '../domain/planner';
 import { formatDuration, formatRange, formatTime, wallToEpoch } from '../domain/time';
 import type { Activity, Disruption, DisruptionKind, Flexibility } from '../domain/schemas';
@@ -364,11 +365,19 @@ export function RecoveryScreen() {
   };
 
   const applyInterpretation = (r: OfflineInterpretation) => {
+    const rail = interpretRailQuery(form.text);
+    const railNumber = searchServices(rail.trainQuery || form.text, { limit: 1 })[0]?.service.number;
+    const railActivity = railNumber
+      ? plan.activities.find((activity) => activity.transport?.serviceNumber === railNumber)
+      : undefined;
+    const railKind = rail.intent === 'missed' ? 'missed' : rail.intent === 'delayed' ? 'delay' : null;
+    const targetIds = r.targetIds.length > 0 ? r.targetIds : railActivity ? [railActivity.id] : [];
     setParsed(r);
+    if (railActivity) setNotice(`Matched ${railNumber} to “${railActivity.title}”. Review the change before calculating.`);
     setForm((f) => ({
       ...f,
-      kind: r.kind,
-      targetIds: r.targetIds.length > 0 ? r.targetIds : f.targetIds,
+      kind: railKind ?? r.kind,
+      targetIds: targetIds.length > 0 ? targetIds : f.targetIds,
       delayMin: r.delayMin !== null ? String(r.delayMin) : f.delayMin,
       durationUnknown: r.durationUnknown,
       resourceId: r.resourceId ?? f.resourceId,

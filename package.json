@@ -15,7 +15,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "demo:serve": "node server/demo-server.mjs"
+    "demo:serve": "node server/demo-server.mjs",
+    "railway:build-index": "node scripts/build-railway-index.mjs"
   },
   "dependencies": {
     "dexie": "4.4.7",

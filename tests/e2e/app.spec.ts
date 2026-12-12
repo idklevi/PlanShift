@@ -273,7 +273,7 @@ test('provider identity search hydrates a dated schedule without committing a pl
   await expect(page.getByText(/12952 · New Delhi/)).toBeVisible();
   await page.getByText(/12952 · New Delhi/).click();
   await expect(page.getByLabel('Boarding station / stop')).toHaveValue('New Delhi');
-  await expect(page.getByText(/Provider identity and dated schedule loaded/)).toBeVisible();
+  await expect(page.getByText(/identity and dated schedule loaded/)).toBeVisible();
   await expect(page.getByRole('button', { name: 'Add journey to today' })).toBeEnabled();
 });
 

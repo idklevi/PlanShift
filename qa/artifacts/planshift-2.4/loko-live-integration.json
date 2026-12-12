@@ -1,0 +1,13 @@
+{
+  "measuredAt": "2026-12-12T18:13:31.059Z",
+  "provider": "Loko",
+  "base": "https://lokox.devh.in",
+  "userInitiated": true,
+  "directBrowserRequests": [
+    "https://lokox.devh.in/api/v1/search/route"
+  ],
+  "serverProxyRequests": [],
+  "datedRouteResults": 22,
+  "selectedServiceNumber": "12618",
+  "note": "One bounded user-initiated route lookup. No polling, bulk scraping, mirroring or backend proxy."
+}

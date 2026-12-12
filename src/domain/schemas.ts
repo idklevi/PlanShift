@@ -50,7 +50,9 @@ export const TransportStatusSchema = z.enum([
   'skipped-station',
   'unknown',
 ]);
-export const TransportProvenanceSchema = z.enum(['manual', 'live-provider', 'cached-provider', 'synthetic']);
+export const TransportProvenanceSchema = z.enum(['manual', 'live-provider', 'cached-provider', 'official-static', 'synthetic']);
+export const TransportScheduleQualitySchema = z.enum(['official-exact', 'official-frequency-derived', 'dated-provider', 'manual']);
+export const MultimodalFeasibilitySchema = z.enum(['feasible', 'infeasible', 'unknown']);
 export const ReservationStatusSchema = z.enum(['confirmed', 'waitlisted', 'rac', 'unreserved', 'unknown', 'not-required']);
 
 export const TransportStationSchema = z.strictObject({
@@ -100,6 +102,10 @@ export const TransportDetailsSchema = z.strictObject({
   scheduledArrival: EpochMsSchema.nullable(),
   expectedDeparture: EpochMsSchema.nullable().optional(),
   expectedArrival: EpochMsSchema.nullable().optional(),
+  expectedDepartureEarliest: EpochMsSchema.nullable().optional(),
+  expectedDepartureLatest: EpochMsSchema.nullable().optional(),
+  expectedArrivalEarliest: EpochMsSchema.nullable().optional(),
+  expectedArrivalLatest: EpochMsSchema.nullable().optional(),
   actualDeparture: EpochMsSchema.nullable().optional(),
   actualArrival: EpochMsSchema.nullable().optional(),
   status: TransportStatusSchema,
@@ -113,6 +119,17 @@ export const TransportDetailsSchema = z.strictObject({
   fetchedAt: EpochMsSchema.optional(),
   validUntil: EpochMsSchema.optional(),
   sourceUrl: z.string().url().max(500).optional(),
+  scheduleQuality: TransportScheduleQualitySchema.optional(),
+  scheduleVersion: z.string().max(120).optional(),
+  dataRetrievedAt: EpochMsSchema.optional(),
+  serviceReference: z.string().max(200).optional(),
+  attribution: z.string().max(300).optional(),
+  stale: z.boolean().optional(),
+  uncertaintyNote: z.string().max(500).optional(),
+  userModified: z.boolean().optional(),
+  multimodalFeasibility: MultimodalFeasibilitySchema.optional(),
+  multimodalUnknownFields: z.array(z.string().max(100)).max(20).optional(),
+  multimodalReasons: z.array(z.string().max(300)).max(10).optional(),
   boardingBufferMin: z.number().int().nonnegative().max(180).optional(),
   transferBufferMin: z.number().int().nonnegative().max(180).optional(),
   /** IDs of activities that depend on this arrival. dependencyIds also remains authoritative. */
