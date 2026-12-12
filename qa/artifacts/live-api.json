@@ -1,0 +1,119 @@
+{
+  "checkedAt": "2026-12-12T21:13:00+05:30",
+  "url": "https://planshift-aswqea7c.manus.space",
+  "bundle": "index-aD4cExir.js",
+  "capabilities": {
+    "status": 200,
+    "contentType": "application/json; charset=utf-8",
+    "body": {
+      "success": true,
+      "data": {
+        "transportEnabled": false,
+        "manualEntryAlwaysAvailable": true,
+        "providers": [
+          {
+            "id": "railradar",
+            "configured": false,
+            "modes": [
+              "train"
+            ],
+            "liveStatus": false,
+            "attribution": {
+              "name": "RailRadar",
+              "url": "https://railradar.in",
+              "note": "RailRadar is an independent provider and is not affiliated with Indian Railways, CRIS or IRCTC. Live positions use anonymised GPS reports; verify critical travel details on official channels.",
+              "officialLinks": [
+                {
+                  "label": "NTES train enquiry",
+                  "url": "https://enquiry.indianrail.gov.in/ntes/"
+                },
+                {
+                  "label": "IRCTC",
+                  "url": "https://www.irctc.co.in/"
+                }
+              ]
+            },
+            "limits": {
+              "note": "Server-side quota applies. Cached results are labelled and do not claim to be live."
+            }
+          }
+        ],
+        "modes": [
+          {
+            "id": "train",
+            "available": false,
+            "reason": "No server provider key configured"
+          },
+          {
+            "id": "metro",
+            "available": false,
+            "reason": "No verified live metro feed is configured. Manual entry only."
+          },
+          {
+            "id": "water-metro",
+            "available": false,
+            "reason": "No verified live Water Metro feed is configured. Manual entry only."
+          },
+          {
+            "id": "bus",
+            "available": false,
+            "reason": "No verified live bus feed is configured. Manual entry only."
+          },
+          {
+            "id": "walk",
+            "available": true,
+            "manualOnly": true
+          },
+          {
+            "id": "road",
+            "available": true,
+            "manualOnly": true
+          },
+          {
+            "id": "multimodal",
+            "available": true,
+            "manualOnly": true
+          }
+        ],
+        "version": "1.0.0"
+      }
+    }
+  },
+  "unknownApi": {
+    "status": 404,
+    "body": {
+      "success": false,
+      "error": {
+        "code": "not_found",
+        "message": "Unknown transport route."
+      }
+    }
+  },
+  "unavailableSearch": {
+    "status": 503,
+    "body": {
+      "success": false,
+      "error": {
+        "code": "provider_not_configured",
+        "message": "Live train data is not configured. You can still enter journey details manually."
+      }
+    }
+  },
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "service": "planshift",
+      "transport": "gateway-ready"
+    }
+  },
+  "securityHeaders": {
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+    "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    "permissions-policy": "camera=(), microphone=(), geolocation=()",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-manus-proxy-mode": "routed-server/1"
+  }
+}

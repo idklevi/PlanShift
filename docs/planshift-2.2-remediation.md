@@ -3,9 +3,9 @@
 Date: 12 December 2026  
 Baseline audited source: `ebd147f`  
 Baseline QA evidence commit: `bb5b1d2`  
-Remediation source commit: `31df258` (subsequent documentation commit recorded separately)  
+Remediation source commit: `214545f`  
 Application: <https://planshift-aswqea7c.manus.space>  
-Production bundle at report time: `assets/index-BbB4lXUB.js`, `assets/index-BFw0MIKg.css`
+Production bundle: `assets/index-aD4cExir.js`
 
 ## 1. What changed
 
@@ -32,7 +32,7 @@ The main changes are:
 | D-003 | `/api/transport/*` returned SPA HTML | Container gateway and path-split routing; JSON capabilities, 404 and 503 contracts | `QA-007`, `QA-011`, gateway tests | **Fixed for gateway presence; live provider blocked by key** |
 | D-004 | Early journey failed with a generic horizon error | Inline boundary warning and explicit extend start/end actions | `QA-004` | **Fixed** |
 | D-005 | Manifest omitted `/journey/new` and `/help` | Manifest updated and parity test added | `QA-002`, `QA-020` | **Fixed** |
-| D-006 | No CSP, frame, referrer or permissions policy on deployment | Server headers, container routing for all paths, live header assertions | `QA-011` | **Fixed when container publication is confirmed** |
+| D-006 | No CSP, frame, referrer or permissions policy on deployment | Server headers, container routing for all paths, live header assertions | `QA-011` | **Fixed and verified live** |
 | D-007 | Station aliases were free text, not canonical | Curated alias index, accessible combobox, canonical code/name stored | `QA-015`, `QA-017`, search unit tests | **Partial — 72 coded stations, not a national provider index** |
 | D-008 | No Kochi Metro, Water Metro or bus feeds | Capability matrix keeps modes manual-only; no invented schedule | `QA-007`, `QA-010` | **Blocked — no licensed GTFS feed** |
 | D-009 | No background tracking outside the open app | Foreground check-ins, resume refresh and explicit no-background statement retained | Existing E2E check-in tests | **Blocked/partial — no backend scheduler or Web Push** |
@@ -45,7 +45,7 @@ The main changes are:
 | --- | --- | --- |
 | Vitest | **151 passed** | Baseline 143; 8 new rail-search tests |
 | Playwright E2E | **18 passed** | Baseline 18 preserved |
-| QA audit suite | **23 passed** | Baseline 21; QA-022 atomic cancel and QA-023 width sweep added |
+| QA audit suite | **23 passed live** | Baseline 21; QA-022 atomic cancel and QA-023 width sweep added; run against `https://planshift-aswqea7c.manus.space` |
 | Gateway fixture tests | Included in 151 | AI and transport gateway contracts |
 | Full 474-case register | **Not rerun** | Original register retained; production search/GTFS/device cases remain blocked |
 | Original 237-query benchmark | **Not rerun** | No production identity index or provider key; only the mandatory 36-service corpus was tested |
@@ -81,7 +81,17 @@ The Manus Webdev project is configured as a container deployment:
 
 The provider key is not present. The deployment therefore **does not claim live railway data**. `RAILRADAR_API_KEY` must be added as a server-side environment secret; it must never be a `VITE_*` value.
 
-Publication is asynchronous. The final response records the exact live revision and asset hash only after the published site serves the new container.
+Publication completed on revision `214545f`. Live verification on 12 December 2026 confirmed:
+
+- `/api/transport/capabilities` → **200 JSON**, `transportEnabled: false` without a key
+- `/api/transport/not-a-route` → **404 JSON**
+- `/api/transport/journeys/search` → **503 JSON** with a safe manual-entry message
+- `/health` → **200 JSON**
+- `/` → **200 HTML**, bundle `assets/index-aD4cExir.js`
+- CSP, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, Permissions Policy, HSTS and nosniff present on the live response
+- `x-manus-proxy-mode: routed-server/1`, confirming server routing rather than the previous static fallback
+
+The platform adds its analytics origins to `script-src` and `connect-src`; no `unsafe-eval` or wildcard script source is used.
 
 ## 5. External blockers
 
@@ -120,6 +130,7 @@ Key artifacts:
 - `qa/artifacts/playwright-results.json`
 - `qa/artifacts/text-zoom-width-sweep.json`
 - `qa/artifacts/api-fallback.json`
+- `qa/artifacts/live-api.json` (sanitized live status/header evidence)
 - `qa/artifacts/security-headers.json`
 - `qa/artifacts/preapproval-mutation.json`
 - `qa/artifacts/search-capability.json`
