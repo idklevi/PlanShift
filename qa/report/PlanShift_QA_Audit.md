@@ -140,7 +140,7 @@ The 21 QA cases were executed twice (local and live), giving 203 automated execu
 
 ## 3. Why QA-018 fails only on live
 
-The local suite measured after the form had settled and happened to avoid the overflow state. A dedicated live probe that waits for the “Plan a journey” heading and then sets the root font to 200% reproduces the defect consistently:
+The local run did not reproduce the overflow. The live suite and a dedicated live probe that waits for the “Plan a journey” heading and then sets the root font to 200% reproduce the defect consistently:
 
 | Viewport | clientWidth | scrollWidth | Overflow |
 |---:|---:|---:|---:|
