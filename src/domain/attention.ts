@@ -132,6 +132,12 @@ function transportNoun(mode: TransportMode): string {
   }
 }
 
+function serviceText(t: TransportDetails): string {
+  const name = t.serviceName && t.serviceName !== t.serviceNumber ? t.serviceName : null;
+  const label = [t.serviceNumber, name].filter(Boolean).join(' ');
+  return label ? `${label} ` : '';
+}
+
 /** Category-aware wording and actions. This is reusable, not per-activity code. */
 export function contextActions(a: Activity): ContextAction[] {
   if (!isOpen(a)) return [];
@@ -168,7 +174,7 @@ function transportAttention(a: Activity, now: number, reduced = false): Attentio
   const arr = effectiveArrival(t);
   const noun = transportNoun(t.mode);
   const destination = t.to.name;
-  const service = t.serviceNumber ? `${t.serviceNumber} ` : '';
+  const service = serviceText(t);
   const place = `${service}${noun} to ${destination}`.replace(/\s+/g, ' ').trim();
   const check = a.checkin?.response;
 
@@ -437,7 +443,7 @@ export function unansweredTransportAttention(plan: Plan, now: number, excludeAct
   if (!activity?.transport) return null;
   const transport = activity.transport;
   const noun = transportNoun(transport.mode);
-  const service = transport.serviceNumber ? `${transport.serviceNumber} ` : '';
+  const service = serviceText(transport);
   const place = `${service}${noun} to ${transport.to.name}`.replace(/\s+/g, ' ').trim();
   return {
     id: `${activity.id}:follow-up`,

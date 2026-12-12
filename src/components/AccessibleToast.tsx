@@ -7,7 +7,11 @@ export function AccessibleToast() {
   const regionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (message && regionRef.current) regionRef.current.focus({ preventScroll: true });
+    if (!message || !regionRef.current) return;
+    regionRef.current.focus({ preventScroll: true });
+    // The message occupies its own row above the screen; bring that row into
+    // view instead of floating it over recovery controls or navigation.
+    requestAnimationFrame(() => regionRef.current?.scrollIntoView({ block: 'nearest' }));
   }, [message]);
 
   if (!message) {

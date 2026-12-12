@@ -137,6 +137,14 @@ export function formatShortDate(localDate: string, tz: string): string {
   return DateTime.fromISO(localDate, { zone: tz }).toLocaleString({ day: 'numeric', month: 'short' });
 }
 
+export function formatCompactDate(localDate: string, tz: string): string {
+  return DateTime.fromISO(localDate, { zone: tz }).toLocaleString({
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+  });
+}
+
 export function formatDuration(minutes: number): string {
   const m = Math.max(0, Math.round(minutes));
   const h = Math.floor(m / 60);

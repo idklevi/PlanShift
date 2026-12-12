@@ -191,6 +191,7 @@ export function App() {
       </header>
 
       <main id="main" tabIndex={-1}>
+        <AccessibleToast />
         {!app.ready ? (
           <div className="screen screen--narrow" role="status">
             <p className="muted">Opening your local plans…</p>
@@ -224,8 +225,6 @@ export function App() {
           ))}
         </div>
       </nav> : null}
-
-      <AccessibleToast />
     </div>
   );
 }

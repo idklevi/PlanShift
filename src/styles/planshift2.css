@@ -67,33 +67,98 @@ details > summary {
 
 /* ---------- Today ---------- */
 
+.today-screen {
+  gap: 14px;
+  padding-top: var(--space-4);
+}
+
+.today-screen .screen-header {
+  gap: 6px;
+  padding-bottom: 10px;
+  border-bottom-width: 2px;
+}
+
+.today-screen .date-strip {
+  padding: 5px 7px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
 .today-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-block: 6px 14px;
+  margin-top: 2px;
 }
 
 .today-toolbar .btn-row {
   gap: 8px;
 }
 
+.now-chip {
+  white-space: nowrap;
+}
+
+.eyebrow[data-time]::after {
+  content: none;
+  display: none;
+}
+
 .today-create {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-block: 0 12px;
-  padding: 10px;
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius);
-  background: var(--surface, var(--paper));
+  margin-block: 0 2px;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
 .today-create .btn {
   flex: 1 1 150px;
   min-height: 44px;
+}
+
+.undo-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 5px 8px 5px 12px;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--surface, var(--paper));
+}
+
+.undo-strip-label {
+  flex: 1 1 150px;
+  font-size: var(--text-sm);
+  font-weight: 650;
+}
+
+.undo-strip .btn {
+  min-height: 44px;
+}
+
+.undo-help {
+  flex: 0 1 auto;
+}
+
+.undo-help summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding-inline: 4px;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.undo-help p {
+  flex-basis: 100%;
+  margin: 4px 0 6px;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
 }
 
 .something-changed {
@@ -618,10 +683,11 @@ html[data-color='soft'] .bg-deco {
 
 /* PlanShift 2.1: one proactive, contextual check-in at a time. */
 .checkin-card {
-  border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--border));
+  border: 2px solid var(--ink);
+  border-left: 6px solid var(--accent-strong, var(--accent));
   background: color-mix(in srgb, var(--accent) 7%, var(--surface));
-  box-shadow: var(--shadow-sm);
-  margin-bottom: 18px;
+  box-shadow: 4px 4px 0 var(--ink);
+  margin-bottom: 4px;
 }
 .checkin-heading {
   display: flex;
@@ -634,25 +700,42 @@ html[data-color='soft'] .bg-deco {
   width: 38px;
   height: 38px;
   flex: 0 0 38px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--accent) 16%, transparent);
-  color: var(--accent-strong, var(--accent));
+  border: 1.5px solid var(--ink);
+  border-radius: 9px;
+  background: var(--primary);
+  color: var(--ink);
 }
 .checkin-card h2 {
   margin: 2px 0 0;
   font-size: clamp(1.15rem, 3vw, 1.5rem);
 }
-.checkin-message { max-width: 68ch; margin: 12px 0; }
+.checkin-card h2::before { content: none; }
+.checkin-message { max-width: 62ch; margin: 8px 0; }
 .checkin-meta { color: var(--muted); font-weight: 600; }
-.checkin-actions { margin-top: 14px; }
+.checkin-actions { margin-top: 10px; gap: 8px; }
+.checkin-actions .btn { min-height: 44px; }
 .transport-summary {
   border-left: 3px solid color-mix(in srgb, var(--accent) 50%, var(--border));
-  padding: 8px 0 8px 12px;
-  margin: 12px 0;
+  padding: 4px 0 4px 12px;
+  margin: 8px 0;
 }
 .transport-summary p { margin: 2px 0; }
 .transport-freshness { font-size: .82rem; color: var(--muted); text-transform: capitalize; }
 .transport-freshness.is-stale { color: var(--warn-text, #7a4a00); font-weight: 650; }
+.calm-detail,
+.transport-live-details {
+  margin: 6px 0;
+}
+.calm-detail summary,
+.transport-live-details summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-weight: 650;
+}
+.calm-detail p { margin: 2px 0 8px; max-width: 62ch; }
 .attention-transport-cancelled,
 .attention-transport-missed {
   border-color: color-mix(in srgb, var(--danger) 55%, var(--border));
@@ -661,6 +744,58 @@ html[data-color='soft'] .bg-deco {
 @media (max-width: 640px) {
   .checkin-actions .btn { flex: 1 1 44%; }
 }
+
+@media (max-width: 380px) {
+  .today-toolbar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .today-toolbar > * {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .today-create .btn {
+    flex-basis: 100%;
+  }
+
+  .undo-strip-label {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .now-chip {
+    display: none;
+  }
+
+  .eyebrow[data-time]::after {
+    content: '· ' attr(data-time);
+    display: inline;
+    margin-left: 2px;
+  }
+}
+
+html[data-calm='true'] .today-screen {
+  gap: 12px;
+}
+
+html[data-calm='true'] .checkin-card {
+  border-width: 1.5px;
+  border-left-width: 4px;
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-calm='true'] .checkin-message {
+  max-width: 50ch;
+}
+
+html[data-calm='true'] .today-create {
+  padding-top: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .checkin-card { transition: none; }
 }

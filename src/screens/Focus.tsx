@@ -8,6 +8,11 @@ import { formatDuration, formatRange, formatTime } from '../domain/time';
 import { usePlanNow } from '../hooks/usePlanNow';
 import type { Activity } from '../domain/schemas';
 
+function serviceIdentity(t: NonNullable<Activity['transport']>): string {
+  const name = t.serviceName && t.serviceName !== t.serviceNumber ? t.serviceName : null;
+  return [t.serviceNumber, name].filter(Boolean).join(' · ');
+}
+
 export function FocusScreen() {
   const app = useApp();
   const now = usePlanNow(10000);
@@ -161,7 +166,7 @@ export function FocusScreen() {
             {focus.notes ? <p className="muted">{focus.notes}</p> : null}
             {focus.transport ? (
               <p className="transport-freshness">
-                {focus.transport.serviceNumber ? `${focus.transport.serviceNumber} · ` : ''}
+                {serviceIdentity(focus.transport) ? `${serviceIdentity(focus.transport)} · ` : ''}
                 {focus.transport.from.name} → {focus.transport.to.name} · {focus.transport.status.replaceAll('-', ' ')}
                 {focus.transport.delayMin ? ` · ${focus.transport.delayMin} min late` : ''}
               </p>

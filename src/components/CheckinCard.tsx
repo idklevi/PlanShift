@@ -15,12 +15,38 @@ interface Props {
   now: number;
 }
 
+function serviceIdentity(t: NonNullable<Activity['transport']>): string {
+  const name = t.serviceName && t.serviceName !== t.serviceNumber ? t.serviceName : null;
+  return [t.serviceNumber, name].filter(Boolean).join(' · ');
+}
+
+function calmMessage(item: AttentionItem): string {
+  switch (item.kind) {
+    case 'transport-cancelled':
+    case 'transport-diverted':
+      return 'This is a provider or manual report. No replacement is guaranteed.';
+    case 'transport-delayed':
+      return 'Times can change. Nothing has moved.';
+    case 'transport-arrival':
+      return 'This checks what comes next. Later activities stay unchanged.';
+    case 'transport-board':
+      return 'Tell PlanShift what happened. Departure time alone does not decide.';
+    case 'transport-catch':
+      return 'The scheduled departure has passed. That does not prove you missed it.';
+    case 'transport-missed':
+      return 'Nothing has moved yet. Choose a real alternative or decide later.';
+    default:
+      return item.message;
+  }
+}
+
 /**
  * One question at a time. The card never decides an outcome by itself; every
  * button is an explicit report and every recovery still needs approval.
  */
 export function CheckinCard({ plan, activity, item, now }: Props) {
   const app = useApp();
+  const calm = Boolean(app.settings?.defaultPreferences.calmMode);
   const [busy, setBusy] = useState(false);
   const [checking, setChecking] = useState(false);
   const [statusError, setStatusError] = useState('');
@@ -140,13 +166,19 @@ export function CheckinCard({ plan, activity, item, now }: Props) {
           <h2 id={`checkin-${item.id}`}>{item.title}</h2>
         </div>
       </div>
-      <p className="checkin-message">{item.message}</p>
+      <p className="checkin-message">{calm ? calmMessage(item) : item.message}</p>
+      {calm && calmMessage(item) !== item.message ? (
+        <details className="calm-detail">
+          <summary>Full detail</summary>
+          <p>{item.message}</p>
+        </details>
+      ) : null}
 
       {transport ? (
         <div className="transport-summary">
           <p>
             <strong>
-              {transport.serviceNumber ? `${transport.serviceNumber} · ` : ''}
+              {serviceIdentity(transport) ? `${serviceIdentity(transport)} · ` : ''}
               {transport.from.name} → {transport.to.name}
             </strong>
           </p>
@@ -160,12 +192,16 @@ export function CheckinCard({ plan, activity, item, now }: Props) {
           ) : (
             <p className="muted">Departure time not entered.</p>
           )}
-          <p className={`transport-freshness ${freshness?.stale ? 'is-stale' : ''}`}>
-            {transport.status.replaceAll('-', ' ')}
-            {transport.delayMin ? ` · ${transport.delayMin} min late` : ''}
-            {freshness ? ` · ${freshness.label}` : ''}
-          </p>
+          {!calm ? (
+            <p className={`transport-freshness ${freshness?.stale ? 'is-stale' : ''}`}>
+              {transport.status.replaceAll('-', ' ')}
+              {transport.delayMin ? ` · ${transport.delayMin} min late` : ''}
+              {freshness ? ` · ${freshness.label}` : ''}
+            </p>
+          ) : null}
           {transport.liveStatusCheckedAt ? (
+            <details className="transport-live-details" open={!calm}>
+              {calm ? <summary>Live check details</summary> : null}
             <div className="transport-status-detail">
               <p>
                 <strong>Live check:</strong> {transport.liveStatusSource ?? transport.provider ?? 'provider'}
@@ -194,8 +230,9 @@ export function CheckinCard({ plan, activity, item, now }: Props) {
               </p>
               {transport.statusUncertainty ? <p className="banner banner-warn" role="status">{transport.statusUncertainty}</p> : null}
             </div>
+            </details>
           ) : null}
-          {transport.reservation?.status && transport.reservation.status !== 'not-required' ? (
+          {transport.reservation?.status && transport.reservation.status !== 'not-required' && transport.reservation.status !== 'unknown' ? (
             <p className="faint">
               Reservation: {transport.reservation.status}
               {transport.reservation.coach ? ` · coach ${transport.reservation.coach}` : ''}
@@ -229,7 +266,17 @@ export function CheckinCard({ plan, activity, item, now }: Props) {
           <button
             key={action.id}
             type="button"
-            className={`btn ${action.primary ? 'btn-primary' : action.kind === 'dismiss' ? 'btn-ghost' : 'btn-secondary'}`}
+            className={`btn ${
+              ['transport-board', 'transport-catch', 'transport-delayed', 'transport-arrival'].includes(item.kind)
+                ? action.kind === 'dismiss'
+                  ? 'btn-ghost'
+                  : 'btn-secondary'
+                : action.primary
+                  ? 'btn-primary'
+                  : action.kind === 'dismiss'
+                    ? 'btn-ghost'
+                    : 'btn-secondary'
+            }`}
             disabled={busy}
             onClick={() => void run(action)}
           >
@@ -237,7 +284,15 @@ export function CheckinCard({ plan, activity, item, now }: Props) {
           </button>
         ))}
       </div>
-      <p className="faint">Only your answer changes this. PlanShift will ask again only when something new needs attention.</p>
+      <p className="faint">Only your answer changes this.</p>
+      {calm ? (
+        <details className="calm-detail">
+          <summary>When will it ask again?</summary>
+          <p>PlanShift asks again only when something new needs attention. You can also answer later.</p>
+        </details>
+      ) : (
+        <p className="faint">PlanShift will ask again only when something new needs attention.</p>
+      )}
     </section>
   );
 }

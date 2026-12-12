@@ -13,7 +13,7 @@ import { nextActionFor, progressOf, activityAt } from '../domain/planner';
 import { primaryAttention, unansweredTransportAttention } from '../domain/attention';
 import { downstreamImpacts } from '../domain/transport';
 import { detectConflicts } from '../domain/validate';
-import { addDaysLocal, formatDuration, formatLongDate, formatRange, formatTime, localDateOf } from '../domain/time';
+import { addDaysLocal, formatCompactDate, formatDuration, formatLongDate, formatRange, formatTime, localDateOf } from '../domain/time';
 import type { Activity, Plan } from '../domain/schemas';
 import { useClock } from '../hooks/useClock';
 import { usePlanNow } from '../hooks/usePlanNow';
@@ -44,6 +44,7 @@ export function TodayScreen() {
   const [confirmLeaveExample, setConfirmLeaveExample] = useState(false);
   const [draftInfo, setDraftInfo] = useState<DraftInfo | null>(null);
   const [statusOpen, setStatusOpen] = useState(false);
+  const [compactDate, setCompactDate] = useState(false);
   const plan = app.plan;
   const prefs = app.settings?.defaultPreferences;
   const calm = Boolean(prefs?.calmMode);
@@ -123,6 +124,15 @@ export function TodayScreen() {
   const dependents = deleteTarget && plan ? plan.activities.filter((a) => a.dependencyIds.includes(deleteTarget.id)) : [];
 
   useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return;
+    const media = window.matchMedia('(max-width: 360px)');
+    const apply = () => setCompactDate(media.matches);
+    apply();
+    media.addEventListener?.('change', apply);
+    return () => media.removeEventListener?.('change', apply);
+  }, []);
+
+  useEffect(() => {
     if (!plan) {
       setDraftInfo(null);
       return;
@@ -171,14 +181,25 @@ export function TodayScreen() {
     app.completion && plan && app.completion.planId === plan.id && app.completion.revision === plan.revision ? app.completion : null;
 
   return (
-    <div className="screen">
+    <div className="screen today-screen">
       <div className="screen-header">
-        <p className="eyebrow">Your day</p>
+        <p className="eyebrow" data-time={formatTime(now, app.settings?.timeZone ?? 'UTC')}>
+          Your day
+        </p>
         <div className="date-strip">
           <button type="button" className="icon-btn" aria-label="Previous day" onClick={() => changeDate(addDaysLocal(app.planDate, -1))}>
             <Icon name="back" />
           </button>
-          <h1>{app.planDate ? formatLongDate(app.planDate, plan?.timeZone ?? app.settings?.timeZone ?? 'UTC') : 'Today'}</h1>
+          <label className="date-jump">
+            <span className="visually-hidden">Choose a date</span>
+            <h1>
+              {app.planDate
+                ? (compactDate ? formatCompactDate : formatLongDate)(app.planDate, plan?.timeZone ?? app.settings?.timeZone ?? 'UTC')
+                : 'Today'}
+            </h1>
+            <Icon name="calendar" width={16} height={16} aria-hidden="true" />
+            <input type="date" value={app.planDate} onChange={(e) => e.target.value && changeDate(e.target.value)} />
+          </label>
           <button type="button" className="icon-btn" aria-label="Next day" onClick={() => changeDate(addDaysLocal(app.planDate, 1))}>
             <Icon name="forward" />
           </button>
@@ -189,11 +210,7 @@ export function TodayScreen() {
               Back to today
             </button>
           ) : null}
-          <label className="field compact-field">
-            <span className="visually-hidden">Choose a date</span>
-            <input type="date" value={app.planDate} onChange={(e) => e.target.value && changeDate(e.target.value)} />
-          </label>
-          <span className="chip">
+          <span className="chip now-chip">
             <Icon name="clock" width={13} height={13} aria-hidden="true" /> {formatTime(now, app.settings?.timeZone ?? 'UTC')}
             {plan?.synthetic ? ' example time' : ' now'}
           </span>
@@ -210,6 +227,8 @@ export function TodayScreen() {
           </button>
         </div>
       </div>
+
+      {checkin && checkinActivity ? <CheckinCard plan={plan!} activity={checkinActivity} item={checkin} now={now} /> : null}
 
       {app.bootError ? (
         <div className="banner banner-danger" role="status">
@@ -292,16 +311,15 @@ export function TodayScreen() {
       ) : null}
 
       {!completion && undo.allowed ? (
-        <div className="banner banner-info" role="status">
-          <div className="row-between" style={{ width: '100%' }}>
-            <div>
-              <p className="banner-title">Last change can be undone</p>
-              <p>Your completed work is protected while you undo.</p>
-            </div>
-            <button type="button" className="btn btn-sm btn-secondary" onClick={() => void store.undo()}>
-              Undo
-            </button>
-          </div>
+        <div className="undo-strip">
+          <span className="undo-strip-label">Last change can be undone</span>
+          <button type="button" className="btn btn-sm btn-secondary" onClick={() => void store.undo()}>
+            Undo
+          </button>
+          <details className="undo-help">
+            <summary>What undo does</summary>
+            <p>Your completed work is protected while you undo. The previous plan version is restored.</p>
+          </details>
         </div>
       ) : null}
 
@@ -364,8 +382,6 @@ export function TodayScreen() {
           </button>
         </section>
       ) : null}
-
-      {checkin && checkinActivity ? <CheckinCard plan={plan!} activity={checkinActivity} item={checkin} now={now} /> : null}
 
       {plan && plan.activities.length > 0 ? (
         <div className="today-layout">

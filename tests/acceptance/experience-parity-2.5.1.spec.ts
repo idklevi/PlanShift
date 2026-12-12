@@ -95,7 +95,7 @@ test('D-038: Calm shows the missed-train question and all four direct actions af
   await atTime(page, '10:35');
   await expect(page.getByRole('heading', { name: /What happened with your 12602 train/ })).toBeVisible();
   await expectJourneyActions(page);
-  await expect(page.getByText('The scheduled departure has passed. That does not prove you missed it.')).toBeVisible();
+  await expect(page.getByText('The scheduled departure has passed. That does not prove you missed it.', { exact: true })).toBeVisible();
 });
 
 test('D-038: boarding and follow-up actions survive every presentation mode', async ({ page }) => {
