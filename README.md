@@ -25,10 +25,11 @@ The 2.1 architecture, provider matrix, screenshots and verified results are in [
 | Seven isolated example scenarios with consistent simulated clocks, including a delayed train | Working |
 | Time-aware attention: one prioritized check-in on open/resume/date/revision/transport changes, with snooze and dismiss | Working |
 | Structured journeys: train, metro, water metro, bus, walk, road and multimodal; legs, reservation, provenance and buffers | Working |
-| RailRadar adapter and secure transport gateway with server-side key, validation, caching, limits and safe errors | Implemented and fixture-tested; not live-configured |
+| RailRadar adapter and secure transport gateway with server-side key, validation, caching, limits and safe errors | Container gateway deployed; provider key not configured |
+| Two-path train identity search: number/name/alias/typo/Malayalam and station/city route lookup | Working on a dated 36-service identity index; production index not configured |
 | Manual journeys, unknown details, overnight arrivals and offline entry | Working |
 | Missed/delayed train recovery, downstream connection warnings and real-alternative search when a provider is configured | Working; provider alternatives require a configured gateway |
-| Live Indian Railways lookup on the deployed site | **Not configured** — static hosting and no provider key |
+| Live Indian Railways lookup on the deployed site | **Not configured** — no server provider key; JSON gateway returns a safe unavailable state |
 | Onboarding, replayable welcome, Help screen, plain-language activity editor | Working |
 | Recovery drafts, progress visibility, colour intensity and calm-mode settings | Working |
 | Disruption reporting: 11 kinds (missed, delay, cancelled, rescheduled, overrun, resource unavailable, new commitment, reduced capacity, location change, interrupted, other) | Working |
@@ -39,7 +40,7 @@ The 2.1 architecture, provider matrix, screenshots and verified results are in [
 | Offline app shell and saved days (Workbox service worker, prompt-based updates) | Working |
 | JSON backup export/import (replace or merge) | Working |
 | Calendar `.ics` export and bounded import | Working |
-| Optional AI interpretation of a free-text report (consent-gated, off by default, server-side key) | Working when a gateway is configured; Worker source included, not deployed |
+| Optional AI interpretation of a free-text report (consent-gated, off by default, server-side key) | Gateway deployed and disabled by default; no AI key configured |
 | Routines (save a set of activities, apply to another day) | Working |
 | Activity splitting, automatic travel-time estimation, push notifications, cross-device sync, ticket booking | **Not implemented** — see `docs/limitations.md` |
 

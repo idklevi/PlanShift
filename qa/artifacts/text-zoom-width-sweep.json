@@ -1,0 +1,37 @@
+[
+  {
+    "width": 320,
+    "scrollWidth": 320,
+    "overflow": 0
+  },
+  {
+    "width": 360,
+    "scrollWidth": 360,
+    "overflow": 0
+  },
+  {
+    "width": 390,
+    "scrollWidth": 390,
+    "overflow": 0
+  },
+  {
+    "width": 412,
+    "scrollWidth": 412,
+    "overflow": 0
+  },
+  {
+    "width": 430,
+    "scrollWidth": 430,
+    "overflow": 0
+  },
+  {
+    "width": 768,
+    "scrollWidth": 768,
+    "overflow": 0
+  },
+  {
+    "width": 1280,
+    "scrollWidth": 1280,
+    "overflow": 0
+  }
+]

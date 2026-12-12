@@ -526,4 +526,28 @@ test.describe('PlanShift QA audit', () => {
     await expect(page.getByRole('heading', { name: 'Where your plans live' })).toBeVisible();
     await expect(page.getByText(/browser|device/i).first()).toBeVisible();
   });
+
+  test('QA-023 200 percent text zoom reflows across all required widths', async ({ page }) => {
+    const measurements: Array<{ width: number; scrollWidth: number; overflow: number }> = [];
+    for (const width of [320, 360, 390, 412, 430, 768, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await openToday(page);
+      await page.getByRole('button', { name: 'Plan a journey' }).first().click();
+      await page.getByLabel('Train number or name').fill('chennai mail');
+      await page.evaluate(() => {
+        document.documentElement.style.fontSize = '200%';
+      });
+      await page.waitForTimeout(100);
+      const measured = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        clientWidth: document.documentElement.clientWidth,
+      }));
+      measurements.push({ width, scrollWidth: measured.scrollWidth, overflow: measured.scrollWidth - measured.clientWidth });
+      expect(measured.scrollWidth, `overflow at ${width}px`).toBeLessThanOrEqual(measured.clientWidth + 1);
+      await page.evaluate(() => {
+        document.documentElement.style.fontSize = '';
+      });
+    }
+    fs.writeFileSync(path.join(artifacts, 'text-zoom-width-sweep.json'), JSON.stringify(measurements, null, 2));
+  });
 });
