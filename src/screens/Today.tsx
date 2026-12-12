@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { navigate } from '../app/router';
 import { store, useApp } from '../app/store';
 import { ConfirmDialog } from '../components/ConfirmDialog';
+import { CheckinCard } from '../components/CheckinCard';
 import { EmptyState } from '../components/EmptyState';
 import { Icon } from '../components/Icon';
 import { Onboarding } from '../components/Onboarding';
@@ -9,6 +10,8 @@ import { Sheet } from '../components/Sheet';
 import { Timeline } from '../components/Timeline';
 import { SAMPLE_FIXTURES } from '../data/seed';
 import { nextActionFor, progressOf, activityAt } from '../domain/planner';
+import { primaryAttention } from '../domain/attention';
+import { downstreamImpacts } from '../domain/transport';
 import { detectConflicts } from '../domain/validate';
 import { addDaysLocal, formatDuration, formatLongDate, formatRange, formatTime, localDateOf } from '../domain/time';
 import type { Activity, Plan } from '../domain/schemas';
@@ -55,6 +58,15 @@ export function TodayScreen() {
   const undo = store.undoCheck();
 
   const current = plan ? activityAt(plan, now) : null;
+  const checkin = plan && (prefs?.proactiveCheckins ?? true) ? primaryAttention(plan, now) : null;
+  const checkinActivity = checkin && plan ? plan.activities.find((a) => a.id === checkin.activityId) ?? null : null;
+  const connectionImpacts =
+    plan && (prefs?.connectionWarnings ?? true)
+      ? plan.activities
+          .filter((a) => a.transport)
+          .flatMap((a) => downstreamImpacts(plan, a).map((impact) => ({ transport: a, impact })))
+          .filter(({ impact }) => impact.state === 'late' || impact.state === 'protected')
+      : [];
   const nextActivity = next?.activityId && plan ? plan.activities.find((a) => a.id === next.activityId) ?? null : null;
   const focusActivity = nextActivity ?? current;
   const missed =
@@ -81,6 +93,16 @@ export function TodayScreen() {
 
   const changeDate = (date: string) => {
     void store.loadDate(date);
+  };
+
+  const openNewActivity = async () => {
+    await store.ensurePlan();
+    navigate('/activity/new');
+  };
+
+  const openJourney = async () => {
+    await store.ensurePlan();
+    navigate('/journey/new');
   };
 
   const startRecovery = async (context: Parameters<typeof store.beginRecovery>[0] = {}) => {
@@ -314,6 +336,22 @@ export function TodayScreen() {
         </div>
       ) : null}
 
+      {connectionImpacts.length > 0 ? (
+        <div className="banner banner-warn" role="status">
+          <div>
+            <p className="banner-title">A connection needs checking</p>
+            {connectionImpacts.slice(0, 3).map(({ transport, impact }) => (
+              <p key={`${transport.id}:${impact.activityId}`}>
+                {transport.title}: {impact.message}
+              </p>
+            ))}
+            <p className="faint">Times may be scheduled or expected, not live. Nothing downstream has been moved.</p>
+          </div>
+        </div>
+      ) : null}
+
+      {checkin && checkinActivity ? <CheckinCard plan={plan!} activity={checkinActivity} item={checkin} now={now} /> : null}
+
       {plan && plan.activities.length > 0 ? (
         <div className="today-layout">
           <div className="today-main stack">
@@ -449,8 +487,11 @@ export function TodayScreen() {
                   hour12={app.settings?.hour12 ?? false}
                 />
                 <div className="btn-row">
-                  <button type="button" className="btn btn-secondary" onClick={() => navigate('/activity/new')}>
+                  <button type="button" className="btn btn-secondary" onClick={() => void openNewActivity()}>
                     <Icon name="plus" width={18} height={18} aria-hidden="true" /> Add activity
+                  </button>
+                  <button type="button" className="btn btn-secondary" onClick={() => void openJourney()}>
+                    Plan a journey
                   </button>
                   <button type="button" className="btn btn-ghost" onClick={() => setConfirmDeleteDay(true)}>
                     Clear this day
@@ -522,8 +563,11 @@ export function TodayScreen() {
           title="Nothing is planned yet."
           actions={
             <>
-              <button type="button" className="btn btn-primary" onClick={() => navigate('/activity/new')}>
+              <button type="button" className="btn btn-primary" onClick={() => void openNewActivity()}>
                 Add an activity
+              </button>
+              <button type="button" className="btn btn-secondary" onClick={() => void openJourney()}>
+                Plan a journey
               </button>
               <button type="button" className="btn btn-secondary" onClick={() => navigate('/routines')}>
                 Use a routine

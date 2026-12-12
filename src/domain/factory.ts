@@ -1,4 +1,4 @@
-import type { Activity, Category, ID, Interval, Plan, Priority } from './schemas';
+import type { Activity, Category, ID, Interval, Plan, Priority, TransportDetails } from './schemas';
 
 export interface NewActivityInput {
   title: string;
@@ -21,6 +21,8 @@ export interface NewActivityInput {
   resourceIds?: ID[];
   locationId?: string | null;
   source?: Activity['source'];
+  transport?: TransportDetails;
+  transportDownstreamIds?: ID[];
 }
 
 export function newActivity(plan: Plan, input: NewActivityInput, now: number, id: ID): Activity {
@@ -56,6 +58,8 @@ export function newActivity(plan: Plan, input: NewActivityInput, now: number, id
     actualEnd: null,
     blocks: [],
     source: input.source ?? 'manual',
+    ...(input.transport ? { transport: input.transport } : {}),
+    ...(input.transportDownstreamIds?.length ? { transportDownstreamIds: input.transportDownstreamIds } : {}),
     createdAt: now,
     updatedAt: now,
   };

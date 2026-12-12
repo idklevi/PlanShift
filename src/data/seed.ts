@@ -472,6 +472,68 @@ export const SAMPLE_FIXTURES: SampleFixture[] = [
         ],
       ),
   },
+  {
+    id: 'train-delay',
+    name: 'Train delayed before boarding',
+    description: 'A reported 25-minute train delay leaves a fixed dinner connection too tight. The example never invents live data.',
+    outcomeHint: 'The check-in shows the reported delay and flags the fixed connection; nothing moves until you approve it.',
+    simulatedTime: '16:00',
+    disruption: { kind: 'delay', targetTitle: '12625 Train: Ernakulam → Kottayam', delayMin: 25 },
+    build: (localDate, tz, now, idGen, prefs) => {
+      const plan = planFor(
+        localDate,
+        tz,
+        now,
+        idGen,
+        prefs,
+        'Example day: train delay',
+        'train-delay',
+        '16:00',
+        [
+          {
+            title: '12625 Train: Ernakulam → Kottayam',
+            category: 'travel',
+            priority: 'essential',
+            flexibility: 'fixed',
+            durationMin: 120,
+            scheduled: withTimes(localDate, tz, '16:30', '18:30'),
+            transport: {
+              mode: 'train',
+              from: { code: 'ERS', name: 'Ernakulam Junction' },
+              to: { code: 'KTYM', name: 'Kottayam' },
+              serviceNumber: '12625',
+              serviceName: 'Kerala Express',
+              serviceStartDate: localDate,
+              scheduledDeparture: at(localDate, tz, '16:30'),
+              scheduledArrival: at(localDate, tz, '18:30'),
+              expectedDeparture: at(localDate, tz, '16:55'),
+              expectedArrival: at(localDate, tz, '18:55'),
+              status: 'delayed',
+              delayMin: 25,
+              reservation: { status: 'confirmed', coach: 'S4', seat: '32' },
+              provenance: 'synthetic',
+              boardingBufferMin: 30,
+              transferBufferMin: 15,
+            },
+          },
+          {
+            title: 'Dinner with family',
+            category: 'social',
+            priority: 'essential',
+            flexibility: 'fixed',
+            locked: true,
+            durationMin: 60,
+            scheduled: withTimes(localDate, tz, '19:00', '20:00'),
+          },
+        ],
+      );
+      const train = plan.activities[0];
+      const dinner = plan.activities[1];
+      train.transportDownstreamIds = [dinner.id];
+      dinner.dependencyIds = [train.id];
+      return plan;
+    },
+  },
 ];
 
 export function buildSample(

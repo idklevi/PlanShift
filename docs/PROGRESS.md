@@ -1,17 +1,30 @@
 # PlanShift build progress (internal checkpoint)
 
-Status: feature-complete for P0 + most P1; tests green; docs written; preview running.
+Status: PlanShift 2.1 feature-complete; verification green; documentation and screenshots written; static owner-only deployment retained.
 
-## Done
-- App, domain, data, integrations, UI, styles, icons, PWA (see README).
-- Tests: tests/unit (time, planner, calendar), tests/integration (repository), tests/gateway (AI), tests/e2e (Playwright). Last run: 93 Vitest + 6 Playwright, all pass.
-- Worker (worker/index.ts + gateway.mjs), wrangler.jsonc, .env.example, .dev.vars.example.
-- Demo server (server/demo-server.mjs) with AI gateway, CSP, static caching, JSON 404, 32 KiB cap, file-backed limiter.
-- Docs: README, architecture, validation, limitations, privacy, providers, evidence, demo, THIRD_PARTY_NOTICES, LICENSE.
-- Preview: https://4173-iz2ouisjifv4nxnl1uren-57f66c5c.sg1.manus.computer (demo server, AI on with private code, 50/day).
+## Verified on 2026-12-12
 
-## Remaining at checkpoint
-- Rebuild dist, rerun all tests, create source zip (dist/planshift-source.zip), final handoff message with demo code and checklist.
+- `npm run typecheck`: pass.
+- `npm test`: 143/143 pass in 8 files.
+- `npm run build`: pass; production bundle `dist/assets/index-DPMqeU4T.js`.
+- Playwright: 18/18 pass against the production preview, including offline reload, offline manual journey entry, train-delay recovery, manual Journey Planner axe scan and five viewport widths.
 
-## Known gaps (documented)
-Splitting, travel-time inference, physical-device tests, worker deployment, multi-tab E2E, accessibility audit.
+## Delivered
+
+- 2.0 recovery engine, validator, revisions, offline store, Calm/One-Step/Advanced, backup/import and PWA remain intact.
+- Proactive attention engine and one prioritized check-in with snooze/dismiss.
+- Structured transport model, Journey Planner and manual fallback for all modes.
+- RailRadar adapter and secure transport gateway with validation, origins, limits, cache/dedup and safe errors.
+- Train-delay demo, downstream connection warnings and real-alternative recovery panel.
+- 2.1 docs: architecture, capability matrix, endpoint contracts, user guide, demo/presentation script, validation, evidence, limitations and screenshots.
+
+## Honest deployment state
+
+- Owner-only PWA: <https://planshift-aswqea7c.manus.space>.
+- Hosting is static-only; `/api/transport/*` is not deployed.
+- No `RAILRADAR_API_KEY` was provided, so live rail lookup is not configured and is not claimed.
+- Manual journeys and official NTES/IRCTC links work. The gateway can be run locally with `npm run demo:serve` after setting the environment.
+
+## Known gaps
+
+Live credential test, server-capable deployment, Kochi Metro GTFS/Water Metro/bus feeds, push/background tracking, physical-device/Safari testing, manual screen-reader audit, automatic travel-time estimation, ticket booking and public access authorization.

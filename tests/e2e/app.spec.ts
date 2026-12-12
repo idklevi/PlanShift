@@ -183,3 +183,65 @@ test('has no serious automated accessibility violations on main screens', async 
   await page.goto('/settings');
   expect(await scan(), 'Settings').toEqual([]);
 });
+
+test('creates a manual metro journey without a provider key', async ({ page }) => {
+  await openToday(page);
+  await page.getByRole('button', { name: 'Plan a journey' }).first().click();
+  await expect(page.getByRole('heading', { name: 'Plan a journey' })).toBeVisible();
+  await page.getByRole('button', { name: 'Metro', exact: true }).click();
+  await page.getByLabel('Boarding station / stop').fill('Vyttila');
+  await page.getByLabel('Destination').fill('Maharajas College');
+  await page.getByLabel('Scheduled departure').fill('09:00');
+  await page.getByLabel('Scheduled arrival').fill('09:30');
+  await page.getByLabel('Reservation').selectOption('not-required');
+  const plannerScan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze();
+  expect(
+    plannerScan.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical'),
+    'manual journey planner',
+  ).toEqual([]);
+  await page.getByRole('button', { name: 'Add journey to today' }).click();
+  await expect(page.getByRole('heading', { name: 'Metro: Vyttila → Maharajas College', exact: true })).toBeVisible();
+});
+
+test('shows one proactive check-in for an activity starting now', async ({ page }) => {
+  await openToday(page);
+  await page.getByRole('button', { name: 'Add an activity' }).first().click();
+  await page.getByLabel('What do you need to do?').fill('Team meeting');
+  const nowTime = await page.evaluate(() => {
+    const d = new Date();
+    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  });
+  await page.getByLabel('When does it start?').fill(nowTime);
+  await page.getByRole('button', { name: 'Add activity' }).click();
+  await expect(page.getByText('Quick check-in · one question')).toBeVisible();
+  await expect(page.getByRole('heading', { name: /meeting starting|Has the meeting started/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Join \/ start/ })).toBeVisible();
+  await expect(page.locator('.checkin-card')).toHaveCount(1);
+});
+
+test('manual journey entry still works offline', async ({ page, context }) => {
+  await openToday(page);
+  await page.getByRole('button', { name: 'Plan a journey' }).first().click();
+  await context.setOffline(true);
+  await page.getByRole('button', { name: 'Bus' }).click();
+  await page.getByLabel('Boarding station / stop').fill('Kakkanad');
+  await page.getByLabel('Destination').fill('Infopark');
+  await page.getByLabel('Scheduled departure').fill('10:00');
+  await page.getByLabel('Scheduled arrival').fill('10:20');
+  await page.getByRole('button', { name: 'Add journey to today' }).click();
+  await expect(page.getByRole('heading', { name: 'Bus: Kakkanad → Infopark', exact: true })).toBeVisible();
+  await context.setOffline(false);
+});
+
+test('train-delay demo shows a reported delay and a protected connection', async ({ page }) => {
+  await openToday(page);
+  await loadSampleDay(page, 'Train delayed before boarding');
+  await expect(page.getByText('Quick check-in · one question')).toBeVisible();
+  await expect(page.getByRole('heading', { name: /delayed by about 25 min/ })).toBeVisible();
+  await expect(page.getByText(/expected 16:55/)).toBeVisible();
+  await expect(page.getByText(/25 min late/)).toBeVisible();
+  await expect(page.getByText('A connection needs checking')).toBeVisible();
+  await expect(page.getByText(/fixed and starts before the expected arrival/)).toBeVisible();
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze();
+  expect(results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical'), 'train delay check-in').toEqual([]);
+});

@@ -3,6 +3,7 @@ import { navigate } from '../app/router';
 import { store, useApp } from '../app/store';
 import { Icon } from '../components/Icon';
 import { Sheet } from '../components/Sheet';
+import { TransportRecoveryPanel } from '../components/TransportRecoveryPanel';
 import { DISRUPTION_LABELS, validateDisruption } from '../domain/disruptions';
 import { newActivity } from '../domain/factory';
 import { unknownDurationGuidance, unknownResourceGuidance, type ConditionalGuidance } from '../domain/guidance';
@@ -187,6 +188,8 @@ export function RecoveryScreen() {
 
   const selectable = useMemo(() => (plan ? relevantActivities(plan, now) : []), [plan, now]);
   const current = plan ? activityAt(plan, now) : null;
+  const transportTarget =
+    form.targetIds.length === 1 ? plan?.activities.find((a) => a.id === form.targetIds[0] && a.transport) ?? null : null;
 
   if (!plan) {
     return (
@@ -628,6 +631,10 @@ export function RecoveryScreen() {
             </ul>
           </div>
         </div>
+      ) : null}
+
+      {transportTarget && (form.kind === 'missed' || form.kind === 'cancelled' || form.kind === 'delay') ? (
+        <TransportRecoveryPanel plan={plan} activity={transportTarget} />
       ) : null}
 
       {guidanceView}

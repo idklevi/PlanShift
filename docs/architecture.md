@@ -127,3 +127,57 @@ The recovery engine is unchanged in its trust model. The experience layer adds:
 - **Uncertainty**: `durationUnknown` and `availabilityUnknown` are stored on the disruption. Guidance names at-risk commitments without inventing an end or return time; resource-dependent work becomes `resource_unknown`.
 
 The navigation shell removes the bottom bar on Recovery, Review and One-Step, moves focus to `main` on route changes, and provides a skip link. Styles for the new surfaces and calm mode live in `src/styles/planshift2.css`, loaded after the existing neo-brutalist component styles.
+
+## PlanShift 2.1 proactive and transport layer
+
+### Attention is derived, not stored as status
+
+`src/domain/attention.ts` is a pure projection over the plan, preferences, check-in history and a supplied `now`. It produces ranked candidates for starting, overdue, fixed-commitment and transport situations. A candidate carries a stable key, the activity, the allowed responses and the reason it is due.
+
+The visible check-in is selected by priority and deduplicated by key. A response is persisted on the activity, so re-evaluation on focus or revision does not repeat a question that was already answered, dismissed or snoozed. The engine never writes `completed`, `missed` or a new start time from the clock. Those changes still require a response or an approved recovery revision.
+
+Today re-evaluates attention on mount, visibility/focus, date rollover, plan revision changes and successful transport refresh. The architecture deliberately uses events rather than a background scheduler; push notifications are not part of 2.1.
+
+### Transport is optional data on the existing activity
+
+`Activity.transport` is an optional structured object, and `Activity.checkin` is optional response history. All 2.0 records remain valid because the new fields have defaults or are absent. A journey is still an activity: it participates in the timeline, dependencies, planner, validator, revisions and backup format.
+
+`src/domain/transport.ts` keeps date and time rules independent of React:
+
+- `serviceStartDate` identifies when the service began, not necessarily where the user boards.
+- Segment checks verify that the requested boarding and destination stops belong to the provider route and are in the right order.
+- Catchability combines the current instant, departure and boarding buffer.
+- Expected and actual times are separate from scheduled times; freshness is explicit.
+- Downstream risk is a warning until a recovery revision is approved.
+- Alternative ranking only orders returned candidates; it never synthesizes one.
+
+`TransportDetails.provenance` distinguishes manual, live-provider, cached-provider and synthetic records. The UI renders that provenance rather than inferring “live” from the presence of a time.
+
+### Gateway boundary
+
+The client calls same-origin routes only. `worker/transport-gateway.mjs` is a normalized facade over one configured adapter. It owns method and input validation, origin checks, body limits, per-IP/daily limits, cache and in-flight deduplication. `worker/providers/railradar.mjs` owns provider authentication and field normalization. The provider key is read from the runtime environment and never enters a response, log or client bundle.
+
+The gateway does not expose arbitrary upstream paths, so it cannot be used as an unrestricted paid proxy. When no key is configured, it returns `provider_not_configured`; the client then presents a manual-entry state instead of pretending a search ran.
+
+The same handler is mounted by `worker/index.ts` and `server/demo-server.mjs`. Static hosting cannot execute either one, which is why the current deployed PWA shows the unavailable state.
+
+### Recovery and validation
+
+Transport recovery reuses the 2.0 deterministic path rather than adding a second scheduler. A missed-train replacement is a candidate revision with a locked fixed travel activity. The independent validator still checks overlaps, fixed/protected commitments, dependencies, resources, horizon and stale revisions. A provider result is evidence for a candidate, not permission to bypass those checks.
+
+Cross-day arrivals are represented as real epoch instants. The planner keeps them explicit; it does not truncate them into the current day. If an arrival or connection cannot be resolved, it remains unresolved and is described that way.
+
+### Module additions
+
+| Module | Responsibility |
+| --- | --- |
+| `src/domain/attention.ts` | derived prompts, priority, deduplication, snooze/dismiss and reduced-check-in behaviour |
+| `src/domain/transport.ts` | service-date, segment, catchability, downstream-impact and alternative-ranking rules |
+| `src/components/CheckinCard.tsx` | single prioritized check-in and optional live refresh |
+| `src/components/TransportRecoveryPanel.tsx` | real-alternative search and replacement approval |
+| `src/screens/JourneyPlanner.tsx` | structured/manual journey entry and downstream linking |
+| `src/integrations/transport.ts` | capability detection, timeout, bounded cache and manual fallback |
+| `worker/transport-gateway.mjs` | secure normalized routes, limits, caching and safe errors |
+| `worker/providers/railradar.mjs` | server-only RailRadar authentication and normalization |
+| `tests/unit/transport.test.ts` | pure attention and transport rules |
+| `tests/gateway/transport-gateway.test.mjs` | endpoint, adapter and failure fixtures |

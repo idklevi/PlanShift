@@ -18,8 +18,8 @@ Strict TypeScript, `noUncheckedSideEffectImports`, `verbatimModuleSyntax`, tests
 
 ```
 $ npm test
- Test Files  5 passed (5)
-      Tests  93 passed (93)
+ Test Files  8 passed (8)
+      Tests  143 passed (143)
 ```
 
 Breakdown:
@@ -29,8 +29,11 @@ Breakdown:
 | `tests/unit/time.test.ts` | 11 | wall clock, DST gap/overlap, day bounds, gaps/merges, formatting |
 | `tests/unit/planner.test.ts` | 39 | D01–D17, D19–D22, D24–D36, D41–D45 |
 | `tests/unit/calendar.test.ts` | 12 | ICS export/folding/escaping/UID/SEQUENCE, import, recurrence bounds, TZID |
-| `tests/integration/repository.test.ts` | 20 | persistence, CAS, undo, corrupt record, rollback, backup/import, routines, memory fallback |
+| `tests/unit/features.test.ts` | 13 | 2.0 guided recovery, phrase checker, sample clocks |
+| `tests/unit/transport.test.ts` | 19 | attention, service dates, segments, catchability, downstream impact, ranking |
+| `tests/integration/repository.test.ts` | 21 | persistence, CAS, undo, corrupt record, rollback, backup/import, routines, memory fallback |
 | `tests/gateway/gateway.test.mjs` | 11 | AI off/key missing/demo code/429/timeout/invalid output/limits/secret leakage |
+| `tests/gateway/transport-gateway.test.mjs` | 17 | methods, validation, origins, rate limits, cache/dedup, provider normalization, safe errors |
 
 The 100-activity scenario (D35) is asserted to complete in under 1,500 ms and did pass; the planner also enforces a 1,000-check and 1.5 s budget per proposal. Individual timings are not printed, so no exact millisecond figure is claimed here.
 
@@ -38,17 +41,11 @@ The 100-activity scenario (D35) is asserted to complete in under 1,500 ms and di
 
 ```
 $ npx playwright install chromium   # downloaded Chromium Headless Shell 160
-$ npm run test:e2e
-  ✓  creates a day from a sample, plans around a delay, and undoes it
-  ✓  persists the plan across a reload
-  ✓  serves the manifest, icons and service worker
-  ✓  works offline after the first visit
-  ✓  fits a 320 px wide phone without sideways scrolling
-  ✓  shows history with the recovery revision
-  6 passed (26.7s)
+$ E2E_BASE_URL=http://127.0.0.1:4176 npx playwright test
+  ✓  18 tests passed (29.4s)
 ```
 
-The suite runs against the **production build** served by `vite preview` on port 4175, with the service worker active. Offline is simulated with `context.setOffline(true)` after `navigator.serviceWorker.ready`; the app shell and saved day render offline.
+The suite runs against the **production build** served by `vite preview` on port 4176, with the service worker active. It covers onboarding, guided recovery, unknown duration, One-Step, Calm, persistence, offline reload, history, five viewport widths, axe scans of Today/Recovery/Review/Settings and the manual Journey Planner, manual metro creation, offline manual entry, one proactive check-in, and the train-delay demo. Offline is simulated with `context.setOffline(true)` after `navigator.serviceWorker.ready`; the app shell and saved day render offline.
 
 Known harmless noise: the preview's Vite proxy logs `ECONNREFUSED 127.0.0.1:8787` for `/api/capabilities` because no Worker is running in the E2E environment. The app treats this as "AI unavailable" and continues.
 
@@ -56,16 +53,15 @@ Known harmless noise: the preview's Vite proxy logs `ECONNREFUSED 127.0.0.1:8787
 
 ```
 $ npm run build
-dist/assets/index-BWm0VGg8.js   748,367 bytes
-dist/assets/index-5_JFpAT0.css   19,417 bytes
-dist/assets/virtual_pwa-register-CllrEpop.js       915 bytes
-dist/assets/workbox-window.prod.es5-BBnX5xw4.js  5,748 bytes
+dist/assets/index-DPMqeU4T.js   850,850 bytes
+dist/assets/index-nJyhNfrV.css   41,390 bytes
+dist/assets/virtual_pwa-register-Czh9gmuK.js       920 bytes
+dist/assets/workbox-window.prod.es5-BBnX5xw4.js  5,750 bytes
 dist/sw.js, dist/workbox-*.js, dist/manifest.webmanifest
-PWA: precache 15 entries (767.18 KiB)
-dist total: 820 KiB
+PWA: precache 20 entries (1,050.83 KiB)
 ```
 
-Gzip size of the main bundle measured earlier in the build session: about 225 KB. No route-level code splitting; the chunk-size warning is expected and documented.
+Gzip size of the main bundle: 253.18 KB. No route-level code splitting; the chunk-size warning is expected and documented.
 
 ## Worker bundle check
 
@@ -126,4 +122,4 @@ The preview is served by `server/demo-server.mjs` through the platform's HTTPS f
 
 ## Not measured or not run
 
-Physical-device installation (Android/iOS), Safari/Firefox, Lighthouse/axe accessibility audits, Cloudflare deployment, multi-tab browser conflict, offline editing after reload (only offline reload was tested), and oversized-backup rejection were not run. See `docs/validation.md` for the full matrix.
+Physical-device installation (Android/iOS), Safari/Firefox, a formal manual accessibility audit, Cloudflare deployment, a live RailRadar call, multi-tab browser conflict, offline editing after reload (only offline reload and offline manual journey entry were tested), and oversized-backup rejection were not run. Automated axe scans did run and found zero serious/critical violations on the five screens listed above. See `docs/validation.md` for the full matrix.

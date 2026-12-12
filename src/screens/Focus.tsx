@@ -84,6 +84,9 @@ export function FocusScreen() {
     if (focus.status === 'in-progress') {
       return { label: 'Mark as done', run: () => void store.setStatus(focus.id, 'completed') };
     }
+    if (focus.transport) {
+      return { label: 'I’m on my way', run: () => void store.recordCheckin(focus.id, 'on-my-way') };
+    }
     if (focus.status === 'planned' && focus.scheduled && now >= focus.scheduled.end) {
       return { label: 'Mark as done', run: () => void store.setStatus(focus.id, 'completed') };
     }
@@ -156,6 +159,13 @@ export function FocusScreen() {
                   : 'No time set.'}
             </p>
             {focus.notes ? <p className="muted">{focus.notes}</p> : null}
+            {focus.transport ? (
+              <p className="transport-freshness">
+                {focus.transport.serviceNumber ? `${focus.transport.serviceNumber} · ` : ''}
+                {focus.transport.from.name} → {focus.transport.to.name} · {focus.transport.status.replaceAll('-', ' ')}
+                {focus.transport.delayMin ? ` · ${focus.transport.delayMin} min late` : ''}
+              </p>
+            ) : null}
             {focus.dependencyIds.length > 0 ? (
               <p className="faint">
                 Only ready once {focus.dependencyIds.map((id) => plan.activities.find((a) => a.id === id)?.title ?? 'its prerequisite').join(', ')}{' '}
@@ -180,7 +190,19 @@ export function FocusScreen() {
           {primary.label}
         </button>
 
-        {focus ? (
+        {focus?.transport ? (
+          <div className="btn-row">
+            <button type="button" className="btn btn-secondary" onClick={() => void somethingChanged({ activityId: focus.id, kind: 'missed' })}>
+              I missed it
+            </button>
+            <button type="button" className="btn btn-secondary" onClick={() => void somethingChanged({ activityId: focus.id, kind: 'delay' })}>
+              It&apos;s delayed
+            </button>
+            <button type="button" className="btn btn-ghost" onClick={() => void somethingChanged()}>
+              Something changed
+            </button>
+          </div>
+        ) : focus ? (
           <div className="btn-row">
             <button type="button" className="btn btn-secondary" onClick={() => void somethingChanged({ activityId: focus.id, kind: 'overrun' })}>
               I need more time

@@ -14,6 +14,7 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { capabilities, handleInterpret, MAX_BODY_BYTES } from '../worker/gateway.mjs';
+import { createTransportHandler } from '../worker/transport-gateway.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
@@ -29,7 +30,17 @@ const env = {
   AI_DAILY_CAP: process.env.AI_DAILY_CAP ?? '50',
   OPENAI_API_KEY: process.env.OPENAI_API_KEY ?? '',
   OPENAI_API_BASE: process.env.OPENAI_API_BASE ?? 'https://api.openai.com/v1',
+  RAILRADAR_API_KEY: process.env.RAILRADAR_API_KEY ?? '',
+  RAILRADAR_BASE_URL: process.env.RAILRADAR_BASE_URL ?? 'https://api.railradar.in',
+  TRANSPORT_ENABLED: process.env.TRANSPORT_ENABLED ?? 'true',
+  TRANSPORT_ALLOWED_ORIGINS: process.env.TRANSPORT_ALLOWED_ORIGINS ?? '',
+  TRANSPORT_TIMEOUT_MS: process.env.TRANSPORT_TIMEOUT_MS ?? '8000',
+  TRANSPORT_CACHE_TTL_SEC: process.env.TRANSPORT_CACHE_TTL_SEC ?? '600',
+  TRANSPORT_DAILY_CAP: process.env.TRANSPORT_DAILY_CAP ?? '150',
+  TRANSPORT_PER_IP_PER_HOUR: process.env.TRANSPORT_PER_IP_PER_HOUR ?? '30',
 };
+
+const transportHandler = createTransportHandler(env);
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -249,6 +260,30 @@ const server = http.createServer(async (req, res) => {
       limiter,
     });
     res.writeHead(result.status, { ...result.headers, ...SECURITY_HEADERS });
+    res.end(result.body);
+    return;
+  }
+
+  if (url.pathname === '/api/transport/capabilities' || url.pathname.startsWith('/api/transport/')) {
+    let body = '';
+    if (req.method === 'POST') {
+      try {
+        body = (await readBody(req)) ?? '';
+      } catch {
+        sendJson(res, 400, { success: false, error: { code: 'bad_request', message: 'Could not read the request.' } });
+        return;
+      }
+    }
+    const result = await transportHandler.handle({
+      method: req.method ?? 'GET',
+      pathname: url.pathname,
+      searchParams: url.searchParams,
+      bodyText: body,
+      ip: clientIp(req),
+      origin: String(req.headers.origin ?? ''),
+      host: String(req.headers.host ?? url.host),
+    });
+    res.writeHead(result.status, { ...SECURITY_HEADERS, ...result.headers });
     res.end(result.body);
     return;
   }

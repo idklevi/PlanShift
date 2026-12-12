@@ -6,11 +6,11 @@ Commands:
 
 ```bash
 npm run typecheck     # tsc -b, strict: pass
-npm test              # Vitest: 6 files, 107 tests: pass
-npm run test:e2e      # Playwright production build + preview, 14 tests: pass
+npm test              # Vitest: 8 files, 143 tests: pass
+npm run test:e2e      # Playwright production build + preview, 18 tests: pass
 ```
 
-Latest run: 2026-12-12 (PlanShift 2.0), 107/107 unit+integration+gateway tests and 14/14 E2E tests passed. E2E coverage includes onboarding, guided recovery, unknown-duration guidance, One-Step, calm mode, persistence, offline reload, history, axe scans of four screens, and layouts at 320/390/430/768/1280 px.
+Latest run: 2026-12-12 (PlanShift 2.1), 143/143 unit+integration+gateway tests and 18/18 E2E tests passed. E2E coverage includes onboarding, guided recovery, unknown-duration guidance, One-Step, calm mode, persistence, offline reload, history, axe scans of five screens (including the Journey Planner), manual and offline journeys, the train-delay demo, and layouts at 320/390/430/768/1280 px.
 
 The 2.0 additions are covered by `tests/unit/features.test.ts` (offline phrase checker, extension classification, planner stability, unknown duration/resource, conditional guidance, sample clocks and the water example), the settings migration test in `tests/integration/repository.test.ts`, and `tests/e2e/app.spec.ts`.
 
@@ -127,5 +127,43 @@ The provider is mocked at the gateway boundary (`tests/gateway/gateway.test.mjs`
 
 - No physical-device install test; no iOS Safari test. Installability is verified through the manifest, icons, service worker and Chromium only.
 - The Cloudflare Worker was bundle-checked with esbuild but never deployed or run under `wrangler dev` here.
-- Automated axe scans report no serious or critical violations on Today, Recovery, Review and Settings. This is not a full manual WCAG audit, and no screen-reader session has been recorded.
+- Automated axe scans report no serious or critical violations on Today, Recovery, Review, Settings and the manual Journey Planner. This is not a full manual WCAG audit, and no screen-reader session has been recorded.
 - Splitting (D18) and travel-time inference (D23) are not implemented and are documented as such.
+
+## PlanShift 2.1 verification
+
+Measured on 2026-12-12 in the Manus sandbox with Node 22.23.4:
+
+| Command | Result |
+| --- | --- |
+| `npm run typecheck` | Pass, strict TypeScript |
+| `npm test` | **143/143 pass**, 8 files |
+| `npm run build` | Pass; production bundle `dist/assets/index-DPMqeU4T.js` |
+| `E2E_BASE_URL=http://127.0.0.1:4176 npx playwright test` | **18/18 pass**, Chromium |
+
+### 2.1 test coverage
+
+| Area | Evidence |
+| --- | --- |
+| Time-aware attention, priority, dedup, snooze/dismiss, reduced check-ins | `tests/unit/transport.test.ts` (19 tests) |
+| Service-origin date, overnight/multi-day, segment order, catchability | `tests/unit/transport.test.ts` |
+| Downstream fixed/protected commitment warnings | `tests/unit/transport.test.ts`; train-delay E2E |
+| Alternative ranking and “no fabricated service” behaviour | `tests/unit/transport.test.ts`; gateway fixtures |
+| RailRadar field normalization, IST/date math, safe failures | `tests/gateway/transport-gateway.test.mjs` (17 tests) |
+| Gateway methods, validation, origins, limits, cache/dedup, no key leakage | `tests/gateway/transport-gateway.test.mjs` |
+| Manual metro creation without a provider key | E2E “creates a manual metro journey…” |
+| Manual journey entry offline | E2E “manual journey entry still works offline” |
+| Train-delay demo and protected connection | E2E “train-delay demo shows a reported delay…” |
+| One visible check-in for an activity starting now | E2E “shows one proactive check-in…” |
+| Accessibility: Today, Recovery, Review, Settings | E2E axe scan, zero serious/critical |
+| Accessibility: manual Journey Planner | E2E axe scan inside manual metro test, zero serious/critical |
+| 320/390/430/768/1280 px overflow | Five E2E viewport checks |
+| Offline app shell and saved day | E2E offline reload |
+
+### Explicitly not proven
+
+- No live RailRadar request was made: no provider key was provided.
+- The transport gateway is not running on the owner-only static deployment.
+- Kochi Metro GTFS, Water Metro and bus feeds were not retrieved or parsed; those modes are manual only.
+- No physical-device, Safari/Firefox or screen-reader audit was performed.
+- No push/background tracking was implemented or tested.

@@ -12,6 +12,7 @@ import { changedChanges } from '../domain/diff';
 import { canUndo } from '../domain/revisions';
 import type {
   Activity,
+  CheckinResponse,
   Disruption,
   DisruptionKind,
   ID,
@@ -326,6 +327,83 @@ export class PlanShiftStore {
     } finally {
       this.set({ busy: false });
     }
+  }
+
+  /**
+   * A check-in is the person's report, not a clock event. It is persisted with
+   * the plan and only the responses the person chose can change status.
+   */
+  async recordCheckin(activityId: ID, response: CheckinResponse, opts: { note?: string; status?: Status } = {}): Promise<boolean> {
+    this.set({ busy: true });
+    try {
+      const plan = this.state.plan;
+      if (!plan) return false;
+      const now = this.nowForPlan(plan);
+      const updated = await this.getRepo().mutatePlan(plan.id, (draft) => {
+        const a = draft.activities.find((x) => x.id === activityId);
+        if (!a) throw new RepoError('missing', 'That activity no longer exists.');
+        if (a.status === 'completed' && response !== 'arrived') {
+          throw new RepoError('invalid', 'This activity is already completed.');
+        }
+        const nextStatus: Status | undefined =
+          opts.status ??
+          (response === 'starting' || response === 'still-working' || response === 'on-my-way' || response === 'waiting' || response === 'boarded'
+            ? 'in-progress'
+            : response === 'completed' || response === 'arrived'
+              ? 'completed'
+              : response === 'skipped'
+                ? 'skipped'
+                : undefined);
+        if (nextStatus === 'in-progress') {
+          a.actualStart = a.actualStart ?? now;
+          a.status = 'in-progress';
+          if (!a.scheduled) a.scheduled = { start: now, end: now + a.remainingMin * 60000 };
+        } else if (nextStatus === 'completed') {
+          const start = a.actualStart ?? a.scheduled?.start ?? now;
+          a.actualStart = start;
+          a.actualEnd = Math.max(now, start);
+          a.remainingMin = 0;
+          a.status = 'completed';
+          if (a.scheduled) a.scheduled = { start, end: Math.max(now, start) };
+        } else if (nextStatus === 'skipped') {
+          a.status = 'skipped';
+        }
+        a.checkin = { response, at: now, ...(opts.note ? { note: opts.note } : {}) };
+        a.updatedAt = now;
+      }, { summary: `Check-in for “${plan.activities.find((a) => a.id === activityId)?.title ?? 'activity'}”`, allowConflicts: true });
+      this.set({ plan: updated });
+      await this.refreshPlan();
+      return true;
+    } catch (err) {
+      this.reportError(err, 'Could not save your check-in.');
+      return false;
+    } finally {
+      this.set({ busy: false });
+    }
+  }
+
+  async snoozeCheckin(activityId: ID, minutes = 10): Promise<void> {
+    const plan = this.state.plan;
+    if (!plan) return;
+    const now = this.nowForPlan(plan);
+    const a = plan.activities.find((x) => x.id === activityId);
+    if (!a) return;
+    await this.updateActivity(
+      { ...a, checkin: { ...(a.checkin ?? { response: 'waiting', at: now }), snoozedUntil: now + minutes * 60000 } },
+      { allowConflicts: true },
+    );
+  }
+
+  async dismissCheckin(activityId: ID): Promise<void> {
+    const plan = this.state.plan;
+    if (!plan) return;
+    const now = this.nowForPlan(plan);
+    const a = plan.activities.find((x) => x.id === activityId);
+    if (!a) return;
+    await this.updateActivity(
+      { ...a, checkin: { ...(a.checkin ?? { response: 'waiting', at: now }), dismissedAt: now } },
+      { allowConflicts: true },
+    );
   }
 
   async deleteActivity(activityId: ID, resolution: 'none' | 'remove-links' | 'defer-dependents' = 'none'): Promise<boolean> {

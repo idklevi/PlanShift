@@ -14,6 +14,7 @@ export const LIMITS = {
   importDays: 90,
   icsBytes: 1024 * 1024,
   aiText: 1500,
+  transportDurationMin: 7 * 24 * 60,
 } as const;
 
 const EpochMsSchema = z.number().int().finite().min(0).max(8.64e15);
@@ -34,6 +35,110 @@ export const FlexibilitySchema = z.enum(['fixed', 'flexible', 'anytime']);
 export const CategorySchema = z.enum(['personal', 'study', 'work', 'travel', 'health', 'social', 'rest', 'other']);
 export const ActivitySourceSchema = z.enum(['manual', 'routine', 'calendar', 'approved-alternative']);
 export const EvidenceSourceSchema = z.enum(['user', 'verified-provider', 'unverified-suggestion']);
+
+/** 2.1 additions. Every field below is optional on Activity so 2.0 backups stay readable. */
+export const TransportModeSchema = z.enum(['train', 'metro', 'bus', 'water-metro', 'walk', 'road', 'multimodal']);
+export const TransportStatusSchema = z.enum([
+  'scheduled',
+  'on-time',
+  'delayed',
+  'cancelled',
+  'diverted',
+  'rescheduled',
+  'departed',
+  'arrived',
+  'skipped-station',
+  'unknown',
+]);
+export const TransportProvenanceSchema = z.enum(['manual', 'live-provider', 'cached-provider', 'synthetic']);
+export const ReservationStatusSchema = z.enum(['confirmed', 'waitlisted', 'rac', 'unreserved', 'unknown', 'not-required']);
+
+export const TransportStationSchema = z.strictObject({
+  code: z.string().min(1).max(12).optional(),
+  name: z.string().min(1).max(120),
+});
+
+export const TransportLegSchema = z
+  .strictObject({
+    id: IdSchema,
+    mode: TransportModeSchema,
+    from: TransportStationSchema,
+    to: TransportStationSchema,
+    serviceNumber: z.string().min(1).max(20).optional(),
+    scheduledDeparture: EpochMsSchema.nullable(),
+    scheduledArrival: EpochMsSchema.nullable(),
+    expectedDeparture: EpochMsSchema.nullable().optional(),
+    expectedArrival: EpochMsSchema.nullable().optional(),
+    actualDeparture: EpochMsSchema.nullable().optional(),
+    actualArrival: EpochMsSchema.nullable().optional(),
+    platform: z.string().max(20).optional(),
+  })
+  .superRefine((leg, ctx) => {
+    if (leg.scheduledDeparture !== null && leg.scheduledArrival !== null && leg.scheduledArrival <= leg.scheduledDeparture) {
+      ctx.addIssue({ code: 'custom', message: 'Arrival must be after departure', path: ['scheduledArrival'] });
+    }
+  });
+
+export const TransportReservationSchema = z.strictObject({
+  status: ReservationStatusSchema,
+  pnr: z.string().max(20).optional(),
+  travelClass: z.string().max(20).optional(),
+  coach: z.string().max(10).optional(),
+  seat: z.string().max(12).optional(),
+});
+
+export const TransportDetailsSchema = z.strictObject({
+  mode: TransportModeSchema,
+  from: TransportStationSchema,
+  to: TransportStationSchema,
+  serviceNumber: z.string().min(1).max(20).optional(),
+  serviceName: z.string().max(120).optional(),
+  operator: z.string().max(80).optional(),
+  /** Local date on which the service started, not necessarily the boarding date. */
+  serviceStartDate: LocalDateSchema.optional(),
+  scheduledDeparture: EpochMsSchema.nullable(),
+  scheduledArrival: EpochMsSchema.nullable(),
+  expectedDeparture: EpochMsSchema.nullable().optional(),
+  expectedArrival: EpochMsSchema.nullable().optional(),
+  actualDeparture: EpochMsSchema.nullable().optional(),
+  actualArrival: EpochMsSchema.nullable().optional(),
+  status: TransportStatusSchema,
+  delayMin: z.number().int().min(-720).max(1440).optional(),
+  platform: z.string().max(20).optional(),
+  reservation: TransportReservationSchema.optional(),
+  legs: z.array(TransportLegSchema).max(12).optional(),
+  provenance: TransportProvenanceSchema,
+  provider: z.string().max(60).optional(),
+  providerServiceId: z.string().max(80).optional(),
+  fetchedAt: EpochMsSchema.optional(),
+  validUntil: EpochMsSchema.optional(),
+  sourceUrl: z.string().url().max(500).optional(),
+  boardingBufferMin: z.number().int().nonnegative().max(180).optional(),
+  transferBufferMin: z.number().int().nonnegative().max(180).optional(),
+  /** IDs of activities that depend on this arrival. dependencyIds also remains authoritative. */
+  downstreamActivityIds: z.array(IdSchema).max(20).optional(),
+});
+
+export const CheckinResponseSchema = z.enum([
+  'on-my-way',
+  'waiting',
+  'boarded',
+  'arrived',
+  'missed',
+  'delayed',
+  'still-working',
+  'completed',
+  'starting',
+  'skipped',
+]);
+
+export const CheckinSchema = z.strictObject({
+  response: CheckinResponseSchema,
+  at: EpochMsSchema,
+  snoozedUntil: EpochMsSchema.optional(),
+  dismissedAt: EpochMsSchema.optional(),
+  note: z.string().max(300).optional(),
+});
 
 export const ResourceSchema = z.strictObject({
   id: IdSchema,
@@ -69,9 +174,9 @@ export const ActivitySchema = z
     locked: z.boolean(),
     preferredStart: EpochMsSchema.nullable(),
     scheduled: IntervalSchema.nullable(),
-    durationMin: z.number().int().positive().max(24 * 60),
+    durationMin: z.number().int().positive().max(7 * 24 * 60),
     minDurationMin: z.number().int().nonnegative().max(24 * 60),
-    remainingMin: z.number().int().nonnegative().max(24 * 60),
+    remainingMin: z.number().int().nonnegative().max(7 * 24 * 60),
     earliestStart: EpochMsSchema.nullable(),
     deadline: EpochMsSchema.nullable(),
     allowedWindows: z.array(IntervalSchema).max(LIMITS.allowedWindowsPerActivity),
@@ -91,12 +196,18 @@ export const ActivitySchema = z
     externalUid: z.string().max(200).optional(),
     recurrenceId: z.string().max(200).optional(),
     templateId: IdSchema.optional(),
+    transport: TransportDetailsSchema.optional(),
+    checkin: CheckinSchema.optional(),
+    transportDownstreamIds: z.array(IdSchema).max(20).optional(),
     createdAt: EpochMsSchema,
     updatedAt: EpochMsSchema,
   })
   .superRefine((a, ctx) => {
     if (a.minDurationMin > a.durationMin) {
       ctx.addIssue({ code: 'custom', message: 'Minimum duration cannot exceed duration', path: ['minDurationMin'] });
+    }
+    if (!a.transport && a.durationMin > 24 * 60) {
+      ctx.addIssue({ code: 'custom', message: 'Ordinary activities can last at most 24 hours', path: ['durationMin'] });
     }
     if (a.remainingMin > a.durationMin) {
       ctx.addIssue({ code: 'custom', message: 'Remaining time cannot exceed duration', path: ['remainingMin'] });
@@ -137,6 +248,11 @@ export const PreferencesSchema = z.strictObject({
   progressVisible: z.boolean().default(true),
   /** "soft" tones down saturated fills without reducing text contrast. */
   colorIntensity: z.enum(['full', 'soft']).default('full'),
+  /** Proactive, contextual check-ins. Time alone never changes status. */
+  proactiveCheckins: z.boolean().default(true),
+  transportStatusRefresh: z.boolean().default(true),
+  connectionWarnings: z.boolean().default(true),
+  reducedCheckins: z.boolean().default(false),
 });
 
 export const PlanSchema = z
@@ -394,6 +510,16 @@ export type Status = z.infer<typeof StatusSchema>;
 export type Flexibility = z.infer<typeof FlexibilitySchema>;
 export type Category = z.infer<typeof CategorySchema>;
 export type ActivitySource = z.infer<typeof ActivitySourceSchema>;
+export type TransportMode = z.infer<typeof TransportModeSchema>;
+export type TransportStatus = z.infer<typeof TransportStatusSchema>;
+export type TransportProvenance = z.infer<typeof TransportProvenanceSchema>;
+export type ReservationStatus = z.infer<typeof ReservationStatusSchema>;
+export type TransportStation = z.infer<typeof TransportStationSchema>;
+export type TransportLeg = z.infer<typeof TransportLegSchema>;
+export type TransportReservation = z.infer<typeof TransportReservationSchema>;
+export type TransportDetails = z.infer<typeof TransportDetailsSchema>;
+export type CheckinResponse = z.infer<typeof CheckinResponseSchema>;
+export type Checkin = z.infer<typeof CheckinSchema>;
 export type Resource = z.infer<typeof ResourceSchema>;
 export type AlternativeTemplate = z.infer<typeof AlternativeTemplateSchema>;
 export type Activity = z.infer<typeof ActivitySchema>;
@@ -435,6 +561,10 @@ export const DEFAULT_PREFERENCES: Preferences = {
   experience: 'standard',
   progressVisible: true,
   colorIntensity: 'full',
+  proactiveCheckins: true,
+  transportStatusRefresh: true,
+  connectionWarnings: true,
+  reducedCheckins: false,
 };
 
 export const AI_CONSENT_VERSION = '2026-12-12.1';

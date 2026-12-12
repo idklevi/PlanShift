@@ -16,6 +16,7 @@ import { SettingsScreen } from '../screens/Settings';
 import { InstallHelpScreen } from '../screens/InstallHelp';
 import { PrivacyScreen } from '../screens/Privacy';
 import { HelpScreen } from '../screens/Help';
+import { JourneyPlanner } from '../screens/JourneyPlanner';
 import { useInstall } from '../hooks/useInstall';
 import { useConnectivity } from '../hooks/useConnectivity';
 
@@ -58,6 +59,7 @@ function Routes({ path }: { path: string }) {
   if (path === '/') return <TodayScreen />;
   if (path === '/focus') return <FocusScreen />;
   if (path === '/activity/new') return <PlanEditor />;
+  if (path === '/journey/new') return <JourneyPlanner />;
   const editMatch = path.match(/^\/activity\/([A-Za-z0-9-]+)$/);
   if (editMatch) return <PlanEditor activityId={editMatch[1]} />;
   if (path === '/recovery') return <RecoveryScreen />;

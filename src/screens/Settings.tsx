@@ -241,6 +241,48 @@ export function SettingsScreen() {
               <option value="soft">Softer colour</option>
             </select>
           </div>
+
+          <h3>Check-ins and travel</h3>
+          <label className="checkbox">
+            <input
+              type="checkbox"
+              checked={prefs.proactiveCheckins !== false}
+              onChange={(e) => void store.savePreferences({ proactiveCheckins: e.target.checked })}
+            />
+            <span>
+              Ask one relevant check-in at a time
+              <span className="field-help" style={{ display: 'block' }}>
+                Questions are based on your schedule and reports. Time alone never completes or misses an activity.
+              </span>
+            </span>
+          </label>
+          <label className="checkbox">
+            <input
+              type="checkbox"
+              checked={prefs.reducedCheckins === true}
+              onChange={(e) => void store.savePreferences({ reducedCheckins: e.target.checked })}
+            />
+            <span>Ask less often (closer to the actual time)</span>
+          </label>
+          <label className="checkbox">
+            <input
+              type="checkbox"
+              checked={prefs.connectionWarnings !== false}
+              onChange={(e) => void store.savePreferences({ connectionWarnings: e.target.checked })}
+            />
+            <span>Warn when a journey arrival leaves a tight connection</span>
+          </label>
+          <label className="checkbox">
+            <input
+              type="checkbox"
+              checked={prefs.transportStatusRefresh !== false}
+              onChange={(e) => void store.savePreferences({ transportStatusRefresh: e.target.checked })}
+            />
+            <span>Offer live train status checks</span>
+          </label>
+          <p className="field-help">
+            Live train lookup is never automatic. Use “Check live status” on a journey, so provider quota is spent only when you ask. Location is not requested.
+          </p>
         </section>
 
         <section className="card stack" aria-labelledby="planning-heading">

@@ -1,6 +1,6 @@
 # PlanShift
 
-PlanShift 2.0 is an offline-first, mobile-first **plan recovery PWA** built for cognitively accessible use. You keep the day you actually have: say what changed, review one recommended plan, and approve it. Nothing changes until you approve it, completed work and protected commitments are never silently moved, and every accepted change can be undone or inspected in History.
+PlanShift 2.1 is an offline-first, mobile-first **proactive daily assistant and plan recovery PWA** built for cognitively accessible use. You keep the day you actually have: answer one contextual check-in, review one recommended plan, and approve it. Nothing changes until you approve it, completed work and protected commitments are never silently moved, and every accepted change can be undone or inspected in History.
 
 Four experience options share the same data and engine: **Standard** (one clear recommendation), **Calm** (no decoration or progress counts), **One-Step** (one activity and one main button), and **Advanced** (scores and full search details). Recovery is guided, unknown durations and return times stay unknown, and unfinished reports are saved against the plan revision.
 
@@ -10,7 +10,7 @@ Built for the TechX CogniCraft 2026 solo hackathon. The app is a real installabl
 - Preview while the sandbox is running: <https://4173-iz2ouisjifv4nxnl1uren-57f66c5c.sg1.manus.computer>
 - Source archive: `dist/planshift-source.zip` (created next to the project, excludes `node_modules`, `.git`, real `.env` files)
 
-The 2.0 feature matrix, screenshots and verified results are in [`docs/planshift-2.0.md`](docs/planshift-2.0.md). A usability session plan is in [`docs/usability-guide.md`](docs/usability-guide.md), and a five-minute presentation is in [`docs/demo-script.md`](docs/demo-script.md).
+The 2.1 architecture, provider matrix, screenshots and verified results are in [`docs/planshift-2.1.md`](docs/planshift-2.1.md). The user guide is [`docs/user-guide-2.1.md`](docs/user-guide-2.1.md), and a seven-minute demo/presentation script is [`docs/planshift-2.1-demo.md`](docs/planshift-2.1-demo.md). The 2.0 feature matrix remains in [`docs/planshift-2.0.md`](docs/planshift-2.0.md).
 
 ## What works
 
@@ -22,7 +22,13 @@ The 2.0 feature matrix, screenshots and verified results are in [`docs/planshift
 | Guided recovery with presets, offline phrase checker, optional AI/voice, “I don’t know what to do” | Working |
 | Unknown duration and unknown resource availability: conditional guidance, no invented values | Working |
 | Persistent recovery drafts tied to plan and revision, with stale warnings | Working |
-| Six isolated example scenarios with consistent simulated clocks | Working |
+| Seven isolated example scenarios with consistent simulated clocks, including a delayed train | Working |
+| Time-aware attention: one prioritized check-in on open/resume/date/revision/transport changes, with snooze and dismiss | Working |
+| Structured journeys: train, metro, water metro, bus, walk, road and multimodal; legs, reservation, provenance and buffers | Working |
+| RailRadar adapter and secure transport gateway with server-side key, validation, caching, limits and safe errors | Implemented and fixture-tested; not live-configured |
+| Manual journeys, unknown details, overnight arrivals and offline entry | Working |
+| Missed/delayed train recovery, downstream connection warnings and real-alternative search when a provider is configured | Working; provider alternatives require a configured gateway |
+| Live Indian Railways lookup on the deployed site | **Not configured** — static hosting and no provider key |
 | Onboarding, replayable welcome, Help screen, plain-language activity editor | Working |
 | Recovery drafts, progress visibility, colour intensity and calm-mode settings | Working |
 | Disruption reporting: 11 kinds (missed, delay, cancelled, rescheduled, overrun, resource unavailable, new commitment, reduced capacity, location change, interrupted, other) | Working |
@@ -35,7 +41,7 @@ The 2.0 feature matrix, screenshots and verified results are in [`docs/planshift
 | Calendar `.ics` export and bounded import | Working |
 | Optional AI interpretation of a free-text report (consent-gated, off by default, server-side key) | Working when a gateway is configured; Worker source included, not deployed |
 | Routines (save a set of activities, apply to another day) | Working |
-| Activity splitting, automatic travel-time estimation, push notifications, cross-device sync | **Not implemented** — see `docs/limitations.md` |
+| Activity splitting, automatic travel-time estimation, push notifications, cross-device sync, ticket booking | **Not implemented** — see `docs/limitations.md` |
 
 ## Requirements
 
@@ -59,19 +65,19 @@ npm run build                 # type-check + Vite build + service worker into di
 npm run preview               # http://localhost:4173
 ```
 
-The preview must be served over HTTPS (or localhost) for the service worker and install prompt to work. Behind a TLS terminator, `server/demo-server.mjs` can serve the same `dist/` and the AI API:
+The preview must be served over HTTPS (or localhost) for the service worker and install prompt to work. Behind a TLS terminator, `server/demo-server.mjs` can serve the same `dist/` and the AI and transport APIs:
 
 ```bash
-AI_ENABLED=false npm run demo:serve            # static PWA + /api/capabilities + /api/interpret
+AI_ENABLED=false npm run demo:serve            # static PWA + AI and transport routes
 ```
 
 ## Tests
 
 ```bash
 npm run typecheck             # tsc -b, strict
-npm test                      # Vitest: 107 unit, integration (fake IndexedDB) and gateway tests
+npm test                      # Vitest: 143 unit, integration (fake IndexedDB) and gateway tests
 npx playwright install chromium
-npm run test:e2e              # builds, previews on 127.0.0.1:4175, runs 14 Chromium tests including axe
+npm run test:e2e              # builds, previews on 127.0.0.1:4175, runs 18 Chromium tests including axe
 ```
 
 Latest measured results are recorded in `docs/evidence.md`. The mandatory-case matrix (D01–D45) is mapped to tests in `docs/validation.md`.
@@ -110,6 +116,19 @@ npx wrangler secret put OPENAI_API_KEY
 
 See `docs/providers.md` for the API contract and `worker/gateway.mjs` for the shared implementation.
 
+## Optional transport gateway
+
+The browser never receives `RAILRADAR_API_KEY`. It calls normalized same-origin routes under `/api/transport/*`; `worker/transport-gateway.mjs` validates requests, restricts origins, applies per-IP/daily caps, caches, deduplicates and returns safe errors. `worker/providers/railradar.mjs` normalizes RailRadar schedules, trains-between results and live running status.
+
+```bash
+cp .env.example .env
+# set RAILRADAR_API_KEY=... and TRANSPORT_ENABLED=true
+set -a; . ./.env; set +a
+npm run demo:serve
+```
+
+Without a key, the Journey Planner states that live lookup is unavailable and keeps manual entry and official NTES/IRCTC links working. The current owner-only static deployment has no provider key, so it does not claim live railway data. Endpoint contracts, costs and the provider matrix are in `docs/planshift-2.1.md`.
+
 ## Using the app
 
 1. Open the app. Choose **Add activity** to build your day, or **Use a sample day** for a clearly labelled synthetic example.
@@ -124,23 +143,26 @@ Keyboard and screen-reader basics: all controls are native buttons/inputs, dialo
 
 ```
 src/
-  domain/        pure TypeScript: schemas (Zod), time (Luxon), planner, validator, disruptions,
-                 dependencies, diff, ranking, explanations, revisions, routines
+  domain/        pure TypeScript: schemas (Zod), time (Luxon), planner, validator, attention,
+                 transport rules, disruptions, dependencies, diff, ranking, explanations,
+                 revisions, routines
   data/          Dexie database, transactional store abstraction (IndexedDB + memory),
                  repository (CAS commits, undo, backups), synthetic fixtures
-  integrations/  ICS export/import (ical.js), AI client (fetch, bounded, Zod-validated)
+  integrations/  ICS export/import (ical.js), AI client, transport client with cached/manual fallback
   app/           app store (useSyncExternalStore), router, PWA registration, App shell
-  components/    timeline, activity cards, sheet/dialog, toasts, error boundary
-  screens/       Today, Plan editor, Recovery, Review, Focus, Routines, History, Settings,
-                 Install help, Privacy
+  components/    timeline, activity cards, check-in card, transport recovery, sheet/dialog,
+                 toasts, error boundary
+  screens/       Today, Plan editor, Journey Planner, Recovery, Review, Focus, Routines,
+                 History, Settings, Install help, Privacy
   styles/        design tokens and responsive styles
 tests/
   unit/          time/DST, planner (D01–D45 subset), calendar/ICS
   integration/   repository with fake IndexedDB and memory store
   e2e/           Playwright: recovery flow, persistence, offline, manifest/SW, 320 px, history
-worker/          Cloudflare Worker entry + shared AI gateway (plain ESM)
-server/          local demo server (static dist + API)
-docs/            architecture, validation, limitations, privacy, providers, evidence, demo
+worker/          Cloudflare Worker entry, AI gateway, secure transport gateway and RailRadar adapter
+server/          local demo server (static dist + AI and transport API routes)
+docs/            architecture, 2.1 capability matrix, validation, limitations, privacy,
+                 providers, evidence, user guide, demo guide
 ```
 
 ## Data, privacy and backups
@@ -154,7 +176,8 @@ Browser storage can be evicted by the browser or the OS. Export a JSON backup re
 See `docs/limitations.md` for the full, honest list. The most important ones:
 
 - Activity splitting is stored but not used by the planner.
-- Travel time is not estimated; add buffers yourself.
+- Automatic travel time is not estimated; structured journeys let you enter boarding and transfer buffers.
+- The transport gateway is implemented and fixture-tested but **not live-configured** on the static deployment (no RailRadar key).
 - The Cloudflare Worker is written and bundle-checked but **not deployed** (no credentials).
 - The public preview runs the Node demo server with AI disabled unless configured; the demo rate limiter is per process and file-backed.
 - Only Chromium E2E tests were run; no physical-device install or screen-reader audit was performed.

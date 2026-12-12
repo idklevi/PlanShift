@@ -1,5 +1,7 @@
 # PlanShift 2.0 demo script
 
+> For the current release use [`planshift-2.1-demo.md`](planshift-2.1-demo.md), which adds proactive check-ins, structured journeys and train-delay recovery. This 2.0 script remains as historical material.
+
 A five-minute run for a phone-sized browser. Every example is isolated and uses a simulated clock. The point is not that the app is clever; it is that a changed day becomes one understandable next step.
 
 ## 0:00 — Opening

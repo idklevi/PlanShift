@@ -1,5 +1,7 @@
 # PlanShift 2.0 — implementation summary
 
+> Historical: this describes the 2.0 baseline. The current release is PlanShift 2.1; see [`planshift-2.1.md`](planshift-2.1.md) for the proactive attention layer, structured transport, secure RailRadar gateway and current test results.
+
 PlanShift 2.0 keeps the existing offline-first engine and data model, and rebuilds the experience around one question: **when the day changes, what is the next manageable step?** Standard, Calm, One-Step and Advanced all read and write the same plans. No mode creates a second source of truth.
 
 ## What changed
@@ -61,6 +63,7 @@ When the candidate search is bounded, Advanced review says that a better plan ma
 | Water return time unknown | 10:15 | `resource_unknown`, conditional guidance |
 | Appointment cancelled | 13:30 | Freed time without pressure to fill it |
 | Two commitments now overlap | 13:45 | Hard conflict named, record-only path |
+| Train delayed before boarding | 16:00 | 2.1 addition: delay report, live/manual distinction, protected dinner and real-alternative recovery |
 
 Examples never replace a day that contains a real plan. They are labelled, use an example clock, and can be restarted or left from Today.
 

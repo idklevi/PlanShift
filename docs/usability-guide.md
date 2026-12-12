@@ -1,5 +1,7 @@
 # PlanShift usability guide
 
+> For everyday instructions use [`user-guide-2.1.md`](user-guide-2.1.md). This document is a moderated usability-session plan, not the product manual.
+
 This guide is for a short moderated session with 3–5 people. It tests whether the interface is understandable and usable. It does not measure medical outcomes, attention or mental health, and it should not be described as clinical validation.
 
 ## Before the session
@@ -27,6 +29,9 @@ Do not explain the interface during a task. If the person is stuck for more than
 | 9 | Open One-Step and mark the current activity done | Is there one obvious button? Any pressure from a timer? | Person completes the step and notices there is no countdown |
 | 10 | Change text size to Extra large and use the app at 320 px width | Does anything overlap or require sideways scrolling? | No loss of content or controls |
 | 11 | Use only the keyboard: reach the main action, open a menu, close a dialog | Is focus visible? Does Escape close the dialog? | All three possible |
+| 12 | Load “Train delayed before boarding” and explain what is scheduled, expected and at risk | Does the person distinguish a report from a guarantee? Do they see that dinner has not moved? | Correctly explains that the delay is reported and the connection is a warning |
+| 13 | Answer the train check-in “I’m waiting”, then choose “Ask me later” | Is only one question shown? Is it clear that no schedule changed? | Answer is understood; no repeated question after snooze |
+| 14 | Plan a metro journey manually when live lookup is unavailable | Is the unavailable banner honest? Are labels and optional fields usable? | Journey added and labelled manual, not live |
 
 Optional: ask the person to turn on a screen reader and complete task 4. Record what is announced, not just whether it works visually.
 

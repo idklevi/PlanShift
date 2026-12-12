@@ -599,3 +599,52 @@ html[data-color='soft'] .bg-deco {
     width: 100%;
   }
 }
+
+/* PlanShift 2.1: one proactive, contextual check-in at a time. */
+.checkin-card {
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--border));
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 18px;
+}
+.checkin-heading {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.checkin-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent-strong, var(--accent));
+}
+.checkin-card h2 {
+  margin: 2px 0 0;
+  font-size: clamp(1.15rem, 3vw, 1.5rem);
+}
+.checkin-message { max-width: 68ch; margin: 12px 0; }
+.checkin-meta { color: var(--muted); font-weight: 600; }
+.checkin-actions { margin-top: 14px; }
+.transport-summary {
+  border-left: 3px solid color-mix(in srgb, var(--accent) 50%, var(--border));
+  padding: 8px 0 8px 12px;
+  margin: 12px 0;
+}
+.transport-summary p { margin: 2px 0; }
+.transport-freshness { font-size: .82rem; color: var(--muted); text-transform: capitalize; }
+.transport-freshness.is-stale { color: var(--warn-text, #7a4a00); font-weight: 650; }
+.attention-transport-cancelled,
+.attention-transport-missed {
+  border-color: color-mix(in srgb, var(--danger) 55%, var(--border));
+  background: color-mix(in srgb, var(--danger) 6%, var(--surface));
+}
+@media (max-width: 640px) {
+  .checkin-actions .btn { flex: 1 1 44%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .checkin-card { transition: none; }
+}
