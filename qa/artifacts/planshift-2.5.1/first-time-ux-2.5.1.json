@@ -1,7 +1,7 @@
 {
   "release": "2.5.1",
-  "measuredAt": "2026-12-12T22:03:06.833Z",
-  "base": "http://127.0.0.1:4177/",
+  "measuredAt": "2026-12-12T22:58:55.733Z",
+  "base": "https://planshift-aswqea7c.manus.space/",
   "note": "Clean Playwright browser contexts; no saved storage. Loko route response mocked only to make the recovery fixture deterministic.",
   "results": [
     {

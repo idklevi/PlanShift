@@ -1,6 +1,6 @@
 # PlanShift 2.5.1 — Accessibility and physical-device checklist
 
-**Release:** 2.5.1  
+**Release:** 2.5.1-final (`67bf9f2`, bundle `assets/index-CD9WQgik.js`)  
 **Date:** 13 December 2026
 
 ## 1. What was actually executed
@@ -16,6 +16,12 @@
 | Clean-profile first-time flow | Chromium | Standard, Calm and One-Step all completed; 11/12/13 taps and 2/2/3 navigation steps. |
 | Primary journey creation | Chromium, Firefox, WebKit | Visible outside View full day in Standard, Calm, One-Step and Advanced; keyboard Enter opens it. |
 | Passed-departure recovery | Chromium, Firefox, WebKit | Boarding, missed, waiting, delay and later actions visible at 09:59, 10:00, 10:01, 10:31 and 11:30; tested offline and after background resume. |
+| Contextual recovery hierarchy | Chromium at 320 px and 390 px | Check-in begins directly below the date header, before creation and Undo; no horizontal overflow. |
+| Consolidated date selection | Chromium at 320 px and 390 px | One date input inside the date strip; previous/next buttons remain 44px targets. |
+| Compact Undo | Chromium at 390 px | 56px row; direct Undo button and 44px “What undo does” disclosure; safety text available on expansion. |
+| In-flow notifications | Chromium at 390 px | Static row inside main, ending at y=131px; bottom navigation begins at y=764px. No overlap. |
+| Equal factual responses | Chromium at 320 px and 390 px | Boarded, missed, waiting, delay and later all use the same secondary treatment. |
+| Calm disclosure | Chromium at 320 px and 390 px | Short uncertainty wording visible; full explanation available under Full detail. |
 
 These are automated or emulated checks. They are **not** a substitute for a person using a screen reader on a physical device.
 

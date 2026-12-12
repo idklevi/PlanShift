@@ -1,0 +1,31 @@
+{
+  "release": "2.5.1-final",
+  "deployedAt": "2026-12-12T23:03:07+00:00",
+  "url": "https://planshift-aswqea7c.manus.space",
+  "commit": "67bf9f2ce64b16d1f9912c71e9094179d16d1f21",
+  "servedBundle": "assets/index-CD9WQgik.js",
+  "health": "{\"status\":\"ok\",\"service\":\"planshift\",\"transport\":\"gateway-ready\"} HTTP:200",
+  "manifestOk": true,
+  "routesOk": true,
+  "headers": [
+    "HTTP/2 200 ",
+    "date: Sat, 12 Dec 2026 23:03:06 GMT",
+    "content-type: text/html; charset=utf-8",
+    "cf-ray: a6905c48cc0ace53-SIN",
+    "cache-control: no-cache, no-store, must-revalidate",
+    "expires: 0",
+    "server: cloudflare",
+    "strict-transport-security: max-age=31536000; includeSubDomains; preload",
+    "pragma: no-cache",
+    "content-security-policy: default-src 'self'; script-src 'self' https://manus-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://lokox.devh.in https://manus-analytics.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    "permissions-policy: camera=(), microphone=(), geolocation=()",
+    "referrer-policy: strict-origin-when-cross-origin",
+    "service-worker-allowed: /",
+    "x-cloud-trace-context: e443de2b742929adc3cd03c1c92300eb",
+    "x-content-type-options: nosniff",
+    "x-frame-options: DENY",
+    "x-manus-proxy-mode: routed-server/1",
+    ""
+  ],
+  "note": "Captured from the public URL after automatic publication of the final information-hierarchy refinement."
+}

@@ -1,7 +1,7 @@
 {
   "release": "2.5",
-  "measuredAt": "2026-12-12T22:00:41.615Z",
-  "base": "http://127.0.0.1:4177/journey/new",
+  "measuredAt": "2026-12-12T22:59:22.094Z",
+  "base": "https://planshift-aswqea7c.manus.space/journey/new",
   "note": "Five bounded user-initiated live Loko route searches. No proxy, polling or bulk automation.",
   "results": [
     {
@@ -54,9 +54,9 @@
           "number": "12081",
           "name": "Kannur - Thiruvananthapuram Ctrl Jan Shatabdi Express",
           "departure": "04:50",
-          "duration": "3h 58m",
+          "duration": "4h 40m",
           "from": "CAN",
-          "to": "AWY"
+          "to": "ERN"
         },
         {
           "number": "16308",
@@ -70,9 +70,9 @@
           "number": "16649",
           "name": "Parasuram Express",
           "departure": "07:05",
-          "duration": "5h 50m",
+          "duration": "6h 45m",
           "from": "CAN",
-          "to": "AWY"
+          "to": "ERN"
         }
       ],
       "live": true,

@@ -1,0 +1,95 @@
+{
+  "release": "2.5.1-final",
+  "measuredAt": "2026-12-12T23:03:36+00:00",
+  "runtime_commit": "67bf9f2ce64b16d1f9912c71e9094179d16d1f21",
+  "served_bundle": "assets/index-CD9WQgik.js",
+  "deployed_url": "https://planshift-aswqea7c.manus.space",
+  "viewport_top_positions_px": {
+    "390": {
+      "header": 80,
+      "checkin": 233.84375,
+      "undo": 819.171875,
+      "create": 887.171875,
+      "current": 1256.84375
+    },
+    "320": {
+      "header": 80,
+      "checkin": 233.84375,
+      "undo": 966.671875,
+      "create": 1063,
+      "current": 1478.984375
+    }
+  },
+  "before_2_5_1": {
+    "390": {
+      "header": 84,
+      "checkin": 652.71875,
+      "create": 528.09375
+    },
+    "320": {
+      "header": 84,
+      "checkin": 682.71875,
+      "create": 528.09375
+    }
+  },
+  "notification": {
+    "before": {
+      "position": "fixed",
+      "top": 694.65625,
+      "bottom": 750,
+      "bottom_nav_top": 764
+    },
+    "after": {
+      "position": "static",
+      "top": 76,
+      "bottom": 131.34375,
+      "bottom_nav_top": 764,
+      "inside_main": true
+    }
+  },
+  "compact_undo": {
+    "height_px": 56,
+    "position": "static",
+    "button": "Undo",
+    "disclosure": "What undo does",
+    "viewport": 390
+  },
+  "date_controls": {
+    "date_inputs": 1,
+    "location": ".date-strip",
+    "previous_next_buttons": 2,
+    "back_to_today": "conditional"
+  },
+  "factual_actions": [
+    "I boarded.",
+    "I missed it.",
+    "I\u2019m still waiting.",
+    "It is delayed.",
+    "Answer later."
+  ],
+  "factual_action_style": "all btn-secondary; no primary emphasis",
+  "train_identity": "12602 \u00b7 Malabar Express",
+  "calm_wording": {
+    "visible": "The scheduled departure has passed. That does not prove you missed it.",
+    "full_detail": "collapsed disclosure"
+  },
+  "tests": {
+    "local": {
+      "passed": 4,
+      "total": 4
+    },
+    "deployed": {
+      "passed": 4,
+      "total": 4
+    }
+  },
+  "screenshots": [
+    "before-2.5.1-hierarchy-390.png",
+    "final-2.5.1-hierarchy-390.png",
+    "before-2.5.1-hierarchy-320.png",
+    "final-2.5.1-hierarchy-320.png",
+    "before-2.5.1-notification-390.png",
+    "after-2.5.1-notification-390.png",
+    "after-2.5.1-compact-undo-390.png"
+  ]
+}

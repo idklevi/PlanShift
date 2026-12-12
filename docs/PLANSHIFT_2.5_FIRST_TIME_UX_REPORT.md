@@ -47,6 +47,16 @@ All three modes reached **“Plan updated”**, showed **“Your next step”**,
 - Standard now asks for **one total time from the station to the destination**; the detailed exit/walk/road/accessibility breakdown remains available in Advanced.
 - At 10:35, a passed-departure journey keeps a direct question with **I boarded**, **I missed it**, **I’m still waiting**, **It is delayed** and **Answer later** in every mode.
 
+### 3.1 Final information hierarchy
+
+The last refinement keeps the same functionality but changes what a person sees first when something has gone wrong. On a populated Calm day at 10:35, the recovery question now begins immediately below the compact date header at y=234px instead of y=653px at 390px, and y=683px at 320px. Creation controls and Undo follow the question rather than preceding it.
+
+The date strip now contains the only date input, between the previous/next controls, so the separate date card is gone. The persistent Undo banner became a 56px row with a direct **Undo** button and a 44px **What undo does** disclosure. Notifications render in their own row at the top of `main` rather than floating over content; at 390px the notification ends at y=131px while bottom navigation begins at y=764px.
+
+All five factual responses use the same secondary button treatment. The heading and transport summary show the verified identity as **12602 · Malabar Express** when a service name is available. Calm keeps the critical sentence “The scheduled departure has passed. That does not prove you missed it.” visible, with the longer explanation behind **Full detail**. At 320px the date label shortens to **Sun, Dec 13**, the duplicate time chip collapses into the eyebrow, and the key **I missed it** action remains visible without horizontal overflow.
+
+Evidence: `qa/artifacts/planshift-2.5.1/hierarchy-results-2.5.1.json`; before/after screenshots for 390px and 320px; `tests/acceptance/information-hierarchy-2.5.1.spec.ts` (4/4 local and deployed).
+
 ## 4. Defects found and fixed
 
 ### D-037 — Journey creation was hidden on a populated day (P2, fixed)

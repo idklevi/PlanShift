@@ -1,7 +1,7 @@
 {
-  "release": "2.5.1",
-  "runtime_commit": "cc532ef68d9b787328f1892c4098707a52e318fa",
-  "served_bundle": "assets/index-CIC-q6UD.js",
+  "release": "2.5.1-final",
+  "runtime_commit": "67bf9f2ce64b16d1f9912c71e9094179d16d1f21",
+  "served_bundle": "assets/index-CD9WQgik.js",
   "deployed_url": "https://planshift-aswqea7c.manus.space",
   "executions": {
     "vitest_unit_integration_gateway": {
@@ -51,6 +51,18 @@
     "d037_d038_d039_parity_deployed": {
       "passed": 8,
       "total": 8
+    },
+    "information_hierarchy_local": {
+      "passed": 4,
+      "total": 4
+    },
+    "information_hierarchy_deployed": {
+      "passed": 4,
+      "total": 4
+    },
+    "deployed_acceptance_total": {
+      "passed": 16,
+      "total": 16
     }
   },
   "first_time_ux": {
@@ -97,5 +109,6 @@
     "d039": "P2 FIXED",
     "d040": "P3 FIXED"
   },
-  "physical_device_validation": "PENDING - no physical Android/iPhone, TalkBack, VoiceOver or human participant available; browser emulation is not claimed as human AT validation."
+  "physical_device_validation": "PENDING - no physical Android/iPhone, TalkBack, VoiceOver or human participant available; browser emulation is not claimed as human AT validation.",
+  "final_refinement": "Contextual check-in first below compact date header; date selection consolidated; Undo 56px; notifications in flow; factual actions equal; service names shown; Calm detail disclosed."
 }

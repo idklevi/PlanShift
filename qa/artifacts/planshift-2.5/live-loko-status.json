@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-12T22:10:37.822Z",
+  "measuredAt": "2026-12-12T22:57:50.675Z",
   "base": "https://planshift-aswqea7c.manus.space/",
   "directBrowserRequests": [
     "POST https://lokox.devh.in/api/v1/train/live/status"

@@ -3,8 +3,8 @@
 **Release:** 2.5.1 (targeted patch on the accepted 2.5 runtime)  
 **Final audit date:** 13 December 2026  
 **Deployed URL:** https://planshift-aswqea7c.manus.space  
-**Runtime commit:** `cc532ef68d9b787328f1892c4098707a52e318fa`  
-**Served bundle:** `assets/index-CIC-q6UD.js`  
+**Runtime commit:** `67bf9f2ce64b16d1f9912c71e9094179d16d1f21`  
+**Served bundle:** `assets/index-CD9WQgik.js`  
 **Health:** HTTP 200
 
 ## 1. Executive summary
@@ -18,7 +18,9 @@ Two release-blocking product defects were found and fixed during this audit:
 1. **Arrival deadlines:** a station arrival margin was treated as a final-destination margin. PlanShift now distinguishes station arrival, exit, walking, road transfer, accessibility buffer and user buffer; unknown transfer remains unknown.
 2. **Provider route segments:** Loko returned some corridor segments that did not board at the requested station. The planner now shows only exact requested station pairs and discloses excluded mismatches.
 
-The 2.5.1 targeted patch fixes both first-time usability defects. **D-037 (P2, fixed)** promotes journey creation to the primary Today surface in every mode; **D-038 (P1, fixed)** adds a deterministic passed-departure journey question with boarding, missed, waiting, delay and later actions; **D-039 (P2, fixed)** reduces arrival-chain entry to one total in Standard and keeps details in Advanced; **D-040 (P3, fixed)** corrects the arrival-deadline report to 3 minutes late. The final deployed app passes all fresh automated suites. Physical-device and human screen-reader validation was not available and is not claimed.
+The 2.5.1 targeted patch fixes both first-time usability defects. **D-037 (P2, fixed)** promotes journey creation to the primary Today surface in every mode; **D-038 (P1, fixed)** adds a deterministic passed-departure journey question with boarding, missed, waiting, delay and later actions; **D-039 (P2, fixed)** reduces arrival-chain entry to one total in Standard and keeps details in Advanced; **D-040 (P3, fixed)** corrects the arrival-deadline report to 3 minutes late.
+
+A final information-hierarchy refinement now places an active contextual check-in immediately below a compact date header, before banners, Undo and creation controls. Date selection is consolidated into the date strip; Undo is a 56px action row with a disclosure for safety details; notifications occupy their own row in document flow; factual boarding responses share the same visual weight; verified service names appear beside train numbers; and Calm explanations are shortened with full detail available on demand. The final deployed app passes all fresh automated suites. Physical-device and human screen-reader validation was not available and is not claimed.
 
 ## 2. Corrected register
 
@@ -126,12 +128,32 @@ Resolved in 2.5.1:
 
 The Loko route response is mocked for the recovery fixture; identity, app state, approval and Undo are real. This is not a moderated human study.
 
+### 5.1 Final information hierarchy
+
+Evidence: `qa/artifacts/planshift-2.5.1/hierarchy-results-2.5.1.json`, `tests/acceptance/information-hierarchy-2.5.1.spec.ts`.
+
+On a populated Calm day at 10:35 with a passed 10:00 train, the old Today order placed creation at y=528px and the recovery question at y=653px on a 390px viewport. The refined order places the recovery question at y=234px, immediately below the 80px date header; creation begins at y=887px. At 320px the check-in also begins at y=234px. The recovery question is therefore visible before any unrelated card and requires no scroll.
+
+| Refinement | Verified result |
+|---|---|
+| Check-in first | `.checkin-card` begins directly below `.screen-header`; creation and current-day cards follow it |
+| Date controls | One date input, inside `.date-strip`; previous/next remain; Back to today remains conditional |
+| Undo | 56px row with direct Undo button and a 44px “What undo does” disclosure |
+| Notifications | Static row inside `main`, y=76–131; bottom navigation begins at y=764, so there is no overlap |
+| Calm wording | Short uncertainty message visible; full explanation collapsed under Full detail |
+| Factual responses | All five buttons use `btn-secondary`; none is visually promoted as the expected answer |
+| Train identity | “12602 · Malabar Express” appears in the heading and transport summary |
+| Narrow screens | No horizontal overflow at 320px or 390px; all buttons clear 44px touch targets |
+
+Four focused tests pass locally and on the deployment: hierarchy at 390px, hierarchy at 320px, in-flow notifications, and compact Undo with its safety disclosure.
+
 ## 6. Accessibility and devices
 
 Automated and emulated checks passed:
 
 - axe scan on main screens in Chromium, Firefox and WebKit;
 - 320 px reflow on the journey form;
+- 320 px and 390 px Today hierarchy with the check-in first and no horizontal overflow;
 - 200% text zoom without horizontal overflow;
 - keyboard operation of the journey form;
 - 390 × 844 viewport across all 23 E2E cases in all three browsers.
@@ -182,7 +204,9 @@ Calm does not display every advanced control. It uses contextual prioritisation:
 | Firefox E2E | 23/23 |
 | WebKit E2E | 23/23 |
 | Deployed QA audit | 23/23 |
+| Deployed acceptance suite | 16/16 |
 | Deployed 2.5.1 parity suite | 8/8 |
+| Deployed information hierarchy | 4/4 |
 | Deployed live Loko gate | 3/3 |
 | Live route searches | 5/5 HTTP 200 |
 | Railway matrix | 28/28 |
@@ -236,12 +260,22 @@ This is a conditional verdict, not a claim of failure in the tested paths.
 - `qa/artifacts/planshift-2.5/qa-results-deployed-2.5.json`
 - `qa/artifacts/planshift-2.5/deployment-2.5.json`
 - `qa/artifacts/planshift-2.5.1/deployment-2.5.1.json`
+- `qa/artifacts/planshift-2.5.1/deployment-2.5.1-final.json`
+- `qa/artifacts/planshift-2.5.1/hierarchy-results-2.5.1.json`
 - `qa/artifacts/planshift-2.5.1/first-time-ux-2.5.1.json`
 - `qa/artifacts/planshift-2.5.1/before-2.5-d037-populated.png`
 - `qa/artifacts/planshift-2.5.1/after-2.5.1-d037-populated.png`
 - `qa/artifacts/planshift-2.5.1/before-2.5-d038-calm-recovery.png`
 - `qa/artifacts/planshift-2.5.1/after-2.5.1-d038-calm-recovery.png`
+- `qa/artifacts/planshift-2.5.1/before-2.5.1-hierarchy-390.png`
+- `qa/artifacts/planshift-2.5.1/final-2.5.1-hierarchy-390.png`
+- `qa/artifacts/planshift-2.5.1/before-2.5.1-hierarchy-320.png`
+- `qa/artifacts/planshift-2.5.1/final-2.5.1-hierarchy-320.png`
+- `qa/artifacts/planshift-2.5.1/before-2.5.1-notification-390.png`
+- `qa/artifacts/planshift-2.5.1/final-2.5.1-notification-390.png`
+- `qa/artifacts/planshift-2.5.1/final-2.5.1-compact-undo-390.png`
 - `tests/acceptance/experience-parity-2.5.1.spec.ts`
+- `tests/acceptance/information-hierarchy-2.5.1.spec.ts`
 
 ## 12. Limitations
 
