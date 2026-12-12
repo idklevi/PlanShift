@@ -1,7 +1,7 @@
 {
-  "verified_at": "2026-12-12T16:54:30.754917+00:00",
+  "verified_at": "2026-12-12T17:00:07.738960+00:00",
   "url": "https://planshift-aswqea7c.manus.space/",
-  "deploy_revision": "d3f6a47fc68039a96c6af01607a18dea5bb94ee9",
+  "deploy_revision": "bf7bdeea3c7e42bdf9837b8df83e27d8d0e01442",
   "status": 200,
   "bundle": "assets/index-DtTnQ8Mg.js",
   "expected_bundle": "assets/index-DtTnQ8Mg.js",
@@ -118,5 +118,10 @@
     "x-content-type-options": "nosniff",
     "x-frame-options": "DENY",
     "x-manus-proxy-mode": "routed-server/1"
+  },
+  "live_qa": {
+    "status": "PASS",
+    "cases": 23,
+    "evidence": "qa/artifacts/planshift-2.3/live-qa-run-2.3.txt"
   }
 }

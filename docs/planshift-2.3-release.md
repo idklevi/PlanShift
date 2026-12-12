@@ -1,7 +1,7 @@
 # PlanShift 2.3 — Implementation and Release Evidence
 
 Date: 12 December 2026  
-Source checkpoint: `d3f6a47fc68039a96c6af01607a18dea5bb94ee9`  
+Source checkpoint: `bf7bdeea3c7e42bdf9837b8df83e27d8d0e01442`  
 Previous verified checkpoint: `6667ea6608ad5d6662ed243b9f2649f8be675bae`  
 Application: <https://planshift-aswqea7c.manus.space>  
 Local production bundle: `assets/index-DtTnQ8Mg.js`
