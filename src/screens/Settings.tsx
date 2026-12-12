@@ -138,6 +138,7 @@ export function SettingsScreen() {
         </div>
       ) : null}
 
+      <div className="settings-grid">
       <section className="card stack" aria-labelledby="time-heading">
         <h2 id="time-heading">Time and day</h2>
         <div className="field">
@@ -294,7 +295,7 @@ export function SettingsScreen() {
         </div>
       </section>
 
-      <section className="card stack" aria-labelledby="data-heading">
+      <section className="card stack card-wide" aria-labelledby="data-heading">
         <h2 id="data-heading">Your data</h2>
         <div className="btn-row">
           <button type="button" className="btn btn-secondary" onClick={() => void exportBackup()}>
@@ -352,6 +353,7 @@ export function SettingsScreen() {
         </div>
         <p className="faint">Not a medical device. No diagnosis, treatment or emergency service. Uses open-source components listed in THIRD_PARTY_NOTICES.md.</p>
       </section>
+      </div>
 
       {importPreview ? (
         <Sheet

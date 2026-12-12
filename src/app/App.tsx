@@ -98,6 +98,16 @@ function InstallBar() {
   );
 }
 
+function BrandMark() {
+  return (
+    <svg className="brand-mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+      <rect x="1.5" y="1.5" width="33" height="33" rx="9" fill="var(--primary)" stroke="var(--ink)" strokeWidth="2.5" />
+      <path d="M18 8v20M9.3 13l17.4 10M26.7 13 9.3 23" stroke="var(--ink)" strokeWidth="2.6" strokeLinecap="round" />
+      <circle cx="18" cy="18" r="3.4" fill="var(--danger)" stroke="var(--ink)" strokeWidth="2" />
+    </svg>
+  );
+}
+
 export function App() {
   const app = useApp();
   const path = usePath();
@@ -115,6 +125,14 @@ export function App() {
 
   return (
     <div className="app-shell">
+      <div className="bg-deco" aria-hidden="true">
+        <span className="deco-circle" />
+        <span className="deco-square" />
+        <span className="deco-triangle" />
+        <span className="deco-cross" />
+        <span className="deco-dot" />
+        <span className="deco-sun" />
+      </div>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -137,7 +155,7 @@ export function App() {
       <header className="app-header">
         <div className="app-header-inner">
           <span className="brand">
-            <img className="brand-mark" src="/icons/192.png" alt="" width={30} height={30} />
+            <BrandMark />
             PlanShift
           </span>
           <span className="header-spacer" />
@@ -165,6 +183,10 @@ export function App() {
 
       <nav className="bottom-nav" aria-label="Main">
         <div className="bottom-nav-inner">
+          <span className="nav-brand">
+            <BrandMark />
+            PlanShift
+          </span>
           {NAV.map((item) => (
             <button
               key={item.href}

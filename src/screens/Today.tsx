@@ -51,16 +51,14 @@ export function TodayScreen() {
     <div className="screen">
       <div className="screen-header">
         <p className="eyebrow">Your day</p>
-        <div className="row-between">
-          <div className="row" style={{ gap: 8 }}>
-            <button type="button" className="icon-btn" aria-label="Previous day" onClick={() => changeDate(addDaysLocal(app.planDate, -1))}>
-              <Icon name="back" />
-            </button>
-            <h1 style={{ textAlign: 'center' }}>{app.planDate ? formatLongDate(app.planDate, plan?.timeZone ?? app.settings?.timeZone ?? 'UTC') : 'Today'}</h1>
-            <button type="button" className="icon-btn" aria-label="Next day" onClick={() => changeDate(addDaysLocal(app.planDate, 1))}>
-              <Icon name="forward" />
-            </button>
-          </div>
+        <div className="date-strip">
+          <button type="button" className="icon-btn" aria-label="Previous day" onClick={() => changeDate(addDaysLocal(app.planDate, -1))}>
+            <Icon name="back" />
+          </button>
+          <h1>{app.planDate ? formatLongDate(app.planDate, plan?.timeZone ?? app.settings?.timeZone ?? 'UTC') : 'Today'}</h1>
+          <button type="button" className="icon-btn" aria-label="Next day" onClick={() => changeDate(addDaysLocal(app.planDate, 1))}>
+            <Icon name="forward" />
+          </button>
         </div>
         <div className="row">
           {app.planDate !== today ? (
@@ -140,67 +138,74 @@ export function TodayScreen() {
       ) : null}
 
       {plan && plan.activities.length > 0 ? (
-        <>
-          <section className="next-card" aria-labelledby="next-heading">
-            <p className="eyebrow" id="next-heading">
-              {next?.kind === 'done' ? 'Day complete' : 'Next action'}
-            </p>
-            {next && next.activityId ? (
-              <>
-                <h2 className="next-title">{plan.activities.find((a) => a.id === next.activityId)?.title ?? next.message}</h2>
-                <p className="next-meta">
-                  {next.kind === 'continue' ? 'In progress' : next.kind === 'start' ? 'Ready to start' : 'Coming up'}
-                  {next.at ? ` · ${formatTime(next.at, plan.timeZone)}` : ''}
-                </p>
-              </>
-            ) : (
-              <>
-                <h2 className="next-title">{next?.kind === 'done' ? 'Nothing left to do' : next?.kind === 'unresolved' ? 'Some items need a decision' : 'Free time'}</h2>
-                <p className="next-meta">{next?.message}</p>
-              </>
-            )}
+        <div className="today-layout">
+          <div className="today-main stack">
+            <Timeline
+              plan={plan}
+              now={now}
+              conflictIds={conflictIds}
+              onStatus={(id, status) => void store.setStatus(id, status)}
+              onEdit={(id) => navigate(`/activity/${id}`)}
+              onDelete={(id) => setDeleteTarget(plan.activities.find((a) => a.id === id) ?? null)}
+              onToggleLock={(id) => void store.toggleLock(id)}
+              hour12={app.settings?.hour12 ?? false}
+            />
+
             <div className="row">
-              <button type="button" className="btn btn-primary" onClick={() => navigate('/focus')}>
-                <Icon name="focus" width={18} height={18} aria-hidden="true" /> One step at a time
+              <button type="button" className="btn btn-secondary" onClick={() => navigate('/activity/new')}>
+                <Icon name="plus" width={18} height={18} aria-hidden="true" /> Add activity
+              </button>
+              <button type="button" className="btn btn-ghost" onClick={() => setConfirmDeleteDay(true)}>
+                Clear this day
               </button>
             </div>
-            <div className="stack-sm" style={{ marginTop: 4 }}>
-              <div className="row-between">
-                <span className="faint">
-                  {progress.completed} of {progress.total} done
-                </span>
-                <span className="faint">Unfinished tasks are not failures.</span>
-              </div>
-              <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={progress.total} aria-valuenow={progress.completed} aria-label="Progress">
-                <span style={{ width: `${progress.total === 0 ? 0 : Math.round((progress.completed / progress.total) * 100)}%` }} />
-              </div>
-            </div>
-          </section>
-
-          <button type="button" className="btn btn-block btn-primary" onClick={() => void startRecovery()} style={{ minHeight: 52 }}>
-            <Icon name="sparkle" width={20} height={20} aria-hidden="true" /> Something changed
-          </button>
-
-          <Timeline
-            plan={plan}
-            now={now}
-            conflictIds={conflictIds}
-            onStatus={(id, status) => void store.setStatus(id, status)}
-            onEdit={(id) => navigate(`/activity/${id}`)}
-            onDelete={(id) => setDeleteTarget(plan.activities.find((a) => a.id === id) ?? null)}
-            onToggleLock={(id) => void store.toggleLock(id)}
-            hour12={app.settings?.hour12 ?? false}
-          />
-
-          <div className="row">
-            <button type="button" className="btn btn-secondary" onClick={() => navigate('/activity/new')}>
-              <Icon name="plus" width={18} height={18} aria-hidden="true" /> Add activity
-            </button>
-            <button type="button" className="btn btn-ghost" onClick={() => setConfirmDeleteDay(true)}>
-              Clear this day
-            </button>
           </div>
-        </>
+
+          <aside className="today-rail">
+            <section className="next-card" aria-labelledby="next-heading">
+              <p className="eyebrow" id="next-heading">
+                {next?.kind === 'done' ? 'Day complete' : 'Next action'}
+              </p>
+              {next && next.activityId ? (
+                <>
+                  <h2 className="next-title">{plan.activities.find((a) => a.id === next.activityId)?.title ?? next.message}</h2>
+                  <p className="next-meta">
+                    {next.kind === 'continue' ? 'In progress' : next.kind === 'start' ? 'Ready to start' : 'Coming up'}
+                    {next.at ? ` · ${formatTime(next.at, plan.timeZone)}` : ''}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h2 className="next-title">{next?.kind === 'done' ? 'Nothing left to do' : next?.kind === 'unresolved' ? 'Some items need a decision' : 'Free time'}</h2>
+                  <p className="next-meta">{next?.message}</p>
+                </>
+              )}
+              <div className="row">
+                <button type="button" className="btn btn-primary" onClick={() => navigate('/focus')}>
+                  <Icon name="focus" width={18} height={18} aria-hidden="true" /> One step at a time
+                </button>
+              </div>
+              <div className="stack-sm" style={{ marginTop: 4 }}>
+                <div className="row-between">
+                  <span className="faint">
+                    {progress.completed} of {progress.total} done
+                  </span>
+                  <span className="faint">Unfinished tasks are not failures.</span>
+                </div>
+                <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={progress.total} aria-valuenow={progress.completed} aria-label="Progress">
+                  <span style={{ width: `${progress.total === 0 ? 0 : Math.round((progress.completed / progress.total) * 100)}%` }} />
+                </div>
+              </div>
+            </section>
+
+            <button type="button" className="btn btn-block btn-primary" onClick={() => void startRecovery()} style={{ minHeight: 54 }}>
+              <Icon name="sparkle" width={20} height={20} aria-hidden="true" /> Something changed
+            </button>
+            <p className="faint" style={{ textAlign: 'center' }}>
+              Nothing moves until you approve it.
+            </p>
+          </aside>
+        </div>
       ) : (
         <EmptyState
           title={plan ? 'Nothing planned for this day yet' : 'Start with your own day'}

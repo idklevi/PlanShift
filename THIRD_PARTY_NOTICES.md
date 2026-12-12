@@ -32,9 +32,18 @@ PlanShift bundles or uses the following open-source packages. Versions are pinne
 | @types/react | 19.3.3 | MIT |
 | @types/react-dom | 19.3.0 | MIT |
 
+## Fonts
+
+| Font | Weights bundled | License | Project |
+| --- | --- | --- | --- |
+| DM Sans | 400, 500, 600, 700 (latin + latin-ext) | SIL OFL 1.1 | https://github.com/googlefonts/dm-fonts |
+| Space Grotesk | 500, 600, 700 (latin + latin-ext) | SIL OFL 1.1 | https://github.com/floriankarsten/space-grotesk |
+
+The WOFF2 files in `public/fonts/` are unmodified subsets of the upstream releases, self-hosted so the app works offline. The full OFL 1.1 text and copyright lines are in `public/fonts/OFL.txt`. No other third-party fonts or icon sets are bundled.
+
 ## Generated assets
 
-The app icons in `public/icons/` were generated for this project with Python/Pillow (a teal rounded square with three shifted timeline bars). They are original work released under the project license. No third-party icon sets, fonts or images are bundled. The UI uses system font stacks.
+The app icons in `public/icons/` were generated for this project with Python/Pillow (a yellow rounded square, black asterisk mark and coral dot on cream). They are original work released under the project license.
 
 ## AI providers
 

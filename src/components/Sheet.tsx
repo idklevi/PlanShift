@@ -55,7 +55,10 @@ export function Sheet({ title, description, onClose, children, footer, variant =
   }, [onClose]);
 
   return createPortal(
-    <div className="overlay" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div
+      className={variant === 'dialog' ? 'overlay overlay-dialog' : 'overlay'}
+      onMouseDown={(e) => e.target === e.currentTarget && onClose()}
+    >
       <div
         ref={ref}
         className={variant === 'dialog' ? 'dialog' : 'sheet'}
