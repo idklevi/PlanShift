@@ -140,8 +140,8 @@ export function searchServices(
     if (options.from && options.to) {
       fromIndex = from ? service.stops.indexOf(options.from) : -1;
       toIndex = to ? service.stops.indexOf(options.to) : -1;
-      if (fromIndex < 0 || toIndex < 0) direction = 'unknown';
-      else direction = fromIndex < toIndex ? 'valid' : 'reverse';
+      if (fromIndex < 0 || toIndex < 0) continue;
+      direction = fromIndex < toIndex ? 'valid' : 'reverse';
       if (direction === 'reverse') continue;
     }
     const routeBoost = direction === 'valid' ? 0.08 : 0;

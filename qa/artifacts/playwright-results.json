@@ -7,7 +7,7 @@
       "-c",
       "playwright.qa.config.ts",
       "-g",
-      "QA-023"
+      "QA-010"
     ],
     "configFile": "/home/ubuntu/planshift/playwright.qa.config.ts",
     "rootDir": "/home/ubuntu/planshift/tests/qa",
@@ -122,7 +122,7 @@
           "column": 6,
           "specs": [
             {
-              "title": "QA-023 200 percent text zoom reflows across all required widths",
+              "title": "QA-010 accessibility scan of transport surfaces",
               "ok": true,
               "tags": [],
               "tests": [
@@ -137,12 +137,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3519,
+                      "duration": 3482,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T15:30:26.063Z",
+                      "startTime": "2026-12-12T15:33:55.995Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -150,9 +150,9 @@
                   "status": "expected"
                 }
               ],
-              "id": "45efdff6a4d2e1f7e786-bf717351d89c15efeeca",
+              "id": "45efdff6a4d2e1f7e786-64dc7852f5514741c33d",
               "file": "audit.spec.ts",
-              "line": 530,
+              "line": 339,
               "column": 3
             }
           ]
@@ -162,8 +162,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-12T15:30:24.770Z",
-    "duration": 5016.967000000001,
+    "startTime": "2026-12-12T15:33:54.715Z",
+    "duration": 4927.8060000000005,
     "expected": 1,
     "skipped": 0,
     "unexpected": 0,

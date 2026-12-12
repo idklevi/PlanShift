@@ -59,6 +59,7 @@ describe('rail identity search', () => {
     expect(forward.some((match) => match.service.number === '12602')).toBe(true);
     const reverse = searchServices('', { from: 'CLT', to: 'KGQ' });
     expect(reverse.some((match) => match.service.number === '12602')).toBe(false);
+    expect(searchServices('', { from: 'CLT', to: 'MAJN' })).toEqual([]);
   });
 
   it('returns no fabricated match for unrelated input', () => {

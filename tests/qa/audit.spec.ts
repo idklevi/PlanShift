@@ -344,9 +344,14 @@ test.describe('PlanShift QA audit', () => {
     await page.getByRole('button', { name: 'Show my other options' }).click();
     const recovery = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze();
     const recoveryViolations = recovery.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+    await page.goto('/journey/new');
+    await page.getByLabel('Train number or name').fill('chennai mail');
+    const search = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze();
+    const searchViolations = search.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
     expect(todayViolations).toEqual([]);
     expect(recoveryViolations).toEqual([]);
-    fs.writeFileSync(path.join(artifacts, 'accessibility.json'), JSON.stringify({ today: todayViolations, recovery: recoveryViolations }, null, 2));
+    expect(searchViolations).toEqual([]);
+    fs.writeFileSync(path.join(artifacts, 'accessibility.json'), JSON.stringify({ today: todayViolations, recovery: recoveryViolations, search: searchViolations }, null, 2));
   });
 
   test('QA-011 security headers on live deployment', async ({ request }) => {
