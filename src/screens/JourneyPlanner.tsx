@@ -2,8 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { goBack, navigate } from '../app/router';
 import { store, useApp } from '../app/store';
 import { Icon } from '../components/Icon';
+import { StationPicker } from '../components/StationPicker';
 import { addDaysLocal, formatDuration, formatTime, wallToEpoch } from '../domain/time';
 import { transportModeLabel } from '../domain/transport';
+import { RAIL_CATALOG, type RailService } from '../data/railCatalog';
+import { searchServices, serviceDirectionLabel, stationForCode } from '../domain/railSearch';
 import type { ReservationStatus, TransportDetails, TransportMode, TransportStatus } from '../domain/schemas';
 import {
   fetchTransportCapabilities,
@@ -35,6 +38,10 @@ export function JourneyPlanner() {
   const [toName, setToName] = useState('');
   const [date, setDate] = useState(plan?.localDate ?? new Date().toISOString().slice(0, 10));
   const [searching, setSearching] = useState(false);
+  const [searchMode, setSearchMode] = useState<'identity' | 'route'>('identity');
+  const [trainQuery, setTrainQuery] = useState('');
+  const [chosenIdentity, setChosenIdentity] = useState<RailService | null>(null);
+  const [routeSearched, setRouteSearched] = useState(false);
   const [results, setResults] = useState<TrainService[]>([]);
   const [meta, setMeta] = useState<TransportMeta | null>(null);
   const [degraded, setDegraded] = useState(false);
@@ -84,6 +91,29 @@ export function JourneyPlanner() {
   const configured = Boolean(caps?.transportEnabled && caps.providers.some((p) => p.id === 'railradar' && p.configured));
   const attribution = caps?.providers.find((p) => p.id === 'railradar')?.attribution;
   const others = useMemo(() => plan?.activities.filter((a) => !a.transport) ?? [], [plan]);
+  const identityMatches = useMemo(() => (trainQuery.trim().length >= 2 ? searchServices(trainQuery) : []), [trainQuery]);
+  const routeMatches = useMemo(
+    () => (routeSearched && fromCode && toCode ? searchServices('', { from: fromCode, to: toCode, limit: 10 }) : []),
+    [routeSearched, fromCode, toCode],
+  );
+  const knownStops = useMemo(
+    () => chosenIdentity?.stops.filter((code) => Boolean(stationForCode(code))) ?? [],
+    [chosenIdentity],
+  );
+  const chosenFromIndex = chosenIdentity ? knownStops.indexOf(fromCode) : -1;
+  const destinationStops = chosenFromIndex >= 0 ? knownStops.slice(chosenFromIndex + 1) : knownStops;
+  const horizonIssue = useMemo(() => {
+    if (!plan) return null;
+    const dep = manual ? wallToEpoch(date, depTime, tz).epoch : parseIso(selected?.departure);
+    const arr = manual ? wallToEpoch(addDaysLocal(date, arrivalDayOffset), arrTime, tz).epoch : parseIso(selected?.arrival);
+    if (dep && dep < plan.horizon.start) {
+      return { edge: 'start' as const, at: dep, suggested: dep - 30 * 60000, text: `${formatTime(dep, tz)} is before this day starts at ${formatTime(plan.horizon.start, tz)}.` };
+    }
+    if (arr && arr > plan.horizon.end) {
+      return { edge: 'end' as const, at: arr, suggested: arr + 30 * 60000, text: `The arrival at ${formatTime(arr, tz)} is after this day ends at ${formatTime(plan.horizon.end, tz)}.` };
+    }
+    return null;
+  }, [plan, manual, date, depTime, arrivalDayOffset, arrTime, selected, tz]);
 
   const search = async () => {
     setError('');
@@ -123,6 +153,38 @@ export function JourneyPlanner() {
     setError('');
   };
 
+  const chooseIdentity = (service: RailService, from?: string, to?: string) => {
+    const stops = service.stops.filter((code) => Boolean(stationForCode(code)));
+    const start = from && stops.includes(from) ? from : stops[0] ?? '';
+    const startIndex = stops.indexOf(start);
+    const end = to && stops.includes(to) && stops.indexOf(to) > startIndex ? to : stops[startIndex + 1] ?? '';
+    setChosenIdentity(service);
+    setSelected(null);
+    setManual(true);
+    setTrainQuery(`${service.number} ${service.name}`);
+    setServiceNumber(service.number);
+    setServiceName(service.name);
+    setFromCode(start);
+    setFromName(stationForCode(start)?.name ?? start);
+    setToCode(end);
+    setToName(stationForCode(end)?.name ?? end);
+    setDepTime('');
+    setArrTime('');
+    setError('');
+  };
+
+  const useIdentityDetails = () => {
+    if (!chosenIdentity || !fromCode || !toCode) {
+      setError('Choose a boarding station and a destination after the train identity.');
+      return;
+    }
+    setFromName(stationForCode(fromCode)?.name ?? fromName);
+    setToName(stationForCode(toCode)?.name ?? toName);
+    setServiceNumber(chosenIdentity.number);
+    setServiceName(chosenIdentity.name);
+    document.getElementById('journey-details-heading')?.scrollIntoView({ block: 'start' });
+  };
+
   const build = (): { ok: boolean; message?: string; transport?: TransportDetails; title?: string } => {
     const dep = manual ? wallToEpoch(date, depTime, tz).epoch : parseIso(selected?.departure);
     const arr = manual ? wallToEpoch(addDaysLocal(date, arrivalDayOffset), arrTime, tz).epoch : parseIso(selected?.arrival);
@@ -131,6 +193,8 @@ export function JourneyPlanner() {
     if (manual && depTime && !dep) return { ok: false, message: 'The departure time is not valid on that date.' };
     if (manual && arrTime && !arr) return { ok: false, message: 'The arrival time is not valid on that date.' };
     if (dep && arr && arr <= dep) return { ok: false, message: 'Arrival must be after departure. Check the arrival day.' };
+    if (dep && plan && dep < plan.horizon.start) return { ok: false, message: 'This journey starts before the day boundary. Extend the day start or choose a later service.' };
+    if (arr && plan && arr > plan.horizon.end) return { ok: false, message: 'This journey ends after the day boundary. Extend the day end or choose an earlier service.' };
     if (!manual && (!selected || !selected.verified)) return { ok: false, message: 'Choose a service that the provider verified for this date.' };
 
     const from = { ...(fromCode.trim() ? { code: fromCode.trim().toUpperCase() } : {}), name: fromName.trim() || fromCode.trim().toUpperCase() || 'Boarding station' };
@@ -252,37 +316,136 @@ export function JourneyPlanner() {
 
       {mode === 'train' ? (
         <section className="card card-flat stack-sm" aria-labelledby="train-search-heading">
-          <h2 id="train-search-heading">Search Indian Railways</h2>
+          <h2 id="train-search-heading">Find your train</h2>
+          <p className="field-help">Choose the path that fits what you know. Station codes and exact train names are not required.</p>
           {!configured && caps ? (
             <div className="banner banner-info" role="status">
-              <div>
-                <p className="banner-title">Live train search is not configured here</p>
-                <p>You can enter the train number and times manually. Do not rely on remembered schedules; check the official source.</p>
+              <div><p className="banner-title">Live provider schedules are not configured</p><p>Dated train and station identity search still works, and manual journey entry is always available. Times must be confirmed before you rely on them.</p></div>
+            </div>
+          ) : null}
+          <div className="search-tabs" role="tablist" aria-label="Train search method">
+            <button type="button" role="tab" aria-selected={searchMode === 'identity'} className={searchMode === 'identity' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-secondary'} onClick={() => setSearchMode('identity')}>I know my train</button>
+            <button type="button" role="tab" aria-selected={searchMode === 'route'} className={searchMode === 'route' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-secondary'} onClick={() => setSearchMode('route')}>Find a train</button>
+          </div>
+
+          {searchMode === 'identity' ? (
+            <div role="tabpanel" className="stack-sm" aria-label="I know my train">
+              <div className="field">
+                <label htmlFor="trainIdentity">Train number or name</label>
+                <input
+                  id="trainIdentity"
+                  value={trainQuery}
+                  onChange={(event) => { setTrainQuery(event.target.value); setChosenIdentity(null); }}
+                  placeholder="12602, Chennai Mail, malbar, mavli, vande"
+                  autoComplete="off"
+                  aria-describedby="train-identity-help"
+                />
+                <p id="train-identity-help" className="field-help">A number fragment, common name, Malayalam name, Manglish alias, or a likely typo is accepted. Nothing is chosen silently.</p>
               </div>
+              {trainQuery.trim().length >= 2 ? (
+                identityMatches.length > 0 ? (
+                  <div className="identity-results" aria-live="polite">
+                    <p className="field-help">{identityMatches.length === 1 ? '1 identity match' : `${identityMatches.length} identity matches — choose one`}</p>
+                    {identityMatches.map((match) => (
+                      <button
+                        key={match.service.number}
+                        type="button"
+                        className="identity-result"
+                        aria-pressed={chosenIdentity?.number === match.service.number}
+                        onClick={() => chooseIdentity(match.service)}
+                      >
+                        <strong>{match.service.number} · {match.service.name}</strong>
+                        <span>{match.service.description}</span>
+                        <span className="faint">{match.reason}. Route identity only; times still need confirmation.</span>
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="banner banner-info" role="status">
+                    <div><p className="banner-title">No indexed train identity matches</p><p>This is not proof that the train does not exist. Try a number fragment, another spelling, or enter the journey manually below.</p></div>
+                  </div>
+                )
+              ) : null}
+            </div>
+          ) : (
+            <div role="tabpanel" className="stack-sm" aria-label="Find a train">
+              <div className="grid-2">
+                <StationPicker
+                  label="From station or city"
+                  value={fromName}
+                  placeholder="Kochi, Calicut, Kasaragod"
+                  onChange={(value) => { setFromName(value); setFromCode(''); setRouteSearched(false); }}
+                  onSelect={(match) => { setFromCode(match.id); setFromName(match.station.name); setRouteSearched(false); }}
+                />
+                <StationPicker
+                  label="To station or city"
+                  value={toName}
+                  placeholder="Kozhikode, Trivandrum, ERS"
+                  onChange={(value) => { setToName(value); setToCode(''); setRouteSearched(false); }}
+                  onSelect={(match) => { setToCode(match.id); setToName(match.station.name); setRouteSearched(false); }}
+                />
+              </div>
+              <div className="grid-2">
+                <div className="field"><label htmlFor="journeyDate">Boarding date</label><input id="journeyDate" type="date" value={date} onChange={(e) => setDate(e.target.value)} /></div>
+                <div className="field align-end"><button type="button" className="btn btn-secondary" onClick={() => { setRouteSearched(true); setChosenIdentity(null); setError(''); }}>Find indexed trains</button></div>
+              </div>
+              <p className="field-help">Boarding date is the date at your station, not necessarily the date the train left its origin. PlanShift keeps both. Route results check station order and exclude reverse-direction identities.</p>
+              {routeSearched && (!fromCode || !toCode) ? <p className="banner banner-warn" role="status">Choose a station from the suggestions for both ends. If a city has more than one station, PlanShift shows each one instead of guessing.</p> : null}
+              {routeMatches.length > 0 ? (
+                <div className="identity-results" aria-live="polite">
+                  <p className="field-help">{routeMatches.length} indexed route {routeMatches.length === 1 ? 'identity' : 'identities'} in the requested direction</p>
+                  {routeMatches.map((match) => (
+                    <button key={match.service.number} type="button" className="identity-result" aria-pressed={chosenIdentity?.number === match.service.number} onClick={() => chooseIdentity(match.service, fromCode, toCode)}>
+                      <strong>{match.service.number} · {match.service.name}</strong>
+                      <span>{serviceDirectionLabel(match.service, fromCode, toCode)}</span>
+                      <span className="faint">{match.direction === 'valid' ? 'Station order checked in this direction. ' : 'Route order could not be fully checked. '}Identity only; times still need confirmation.</span>
+                    </button>
+                  ))}
+                </div>
+              ) : routeSearched && fromCode && toCode ? (
+                <div className="banner banner-info" role="status">
+                  <div><p className="banner-title">No indexed identity route for this pair</p><p>This limited route index does not prove that no train runs. Check the official railway source or enter the journey manually.</p></div>
+                </div>
+              ) : null}
+            </div>
+          )}
+
+          {chosenIdentity ? (
+            <div className="card card-flat stack-sm">
+              <p className="transport-freshness">Chosen identity: {chosenIdentity.number} {chosenIdentity.name}. Dated route index {RAIL_CATALOG.version}, retrieved {RAIL_CATALOG.retrievedAt}. Not a timetable.</p>
+              <div className="grid-2">
+                <div className="field"><label htmlFor="identityFrom">Boarding station on this route</label><select id="identityFrom" value={fromCode} onChange={(event) => { const code = event.target.value; setFromCode(code); setFromName(stationForCode(code)?.name ?? code); if (chosenIdentity.stops.indexOf(toCode) <= chosenIdentity.stops.indexOf(code)) { const next = chosenIdentity.stops.slice(chosenIdentity.stops.indexOf(code) + 1).find((stop) => stationForCode(stop)) ?? ''; setToCode(next); setToName(stationForCode(next)?.name ?? next); } }}>{knownStops.map((code) => <option key={code} value={code}>{stationForCode(code)?.name ?? code}</option>)}</select></div>
+                <div className="field"><label htmlFor="identityTo">Destination after boarding</label><select id="identityTo" value={toCode} onChange={(event) => { const code = event.target.value; setToCode(code); setToName(stationForCode(code)?.name ?? code); }}>{destinationStops.map((code) => <option key={code} value={code}>{stationForCode(code)?.name ?? code}</option>)}</select></div>
+              </div>
+              <button type="button" className="btn btn-secondary" onClick={useIdentityDetails}>Use this identity and enter times</button>
             </div>
           ) : null}
-          <div className="grid-2">
-            <div className="field"><label htmlFor="fromCode">From station code</label><input id="fromCode" value={fromCode} maxLength={10} onChange={(e) => setFromCode(e.target.value.toUpperCase())} placeholder="ERS" autoComplete="off" /></div>
-            <div className="field"><label htmlFor="toCode">To station code</label><input id="toCode" value={toCode} maxLength={10} onChange={(e) => setToCode(e.target.value.toUpperCase())} placeholder="KTYM" autoComplete="off" /></div>
-          </div>
-          <div className="grid-2">
-            <div className="field"><label htmlFor="journeyDate">Boarding date</label><input id="journeyDate" type="date" value={date} onChange={(e) => setDate(e.target.value)} /></div>
-            <div className="field align-end"><button type="button" className="btn btn-secondary" disabled={searching || !configured} onClick={() => void search()}>{searching ? 'Searching…' : 'Search trains'}</button></div>
-          </div>
-          <p className="field-help">Boarding date is the date at your station, not necessarily the date the train left its origin. PlanShift keeps both.</p>
-          {attribution ? <p className="faint">Data: <a href={attribution.url} target="_blank" rel="noreferrer">{attribution.name}</a>. {attribution.note}</p> : null}
-          {meta ? <p className={`transport-freshness ${degraded ? 'is-stale' : ''}`}>{degraded ? 'Showing saved search results — not live. ' : meta.cached ? 'Cached provider result. ' : 'Fresh provider result. '}Updated {formatTime(meta.fetchedAt, tz)}.</p> : null}
-          {results.length > 0 ? (
-            <div className="stack-sm" aria-live="polite">
-              {results.map((t) => (
-                <button key={t.id} type="button" className={`upcoming-row journey-result ${selected?.id === t.id ? 'is-selected' : ''}`} onClick={() => choose(t)} aria-pressed={selected?.id === t.id}>
-                  <span className="upcoming-time">{t.departure ? formatTime(parseIso(t.departure)!, tz) : '—'}</span>
-                  <span className="upcoming-title"><strong>{t.serviceNumber} {t.serviceName}</strong><span className="field-help" style={{ display: 'block' }}>{t.from.name} → {t.to.name} · arrives {t.arrival ? formatTime(parseIso(t.arrival)!, tz) : 'unknown'} · {t.feasible ? 'feasible' : t.reasons?.[0]}</span></span>
-                  <span className="faint">{t.durationMin ? formatDuration(t.durationMin) : ''}</span>
-                </button>
-              ))}
+
+          <details className="card card-flat">
+            <summary>Check provider schedules</summary>
+            <div className="stack-sm">
+              {!configured && caps ? <p className="field-help">A live provider key is not configured here. This control stays disabled; manual entry below remains available.</p> : null}
+              <div className="grid-2">
+                <div className="field"><label htmlFor="fromCode">Boarding station code</label><input id="fromCode" value={fromCode} maxLength={10} onChange={(e) => setFromCode(e.target.value.toUpperCase())} placeholder="ERS" autoComplete="off" /></div>
+                <div className="field"><label htmlFor="toCode">Destination station code</label><input id="toCode" value={toCode} maxLength={10} onChange={(e) => setToCode(e.target.value.toUpperCase())} placeholder="KTYM" autoComplete="off" /></div>
+              </div>
+              <button type="button" className="btn btn-secondary" disabled={searching || !configured} onClick={() => void search()}>{searching ? 'Searching…' : 'Check live schedules'}</button>
+              {attribution ? <p className="faint">Data: <a href={attribution.url} target="_blank" rel="noreferrer">{attribution.name}</a>. {attribution.note}</p> : null}
+              {meta ? <p className={`transport-freshness ${degraded ? 'is-stale' : ''}`}>{degraded ? 'Showing saved search results — not live. ' : meta.cached ? 'Cached provider result. ' : 'Fresh provider result. '}Updated {formatTime(meta.fetchedAt, tz)}.</p> : null}
+              {results.length > 0 ? (
+                <div className="stack-sm" aria-live="polite">
+                  {results.map((t) => (
+                    <button key={t.id} type="button" className={`upcoming-row journey-result ${selected?.id === t.id ? 'is-selected' : ''}`} onClick={() => choose(t)} aria-pressed={selected?.id === t.id}>
+                      <span className="upcoming-time">{t.departure ? formatTime(parseIso(t.departure)!, tz) : '—'}</span>
+                      <span className="upcoming-title"><strong>{t.serviceNumber} {t.serviceName}</strong><span className="field-help" style={{ display: 'block' }}>{t.from.name} → {t.to.name} · arrives {t.arrival ? formatTime(parseIso(t.arrival)!, tz) : 'unknown'} · {t.feasible ? 'feasible' : t.reasons?.[0]}</span></span>
+                      <span className="faint">{t.durationMin ? formatDuration(t.durationMin) : ''}</span>
+                    </button>
+                  ))}
+                </div>
+              ) : null}
             </div>
-          ) : null}
+          </details>
+          <p className="faint">Identity source: {RAIL_CATALOG.source.name} ({RAIL_CATALOG.source.url}), {RAIL_CATALOG.retrievedAt}. {RAIL_CATALOG.source.note}</p>
         </section>
       ) : null}
 
@@ -310,6 +473,26 @@ export function JourneyPlanner() {
               <div className="field"><label htmlFor="platform">Platform (optional)</label><input id="platform" value={platform} maxLength={20} onChange={(e) => setPlatform(e.target.value)} /></div>
             </div>
           </>
+        ) : null}
+        {horizonIssue ? (
+          <div className="banner banner-warn" role="status">
+            <div className="stack-sm">
+              <p className="banner-title">This journey crosses your day boundary</p>
+              <p>{horizonIssue.text} Extend the day explicitly, or change the journey time. Your inputs stay as they are.</p>
+              <div className="btn-row">
+                <button
+                  type="button"
+                  className="btn btn-sm btn-secondary"
+                  onClick={() => void store.extendDayHorizon(horizonIssue.edge, horizonIssue.suggested)}
+                >
+                  Extend day {horizonIssue.edge} to {formatTime(horizonIssue.suggested, tz)}
+                </button>
+                <button type="button" className="btn btn-sm btn-ghost" onClick={() => setError('')}>
+                  Keep the current day
+                </button>
+              </div>
+            </div>
+          </div>
         ) : null}
         <div className="grid-2">
           <div className="field"><label htmlFor="reservation">Reservation</label><select id="reservation" value={reservation} onChange={(e) => setReservation(e.target.value as ReservationStatus)}>{RESERVATIONS.map((r) => <option key={r} value={r}>{r.replace('-', ' ')}</option>)}</select></div>

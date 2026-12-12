@@ -1,7 +1,9 @@
 {
   "status": 200,
-  "contentType": "text/html; charset=utf-8",
-  "bodyStart": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta",
+  "contentType": "application/json; charset=utf-8",
+  "transportEnabled": false,
+  "unknownStatus": 404,
+  "unavailableStatus": 503,
   "expected": "JSON transport capabilities",
-  "actual": "SPA HTML fallback"
+  "actual": "Structured JSON gateway; provider remains unconfigured without a key"
 }

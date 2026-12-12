@@ -60,68 +60,13 @@ export function TransportRecoveryPanel({ plan, activity }: { plan: Plan; activit
   };
 
   const useAlternative = async (candidate: TrainService) => {
-    const dep = epoch(candidate.departure);
-    const arr = epoch(candidate.arrival);
-    if (!dep || !arr) {
-      setError('This service has an incomplete time, so it cannot be used safely.');
-      return;
-    }
-    if (!candidate.feasible) {
-      setError(candidate.reasons?.[0] ?? 'This service is not feasible for your deadline.');
-      return;
-    }
     setApplying(candidate.id);
     setError('');
     try {
-      const durationMin = Math.max(1, Math.min(7 * 24 * 60, Math.round((arr - dep) / 60000)));
-      const replacement = await store.addActivity({
-        title: `${candidate.serviceNumber} ${transportModeLabel(candidate.mode)}: ${candidate.from.name} → ${candidate.to.name}`,
-        category: 'travel',
-        priority: activity.priority,
-        flexibility: 'fixed',
-        durationMin,
-        minDurationMin: 0,
-        scheduled: { start: dep, end: arr },
-        deadline: arr,
-        locked: true,
-        bufferBeforeMin: t.boardingBufferMin ?? 0,
-        bufferAfterMin: t.transferBufferMin ?? 0,
-        transport: {
-          mode: 'train',
-          from: candidate.from,
-          to: candidate.to,
-          serviceNumber: candidate.serviceNumber,
-          serviceName: candidate.serviceName,
-          serviceStartDate: candidate.serviceStartDate,
-          scheduledDeparture: dep,
-          scheduledArrival: arr,
-          status: 'scheduled',
-          reservation: { status: 'unknown' },
-          provenance: cached ? 'cached-provider' : 'live-provider',
-          provider: 'railradar',
-          providerServiceId: candidate.id,
-          fetchedAt: Date.now(),
-          validUntil: Date.now() + 15 * 60000,
-          sourceUrl: candidate.sourceUrl,
-          boardingBufferMin: t.boardingBufferMin ?? 30,
-          transferBufferMin: t.transferBufferMin ?? 0,
-          downstreamActivityIds: downstream.map((a) => a.id),
-        },
-        transportDownstreamIds: downstream.map((a) => a.id),
-      });
-      if (!replacement) {
-        setError('The replacement could not be saved.');
-        return;
-      }
-      await store.recordCheckin(activity.id, 'missed', { status: 'skipped', note: 'Replaced after a real provider search.' });
-      for (const a of downstream) {
-        const ids = a.dependencyIds.map((id) => (id === activity.id ? replacement.id : id));
-        if (!ids.includes(replacement.id)) ids.push(replacement.id);
-        await store.updateActivity({ ...a, dependencyIds: ids.slice(0, 20) }, { allowConflicts: true });
-      }
-      const ok = await store.beginRecovery({ activityId: replacement.id, kind: 'new-commitment' });
-      setNotice('Replacement added and the original marked as missed. Review the downstream changes before approving.');
-      if (ok) navigate('/recovery');
+      const staged = store.stageTransportAlternative(candidate, activity, cached);
+      if (!staged) return;
+      setNotice('Replacement staged. Nothing is saved until you approve the reviewed plan.');
+      navigate('/review');
     } finally {
       setApplying('');
     }

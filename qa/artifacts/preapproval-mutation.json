@@ -1,6 +1,12 @@
 {
   "originalStatus": "skipped",
   "replacementCreated": true,
-  "approvalCompleted": false,
-  "expected": "No plan mutation until recovery approval"
+  "revision": 1,
+  "approvalCompleted": true,
+  "expected": "No plan mutation until approval, then exactly one revision",
+  "observedBeforeApproval": {
+    "originalStatus": "planned",
+    "replacementCreated": false,
+    "revision": 0
+  }
 }

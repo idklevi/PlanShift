@@ -18,7 +18,7 @@ function json(status, body, extra = {}) {
       'content-type': 'application/json; charset=utf-8',
       'cache-control': 'no-store',
       'x-content-type-options': 'nosniff',
-      'referrer-policy': 'no-referrer',
+      'referrer-policy': 'strict-origin-when-cross-origin',
       ...extra,
     },
     body: JSON.stringify(body),
@@ -132,6 +132,12 @@ export function createTransportHandler(env, deps = {}) {
     }
     if (method === 'OPTIONS') return { status: 204, headers: { allow: 'GET, POST, OPTIONS' }, body: '' };
     if (method !== 'GET' && method !== 'POST') return fail(405, 'method_not_allowed', 'Use GET or POST.');
+    const knownRoute =
+      pathname === '/api/transport/stations' ||
+      pathname === '/api/transport/trains' ||
+      pathname === '/api/transport/journeys/search' ||
+      /^\/api\/transport\/trains\/[^/]+\/(schedule|status)$/.test(pathname);
+    if (!knownRoute) return fail(404, 'not_found', 'Unknown transport route.');
     const isReadRoute =
       pathname === '/api/transport/stations' ||
       pathname === '/api/transport/trains' ||

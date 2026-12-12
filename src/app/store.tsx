@@ -7,9 +7,10 @@ import { blankPlan, newActivity, type NewActivityInput } from '../domain/factory
 import { computeRecovery, nextActionFor } from '../domain/planner';
 import { instantiateRoutine, routineFromPlan } from '../domain/routines';
 import { detectTimeZone, dayHorizon, localDateOf } from '../domain/time';
-import { validatePlanStructure } from '../domain/validate';
-import { changedChanges } from '../domain/diff';
+import { validateCandidate, validatePlanStructure } from '../domain/validate';
+import { changedChanges, conflictIdsOf, diffPlans } from '../domain/diff';
 import { canUndo } from '../domain/revisions';
+import { candidateSignature } from '../domain/rank';
 import type {
   Activity,
   CheckinResponse,
@@ -27,6 +28,7 @@ import type {
 import { DEFAULT_PREFERENCES } from '../domain/schemas';
 import type { Capabilities, InterpretResult } from '../integrations/ai';
 import { fetchCapabilities } from '../integrations/ai';
+import type { TrainService } from '../integrations/transport';
 import type { ValidationIssue } from '../domain/validate';
 
 export type MessageKind = 'info' | 'error' | 'success';
@@ -277,6 +279,29 @@ export class PlanShiftStore {
     const plan = await repo.createPlan({ localDate: date, timeZone: settings.timeZone, horizon, preferences: prefs });
     await this.loadDate(date);
     return plan;
+  }
+
+  /** Extend one edge of the open day. This is an explicit user action, never automatic. */
+  async extendDayHorizon(edge: 'start' | 'end', at: number): Promise<boolean> {
+    const plan = this.state.plan;
+    if (!plan || !Number.isFinite(at)) return false;
+    try {
+      const updated = await this.getRepo().mutatePlan(
+        plan.id,
+        (draft) => {
+          if (edge === 'start') draft.horizon.start = Math.min(draft.horizon.start, at);
+          else draft.horizon.end = Math.max(draft.horizon.end, at);
+        },
+        { summary: `Extended the day ${edge}`, allowConflicts: true },
+      );
+      this.set({ plan: updated });
+      await this.refreshPlan();
+      this.toast(`Day ${edge} extended. The change is saved in your history.`, 'success');
+      return true;
+    } catch (err) {
+      this.reportError(err, 'The day boundary could not be extended.');
+      return false;
+    }
   }
 
   async addActivity(input: NewActivityInput): Promise<Activity | null> {
@@ -628,6 +653,144 @@ export class PlanShiftStore {
 
   closeRecovery(): void {
     this.set({ recovery: null });
+  }
+
+  /**
+   * Build a prospective replacement in memory. This is deliberately not a
+   * plan mutation: no activity, status, dependency or revision is written
+   * until acceptSelectedProposal commits the single proposal transaction.
+   */
+  stageTransportAlternative(candidate: TrainService, original: Activity, cached: boolean): boolean {
+    const plan = this.state.plan;
+    if (!plan || !original.transport) {
+      this.toast('This journey is no longer part of the open day.', 'error');
+      return false;
+    }
+    const departure = candidate.departure ? Date.parse(candidate.departure) : NaN;
+    const arrival = candidate.arrival ? Date.parse(candidate.arrival) : NaN;
+    if (!Number.isFinite(departure) || !Number.isFinite(arrival) || arrival <= departure) {
+      this.toast('This service has incomplete times, so it cannot be staged safely.', 'error');
+      return false;
+    }
+    if (!candidate.feasible) {
+      this.toast(candidate.reasons?.[0] ?? 'This service is not feasible for your deadline.', 'error');
+      return false;
+    }
+
+    const now = this.nowForPlan(plan);
+    const replacementId = this.idGen();
+    const t = original.transport;
+    const downstream = plan.activities.filter(
+      (a) => a.id !== original.id && (a.dependencyIds.includes(original.id) || (t.downstreamActivityIds ?? []).includes(a.id)),
+    );
+    const durationMin = Math.max(1, Math.min(7 * 24 * 60, Math.round((arrival - departure) / 60000)));
+    const replacement = newActivity(
+      plan,
+      {
+        title: `${candidate.serviceNumber} ${candidate.mode === 'train' ? 'Train' : candidate.mode}: ${candidate.from.name} → ${candidate.to.name}`,
+        category: 'travel',
+        priority: original.priority,
+        flexibility: 'fixed',
+        durationMin,
+        minDurationMin: 0,
+        scheduled: { start: departure, end: arrival },
+        deadline: arrival,
+        locked: true,
+        bufferBeforeMin: t.boardingBufferMin ?? 0,
+        bufferAfterMin: t.transferBufferMin ?? 0,
+        source: 'approved-alternative',
+        transportDownstreamIds: downstream.map((a) => a.id),
+        transport: {
+          mode: candidate.mode,
+          from: candidate.from,
+          to: candidate.to,
+          serviceNumber: candidate.serviceNumber,
+          serviceName: candidate.serviceName,
+          serviceStartDate: candidate.serviceStartDate,
+          scheduledDeparture: departure,
+          scheduledArrival: arrival,
+          status: 'scheduled',
+          reservation: { status: 'unknown' },
+          provenance: cached ? 'cached-provider' : 'live-provider',
+          provider: candidate.provider,
+          providerServiceId: candidate.id,
+          fetchedAt: Date.now(),
+          validUntil: Date.now() + 15 * 60000,
+          sourceUrl: candidate.sourceUrl,
+          boardingBufferMin: t.boardingBufferMin ?? 30,
+          transferBufferMin: t.transferBufferMin ?? 0,
+          downstreamActivityIds: downstream.map((a) => a.id),
+        },
+      },
+      now,
+      replacementId,
+    );
+
+    const candidatePlan = structuredClone(plan);
+    candidatePlan.updatedAt = now;
+    candidatePlan.activities = candidatePlan.activities.map((a) => {
+      if (a.id === original.id) return { ...a, status: 'skipped' as const, updatedAt: now };
+      if (!downstream.some((d) => d.id === a.id)) return a;
+      const ids = a.dependencyIds.map((id) => (id === original.id ? replacementId : id));
+      if (!ids.includes(replacementId)) ids.push(replacementId);
+      return { ...a, dependencyIds: ids.slice(0, 20), updatedAt: now };
+    });
+    candidatePlan.activities.push(replacement);
+
+    const disruption: Disruption = {
+      id: this.idGen(),
+      planId: plan.id,
+      baseRevision: plan.revision,
+      kind: 'missed',
+      affectedIds: [original.id],
+      occurredAt: now,
+      newActivity: replacement,
+      source: 'manual',
+      note: `Selected ${candidate.serviceNumber} as a replacement. Nothing is saved until approval.`,
+    };
+    const reasons = new Map<ID, string>([[original.id, 'missed_reported'], [replacementId, 'alternative_service']]);
+    const changes = diffPlans(plan, candidatePlan, { reasonCodes: reasons, conflictIds: conflictIdsOf(candidatePlan) });
+    const validation = validateCandidate(plan, disruption, candidatePlan, now);
+    const next = nextActionFor(candidatePlan, now);
+    const proposal: Proposal = {
+      id: this.idGen(),
+      planId: plan.id,
+      baseRevision: plan.revision,
+      disruptionId: disruption.id,
+      generatedAt: now,
+      validUntil: now + 10 * 60000,
+      strategy: 'protect',
+      strategyLabel: `Replace with ${candidate.serviceNumber}`,
+      candidate: candidatePlan,
+      changes,
+      hardViolations: validation.violations,
+      unresolved: [],
+      scoreBreakdown: { common: 0 },
+      evidence: [],
+      nextActionId: next.activityId,
+      status: validation.ok ? 'valid' : 'infeasible',
+      signature: candidateSignature(candidatePlan),
+    };
+
+    this.set({
+      recovery: {
+        planId: plan.id,
+        disruption,
+        proposals: [proposal],
+        selectedId: proposal.id,
+        error: validation.ok ? null : validation.violations.join(' '),
+        baseConflicts: [],
+        computing: false,
+        interpretation: null,
+        truncated: false,
+        contextActivityId: original.id,
+        presetKind: 'missed',
+        presetDelayMin: null,
+        presetResourceId: null,
+        presetAvailabilityUnknown: false,
+      },
+    });
+    return true;
   }
 
   setInterpretation(result: InterpretResult | null): void {

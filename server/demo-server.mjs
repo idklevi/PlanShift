@@ -62,7 +62,8 @@ const MIME = {
 
 const SECURITY_HEADERS = {
   'x-content-type-options': 'nosniff',
-  'referrer-policy': 'no-referrer',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'strict-transport-security': 'max-age=31536000; includeSubDomains',
   'x-frame-options': 'DENY',
   'permissions-policy': 'camera=(), microphone=(), geolocation=()',
   'content-security-policy':
@@ -218,6 +219,15 @@ function clientIp(req) {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`);
+
+  if (url.pathname === '/health') {
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      sendJson(res, 405, { error: 'method_not_allowed' }, { allow: 'GET, HEAD' });
+      return;
+    }
+    sendJson(res, 200, { status: 'ok', service: 'planshift', transport: env.TRANSPORT_ENABLED === 'false' ? 'disabled' : 'gateway-ready' });
+    return;
+  }
 
   if (url.pathname === '/api/capabilities') {
     if (req.method !== 'GET' && req.method !== 'HEAD') {

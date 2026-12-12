@@ -1,6 +1,7 @@
 {
   "input": "Calicut",
-  "stored": "Calicut",
-  "canonical": false,
-  "note": "No station lookup or autocomplete is available in the journey form."
+  "storedCode": "CLT",
+  "storedName": "Kozhikode (Calicut)",
+  "canonical": true,
+  "note": "Accessible station picker resolved the alias to CLT."
 }

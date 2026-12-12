@@ -4,7 +4,8 @@
       "/home/ubuntu/.nvm/versions/node/v22.23.4/bin/node",
       "/home/ubuntu/planshift/node_modules/.bin/playwright",
       "test",
-      "--config=playwright.qa.config.ts"
+      "-c",
+      "playwright.qa.config.ts"
     ],
     "configFile": "/home/ubuntu/planshift/playwright.qa.config.ts",
     "rootDir": "/home/ubuntu/planshift/tests/qa",
@@ -69,7 +70,7 @@
             "width": 1920,
             "height": 1080
           },
-          "baseURL": "https://planshift-aswqea7c.manus.space",
+          "baseURL": "http://127.0.0.1:4177",
           "trace": "retain-on-failure",
           "screenshot": "only-on-failure"
         },
@@ -134,12 +135,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1880,
+                      "duration": 492,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T14:50:12.391Z",
+                      "startTime": "2026-12-12T15:29:03.175Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -153,7 +154,7 @@
               "column": 3
             },
             {
-              "title": "QA-002 route manifest records missing app routes",
+              "title": "QA-002 route manifest lists every public app route",
               "ok": true,
               "tags": [],
               "tests": [
@@ -168,12 +169,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 226,
+                      "duration": 21,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T14:50:14.386Z",
+                      "startTime": "2026-12-12T15:29:03.871Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -181,13 +182,13 @@
                   "status": "expected"
                 }
               ],
-              "id": "45efdff6a4d2e1f7e786-f062e74775e42ebe59a9",
+              "id": "45efdff6a4d2e1f7e786-e187ba7eb20f90b1b6b3",
               "file": "audit.spec.ts",
               "line": 56,
               "column": 3
             },
             {
-              "title": "QA-003 train name and number search are not implemented",
+              "title": "QA-003 train name search resolves identities and keeps ambiguity visible",
               "ok": true,
               "tags": [],
               "tests": [
@@ -202,12 +203,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1394,
+                      "duration": 2317,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T14:50:14.617Z",
+                      "startTime": "2026-12-12T15:29:03.896Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -215,13 +216,13 @@
                   "status": "expected"
                 }
               ],
-              "id": "45efdff6a4d2e1f7e786-f2fc6ec32303ba98ae4c",
+              "id": "45efdff6a4d2e1f7e786-b486004661db98bf5f23",
               "file": "audit.spec.ts",
-              "line": 67,
+              "line": 66,
               "column": 3
             },
             {
-              "title": "QA-004 manual train journey within horizon persists; early journey is rejected",
+              "title": "QA-004 early journey warns inline and persists after explicit day extension",
               "ok": true,
               "tags": [],
               "tests": [
@@ -236,12 +237,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3161,
+                      "duration": 2332,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T14:50:16.016Z",
+                      "startTime": "2026-12-12T15:29:06.221Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -249,9 +250,9 @@
                   "status": "expected"
                 }
               ],
-              "id": "45efdff6a4d2e1f7e786-26cc58e542e3c2664aa6",
+              "id": "45efdff6a4d2e1f7e786-71c6a13b15bf2a21b865",
               "file": "audit.spec.ts",
-              "line": 95,
+              "line": 104,
               "column": 3
             },
             {
@@ -270,12 +271,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2131,
+                      "duration": 1469,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T14:50:19.181Z",
+                      "startTime": "2026-12-12T15:29:08.557Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -285,7 +286,7 @@
               ],
               "id": "45efdff6a4d2e1f7e786-2008cf703251d2436742",
               "file": "audit.spec.ts",
-              "line": 132,
+              "line": 142,
               "column": 3
             },
             {
@@ -304,12 +305,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1677,
+                      "duration": 986,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T14:50:21.319Z",
+                      "startTime": "2026-12-12T15:29:10.031Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -319,11 +320,11 @@
               ],
               "id": "45efdff6a4d2e1f7e786-f112f647b044c87fc814",
               "file": "audit.spec.ts",
-              "line": 147,
+              "line": 157,
               "column": 3
             },
             {
-              "title": "QA-007 live transport API route is a static HTML fallback",
+              "title": "QA-007 transport API returns JSON, never the SPA HTML fallback",
               "ok": true,
               "tags": [],
               "tests": [
@@ -338,12 +339,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 634,
+                      "duration": 29,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T14:50:23.002Z",
+                      "startTime": "2026-12-12T15:29:11.022Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -351,9 +352,9 @@
                   "status": "expected"
                 }
               ],
-              "id": "45efdff6a4d2e1f7e786-44ae13f26c5b88f5539d",
+              "id": "45efdff6a4d2e1f7e786-147bf815b9e45a551948",
               "file": "audit.spec.ts",
-              "line": 155,
+              "line": 165,
               "column": 3
             },
             {
@@ -372,12 +373,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2604,
+                      "duration": 732,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T14:50:23.639Z",
+                      "startTime": "2026-12-12T15:29:11.054Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -387,11 +388,11 @@
               ],
               "id": "45efdff6a4d2e1f7e786-bba2d15bd3c2a7d54f96",
               "file": "audit.spec.ts",
-              "line": 176,
+              "line": 197,
               "column": 3
             },
             {
-              "title": "QA-009 mocked real alternative mutates plan before approval",
+              "title": "QA-009 mocked real alternative is staged and committed only on approval",
               "ok": true,
               "tags": [],
               "tests": [
@@ -406,12 +407,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2758,
+                      "duration": 1391,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T14:50:26.250Z",
+                      "startTime": "2026-12-12T15:29:11.792Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -419,9 +420,43 @@
                   "status": "expected"
                 }
               ],
-              "id": "45efdff6a4d2e1f7e786-c49910a9a560215dbbbc",
+              "id": "45efdff6a4d2e1f7e786-4c3d91b2f652f1e1e617",
               "file": "audit.spec.ts",
-              "line": 185,
+              "line": 206,
+              "column": 3
+            },
+            {
+              "title": "QA-022 keeping the original plan after staging leaves no mutation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1145,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T15:29:13.188Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "45efdff6a4d2e1f7e786-a159a55220d25d4e8e83",
+              "file": "audit.spec.ts",
+              "line": 289,
               "column": 3
             },
             {
@@ -440,12 +475,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3099,
+                      "duration": 2324,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T14:50:29.014Z",
+                      "startTime": "2026-12-12T15:29:14.337Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -455,7 +490,7 @@
               ],
               "id": "45efdff6a4d2e1f7e786-64dc7852f5514741c33d",
               "file": "audit.spec.ts",
-              "line": 258,
+              "line": 339,
               "column": 3
             },
             {
@@ -474,12 +509,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 158,
+                      "duration": 14,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T14:50:32.117Z",
+                      "startTime": "2026-12-12T15:29:16.664Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -489,7 +524,7 @@
               ],
               "id": "45efdff6a4d2e1f7e786-d7c46cc60d5f35ff7655",
               "file": "audit.spec.ts",
-              "line": 271,
+              "line": 352,
               "column": 3
             },
             {
@@ -508,12 +543,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1091,
+                      "duration": 340,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T14:50:32.278Z",
+                      "startTime": "2026-12-12T15:29:16.681Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -523,7 +558,7 @@
               ],
               "id": "45efdff6a4d2e1f7e786-7bee36318a08bcf92a34",
               "file": "audit.spec.ts",
-              "line": 295,
+              "line": 382,
               "column": 3
             },
             {
@@ -542,12 +577,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1501,
+                      "duration": 469,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T14:50:33.373Z",
+                      "startTime": "2026-12-12T15:29:17.025Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -557,7 +592,7 @@
               ],
               "id": "45efdff6a4d2e1f7e786-7ecede2398f721086515",
               "file": "audit.spec.ts",
-              "line": 316,
+              "line": 403,
               "column": 3
             },
             {
@@ -576,12 +611,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 330,
+                      "duration": 17,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T14:50:34.877Z",
+                      "startTime": "2026-12-12T15:29:17.498Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -591,11 +626,11 @@
               ],
               "id": "45efdff6a4d2e1f7e786-39383c28665cb2af0e4d",
               "file": "audit.spec.ts",
-              "line": 324,
+              "line": 411,
               "column": 3
             },
             {
-              "title": "QA-015 station alias is accepted as free text but not canonicalised",
+              "title": "QA-015 station aliases resolve to canonical station identity",
               "ok": true,
               "tags": [],
               "tests": [
@@ -610,12 +645,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2269,
+                      "duration": 2319,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T14:50:35.210Z",
+                      "startTime": "2026-12-12T15:29:17.517Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -623,9 +658,9 @@
                   "status": "expected"
                 }
               ],
-              "id": "45efdff6a4d2e1f7e786-1e223201fb7a84f6f39f",
+              "id": "45efdff6a4d2e1f7e786-221df8361bc9d46ff805",
               "file": "audit.spec.ts",
-              "line": 334,
+              "line": 421,
               "column": 3
             },
             {
@@ -644,12 +679,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1530,
+                      "duration": 793,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T14:50:37.482Z",
+                      "startTime": "2026-12-12T15:29:19.841Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -659,7 +694,7 @@
               ],
               "id": "45efdff6a4d2e1f7e786-b6c7cadcfd1e30153ee4",
               "file": "audit.spec.ts",
-              "line": 353,
+              "line": 448,
               "column": 3
             },
             {
@@ -678,12 +713,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1278,
+                      "duration": 796,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T14:50:39.015Z",
+                      "startTime": "2026-12-12T15:29:20.637Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -693,12 +728,12 @@
               ],
               "id": "45efdff6a4d2e1f7e786-3b71608665ec2694bd61",
               "file": "audit.spec.ts",
-              "line": 369,
+              "line": 464,
               "column": 3
             },
             {
               "title": "QA-018 200 percent text zoom does not create horizontal overflow",
-              "ok": false,
+              "ok": true,
               "tags": [],
               "tests": [
                 {
@@ -711,63 +746,23 @@
                     {
                       "workerIndex": 0,
                       "parallelIndex": 0,
-                      "status": "failed",
-                      "duration": 1593,
-                      "error": {
-                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m1\u001b[39m\nReceived:    \u001b[31m14\u001b[39m",
-                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m1\u001b[39m\nReceived:    \u001b[31m14\u001b[39m\n    at /home/ubuntu/planshift/tests/qa/audit.spec.ts:392:22",
-                        "location": {
-                          "file": "/home/ubuntu/planshift/tests/qa/audit.spec.ts",
-                          "column": 22,
-                          "line": 392
-                        },
-                        "snippet": " \u001b[90m 390 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m200\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 391 |\u001b[39m     \u001b[36mconst\u001b[39m overflow \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mscrollWidth \u001b[33m-\u001b[39m document\u001b[33m.\u001b[39mdocumentElement\u001b[33m.\u001b[39mclientWidth)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 392 |\u001b[39m     expect(overflow)\u001b[33m.\u001b[39mtoBeLessThanOrEqual(\u001b[35m1\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 393 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mscreenshot({ path\u001b[33m:\u001b[39m path\u001b[33m.\u001b[39mjoin(artifacts\u001b[33m,\u001b[39m \u001b[32m'screenshots'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'qa-018-text-zoom-200.png'\u001b[39m)\u001b[33m,\u001b[39m fullPage\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 394 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 395 |\u001b[39m"
-                      },
-                      "errors": [
-                        {
-                          "location": {
-                            "file": "/home/ubuntu/planshift/tests/qa/audit.spec.ts",
-                            "column": 22,
-                            "line": 392
-                          },
-                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m1\u001b[39m\nReceived:    \u001b[31m14\u001b[39m\n\n  390 |     await page.waitForTimeout(200);\n  391 |     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);\n> 392 |     expect(overflow).toBeLessThanOrEqual(1);\n      |                      ^\n  393 |     await page.screenshot({ path: path.join(artifacts, 'screenshots', 'qa-018-text-zoom-200.png'), fullPage: true });\n  394 |   });\n  395 |\n    at /home/ubuntu/planshift/tests/qa/audit.spec.ts:392:22"
-                        }
-                      ],
+                      "status": "passed",
+                      "duration": 979,
+                      "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T14:50:40.297Z",
+                      "startTime": "2026-12-12T15:29:21.437Z",
                       "annotations": [],
-                      "attachments": [
-                        {
-                          "name": "screenshot",
-                          "contentType": "image/png",
-                          "path": "/home/ubuntu/planshift/test-results/audit-PlanShift-QA-audit-Q-dce47--create-horizontal-overflow/test-failed-1.png"
-                        },
-                        {
-                          "name": "error-context",
-                          "contentType": "text/markdown",
-                          "path": "/home/ubuntu/planshift/test-results/audit-PlanShift-QA-audit-Q-dce47--create-horizontal-overflow/error-context.md"
-                        },
-                        {
-                          "name": "trace",
-                          "contentType": "application/zip",
-                          "path": "/home/ubuntu/planshift/test-results/audit-PlanShift-QA-audit-Q-dce47--create-horizontal-overflow/trace.zip"
-                        }
-                      ],
-                      "errorLocation": {
-                        "file": "/home/ubuntu/planshift/tests/qa/audit.spec.ts",
-                        "column": 22,
-                        "line": 392
-                      }
+                      "attachments": []
                     }
                   ],
-                  "status": "unexpected"
+                  "status": "expected"
                 }
               ],
               "id": "45efdff6a4d2e1f7e786-09e347478f1ed71b3179",
               "file": "audit.spec.ts",
-              "line": 382,
+              "line": 480,
               "column": 3
             },
             {
@@ -783,15 +778,15 @@
                   "projectName": "",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1867,
+                      "duration": 431,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T14:50:42.819Z",
+                      "startTime": "2026-12-12T15:29:22.421Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -801,11 +796,11 @@
               ],
               "id": "45efdff6a4d2e1f7e786-0062fe53fda476b0a568",
               "file": "audit.spec.ts",
-              "line": 396,
+              "line": 509,
               "column": 3
             },
             {
-              "title": "QA-020 help route works but is absent from the route manifest",
+              "title": "QA-020 help route works and is registered in the manifest",
               "ok": true,
               "tags": [],
               "tests": [
@@ -817,15 +812,15 @@
                   "projectName": "",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1155,
+                      "duration": 332,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T14:50:44.804Z",
+                      "startTime": "2026-12-12T15:29:22.857Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -833,9 +828,9 @@
                   "status": "expected"
                 }
               ],
-              "id": "45efdff6a4d2e1f7e786-e6d6570b0863e941d95b",
+              "id": "45efdff6a4d2e1f7e786-d9ab293f0efb9bb4f39f",
               "file": "audit.spec.ts",
-              "line": 403,
+              "line": 516,
               "column": 3
             },
             {
@@ -851,15 +846,15 @@
                   "projectName": "",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1082,
+                      "duration": 326,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T14:50:45.964Z",
+                      "startTime": "2026-12-12T15:29:23.192Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -869,7 +864,7 @@
               ],
               "id": "45efdff6a4d2e1f7e786-d727366043b6e3a72937",
               "file": "audit.spec.ts",
-              "line": 408,
+              "line": 524,
               "column": 3
             }
           ]
@@ -879,11 +874,11 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-12T14:50:11.133Z",
-    "duration": 35963.718,
-    "expected": 20,
+    "startTime": "2026-12-12T15:29:01.905Z",
+    "duration": 21665.748,
+    "expected": 22,
     "skipped": 0,
-    "unexpected": 1,
+    "unexpected": 0,
     "flaky": 0
   }
 }

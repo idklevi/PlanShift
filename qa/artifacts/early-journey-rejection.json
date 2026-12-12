@@ -1,6 +1,5 @@
 {
   "input": "Kasaragod 07:00 → Kozhikode 10:00",
-  "result": "rejected",
-  "message": "is outside the day you are planning",
-  "issue": "No inline warning before submit; default day horizon excludes an early train."
+  "result": "inline warning shown; user-approved day start extension",
+  "message": "Journey fits the extended day horizon and input was preserved"
 }

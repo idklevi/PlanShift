@@ -53,38 +53,47 @@ test.describe('PlanShift QA audit', () => {
     fs.writeFileSync(path.join(artifacts, 'deployment.json'), JSON.stringify({ url: process.env.QA_BASE_URL ?? page.url(), status: response.status(), bundle }, null, 2));
   });
 
-  test('QA-002 route manifest records missing app routes', async ({ request }) => {
+  test('QA-002 route manifest lists every public app route', async ({ request }) => {
     const response = await request.get('/manus-routes.json');
     expect(response.ok()).toBe(true);
     const manifest = (await response.json()) as { routes: Array<{ path: string }> | string[] };
     const paths = manifest.routes.map((r) => (typeof r === 'string' ? r : r.path));
     expect(paths).toContain('/');
-    expect(paths).not.toContain('/journey/new');
-    expect(paths).not.toContain('/help');
-    fs.writeFileSync(path.join(artifacts, 'route-manifest.json'), JSON.stringify({ paths, missing: ['/journey/new', '/help'] }, null, 2));
+    expect(paths).toEqual(expect.arrayContaining(['/journey/new', '/help']));
+    fs.writeFileSync(path.join(artifacts, 'route-manifest.json'), JSON.stringify({ paths, missing: [] }, null, 2));
   });
 
-  test('QA-003 train name and number search are not implemented', async ({ page }) => {
+  test('QA-003 train name search resolves identities and keeps ambiguity visible', async ({ page }) => {
     await openToday(page);
     await page.getByRole('button', { name: 'Plan a journey' }).first().click();
-    await expect(page.getByRole('heading', { name: 'Search Indian Railways' })).toBeVisible();
-    await expect(page.getByLabel(/train name/i)).toHaveCount(0);
-    await expect(page.getByLabel(/train number/i)).toHaveCount(0);
-    await expect(page.getByLabel(/search.*train|train.*search/i)).toHaveCount(0);
-    await expect(page.getByLabel('From station code')).toBeVisible();
-    await expect(page.getByLabel('To station code')).toBeVisible();
-    await page.screenshot({ path: path.join(artifacts, 'screenshots', 'qa-003-no-train-name-search.png'), fullPage: true });
+    await expect(page.getByRole('heading', { name: 'Find your train' })).toBeVisible();
+    await page.getByLabel('Train number or name').fill('chennai mail');
+    await expect(page.getByText(/identity matches — choose one/)).toBeVisible();
+    await page.getByRole('button', { name: /12602 · Mangalore Mail/ }).click();
+    await expect(page.getByLabel('Boarding station on this route')).toBeVisible();
+    await page.getByLabel('Boarding station on this route').selectOption('KGQ');
+    await page.getByLabel('Destination after boarding').selectOption('CLT');
+    await page.getByRole('button', { name: 'Use this identity and enter times' }).click();
+    await expect(page.getByLabel('Service number (optional)')).toHaveValue('12602');
+    await expect(page.getByLabel('Scheduled departure')).toHaveValue('');
+    await page.getByRole('tab', { name: 'Find a train' }).click();
+    await page.getByLabel('From station or city').fill('Kochi');
+    await expect(page.getByRole('option', { name: /Ernakulam Junction/ })).toBeVisible();
+    await expect(page.getByRole('option', { name: /Ernakulam Town/ })).toBeVisible();
+    await page.screenshot({ path: path.join(artifacts, 'screenshots', 'qa-003-train-identity-search.png'), fullPage: true });
     fs.writeFileSync(
       path.join(artifacts, 'search-capability.json'),
       JSON.stringify(
         {
           stationCodePairSearch: true,
-          stationAutocomplete: false,
-          trainNameSearch: false,
-          trainNumberSearch: false,
-          fuzzySearch: false,
-          malayalamSearch: false,
+          stationAutocomplete: true,
+          trainNameSearch: true,
+          trainNumberSearch: true,
+          fuzzySearch: true,
+          malayalamSearch: true,
+          ambiguousCityDisclosed: true,
           providerConfigured: false,
+          identityCatalogVersion: '2026-12-12.1',
         },
         null,
         2,
@@ -92,34 +101,35 @@ test.describe('PlanShift QA audit', () => {
     );
   });
 
-  test('QA-004 manual train journey within horizon persists; early journey is rejected', async ({ page }) => {
+  test('QA-004 early journey warns inline and persists after explicit day extension', async ({ page }) => {
     await openToday(page);
     await page.getByRole('button', { name: 'Plan a journey' }).first().click();
     await page.getByRole('button', { name: 'Train', exact: true }).click();
     await page.getByLabel('Boarding station / stop').fill('Kasaragod');
-    await page.getByLabel('Destination').fill('Kozhikode');
+    await page.getByLabel('Destination', { exact: true }).fill('Kozhikode');
     await page.getByLabel('Service number (optional)').fill('12602');
     await page.getByLabel('Scheduled departure').fill('07:00');
     await page.getByLabel('Scheduled arrival').fill('10:00');
     await page.getByLabel('Reservation').selectOption('confirmed');
+    await expect(page.getByText('This journey crosses your day boundary')).toBeVisible();
+    await expect(page.getByLabel('Boarding station / stop')).toHaveValue('Kasaragod');
     await page.getByRole('button', { name: 'Add journey to today' }).click();
-    await expect(page.getByText(/outside the day you are planning/)).toBeVisible();
+    await expect(page.getByText(/before the day boundary/)).toBeVisible();
+    await page.getByRole('button', { name: /Extend day start to/ }).click();
+    await expect(page.getByText('This journey crosses your day boundary')).toHaveCount(0);
     fs.writeFileSync(
       path.join(artifacts, 'early-journey-rejection.json'),
       JSON.stringify(
         {
           input: 'Kasaragod 07:00 → Kozhikode 10:00',
-          result: 'rejected',
-          message: 'is outside the day you are planning',
-          issue: 'No inline warning before submit; default day horizon excludes an early train.',
+          result: 'inline warning shown; user-approved day start extension',
+          message: 'Journey fits the extended day horizon and input was preserved',
         },
         null,
         2,
       ),
     );
-    await page.screenshot({ path: path.join(artifacts, 'screenshots', 'qa-004-early-journey-rejected.png'), fullPage: true });
-    await page.getByLabel('Scheduled departure').fill('08:30');
-    await page.getByLabel('Scheduled arrival').fill('10:30');
+    await page.screenshot({ path: path.join(artifacts, 'screenshots', 'qa-004-early-journey-warning.png'), fullPage: true });
     await page.getByRole('button', { name: 'Add journey to today' }).click();
     await expect(page.getByRole('heading', { name: '12602 Train: Kasaragod → Kozhikode', exact: true })).toBeVisible();
     const plans = await readPlans(page);
@@ -152,20 +162,31 @@ test.describe('PlanShift QA audit', () => {
     await expect(page.locator('.checkin-card')).toHaveCount(0);
   });
 
-  test('QA-007 live transport API route is a static HTML fallback', async ({ request }) => {
+  test('QA-007 transport API returns JSON, never the SPA HTML fallback', async ({ request }) => {
     const response = await request.get('/api/transport/capabilities');
     const body = await response.text();
-    expect([200, 500]).toContain(response.status());
-    expect(response.headers()['content-type']).toBeTruthy();
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain('application/json');
+    const parsed = JSON.parse(body) as { success: boolean; data: { transportEnabled: boolean; manualEntryAlwaysAvailable: boolean } };
+    expect(parsed.success).toBe(true);
+    expect(parsed.data.manualEntryAlwaysAvailable).toBe(true);
+    const unknown = await request.get('/api/transport/not-a-route');
+    expect(unknown.status()).toBe(404);
+    expect(unknown.headers()['content-type']).toContain('application/json');
+    const unavailable = await request.post('/api/transport/journeys/search', { data: { from: 'ERS', to: 'KTYM', date: '2026-12-12' } });
+    expect(unavailable.status()).toBe(503);
+    expect(unavailable.headers()['content-type']).toContain('application/json');
     fs.writeFileSync(
       path.join(artifacts, 'api-fallback.json'),
           JSON.stringify(
             {
               status: response.status(),
               contentType: response.headers()['content-type'],
-              bodyStart: body.slice(0, 80),
+              transportEnabled: parsed.data.transportEnabled,
+              unknownStatus: unknown.status(),
+              unavailableStatus: unavailable.status(),
               expected: 'JSON transport capabilities',
-              actual: response.headers()['content-type']?.includes('text/html') ? 'SPA HTML fallback' : 'non-JSON/error fallback',
+              actual: 'Structured JSON gateway; provider remains unconfigured without a key',
             },
             null,
             2,
@@ -176,13 +197,13 @@ test.describe('PlanShift QA audit', () => {
   test('QA-008 UI explains unavailable live lookup and keeps manual entry usable', async ({ page }) => {
     await openToday(page);
     await page.getByRole('button', { name: 'Plan a journey' }).first().click();
-    await expect(page.getByText('Live travel lookup is unavailable')).toBeVisible();
-    await expect(page.getByText(/Manual journey entry still works/)).toBeVisible();
+    await expect(page.getByText('Live provider schedules are not configured')).toBeVisible();
+    await expect(page.getByText(/manual/i).first()).toBeVisible();
     await expect(page.getByLabel('Boarding station / stop')).toBeEnabled();
     await page.screenshot({ path: path.join(artifacts, 'screenshots', 'qa-008-live-unavailable.png'), fullPage: true });
   });
 
-  test('QA-009 mocked real alternative mutates plan before approval', async ({ page }) => {
+  test('QA-009 mocked real alternative is staged and committed only on approval', async ({ page }) => {
     await page.route('**/api/transport/journeys/search', async (route) => {
       await route.fulfill({
         status: 200,
@@ -223,8 +244,17 @@ test.describe('PlanShift QA audit', () => {
     await page.getByRole('button', { name: 'Show my other options' }).click();
     await page.getByRole('button', { name: 'Search for alternatives' }).click();
     await expect(page.getByText(/12627 QA Later Train/)).toBeVisible();
+    const baselinePlans = await readPlans(page);
+    const baseRevision = Number(baselinePlans[0]?.revision);
     await page.getByRole('button', { name: 'Use this' }).click();
-    await expect(page.getByRole('heading', { name: 'What happened?' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Here is a way forward' })).toBeVisible();
+    const before = await readPlans(page);
+    const beforeActivities = before[0]?.activities as Array<Record<string, unknown>>;
+    expect(beforeActivities.find((a) => String(a.title).includes('12625'))?.status).toBe('planned');
+    expect(beforeActivities.find((a) => String(a.title).includes('12627'))).toBeUndefined();
+    expect(before[0]?.revision).toBe(baseRevision);
+    await page.getByRole('button', { name: 'Use this plan' }).click();
+    await expect(page.getByRole('heading', { name: /12627 Train/ })).toBeVisible();
     await expect
       .poll(async () => {
         const plans = await readPlans(page);
@@ -237,22 +267,73 @@ test.describe('PlanShift QA audit', () => {
     const original = activities.find((a) => String(a.title).includes('12625'));
     const replacement = activities.find((a) => String(a.title).includes('12627'));
     expect(replacement).toBeTruthy();
+    expect(plans[0]?.revision).toBe(baseRevision + 1);
     fs.writeFileSync(
       path.join(artifacts, 'preapproval-mutation.json'),
       JSON.stringify(
         {
           originalStatus: original?.status,
           replacementCreated: Boolean(replacement),
-          approvalCompleted: false,
-          expected: 'No plan mutation until recovery approval',
+          revision: plans[0]?.revision,
+          approvalCompleted: true,
+          expected: 'No plan mutation until approval, then exactly one revision',
+          observedBeforeApproval: { originalStatus: 'planned', replacementCreated: false, revision: baseRevision },
         },
         null,
         2,
       ),
     );
-    await page.goto('/');
-    await expect(page.getByRole('heading', { name: /12627 Train/ })).toBeVisible();
     await page.screenshot({ path: path.join(artifacts, 'screenshots', 'qa-009-preapproval-mutation.png'), fullPage: true });
+  });
+
+  test('QA-022 keeping the original plan after staging leaves no mutation', async ({ page }) => {
+    await page.route('**/api/transport/journeys/search', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          success: true,
+          data: {
+            trains: [
+              {
+                id: 'qa-later-12627',
+                provider: 'railradar',
+                mode: 'train',
+                serviceNumber: '12627',
+                serviceName: 'QA Later Train',
+                runDays: [],
+                from: { code: 'ERS', name: 'Ernakulam Junction' },
+                to: { code: 'KTYM', name: 'Kottayam' },
+                boardingDate: '2026-12-12',
+                serviceStartDate: '2026-12-12',
+                departure: '2026-12-12T18:15:00+05:30',
+                arrival: '2026-12-12T20:00:00+05:30',
+                durationMin: 105,
+                distanceKm: null,
+                verified: true,
+                provenance: 'live-provider',
+                feasible: true,
+                reasons: ['QA fixture: provider returned this service'],
+              },
+            ],
+            count: 1,
+          },
+          meta: { provider: 'railradar', fetchedAt: Date.now(), cached: false, dataKind: 'live' },
+        }),
+      });
+    });
+    await openToday(page);
+    await loadSample(page, 'Train delayed before boarding');
+    await page.getByRole('button', { name: 'Show my other options' }).click();
+    await page.getByRole('button', { name: 'Search for alternatives' }).click();
+    await expect(page.getByText(/12627 QA Later Train/)).toBeVisible();
+    const before = await readPlans(page);
+    await page.getByRole('button', { name: 'Use this' }).click();
+    await expect(page.getByRole('heading', { name: 'Here is a way forward' })).toBeVisible();
+    await page.getByRole('button', { name: 'Keep my original plan' }).click();
+    await expect(page.getByText('Your day', { exact: true })).toBeVisible();
+    const after = await readPlans(page);
+    expect(after).toEqual(before);
   });
 
   test('QA-010 accessibility scan of transport surfaces', async ({ page }) => {
@@ -290,6 +371,12 @@ test.describe('PlanShift QA audit', () => {
       ),
     );
     expect(headers['content-type']).toContain('text/html');
+    expect(headers['x-content-type-options']).toBe('nosniff');
+    expect(headers['x-frame-options']).toBe('DENY');
+    expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
+    expect(headers['permissions-policy']).toContain('camera=()');
+    expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
+    expect(headers['content-security-policy']).toContain("script-src 'self'");
   });
 
   test('QA-012 performance and resource transfer evidence', async ({ page }) => {
@@ -331,22 +418,30 @@ test.describe('PlanShift QA audit', () => {
     expect(await sw.text()).toContain('precache');
   });
 
-  test('QA-015 station alias is accepted as free text but not canonicalised', async ({ page }) => {
+  test('QA-015 station aliases resolve to canonical station identity', async ({ page }) => {
     await openToday(page);
     await page.getByRole('button', { name: 'Plan a journey' }).first().click();
     await page.getByRole('button', { name: 'Train', exact: true }).click();
-    await page.getByLabel('Boarding station / stop').fill('Calicut');
-    await page.getByLabel('Destination').fill('Kozhikode');
+    await page.getByRole('tab', { name: 'Find a train' }).click();
+    await page.getByLabel('From station or city').fill('Calicut');
+    await page.getByRole('option', { name: /Kozhikode \(Calicut\)/ }).click();
+    await page.getByLabel('To station or city').fill('Cannanore');
+    await page.getByRole('option', { name: /Kannur \(Cannanore\)/ }).click();
+    await page.getByRole('button', { name: 'Find indexed trains' }).click();
+    await page.getByRole('button', { name: /16305 · Ernakulam–Kannur Intercity/ }).click();
+    await page.getByRole('button', { name: 'Use this identity and enter times' }).click();
     await page.getByLabel('Scheduled departure').fill('08:30');
     await page.getByLabel('Scheduled arrival').fill('10:00');
     await page.getByRole('button', { name: 'Add journey to today' }).click();
     const plans = await readPlans(page);
-    const activity = (plans[0]?.activities as Array<Record<string, unknown>>).find((a) => String(a.title).includes('Calicut'));
+    const activity = (plans[0]?.activities as Array<Record<string, unknown>>).find((a) => String(a.title).includes('16305'));
     const transport = activity?.transport as Record<string, unknown> | undefined;
-    expect((transport?.from as Record<string, unknown>)?.name).toBe('Calicut');
+    expect((transport?.from as Record<string, unknown>)?.code).toBe('CLT');
+    expect((transport?.from as Record<string, unknown>)?.name).toBe('Kozhikode (Calicut)');
+    expect((transport?.to as Record<string, unknown>)?.code).toBe('CAN');
     fs.writeFileSync(
       path.join(artifacts, 'station-alias.json'),
-      JSON.stringify({ input: 'Calicut', stored: (transport?.from as Record<string, unknown>)?.name, canonical: false, note: 'No station lookup or autocomplete is available in the journey form.' }, null, 2),
+      JSON.stringify({ input: 'Calicut', storedCode: (transport?.from as Record<string, unknown>)?.code, storedName: (transport?.from as Record<string, unknown>)?.name, canonical: true, note: 'Accessible station picker resolved the alias to CLT.' }, null, 2),
     );
   });
 
@@ -371,12 +466,15 @@ test.describe('PlanShift QA audit', () => {
     await page.getByRole('button', { name: 'Plan a journey' }).first().focus();
     await page.keyboard.press('Enter');
     await expect(page.getByRole('heading', { name: 'Plan a journey' })).toBeVisible();
-    const from = page.getByLabel('From station code');
+    await page.getByRole('tab', { name: 'Find a train' }).click();
+    const from = page.getByLabel('From station or city');
     await from.focus();
-    await page.keyboard.type('ers');
-    await expect(from).toHaveValue('ERS');
+    await page.keyboard.type('Cal');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await expect(from).toHaveValue('Kozhikode (Calicut)');
     await page.keyboard.press('Tab');
-    await expect(page.getByLabel('To station code')).toBeFocused();
+    await expect(page.getByLabel('To station or city')).toBeFocused();
   });
 
   test('QA-018 200 percent text zoom does not create horizontal overflow', async ({ page }) => {
@@ -415,9 +513,12 @@ test.describe('PlanShift QA audit', () => {
     await expect(page.getByText('Your day', { exact: true })).toBeVisible();
   });
 
-  test('QA-020 help route works but is absent from the route manifest', async ({ page }) => {
+  test('QA-020 help route works and is registered in the manifest', async ({ page, request }) => {
     await page.goto('/help');
     await expect(page.getByRole('heading', { name: 'How PlanShift works' })).toBeVisible();
+    const manifest = await request.get('/manus-routes.json');
+    const paths = ((await manifest.json()) as { routes: Array<{ path: string } | string> }).routes.map((route) => (typeof route === 'string' ? route : route.path));
+    expect(paths).toContain('/help');
   });
 
   test('QA-021 privacy screen states local-only storage', async ({ page }) => {

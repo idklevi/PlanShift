@@ -3,6 +3,7 @@
     "/",
     "/activity/new",
     "/activity/:id",
+    "/journey/new",
     "/focus",
     "/recovery",
     "/review",
@@ -10,10 +11,8 @@
     "/history",
     "/settings",
     "/install",
+    "/help",
     "/privacy"
   ],
-  "missing": [
-    "/journey/new",
-    "/help"
-  ]
+  "missing": []
 }

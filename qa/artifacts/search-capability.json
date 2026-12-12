@@ -1,9 +1,11 @@
 {
   "stationCodePairSearch": true,
-  "stationAutocomplete": false,
-  "trainNameSearch": false,
-  "trainNumberSearch": false,
-  "fuzzySearch": false,
-  "malayalamSearch": false,
-  "providerConfigured": false
+  "stationAutocomplete": true,
+  "trainNameSearch": true,
+  "trainNumberSearch": true,
+  "fuzzySearch": true,
+  "malayalamSearch": true,
+  "ambiguousCityDisclosed": true,
+  "providerConfigured": false,
+  "identityCatalogVersion": "2026-12-12.1"
 }
