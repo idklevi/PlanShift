@@ -1,130 +1,225 @@
-# PlanShift 2.5 release QA report
+# PlanShift 2.5 — Final acceptance and QA report
 
-**Release:** PlanShift 2.5 — live journey recovery and provider parity  
-**Public app:** https://planshift-aswqea7c.manus.space  
-**Deployed commit:** `c07ce8156a3c0629abdbe7fd9d219310e56748f3`  
-**Served bundle:** `assets/index-wCu0ldnM.js`  
-**QA date:** 13 December 2026 (IST)  
-**Verdict:** Release-ready for the Loko-supported journeys verified below, with the explicit external and coverage limits listed at the end.
+**Release:** 2.5  
+**Final audit date:** 13 December 2026  
+**Deployed URL:** https://planshift-aswqea7c.manus.space  
+**Runtime commit:** `ff5fc16de708e62b22d93721ec1977dbb0191b1e`  
+**Served bundle:** `assets/index-DsJHB0_I.js`  
+**Health:** HTTP 200
 
-## 1. What changed
+## 1. Executive summary
 
-The 2.4 app could search a dated Loko timetable but could not carry a missed train through to a real replacement when RailRadar had no key, and its live-status adapter had no production action. PlanShift 2.5 makes the existing journey recovery work end to end through a shared, capability-aware transport provider manager. A saved journey now triggers a boarding question at departure, accepts the five explicit responses, and sends a missed-train report into a permitted browser-direct Loko replacement search without asking the user to reconstruct the journey.
+The earlier 2.5 QA package overstated coverage. Its 553-row register contained 27 duplicate occurrences (526 distinct IDs), counted seven legacy QA rows describing old defects as current passes, counted 42 Southern Railway 2.3 probe passes as fresh 2.5 results, and showed QA-022 as NOT TESTED while the PDF claimed a pass.
 
-The recovery panel returns one recommended replacement with alternatives, validates each candidate independently against identity, station order, service date, departure evidence, access and buffer time, cancellation, arrival deadline, transfers, tickets and freshness, and shows downstream impact. Nothing is written before approval; approval commits one revision, and Undo restores the previous plan. The same provider manager powers dated journey search, train and station identity, schedule retrieval, replacement search and live status.
+Those reporting defects are corrected. The new register has **622 rows and 622 distinct IDs**, with a complete legacy-to-canonical mapping. It separates **558 fresh 2.5 rows**, **42 historical 2.3 probe passes**, **15 blocked probes**, and **7 superseded legacy rows**. QA-022 is reconciled by current title and passes.
 
-Live status is now a user-initiated action on a saved railway journey. It displays scheduled, expected and actual departure and arrival, delay, last and next reported station, provider source timestamp, retrieval timestamp, freshness and provider. It does not treat a train-wide location as proof that the train departed the user's boarding station; boarding is shown as unknown unless the provider establishes it for the relevant segment. The adapter also separates a dated timetable from live running status.
+Two release-blocking product defects were found and fixed during this audit:
 
-## 2. Verification summary
+1. **Arrival deadlines:** a station arrival margin was treated as a final-destination margin. PlanShift now distinguishes station arrival, exit, walking, road transfer, accessibility buffer and user buffer; unknown transfer remains unknown.
+2. **Provider route segments:** Loko returned some corridor segments that did not board at the requested station. The planner now shows only exact requested station pairs and discloses excluded mismatches.
 
-All results below were produced after the final source changes and, for deployed checks, against the public URL above. Evidence files are under `qa/artifacts/planshift-2.5/`.
+The final deployed app passes all fresh automated suites. Two P3 first-time usability issues remain open: the journey action is hidden inside “View full day” after an activity exists, and Calm mode did not consistently expose “I missed it” after departure. Physical-device and human screen-reader validation was not available and is not claimed.
 
-| Layer | Result | Evidence |
-|---|---|---|
-| Vitest unit/integration | **194 / 194 passed** | `vitest-final-2.5.txt`, `vitest-junit-2.5.xml` |
-| Chromium E2E | **23 / 23 passed** | `chromium-e2e-run-2.5.txt`, `e2e-results-2.5.json` |
-| Firefox E2E | **23 / 23 passed** | `firefox-e2e-run-2.5.txt` |
-| WebKit E2E | **23 / 23 passed** | `webkit-e2e-run-2.5.txt` |
-| Local QA audit | **27 passed, 3 live-only skipped** | `local-qa-final-2.5.txt` |
-| Deployed QA and live gate | **30 / 30 passed** | `qa-deployed-2.5.txt`, `qa-results-deployed-2.5.json` |
-| Real Loko release gate | **3 / 3 passed** | `live-gate-deployed-2.5.txt`, `live-loko-*.json/png` |
-| Frozen search corpus | **237 / 237 passed** | `search-benchmark-2.5.csv` |
-| Independent holdout | **30 / 30 passed** | `search-holdout-2.5.csv` |
-| UI silent-selection measurement | **13 queries, 0 wrong selections** | `ui-silent-selection-2.5.json` |
-| Per-case register | **505 original rows preserved; 553 total** | `test-case-register-2.5.csv` |
+## 2. Corrected register
 
-The three skipped local QA cases are the real-provider checks that require a deployed or live browser origin; they were executed in the 30/30 deployed run instead. The deployed run includes the 23-case audit, the three 2.5 Loko workflows, the legacy Loko dated-route check, the national-index lazy-load check, the legacy silent-selection measurement and the transit-provenance check.
+Source: `qa/artifacts/planshift-2.5/test-case-register-2.5.csv`  
+Summary: `qa/artifacts/planshift-2.5/test-register-summary-2.5.json`  
+Mapping: `qa/artifacts/planshift-2.5/test-id-map-2.5.csv`
 
-## 3. Real Loko release gate
+| Measure | Corrected value |
+|---|---:|
+| Total rows | 622 |
+| Distinct canonical IDs | 622 |
+| Duplicate IDs | 0 |
+| Fresh 2.5 rows | 558 |
+| Historical 2.3 probe passes | 42 |
+| Blocked historical probes | 15 |
+| Superseded legacy rows | 7 |
+| Not tested rows | 0 |
+| PASS status rows (including historical) | 600 |
 
-Each workflow made one user-initiated request to `https://lokox.devh.in` from the deployed browser. No server proxy, background polling or bulk lookup was introduced. The app's CSP allows the browser to connect directly to Loko.
+Layer totals:
 
-| Workflow | Observed result | Evidence |
-|---|---|---|
-| Dated Loko search, selection and save | Real dated results appeared, a result was selected, and a provider journey was saved inside the day horizon. | `live-loko-dated-search.json/png` |
-| Missed-train recovery | A saved journey was disrupted, the boarding question was answered “I missed it”, the recovery panel requested Loko replacements, a suitable replacement was staged, nothing changed before approval, approval committed one revision and Undo restored the day. | `live-loko-missed-recovery.json/png` |
-| Live status | “Check live status” performed one Loko status POST and displayed a verified live-check state without claiming unproven boarding. | `live-loko-status.json/png` |
+| Layer | Rows | Current result |
+|---|---:|---|
+| Unit/integration/gateway | 201 | 200 Vitest cases + 1 benchmark wrapper |
+| End-to-end implementation | 23 | Chromium pass |
+| Independent QA audit | 30 | 23 current passes + 7 superseded legacy rows |
+| Search benchmark | 267 | 237 benchmark + 30 holdout |
+| Southern Railway probe | 57 | 42 historical passes + 15 blocked |
+| UI silent selection | 13 | 13 pass |
+| Railway acceptance matrix | 28 | 28 pass |
+| Live Loko release gate | 3 | 3 pass |
 
-In the missed-train run, Loko returned one suitable candidate for the available window: **66321 Ernakulam Jn.–Kollam MEMU**, departing 18:15 and arriving Kottayam at 19:38 against a 19:45 deadline. The review showed the original 12625 service marked missed and the new service added, while dinner stayed unchanged. Because only one suitable candidate was returned, the alternatives disclosure correctly showed zero additional options. The JSON evidence records the deployed base URL, direct browser requests, replacement text, downstream impact and result count. The screenshots show the review before approval and the restored day after Undo.
+### 2.1 Legacy QA reconciliation
 
-## 4. Search and identity benchmark
+The seven legacy rows whose titles describe old defects are marked **SUPERSEDED** and point to fresh replacements:
 
-The 237-case frozen corpus and the independent 30-case holdout were re-run from the same code. The report separates identity and intent metrics from live timetable claims:
-
-| Metric | Result | Scope |
-|---|---|---|
-| Intent classification | 35 / 35 | Frozen corpus |
-| Train identity retrieval (top 3) | 141 / 141 | Frozen corpus |
-| Station identification (top 1) | 75 / 75 | Frozen corpus |
-| Positive retrieval case pass | 237 / 237 | Frozen corpus |
-| Negative-result integrity | 3 / 3 | Frozen corpus |
-| Holdout case pass | 30 / 30 | Independent holdout |
-| Holdout intent classification | 9 / 9 | Independent holdout |
-| UI silent-selection safety | 13 / 13 | Actual production planner |
-| Actual dated journey creation | 1 / 1 | Deployed Loko workflow |
-| Actual missed-train recovery | 1 / 1 | Deployed Loko workflow |
-| Actual live-status check | 1 / 1 | Deployed Loko workflow |
-
-The identity corpus measures normalized search and ranking against a frozen catalogue and national index. It is **not** a live timetable accuracy measurement. Live journey creation, recovery and status are separate deployed checks with network evidence. The reconciled metric table is `benchmark-2.5-summary.csv` and `benchmark-2.5-report.json`; every value is generated by `qa/build_benchmark_2_5.py` from the CSV/JSON results.
-
-## 5. Service date, cache and multimodal evidence
-
-**Overnight and service origin.** Candidate validation no longer assumes that the service start date equals the boarding date. The tests derive a previous-day origin for a day-2 boarding, keep a same-day boarding on its origin date, and handle month and year boundaries. A provider-derived origin is marked uncertain until confirmed. Evidence: `derives a previous-day origin for a day-2 boarding`, `handles month and year boundaries without assuming same-day origin`, and `marks a provider day-2 origin as derived and uncertain until confirmed` in `vitest-junit-2.5.xml`.
-
-**Cache freshness.** A cache hit retains the original retrieval timestamp, provider timestamp, cache age, expiry, provider identity, data quality and uncertainty. Cached candidates remain conditional and display their original retrieval time; staging does not reset freshness. Evidence: `preserves the original retrieval timestamp and cache age on a cache hit` and `keeps cached results conditional and exposes the original retrieval time`.
-
-**Runtime validation.** External Loko route responses are validated at runtime rather than cast to TypeScript types. Malformed responses are rejected explicitly. Evidence: `rejects an external route response that does not match the runtime schema`.
-
-**Multimodal recovery.** Unknown transfer or walking time is not treated as zero. Completed legs are preserved, later legs and daily activities are recalculated, frequency windows use the latest practical departure, and railway-to-railway, metro, Water Metro and walking transfers have explicit tests. Evidence: the five new 2.5 scenarios in `tests/unit/transit.test.ts`, including `preserves unknown transfer time as uncertainty rather than zero` and `recovers a missed metro connection by using a later railway departure`.
-
-**Candidate feasibility.** The independent validator has four outcomes: “Appears feasible”, “Conditionally feasible”, “Uncertain” and “Infeasible”. A dated timetable is conditional, never a guaranteed catch. The original missed service is excluded unless corrected; departed trains and candidates inside the access buffer are excluded; unknown buffers remain uncertain. Evidence: `tests/unit/railCandidates.test.ts` (13 tests).
-
-## 6. Atomicity, accessibility, offline and security
-
-The recovery flow still stages a candidate without mutating the plan. Approval commits one revision; cancel leaves the plan unchanged; Undo restores the prior state. QA-009 and QA-022 pass against the deployed app, and the live missed-train gate repeats the approval/Undo check with real Loko data.
-
-Automated accessibility scans cover Today, Recovery, Review, Settings, the journey planner and transport surfaces with WCAG 2 A/AA/2.2 AA tags; no serious or critical violations were reported. The 320 px, 390 px, 430 px, 768 px and 1280 px width checks and the 200% text-zoom checks pass. Offline reload after the first visit still works. The manifest, icons, service worker and route manifest are reachable.
-
-The deployed response carries HSTS, CSP, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, a restrictive `Permissions-Policy`, a strict referrer policy and `Cache-Control: no-cache, no-store, must-revalidate`. The CSP `connect-src` includes only the app origin, Loko and Manus analytics. Health returns `{"status":"ok","service":"planshift","transport":"gateway-ready"}`; `/api/capabilities` returns JSON rather than SPA HTML. Full headers are in `deployment-2.5.json`.
-
-## 7. Defect register
-
-The 2.4 register is preserved and extended to 33 defects. Twenty-nine are fixed, one is mitigated, two are partial and one is unverified. The critical 2.5 fixes are: missed-train recovery no longer depends on RailRadar; all transport callers use the shared manager; live status has a production action; cache and service-date metadata survive staging; candidate feasibility is independent; multimodal unknown durations remain unknown; provider labels no longer confuse fallback with freshness; ambiguous queries do not silently select a service; benchmark reporting separates identity from live claims; and the boarding/delayed workflows expose all required choices.
-
-The open or limited items are D-008 (bus feeds are not integrated), D-009 (no guaranteed closed-app alerts), D-019 (no human screen-reader or physical-device study), D-003 (RailRadar remains optional and unconfigured) and the preserved 15 blocked Southern Railway probe rows. These are stated as limits, not presented as passes.
-
-## 8. Release readiness and remaining blockers
-
-**Ready:** the deployed 2.5 app, commit and bundle above; Loko-backed dated search, missed-train recovery, approval/Undo and live status; provider-aware labels; service-date and cache metadata; multimodal recovery; all automated regressions listed in section 2.
-
-**External or coverage limits:**
-
-1. **RailRadar key not supplied.** This no longer blocks Loko-supported user-initiated journeys. It limits only RailRadar-specific breadth and the 15 preserved probe cases. It is an optional provider credential, not an internal 2.5 implementation gap.
-2. **No guaranteed closed-app alerts.** The PWA can cache and reload, but guaranteed background notifications were not implemented or claimed.
-3. **Bus feeds are not integrated.** Bus journeys remain manual; no live bus provider was added.
-4. **No human screen-reader, participant or physical-device study.** Automated WCAG checks and responsive/zoom checks pass, but they do not replace a human study.
-5. **Historical identity corpus is not live timetable accuracy.** The 237 + 30 results measure identity and intent; live accuracy is limited to the three deployed Loko workflows and any future provider checks.
-
-No paid plan, leaked credential or unauthorized account was used. Loko requests remain browser-direct, user-initiated and within the documented one-request-per-workflow pattern.
-
-## 9. Evidence index
-
-| File | Purpose |
+| Legacy row | Fresh replacement |
 |---|---|
-| `vitest-junit-2.5.xml`, `vitest-final-2.5.txt` | 194 unit/integration tests |
-| `e2e-results-2.5.json`, `chromium-e2e-run-2.5.txt` | 23 Chromium E2E tests |
-| `firefox-e2e-run-2.5.txt`, `webkit-e2e-run-2.5.txt` | Cross-browser E2E |
-| `local-qa-final-2.5.txt` | 27 local QA passes, 3 live-only skips |
-| `qa-results-deployed-2.5.json`, `qa-deployed-2.5.txt` | 30 deployed QA/live checks |
-| `live-loko-dated-search.json/png` | Real dated Loko search and save |
-| `live-loko-missed-recovery.json/png` | Real missed-train recovery, approval and Undo |
-| `live-loko-recovery-review.png` | Review before approval with replacement and downstream impact |
-| `live-loko-status.json/png` | Real user-initiated live status |
-| `search-benchmark-2.5.csv`, `search-holdout-2.5.csv` | Per-case frozen benchmark results |
-| `benchmark-2.5-report.json`, `benchmark-2.5-summary.csv` | Reconciled metrics |
-| `ui-silent-selection-2.5.json/png` | 13 ambiguous-query UI measurements |
-| `test-case-register-2.5.csv` | 505 preserved rows plus new 2.5 cases |
-| `test-register-summary-2.5.json` | Register totals by layer |
-| `defect-register-2.5.csv` | 33 defects and statuses |
-| `deployment-2.5.json` | Public URL, commit, bundle, health, API and headers |
-| `build-2.5.txt` | Production build and bundle output |
+| QA-002 | NEW-QA-101 |
+| QA-003 | NEW-QA-102 |
+| QA-004 | NEW-QA-103 |
+| QA-007 | NEW-QA-104 |
+| QA-009 | NEW-QA-105 |
+| QA-015 | NEW-QA-106 |
+| QA-020 | NEW-QA-107 |
+
+QA-022 is matched by its current title, not the legacy `NEW-QA-022` ID. It passes.
+
+### 2.2 What the 42 historical passes mean
+
+The 42 Southern Railway probe rows are **2.3 results**. They were not rerun in 2.5 because the RailRadar credential remains unavailable. They are preserved as historical evidence and are **not** counted in the 558 fresh rows. The 15 blocked probes remain blocked.
+
+## 3. Broader railway validation
+
+Evidence: `qa/artifacts/planshift-2.5/railway-matrix-2.5.json`, `live-route-acceptance-2.5.json`, `live-loko-identity-verification.json`.
+
+- **11 live Loko identity queries** returned HTTP 200, including 12602 Chennai/Mangalore Mail, Malabar, Maveli, Parasuram, Ernad, Netravati, Kerala Express, Vande Bharat, Jan Shatabdi and MEMU.
+- **5 live user-initiated route searches** returned HTTP 200: KGQ→CLT (22 exact), CAN→ERS (11 exact of 17 raw), CLT→KGQ (18), ERS→KTYM (7 of 27), SRR→PGT (13 of 26).
+- **28/28 deterministic matrix cases** pass, covering identities, typos, ambiguity, direction, Kerala and outside-Kerala routes, missed/delayed departure, wrong direction, last train, overnight, previous-date origin, cancellation/no replacement and unknown transfer.
+- Only RW-001 uses live identity evidence; the other 27 matrix cases are fixtures.
+- The app now excludes provider segments that do not serve the requested pair instead of presenting them as direct options.
+
+Detailed report: `docs/PLANSHIFT_2.5_RAILWAY_VALIDATION_REPORT.md`.
+
+## 4. Arrival deadlines
+
+Evidence: `docs/PLANSHIFT_2.5_ARRIVAL_DEADLINE_REPORT.md`, `tests/unit/railCandidates.test.ts`.
+
+PlanShift now computes:
+
+```
+latest safe station arrival = final-destination deadline − known arrival-chain minutes
+```
+
+It distinguishes:
+
+- station arrival vs final-destination deadline;
+- station exit, walking, road transfer and accessibility/mobility buffer;
+- the person’s own buffer;
+- unknown transfer (not zero);
+- station-only deadlines (not silently converted to destination deadlines).
+
+A seven-minute station margin no longer establishes that a seven-minutes-later appointment is reachable. Six focused unit tests and the 28-case matrix cover the behaviour. The journey form exposes the chain fields; blank means unknown.
+
+## 5. First-time usability
+
+Evidence: `qa/artifacts/planshift-2.5/first-time-ux-2.5.json`, `docs/PLANSHIFT_2.5_FIRST_TIME_UX_REPORT.md`.
+
+Clean-profile Standard, Calm and One-Step flows all completed: create activity, add a real train from a partial name, miss it, review a replacement, approve, see the next action and Undo.
+
+| Measure | Standard | Calm | One-Step |
+|---|---:|---:|---:|
+| Completed | Yes | Yes | Yes |
+| Taps | 12 | 13 | 14 |
+| Typed characters | 38 | 38 | 38 |
+| Decisions | 3 | 3 | 3 |
+| Repeated questions | 0 | 0 | 0 |
+| Navigation steps | 3 | 3 | 4 |
+
+Open P3 issues:
+
+- **D-037:** “Plan a journey” is hidden in the collapsed “View full day” section after an activity exists.
+- **D-038:** Calm mode did not consistently expose “I missed it” after departure.
+
+The Loko route response is mocked for the recovery fixture; identity, app state, approval and Undo are real. This is not a moderated human study.
+
+## 6. Accessibility and devices
+
+Automated and emulated checks passed:
+
+- axe scan on main screens in Chromium, Firefox and WebKit;
+- 320 px reflow on the journey form;
+- 200% text zoom without horizontal overflow;
+- keyboard operation of the journey form;
+- 390 × 844 viewport across all 23 E2E cases in all three browsers.
+
+Not executed: physical Android Chrome, installed PWA, iPhone Safari, TalkBack, VoiceOver, system large text, slow physical network, background/resume and keyboard obstruction. No participant validation is claimed. The reproducible manual protocol is in `docs/PLANSHIFT_2.5_ACCESSIBILITY_DEVICE_CHECKLIST.md`.
+
+## 7. Safeguards
+
+- No mutation before approval.
+- Atomic commit after approval.
+- Safe cancellation and correct Undo.
+- Protected/completed activities preserved.
+- Freshness, service date and previous-date origin remain explicit.
+- Unknown transfer stays unknown.
+- Reservation/ticket status is never guaranteed.
+- Manual entry and saved local plans remain usable offline.
+- RailRadar is optional; Loko workflows are not blocked by its absence.
+- No bus data is invented and no guaranteed background tracking is claimed.
+
+## 8. Test execution
+
+| Suite | Result |
+|---|---|
+| Vitest unit/integration/gateway | 200/200 |
+| Chromium E2E | 23/23 |
+| Firefox E2E | 23/23 |
+| WebKit E2E | 23/23 |
+| Deployed QA audit | 23/23 |
+| Deployed live Loko gate | 3/3 |
+| Live route searches | 5/5 HTTP 200 |
+| Railway matrix | 28/28 |
+| Benchmark | 237/237 |
+| Holdout | 30/30 |
+| UI silent selection | 13/13 |
+
+## 9. Defects
+
+The defect register has 38 entries. New entries:
+
+- **D-034 (P1, fixed):** station margin vs final-destination deadline.
+- **D-035 (P1, fixed):** provider segments shown for the wrong station pair.
+- **D-036 (P1, fixed):** duplicate IDs and historical/legacy rows counted as fresh.
+- **D-037 (P3, open):** hidden journey action.
+- **D-038 (P3, open):** Calm-mode missed action visibility.
+
+Evidence: `qa/artifacts/planshift-2.5/defect-register-2.5.csv`.
+
+## 10. Verdicts
+
+### Hackathon
+
+**PASS.** The deployed app demonstrates the core promise with real Loko-backed railway recovery, explicit uncertainty, approval-before-change, Undo and a clear next step. The remaining P3 discoverability issues do not block a demo.
+
+### Controlled beta
+
+**PASS with documented limitations.** Fresh automated coverage is green across three browsers, the deployed QA audit and the live gate. Safeguards hold. Beta users should be told that physical-device accessibility validation is pending and that the journey action may require opening “View full day”.
+
+### Public release
+
+**NOT YET APPROVED.** The product logic and safeguards are ready, but public release should wait for:
+
+1. physical Android/iPhone and TalkBack/VoiceOver validation using the supplied checklist;
+2. a fix for D-037 (visible journey action);
+3. a fix or explicit design decision for D-038 (Calm-mode missed action);
+4. confirmation that the provider route segment filtering is acceptable for the target audience;
+5. a decision on RailRadar coverage, which remains unconfigured.
+
+This is a conditional verdict, not a claim of failure in the tested paths.
+
+## 11. Evidence
+
+- `qa/artifacts/planshift-2.5/test-case-register-2.5.csv`
+- `qa/artifacts/planshift-2.5/test-id-map-2.5.csv`
+- `qa/artifacts/planshift-2.5/test-register-summary-2.5.json`
+- `qa/artifacts/planshift-2.5/defect-register-2.5.csv`
+- `qa/artifacts/planshift-2.5/railway-matrix-2.5.json`
+- `qa/artifacts/planshift-2.5/live-route-acceptance-2.5.json`
+- `qa/artifacts/planshift-2.5/live-loko-identity-verification.json`
+- `qa/artifacts/planshift-2.5/first-time-ux-2.5.json`
+- `qa/artifacts/planshift-2.5/vitest-junit-2.5.xml`
+- `qa/artifacts/planshift-2.5/e2e-results-2.5.json`
+- `qa/artifacts/planshift-2.5/qa-results-deployed-2.5.json`
+- `qa/artifacts/planshift-2.5/deployment-2.5.json`
+
+## 12. Limitations
+
+- The live route sample is five pairs on one date, not a national audit.
+- Loko is a dated timetable, not live tracking; it can be incomplete or stale.
+- The 42 Southern Railway probe passes are historical 2.3 results.
+- Physical-device and human screen-reader testing was not executed.
+- The first-time flows are scripted clean-profile flows, not moderated usability sessions.
+- No seat, ticket, platform, lift or guaranteed connection is promised.

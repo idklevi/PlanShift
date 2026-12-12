@@ -6,7 +6,9 @@
       "test",
       "-c",
       "playwright.qa.config.ts",
-      "--reporter=list,json"
+      "tests/qa/audit.spec.ts",
+      "tests/qa/live-2.5.spec.ts",
+      "--reporter=json"
     ],
     "configFile": "/home/ubuntu/planshift/playwright.qa.config.ts",
     "rootDir": "/home/ubuntu/planshift/tests/qa",
@@ -84,9 +86,6 @@
     "quiet": false,
     "reporter": [
       [
-        "list"
-      ],
-      [
         "json"
       ]
     ],
@@ -132,12 +131,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3253,
+                      "duration": 3600,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T20:18:14.854Z",
+                      "startTime": "2026-12-12T21:34:05.323Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -166,12 +165,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 836,
+                      "duration": 935,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T20:18:18.231Z",
+                      "startTime": "2026-12-12T21:34:09.104Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -200,12 +199,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 4467,
+                      "duration": 4503,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T20:18:19.072Z",
+                      "startTime": "2026-12-12T21:34:10.043Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -234,12 +233,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 4082,
+                      "duration": 4664,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T20:18:23.543Z",
+                      "startTime": "2026-12-12T21:34:14.549Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -268,12 +267,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3511,
+                      "duration": 3425,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T20:18:27.628Z",
+                      "startTime": "2026-12-12T21:34:19.220Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -302,12 +301,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2763,
+                      "duration": 2811,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T20:18:31.144Z",
+                      "startTime": "2026-12-12T21:34:22.650Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -336,12 +335,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1203,
+                      "duration": 894,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T20:18:33.911Z",
+                      "startTime": "2026-12-12T21:34:25.466Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -370,12 +369,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3371,
+                      "duration": 3413,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T20:18:35.117Z",
+                      "startTime": "2026-12-12T21:34:26.363Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -404,12 +403,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3446,
+                      "duration": 3380,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T20:18:38.493Z",
+                      "startTime": "2026-12-12T21:34:29.780Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -438,12 +437,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3211,
+                      "duration": 3127,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T20:18:41.945Z",
+                      "startTime": "2026-12-12T21:34:33.166Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -472,12 +471,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 6533,
+                      "duration": 6223,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T20:18:45.160Z",
+                      "startTime": "2026-12-12T21:34:36.296Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -506,12 +505,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 322,
+                      "duration": 549,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T20:18:51.697Z",
+                      "startTime": "2026-12-12T21:34:42.523Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -540,12 +539,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2350,
+                      "duration": 2483,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T20:18:52.022Z",
+                      "startTime": "2026-12-12T21:34:43.076Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -574,12 +573,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3097,
+                      "duration": 2554,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T20:18:54.376Z",
+                      "startTime": "2026-12-12T21:34:45.562Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -608,12 +607,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 571,
+                      "duration": 782,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T20:18:57.476Z",
+                      "startTime": "2026-12-12T21:34:48.120Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -642,12 +641,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 4572,
+                      "duration": 4163,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T20:18:58.050Z",
+                      "startTime": "2026-12-12T21:34:48.905Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -676,12 +675,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2712,
+                      "duration": 2687,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T20:19:02.626Z",
+                      "startTime": "2026-12-12T21:34:53.074Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -710,12 +709,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2847,
+                      "duration": 2561,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T20:19:05.341Z",
+                      "startTime": "2026-12-12T21:34:55.767Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -744,12 +743,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3146,
+                      "duration": 2817,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T20:19:08.192Z",
+                      "startTime": "2026-12-12T21:34:58.331Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -778,12 +777,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2262,
+                      "duration": 2808,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T20:19:11.342Z",
+                      "startTime": "2026-12-12T21:35:01.152Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -812,12 +811,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2702,
+                      "duration": 2470,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T20:19:13.608Z",
+                      "startTime": "2026-12-12T21:35:03.964Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -846,12 +845,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 2306,
+                      "duration": 2253,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T20:19:16.314Z",
+                      "startTime": "2026-12-12T21:35:06.437Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -880,12 +879,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 9030,
+                      "duration": 9413,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T20:19:18.623Z",
+                      "startTime": "2026-12-12T21:35:08.694Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -915,26 +914,46 @@
           "tests": [
             {
               "timeout": 90000,
-              "annotations": [],
-              "expectedStatus": "passed",
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Set LIVE_GATE=1 and QA_BASE_URL to the deployed 2.5 app.",
+                  "location": {
+                    "file": "/home/ubuntu/planshift/tests/qa/live-2.5.spec.ts",
+                    "line": 11,
+                    "column": 6
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
               "projectId": "",
               "projectName": "",
               "results": [
                 {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 6611,
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-12T20:19:27.675Z",
-                  "annotations": [],
+                  "startTime": "2026-12-12T21:35:18.111Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Set LIVE_GATE=1 and QA_BASE_URL to the deployed 2.5 app.",
+                      "location": {
+                        "file": "/home/ubuntu/planshift/tests/qa/live-2.5.spec.ts",
+                        "line": 11,
+                        "column": 6
+                      }
+                    }
+                  ],
                   "attachments": []
                 }
               ],
-              "status": "expected"
+              "status": "skipped"
             }
           ],
           "id": "5af392a7f8de0d54da40-9aca660252bfaabca940",
@@ -949,26 +968,46 @@
           "tests": [
             {
               "timeout": 90000,
-              "annotations": [],
-              "expectedStatus": "passed",
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Set LIVE_GATE=1 and QA_BASE_URL to the deployed 2.5 app.",
+                  "location": {
+                    "file": "/home/ubuntu/planshift/tests/qa/live-2.5.spec.ts",
+                    "line": 11,
+                    "column": 6
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
               "projectId": "",
               "projectName": "",
               "results": [
                 {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 7632,
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-12T20:19:34.290Z",
-                  "annotations": [],
+                  "startTime": "2026-12-12T21:35:18.111Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Set LIVE_GATE=1 and QA_BASE_URL to the deployed 2.5 app.",
+                      "location": {
+                        "file": "/home/ubuntu/planshift/tests/qa/live-2.5.spec.ts",
+                        "line": 11,
+                        "column": 6
+                      }
+                    }
+                  ],
                   "attachments": []
                 }
               ],
-              "status": "expected"
+              "status": "skipped"
             }
           ],
           "id": "5af392a7f8de0d54da40-7828faac0f7049f20cbf",
@@ -983,199 +1022,51 @@
           "tests": [
             {
               "timeout": 90000,
-              "annotations": [],
-              "expectedStatus": "passed",
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Set LIVE_GATE=1 and QA_BASE_URL to the deployed 2.5 app.",
+                  "location": {
+                    "file": "/home/ubuntu/planshift/tests/qa/live-2.5.spec.ts",
+                    "line": 11,
+                    "column": 6
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
               "projectId": "",
               "projectName": "",
               "results": [
                 {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 7400,
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-12T20:19:41.926Z",
-                  "annotations": [],
+                  "startTime": "2026-12-12T21:35:18.111Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Set LIVE_GATE=1 and QA_BASE_URL to the deployed 2.5 app.",
+                      "location": {
+                        "file": "/home/ubuntu/planshift/tests/qa/live-2.5.spec.ts",
+                        "line": 11,
+                        "column": 6
+                      }
+                    }
+                  ],
                   "attachments": []
                 }
               ],
-              "status": "expected"
+              "status": "skipped"
             }
           ],
           "id": "5af392a7f8de0d54da40-e79021de1261da333ee0",
           "file": "live-2.5.spec.ts",
-          "line": 131,
-          "column": 1
-        }
-      ]
-    },
-    {
-      "title": "loko-2.4.spec.ts",
-      "file": "loko-2.4.spec.ts",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "Loko direct browser integration returns a dated route without a server proxy",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 45000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 6801,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-12T20:19:49.336Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "7363e3a5f063391f0f31-6072d3afc7fd22b39771",
-          "file": "loko-2.4.spec.ts",
-          "line": 7,
-          "column": 1
-        }
-      ]
-    },
-    {
-      "title": "national-index-2.4.spec.ts",
-      "file": "national-index-2.4.spec.ts",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "loads the compressed national index lazily and searches beyond the 36-service catalog",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 45000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 7006,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-12T20:19:56.145Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "63dcb24143f99d7b2f2c-5fcea718766f34cb3b0d",
-          "file": "national-index-2.4.spec.ts",
-          "line": 7,
-          "column": 1
-        }
-      ]
-    },
-    {
-      "title": "silent-selection-2.4.spec.ts",
-      "file": "silent-selection-2.4.spec.ts",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "measures silent selection from the production journey planner",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 45000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 8140,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-12T20:20:03.161Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "3ad9a004ec7eb6201986-2c974544f6a338fb2cfa",
-          "file": "silent-selection-2.4.spec.ts",
-          "line": 31,
-          "column": 1
-        }
-      ]
-    },
-    {
-      "title": "transit-provenance-2.4.spec.ts",
-      "file": "transit-provenance-2.4.spec.ts",
-      "column": 0,
-      "line": 0,
-      "specs": [
-        {
-          "title": "persists official transit source, version, retrieval, exactness and expected window",
-          "ok": true,
-          "tags": [],
-          "tests": [
-            {
-              "timeout": 45000,
-              "annotations": [],
-              "expectedStatus": "passed",
-              "projectId": "",
-              "projectName": "",
-              "results": [
-                {
-                  "workerIndex": 0,
-                  "parallelIndex": 0,
-                  "status": "passed",
-                  "duration": 4110,
-                  "errors": [],
-                  "stdout": [],
-                  "stderr": [],
-                  "retry": 0,
-                  "startTime": "2026-12-12T20:20:11.311Z",
-                  "annotations": [],
-                  "attachments": []
-                }
-              ],
-              "status": "expected"
-            }
-          ],
-          "id": "ff4c1ba85202637bfde1-63626a6753b900edfc0c",
-          "file": "transit-provenance-2.4.spec.ts",
-          "line": 20,
+          "line": 138,
           "column": 1
         }
       ]
@@ -1183,10 +1074,10 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-12T20:18:13.894Z",
-    "duration": 121596.519,
-    "expected": 30,
-    "skipped": 0,
+    "startTime": "2026-12-12T21:34:04.344Z",
+    "duration": 73829.79100000001,
+    "expected": 23,
+    "skipped": 3,
     "unexpected": 0,
     "flaky": 0
   }

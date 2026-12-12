@@ -1,10 +1,10 @@
 {
-  "measuredAt": "2026-12-12T20:23:31.043Z",
+  "measuredAt": "2026-12-12T21:35:50.864Z",
   "base": "https://planshift-aswqea7c.manus.space/",
   "directBrowserRequests": [
     "POST https://lokox.devh.in/api/v1/search/route"
   ],
-  "replacementText": "18:15 66321 Ernakulam Jn. - Kollam MEMU (via Kottayam) Arrives 19:38 · deadline 19:45 Conditionally Feasible This is a scheduled timetable, not a guarantee that the train will run or that a seat is available. Unknown: fresh provider confirmation. Review this replacement",
+  "replacementText": "18:15 66321 Ernakulam Jn. - Kollam MEMU (via Kottayam) Arrives 19:38 · final destination deadline 20:00 · latest station arrival 19:45 Conditionally Feasible This is a scheduled timetable, not a guarantee that the train will run or that a seat is available. Unknown: arrival transfer breakdown, fresh provider confirmation. Review this replacement",
   "downstreamImpact": "What changes 12625 Train: Ernakulam → Kottayam Cancelled 16:30–18:30 → not done 12625 Train: Ernakulam → Kottayam is marked missed, not completed, marked as missed, not completed. 66321 Train: Ernakulam Jn → Kottayam New Added at 18:15–19:38 66321 Train: Ernakulam Jn → Kottayam is added at 18:15–19:38, changed.",
   "lokoResultCount": 1,
   "replacementStaged": true,

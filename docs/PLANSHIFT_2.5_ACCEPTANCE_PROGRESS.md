@@ -56,3 +56,14 @@ File `qa/artifacts/planshift-2.5/railway-matrix-2.5.json`/csv: 28 cases, 28 pass
 - `qa/build_register_2_5.py`, `qa/build_benchmark_2_5.py`, `qa/build_defects_2_5.py`.
 - Existing QA report `docs/PLANSHIFT_2.5_QA_REPORT.md`.
 - Live gate `qa/artifacts/planshift-2.5/live-gate-deployed-2.5.txt`.
+
+## Final completion (13 Dec 2026)
+- Deployed runtime commit ff5fc16, bundle assets/index-DsJHB0_I.js, health 200.
+- Corrected register: 622 rows, 622 distinct IDs, 558 fresh, 42 historical, 15 blocked, 7 superseded, 0 not tested.
+- QA-022 reconciled PASS by current title.
+- Fixed arrival-chain deadline logic and editable fields; 6 new unit tests; 200/200.
+- Fixed provider route segment mismatch filtering; 5 live route searches on deployed app.
+- First-time Standard/Calm/One-Step flows all complete; D-037/D-038 remain open P3.
+- 23 Chromium + 23 Firefox + 23 WebKit E2E pass; 23 deployed QA pass; 3 live Loko gates pass.
+- Reports and PDF regenerated; source/evidence ZIPs created.
+- Verdicts: hackathon PASS; controlled beta PASS with limits; public release NOT YET APPROVED pending device/accessibility validation and P3 fixes.
