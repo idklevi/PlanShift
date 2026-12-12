@@ -1,0 +1,7 @@
+# Copy to .dev.vars for `npx wrangler dev` (never commit the real file).
+# Keep AI disabled unless you explicitly want to spend provider credits.
+AI_ENABLED=false
+AI_MODEL=gpt-5-mini
+OPENAI_API_KEY=replace-with-your-own-key
+# Optional shared demo code; when set, clients must send x-demo-code.
+AI_DEMO_CODE=

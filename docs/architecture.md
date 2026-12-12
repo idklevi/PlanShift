@@ -1,0 +1,110 @@
+# Architecture
+
+PlanShift is a static single-page React app with a deterministic TypeScript domain core, an IndexedDB persistence layer, and an optional server-side AI gateway. There is no application server in the P0 path: once the app shell is cached, planning, recovery and history work entirely offline.
+
+## Layers
+
+```
+screens / components  ── React 19, mobile-first UI, accessible dialogs and toasts
+        │
+app store             ── PlanShiftStore (useSyncExternalStore), router, PWA registration
+        │
+data repository       ── transactions, optimistic revision checks, undo/restore, backups
+        │
+domain core           ── pure functions: schemas, time, planner, validator, revisions
+        │
+Dexie / IndexedDB     ── plans, revisions, disruptions, drafts, routines, settings, evidence
+```
+
+The domain layer has no React, DOM or database imports. It receives an explicit `now` and an ID generator, which makes every test deterministic. The only exception is the planner's wall-clock budget guard, which uses `Date.now()` to stop long searches; the budget is also bounded by a fixed number of candidate checks.
+
+## Domain model
+
+- **Plan** — one local day: `localDate`, IANA `timeZone`, `horizon` (start/end epoch ms), revision, activities, resources, preferences.
+- **Activity** — title, category, priority (`essential`/`important`/`optional`), flexibility (`fixed`/`flexible`), status (`planned`/`in-progress`/`completed`/`cancelled`/`skipped`/`deferred`), scheduled interval, duration and remaining minutes, earliest start, deadline, allowed windows, buffers, dependencies, resources, alternatives, location, actual start/end, blocks, source.
+- **Resource** — name, availability, optional `unavailableUntil`, user-defined alternatives (names).
+- **Disruption** — kind, affected activity IDs, optional delay, new times, resource, new activity, capacity end, free text, base revision, source (`manual`/`ai`), occurred-at.
+- **Proposal** — a candidate plan plus change rows, score breakdown, unresolved items, hard violations, strategy, validity window and signature.
+- **Revision** — immutable before/after snapshots with kind (`create`/`edit`/`recovery`/`undo`/`restore`), revision number, summary, disruption/proposal IDs.
+
+All persisted and AI-returned data is validated with strict Zod schemas (`src/domain/schemas.ts`). IDs are random UUIDs in production and counters in tests. Times are epoch milliseconds; intervals are half-open; durations are integer minutes.
+
+## Time handling
+
+Luxon converts wall-clock times to instants. `wallToEpoch` detects nonexistent times (spring-forward gap) and ambiguous times (fall-back overlap) and reports them instead of silently shifting; the UI asks the user to confirm or fix them. A plan's day is bounded by its horizon, and the validator rejects activities outside it, including activities that would cross midnight.
+
+## Planner
+
+`computeRecovery` runs once per strategy:
+
+1. **Validate the disruption** against the base plan and revision.
+2. **Clone and apply** the report (`applyDisruption`): mark missed/cancelled, shift or extend times, add a new fixed commitment, mark a resource unavailable, set a capacity end, change status, etc.
+3. **Release** movable activities: flexible, unlocked, not fixed and not in progress (an in-progress activity is released only for overrun/interruption reports). Fixed, locked, completed and in-progress work stays reserved with its buffers.
+4. **Place** released activities in topological dependency order using strategy-specific ordering:
+   - `familiar` — original start times first, minimal churn;
+   - `protect` — essential work and deadlines first;
+   - `lighter` — fewer optional items, earlier finishes.
+5. **Candidates**: gap starts, the original start, align-up after busy blocks, and the latest start that still meets the deadline, snapped to a 5-minute grid. Each candidate is checked for horizon/capacity end, minimum duration, earliest start, deadline, allowed windows, resources and overlap. Durations include the remaining duration and, if `canShorten`, a few shorter options down to the minimum.
+6. **Resources**: if a required resource is unavailable, a user-approved alternative (`source: 'user'`) with available resources is applied. Suggestions are never applied automatically.
+7. **Unresolved items** are recorded with a reason and user-facing options instead of being forced into invalid slots: `fixed_conflict`, `deadline_impossible`, `resource_unavailable`, `dependency_blocked`, `capacity_exceeded`, `travel_time_unknown`, `no_valid_window`, `duration_too_long`, `user_deferred`, `activity_missing`.
+8. **Rank** candidates deterministically (changes, priority violations, unresolved items, finish time, strategy-specific weights), deduplicate identical signatures, and return up to the configured number of options with plain-language explanations.
+
+Budgets: at most 1,000 placement checks per candidate and a 1,500 ms wall-clock deadline per proposal; if the budget is exhausted the result is marked partial rather than pretending to be complete. A 100-activity scenario is tested to finish under 1.5 s.
+
+## Independent validation
+
+`validateCandidate(base, disruption, candidate, now)` re-checks the proposed plan without trusting the planner:
+
+- same plan ID, date, time zone and horizon;
+- no activity removed (only a new activity from a `new-commitment` report may be added);
+- completed work is byte-for-byte immutable (status, actual times, remaining minutes);
+- in-progress work stays anchored unless the report is overrun/interrupted;
+- fixed/locked work is unchanged unless it is the explicit target of the report;
+- intervals are within the horizon, at least the minimum duration and not in the past (in-progress/interrupted exempt);
+- remaining-minute accounting, deadlines, allowed windows, resource availability, no overlaps, dependency order.
+
+A candidate that fails becomes `infeasible` and cannot be committed. The repository repeats the same validation before writing, so a tampered or stale proposal is rejected.
+
+## Persistence and revisions
+
+`Repository` wraps a `DataStore` transaction. Two implementations exist:
+
+- `DexieStore` — real IndexedDB tables with a single read-write transaction per operation;
+- `MemoryStore` — an explicitly temporary fallback when IndexedDB cannot be opened (the UI labels it). It snapshots and restores data on failure and serializes transactions.
+
+Writes use read-modify-write inside the transaction. Commits check the proposal's base revision (optimistic concurrency), reject expired proposals (5-minute grace after `validUntil`), re-run `validateCandidate`, then write the plan, a revision snapshot, the disruption, and delete the recovery draft. Undo restores the latest revision's `before` as a *new* revision and is blocked if new completions would be lost or the last action was already an undo. Restore applies an explicitly chosen snapshot after confirmation. History is pruned to 50 revisions per plan.
+
+## PWA and offline
+
+Vite + `vite-plugin-pwa` generate a Workbox service worker in `prompt` mode. All build assets, the manifest and icons are precached; navigation falls back to `index.html` with `/api/` excluded. There is no runtime caching of API responses. The app registers the service worker after load, shows an offline-ready state, and offers an update banner instead of silently reloading. The manifest is standalone, portrait, with maskable icons; install help is provided for Android/Chromium and iOS Safari.
+
+## AI flow and trust boundary
+
+1. The user writes a report, selects activities, and taps **Interpret with AI**.
+2. A consent sheet explains exactly what is sent: the report text, the selected and nearby activities (IDs, titles, times, durations, fixed flag, priority, resource IDs), resources and the current time/zone — never the whole database, history or settings.
+3. `buildProjection` limits the payload (50 activities, 30 resources, 2,000 characters). The client sends one POST to `/api/interpret` with a 20-second abort and no retry.
+4. The gateway (Worker or demo server) validates the body, checks the demo code and limits, calls the provider with a JSON-only prompt and `max_completion_tokens`, validates the model output, checks that all IDs are known, and overwrites `requestId`/`baseRevision` with the request values.
+5. The result only prefills the manual form ("I understood this as…"). The user can correct every field. The deterministic planner still produces the actual options, and the validator still guards the commit.
+
+Provider keys exist only in Worker secrets or the demo server's environment. They are never bundled, stored in IndexedDB, put in URLs or logged.
+
+## Module map
+
+| Path | Responsibility |
+| --- | --- |
+| `src/domain/schemas.ts` | Zod schemas, limits, defaults, labels, inferred types |
+| `src/domain/time.ts` | Luxon wall-clock conversion, DST problems, gaps/merges, formatting |
+| `src/domain/dependencies.ts` | cycle detection, topological order, transitive dependents |
+| `src/domain/planner.ts` | release/reserve, strategies, placement, scoring, unresolved reasons |
+| `src/domain/validate.ts` | structure checks, conflicts, independent candidate validation |
+| `src/domain/disruptions.ts` | report validation and application |
+| `src/domain/diff.ts`, `rank.ts`, `explain.ts` | change rows, scoring, plain-language explanations |
+| `src/domain/revisions.ts`, `routines.ts`, `factory.ts` | undo/restore snapshots, routine templates, new entities |
+| `src/data/db.ts`, `store.ts`, `repository.ts`, `seed.ts` | persistence, transactions, backups, synthetic fixtures |
+| `src/integrations/calendar.ts` | RFC 5545 export, bounded ical.js import |
+| `src/integrations/ai.ts` | capability check, projection, bounded interpret call |
+| `src/app/store.tsx` | application state, actions, error reporting |
+| `src/app/pwa.ts` | service-worker registration and update control |
+| `worker/gateway.mjs` | shared AI gateway (validation, prompt, limits, provider call) |
+| `worker/index.ts` | Cloudflare Worker routing and per-isolate limiter |
+| `server/demo-server.mjs` | static hosting + the same API for local/demo use |

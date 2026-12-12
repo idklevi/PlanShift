@@ -1,0 +1,13 @@
+{
+  // Cloudflare Worker for the optional AI gateway. Not deployed in this build
+  // (no Cloudflare credentials were provided); see docs/providers.md.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "planshift-ai",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "vars": {
+    "AI_ENABLED": "false",
+    "AI_MODEL": "gpt-5-mini"
+  }
+}

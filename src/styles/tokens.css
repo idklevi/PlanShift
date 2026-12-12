@@ -1,0 +1,105 @@
+:root {
+  color-scheme: light dark;
+
+  --bg: #f7f8f6;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f1f4f1;
+  --surface-3: #e8ede9;
+  --text: #182521;
+  --text-muted: #4b5c56;
+  --text-faint: #5f6f69;
+  --border: #d9e0db;
+  --border-strong: #b9c5bf;
+  --primary: #145c53;
+  --primary-hover: #0f4a43;
+  --primary-soft: #e2efeb;
+  --on-primary: #ffffff;
+  --accent: #0f5d75;
+  --success: #1f6b45;
+  --success-soft: #e3f1e8;
+  --warning: #7a4b00;
+  --warning-soft: #fff2d6;
+  --warning-border: #e5c27a;
+  --danger: #9b2c2c;
+  --danger-soft: #fbe9e7;
+  --focus: #0b5cad;
+  --shadow: 0 1px 2px rgba(16, 32, 28, 0.06), 0 6px 18px rgba(16, 32, 28, 0.05);
+  --shadow-strong: 0 8px 30px rgba(16, 32, 28, 0.16);
+
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 28px;
+  --space-7: 40px;
+
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Malayalam', Ubuntu, Cantarell, sans-serif;
+  --text-xs: 0.78rem;
+  --text-sm: 0.88rem;
+  --text-base: 1rem;
+  --text-lg: 1.12rem;
+  --text-xl: 1.35rem;
+  --text-2xl: 1.6rem;
+  --text-3xl: 1.95rem;
+
+  --nav-height: 64px;
+  --header-height: auto;
+  --content-max: 760px;
+  --tap: 44px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0e1a17;
+  --bg-elevated: #14221e;
+  --surface: #16241f;
+  --surface-2: #1d2d27;
+  --surface-3: #243730;
+  --text: #e9efec;
+  --text-muted: #a9b9b2;
+  --text-faint: #94a69e;
+  --border: #2a3b35;
+  --border-strong: #3c5149;
+  --primary: #6fc7b7;
+  --primary-hover: #8ed6c9;
+  --primary-soft: #1c3631;
+  --on-primary: #08201c;
+  --accent: #7fc6dd;
+  --success: #7fd3a3;
+  --success-soft: #17301f;
+  --warning: #f2c46b;
+  --warning-soft: #33290f;
+  --warning-border: #6d5622;
+  --danger: #f3a49c;
+  --danger-soft: #3a1d1b;
+  --focus: #8ec5ff;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.25);
+  --shadow-strong: 0 10px 34px rgba(0, 0, 0, 0.5);
+}
+
+:root[data-text-scale='large'] {
+  --text-base: 1.1rem;
+  --text-sm: 0.95rem;
+  --text-xs: 0.85rem;
+  --text-lg: 1.22rem;
+  --text-xl: 1.45rem;
+  --text-2xl: 1.72rem;
+  --text-3xl: 2.1rem;
+}
+
+:root[data-text-scale='extra-large'] {
+  --text-base: 1.22rem;
+  --text-sm: 1.05rem;
+  --text-xs: 0.95rem;
+  --text-lg: 1.34rem;
+  --text-xl: 1.6rem;
+  --text-2xl: 1.9rem;
+  --text-3xl: 2.3rem;
+}

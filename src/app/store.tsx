@@ -1,0 +1,725 @@
+import { useSyncExternalStore } from 'react';
+import { DexieStore, MemoryStore } from '../data/store';
+import { openDatabase } from '../data/db';
+import { Repository, RepoError, systemClock } from '../data/repository';
+import { buildSample } from '../data/seed';
+import { blankPlan, newActivity, type NewActivityInput } from '../domain/factory';
+import { computeRecovery } from '../domain/planner';
+import { instantiateRoutine, routineFromPlan } from '../domain/routines';
+import { detectTimeZone, dayHorizon, localDateOf } from '../domain/time';
+import { validatePlanStructure } from '../domain/validate';
+import { changedChanges } from '../domain/diff';
+import type {
+  Activity,
+  Disruption,
+  ID,
+  Plan,
+  Proposal,
+  Resource,
+  Revision,
+  Routine,
+  Settings,
+  Status,
+} from '../domain/schemas';
+import { DEFAULT_PREFERENCES } from '../domain/schemas';
+import type { Capabilities, InterpretResult } from '../integrations/ai';
+import { fetchCapabilities } from '../integrations/ai';
+import type { ValidationIssue } from '../domain/validate';
+
+export type MessageKind = 'info' | 'error' | 'success';
+
+export interface AppMessage {
+  id: number;
+  text: string;
+  kind: MessageKind;
+  details?: string[];
+}
+
+export interface RecoverySession {
+  planId: ID;
+  disruption: Disruption | null;
+  proposals: Proposal[];
+  selectedId: ID | null;
+  error: string | null;
+  baseConflicts: ValidationIssue[];
+  computing: boolean;
+  interpretation: InterpretResult | null;
+  truncated: boolean;
+}
+
+export interface AppState {
+  ready: boolean;
+  bootError: string | null;
+  storageMode: 'indexeddb' | 'memory';
+  settings: Settings | null;
+  planDate: string;
+  plan: Plan | null;
+  revisions: Revision[];
+  routines: Routine[];
+  capabilities: Capabilities | null;
+  capabilitiesCheckedAt: number | null;
+  busy: boolean;
+  message: AppMessage | null;
+  recovery: RecoverySession | null;
+  lastUndo: { planId: ID; revision: number } | null;
+  online: boolean;
+  updateReady: boolean;
+}
+
+function initialState(): AppState {
+  return {
+    ready: false,
+    bootError: null,
+    storageMode: 'indexeddb',
+    settings: null,
+    planDate: '',
+    plan: null,
+    revisions: [],
+    routines: [],
+    capabilities: null,
+    capabilitiesCheckedAt: null,
+    busy: false,
+    message: null,
+    recovery: null,
+    lastUndo: null,
+    online: typeof navigator === 'undefined' ? true : navigator.onLine,
+    updateReady: false,
+  };
+}
+
+export class PlanShiftStore {
+  private state: AppState = initialState();
+  private listeners = new Set<() => void>();
+  private messageCounter = 0;
+  private messageTimer: ReturnType<typeof setTimeout> | null = null;
+  private repo: Repository | null = null;
+  private initStarted = false;
+  private idGen: () => string = () => systemClock.id();
+
+  subscribe = (fn: () => void): (() => void) => {
+    this.listeners.add(fn);
+    return () => this.listeners.delete(fn);
+  };
+
+  getSnapshot = (): AppState => this.state;
+
+  private set(partial: Partial<AppState>): void {
+    this.state = { ...this.state, ...partial };
+    for (const fn of this.listeners) fn();
+  }
+
+  private toast(text: string, kind: MessageKind = 'info', details?: string[]): void {
+    this.messageCounter++;
+    const message = { id: this.messageCounter, text, kind, details };
+    this.set({ message });
+    if (this.messageTimer) clearTimeout(this.messageTimer);
+    this.messageTimer = setTimeout(() => this.set({ message: null }), kind === 'error' ? 9000 : 6000);
+  }
+
+  dismissMessage = (): void => {
+    if (this.messageTimer) clearTimeout(this.messageTimer);
+    this.set({ message: null });
+  };
+
+  setOnline = (online: boolean): void => {
+    this.set({ online });
+  };
+
+  setUpdateReady = (ready: boolean): void => {
+    this.set({ updateReady: ready });
+  };
+
+  private getRepo(): Repository {
+    if (!this.repo) throw new Error('Storage is not ready yet.');
+    return this.repo;
+  }
+
+  private reportError(err: unknown, prefix?: string): void {
+    if (err instanceof RepoError) {
+      this.toast(prefix ? `${prefix} ${err.message}` : err.message, 'error', err.details);
+    } else {
+      this.toast(`${prefix ? `${prefix} ` : ''}${err instanceof Error ? err.message : String(err)}`, 'error');
+    }
+  }
+
+  async init(): Promise<void> {
+    if (this.initStarted) return;
+    this.initStarted = true;
+    try {
+      const opened = await openDatabase();
+      const store = opened.ok ? new DexieStore() : new MemoryStore();
+      this.repo = new Repository(store);
+      const settings = await this.repo.init(detectTimeZone(), DEFAULT_PREFERENCES);
+      const today = localDateOf(Date.now(), settings.timeZone);
+      this.set({
+        ready: true,
+        storageMode: store.kind,
+        settings,
+        planDate: today,
+        bootError: opened.ok ? null : `Browser storage could not be opened (${opened.error ?? 'unknown error'}). You are in temporary mode.`,
+      });
+      await this.loadDate(today);
+      await this.loadRoutines();
+      void this.refreshCapabilities();
+    } catch (err) {
+      this.set({ ready: true, bootError: err instanceof Error ? err.message : String(err) });
+      this.reportError(err, 'PlanShift could not start:');
+    }
+  }
+
+  async refreshCapabilities(): Promise<void> {
+    const caps = await fetchCapabilities();
+    this.set({ capabilities: caps, capabilitiesCheckedAt: Date.now() });
+  }
+
+  async loadDate(date: string): Promise<void> {
+    if (!this.repo) return;
+    try {
+      const plan = await this.repo.getPlanForDate(date);
+      const revisions = plan ? await this.repo.listRevisions(plan.id) : [];
+      this.set({ planDate: date, plan, revisions });
+    } catch (err) {
+      this.set({ planDate: date, plan: null, revisions: [] });
+      this.reportError(err, 'This day could not be loaded.');
+    }
+  }
+
+  async refreshPlan(): Promise<void> {
+    if (!this.state.plan) return;
+    const plan = await this.getRepo().getPlan(this.state.plan.id);
+    const revisions = plan ? await this.getRepo().listRevisions(plan.id) : [];
+    this.set({ plan, revisions });
+  }
+
+  /** Direct repository access for settings-only operations (backup, import, clear). */
+  getRepoPublic(): Repository {
+    return this.getRepo();
+  }
+
+  async reloadAll(): Promise<void> {
+    if (!this.repo) return;
+    try {
+      const settings = await this.repo.getSettings();
+      const date = this.state.planDate || localDateOf(Date.now(), settings.timeZone);
+      this.set({ settings });
+      await this.loadDate(date);
+      await this.loadRoutines();
+    } catch (err) {
+      this.reportError(err, 'Could not reload your data.');
+    }
+  }
+
+  async addResource(name: string): Promise<Resource | null> {
+    const trimmed = name.trim().slice(0, 60);
+    if (!trimmed) return null;
+    try {
+      const plan = await this.ensurePlan();
+      if (!plan) return null;
+      const existing = plan.resources.find((r) => r.name.toLowerCase() === trimmed.toLowerCase());
+      if (existing) return existing;
+      if (plan.resources.length >= 30) {
+        this.toast('A day can hold up to 30 resources.', 'error');
+        return null;
+      }
+      const created: Resource = { id: this.idGen(), name: trimmed, available: true, alternatives: [] };
+      const updated = await this.getRepo().mutatePlan(plan.id, (draft) => {
+        draft.resources.push(created);
+      }, { summary: `Added resource “${trimmed}”`, allowConflicts: true });
+      this.set({ plan: updated });
+      await this.refreshPlan();
+      return created;
+    } catch (err) {
+      this.reportError(err, 'Could not add the resource.');
+      return null;
+    }
+  }
+
+  async ensurePlan(date = this.state.planDate): Promise<Plan | null> {
+    if (this.state.plan && this.state.plan.localDate === date) return this.state.plan;
+    const repo = this.getRepo();
+    const existing = await repo.getPlanForDate(date);
+    if (existing) {
+      await this.loadDate(date);
+      return existing;
+    }
+    const settings = this.state.settings;
+    if (!settings) return null;
+    const prefs = settings.defaultPreferences;
+    const horizon = dayHorizon(date, settings.timeZone, prefs.dayStartLocal, prefs.dayEndLocal);
+    const plan = await repo.createPlan({ localDate: date, timeZone: settings.timeZone, horizon, preferences: prefs });
+    await this.loadDate(date);
+    return plan;
+  }
+
+  async addActivity(input: NewActivityInput): Promise<Activity | null> {
+    this.set({ busy: true });
+    try {
+      const plan = await this.ensurePlan();
+      if (!plan) return null;
+      const id = this.idGen();
+      let created: Activity | null = null;
+      const updated = await this.getRepo().mutatePlan(plan.id, (draft) => {
+        if (draft.activities.length >= 100) throw new RepoError('limit', 'A day can hold up to 100 activities.');
+        created = newActivity(draft, input, systemClock.now(), id);
+        draft.activities.push(created);
+      }, { summary: `Added “${input.title}”`, allowConflicts: true });
+      this.set({ plan: updated });
+      await this.refreshPlan();
+      this.toast(`Added “${input.title}”.`, 'success');
+      return created;
+    } catch (err) {
+      this.reportError(err, 'Could not add the activity.');
+      return null;
+    } finally {
+      this.set({ busy: false });
+    }
+  }
+
+  async updateActivity(activity: Activity, opts: { allowConflicts?: boolean } = {}): Promise<boolean> {
+    this.set({ busy: true });
+    try {
+      const plan = await this.getRepo().getPlan(activity.planId);
+      if (!plan) throw new RepoError('missing', 'This day no longer exists.');
+      const before = plan.activities.find((a) => a.id === activity.id);
+      if (before?.status === 'completed' && before.status !== activity.status) {
+        throw new RepoError('invalid', 'Completed work is kept as it is. Use the History view to restore an earlier version if needed.');
+      }
+      const updated = await this.getRepo().mutatePlan(plan.id, (draft) => {
+        const idx = draft.activities.findIndex((a) => a.id === activity.id);
+        if (idx === -1) throw new RepoError('missing', 'That activity no longer exists.');
+        draft.activities[idx] = { ...activity, planId: draft.id, updatedAt: systemClock.now() };
+      }, { summary: `Edited “${activity.title}”`, allowConflicts: opts.allowConflicts ?? false });
+      this.set({ plan: updated });
+      await this.refreshPlan();
+      this.toast('Changes saved.', 'success');
+      return true;
+    } catch (err) {
+      this.reportError(err, 'Could not save the activity.');
+      return false;
+    } finally {
+      this.set({ busy: false });
+    }
+  }
+
+  async deleteActivity(activityId: ID, resolution: 'none' | 'remove-links' | 'defer-dependents' = 'none'): Promise<boolean> {
+    this.set({ busy: true });
+    try {
+      const plan = this.state.plan;
+      if (!plan) return false;
+      const updated = await this.getRepo().mutatePlan(plan.id, (draft) => {
+        const target = draft.activities.find((a) => a.id === activityId);
+        if (!target) throw new RepoError('missing', 'That activity no longer exists.');
+        const dependents = draft.activities.filter((a) => a.dependencyIds.includes(activityId));
+        if (dependents.length > 0 && resolution === 'none') {
+          throw new RepoError(
+            'invalid',
+            'Other activities depend on this one. Choose what should happen to them.',
+            dependents.map((d) => `“${d.title}” depends on “${target.title}”`),
+          );
+        }
+        for (const d of draft.activities) {
+          if (!d.dependencyIds.includes(activityId)) continue;
+          d.dependencyIds = d.dependencyIds.filter((x) => x !== activityId);
+          if (resolution === 'defer-dependents') {
+            d.status = 'deferred';
+            d.scheduled = null;
+          }
+        }
+        draft.activities = draft.activities.filter((a) => a.id !== activityId);
+      }, { summary: 'Deleted an activity' });
+      this.set({ plan: updated });
+      await this.refreshPlan();
+      this.toast('Activity deleted.', 'success');
+      return true;
+    } catch (err) {
+      this.reportError(err, 'Could not delete the activity.');
+      return false;
+    } finally {
+      this.set({ busy: false });
+    }
+  }
+
+  async setStatus(activityId: ID, status: Status): Promise<void> {
+    this.set({ busy: true });
+    try {
+      const plan = this.state.plan;
+      if (!plan) return;
+      const now = systemClock.now();
+      const updated = await this.getRepo().mutatePlan(plan.id, (draft) => {
+        const a = draft.activities.find((x) => x.id === activityId);
+        if (!a) throw new RepoError('missing', 'That activity no longer exists.');
+        if (a.status === 'completed') {
+          throw new RepoError('invalid', 'Completed work is kept as it is.');
+        }
+        if (status === 'in-progress') {
+          a.actualStart = a.actualStart ?? now;
+          a.status = 'in-progress';
+          if (!a.scheduled) a.scheduled = { start: now, end: now + a.remainingMin * 60000 };
+        } else if (status === 'completed') {
+          const start = a.actualStart ?? a.scheduled?.start ?? now;
+          a.actualStart = start;
+          a.actualEnd = Math.max(now, start);
+          a.remainingMin = 0;
+          a.status = 'completed';
+          if (a.scheduled) a.scheduled = { start, end: Math.max(now, start) };
+        } else if (status === 'planned') {
+          if (a.status === 'in-progress') {
+            const start = a.actualStart ?? now;
+            const elapsed = Math.max(0, Math.round((now - start) / 60000));
+            a.remainingMin = Math.max(1, a.remainingMin - elapsed);
+            a.status = 'planned';
+            a.scheduled = { start: now, end: now + a.remainingMin * 60000 };
+          }
+        } else if (status === 'deferred') {
+          a.status = 'deferred';
+          a.scheduled = null;
+        } else {
+          a.status = status;
+        }
+      }, { summary: `Marked “${draftTitle(plan, activityId)}” ${status}`, allowConflicts: status !== 'completed' });
+      this.set({ plan: updated });
+      await this.refreshPlan();
+    } catch (err) {
+      this.reportError(err, 'Could not update the activity.');
+    } finally {
+      this.set({ busy: false });
+    }
+  }
+
+  async toggleLock(activityId: ID): Promise<void> {
+    const plan = this.state.plan;
+    if (!plan) return;
+    const a = plan.activities.find((x) => x.id === activityId);
+    if (!a) return;
+    await this.updateActivity({ ...a, locked: !a.locked }, { allowConflicts: true });
+  }
+
+  async undo(): Promise<void> {
+    try {
+      const plan = this.state.plan;
+      if (!plan) return;
+      const updated = await this.getRepo().undo(plan.id);
+      this.set({ plan: updated, lastUndo: null });
+      await this.refreshPlan();
+      this.toast('Undone. Your earlier version is back as a new revision.', 'success');
+    } catch (err) {
+      this.reportError(err, 'Could not undo.');
+    }
+  }
+
+  async restoreRevision(snapshot: Plan): Promise<void> {
+    try {
+      const plan = this.state.plan;
+      if (!plan) return;
+      const updated = await this.getRepo().restore(plan.id, snapshot);
+      this.set({ plan: updated });
+      await this.refreshPlan();
+      this.toast('Earlier version restored as a new revision.', 'success');
+    } catch (err) {
+      this.reportError(err, 'Could not restore.');
+    }
+  }
+
+  // ---------- routines ----------
+  async loadRoutines(): Promise<void> {
+    if (!this.repo) return;
+    try {
+      this.set({ routines: await this.repo.listRoutines() });
+    } catch (err) {
+      this.reportError(err, 'Routines could not be loaded.');
+    }
+  }
+
+  async createRoutineFromPlan(name: string, ids: ID[]): Promise<void> {
+    try {
+      const plan = this.state.plan;
+      if (!plan) return;
+      const routine = routineFromPlan(plan, name, ids, systemClock.now(), this.idGen);
+      await this.getRepo().saveRoutine(routine);
+      await this.loadRoutines();
+      this.toast(`Routine “${name}” saved.`, 'success');
+    } catch (err) {
+      this.reportError(err, 'Could not save the routine.');
+    }
+  }
+
+  async deleteRoutine(id: ID): Promise<void> {
+    try {
+      await this.getRepo().deleteRoutine(id);
+      await this.loadRoutines();
+      this.toast('Routine deleted.', 'success');
+    } catch (err) {
+      this.reportError(err, 'Could not delete the routine.');
+    }
+  }
+
+  previewRoutine(routine: Routine): { activities: Activity[]; issues: string[] } {
+    const plan = this.state.plan;
+    if (!plan) return { activities: [], issues: ['Create a plan for this day first.'] };
+    return instantiateRoutine(routine, plan, systemClock.now(), () => 'preview');
+  }
+
+  async applyRoutine(routine: Routine): Promise<boolean> {
+    try {
+      const plan = await this.ensurePlan();
+      if (!plan) return false;
+      const result = await this.getRepo().applyRoutine(plan.id, routine.id);
+      this.set({ plan: result.plan });
+      await this.refreshPlan();
+      this.toast(
+        result.issues.length > 0
+          ? `Routine added with ${result.issues.length} conflict warning${result.issues.length === 1 ? '' : 's'}. Check the timeline.`
+          : `Routine “${routine.name}” added.`,
+        result.issues.length > 0 ? 'info' : 'success',
+        result.issues,
+      );
+      return true;
+    } catch (err) {
+      this.reportError(err, 'Could not apply the routine.');
+      return false;
+    }
+  }
+
+  // ---------- recovery ----------
+  async beginRecovery(): Promise<boolean> {
+    const plan = await this.ensurePlan();
+    if (!plan) return false;
+    if (plan.activities.length === 0) {
+      this.toast('Add at least one commitment before reporting a change.', 'info');
+      return false;
+    }
+    this.set({
+      recovery: {
+        planId: plan.id,
+        disruption: null,
+        proposals: [],
+        selectedId: null,
+        error: null,
+        baseConflicts: [],
+        computing: false,
+        interpretation: null,
+        truncated: false,
+      },
+    });
+    return true;
+  }
+
+  closeRecovery(): void {
+    this.set({ recovery: null });
+  }
+
+  setInterpretation(result: InterpretResult | null): void {
+    const r = this.state.recovery;
+    if (!r) return;
+    this.set({ recovery: { ...r, interpretation: result } });
+  }
+
+  computeProposals(disruption: Disruption): { ok: boolean; error: string | null } {
+    const plan = this.state.plan;
+    const r = this.state.recovery;
+    if (!plan || !r) return { ok: false, error: 'No plan is open.' };
+    this.set({ recovery: { ...r, computing: true, error: null } });
+    try {
+      const result = computeRecovery({
+        base: plan,
+        disruption,
+        now: systemClock.now(),
+        idGen: this.idGen,
+      });
+      if (result.error) {
+        this.set({ recovery: { ...r, computing: false, error: result.error } });
+        return { ok: false, error: result.error };
+      }
+      const proposals = result.proposals.slice(0, 3);
+      this.set({
+        recovery: {
+          ...r,
+          computing: false,
+          disruption,
+          proposals,
+          selectedId: proposals[0]?.id ?? null,
+          error: proposals.length === 0 ? 'No workable version could be calculated. Try a different report.' : null,
+          baseConflicts: result.baseConflicts,
+          truncated: result.truncated,
+        },
+      });
+      return { ok: true, error: null };
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      this.set({ recovery: { ...r, computing: false, error: message } });
+      return { ok: false, error: message };
+    }
+  }
+
+  selectProposal(id: ID): void {
+    const r = this.state.recovery;
+    if (!r) return;
+    this.set({ recovery: { ...r, selectedId: id } });
+  }
+
+  async acceptSelectedProposal(): Promise<boolean> {
+    const r = this.state.recovery;
+    if (!r?.disruption) return false;
+    const proposal = r.proposals.find((p) => p.id === r.selectedId);
+    if (!proposal) return false;
+    this.set({ busy: true });
+    try {
+      const { plan } = await this.getRepo().commitProposal(proposal, r.disruption);
+      this.set({
+        plan,
+        recovery: null,
+        lastUndo: { planId: plan.id, revision: plan.revision },
+        busy: false,
+      });
+      await this.refreshPlan();
+      this.toast('Plan updated. You can undo this from the banner or History.', 'success');
+      return true;
+    } catch (err) {
+      this.set({ busy: false });
+      this.reportError(err, 'The plan was not changed.');
+      return false;
+    }
+  }
+
+  async recordDisruptionOnly(): Promise<boolean> {
+    const r = this.state.recovery;
+    if (!r?.disruption) return false;
+    try {
+      await this.getRepo().recordDisruptionOnly(r.disruption, 'Disruption recorded without a schedule change');
+      this.set({ recovery: null });
+      await this.refreshPlan();
+      this.toast('Report saved. Your plan is unchanged.', 'success');
+      return true;
+    } catch (err) {
+      this.reportError(err, 'The report was not saved.');
+      return false;
+    }
+  }
+
+  // ---------- samples ----------
+  async loadSample(fixtureId: string): Promise<boolean> {
+    this.set({ busy: true });
+    try {
+      const settings = this.state.settings;
+      if (!settings) return false;
+      const date = this.state.planDate;
+      const existing = await this.getRepo().getPlanForDate(date);
+      if (existing) {
+        this.toast('This day already has a plan. Delete it or pick another day before adding a sample.', 'error');
+        return false;
+      }
+      const now = systemClock.now();
+      const sample = buildSample(fixtureId, date, now, this.idGen, settings.defaultPreferences, settings.timeZone);
+      const created = await this.getRepo().createPlan({
+        localDate: date,
+        timeZone: settings.timeZone,
+        horizon: sample.horizon,
+        preferences: settings.defaultPreferences,
+        activities: sample.activities,
+        resources: sample.resources,
+        synthetic: true,
+        syntheticLabel: sample.syntheticLabel,
+      });
+      const nextSettings: Settings = {
+        ...settings,
+        samplePlanIds: [...new Set([...settings.samplePlanIds, created.id])].slice(0, 20),
+      };
+      await this.getRepo().saveSettings(nextSettings);
+      this.set({ settings: nextSettings, plan: created });
+      await this.refreshPlan();
+      this.toast('Sample day added. It is clearly marked as synthetic.', 'success');
+      return true;
+    } catch (err) {
+      this.reportError(err, 'Could not add the sample day.');
+      return false;
+    } finally {
+      this.set({ busy: false });
+    }
+  }
+
+  async deleteDay(): Promise<void> {
+    try {
+      const plan = this.state.plan;
+      if (!plan) return;
+      await this.getRepo().clearDraft(`recovery:${plan.id}`);
+      const repo = this.getRepo();
+      await repo.mutatePlan(plan.id, (draft) => {
+        draft.activities = [];
+        draft.resources = [];
+      }, { summary: 'Cleared this day' });
+      await this.loadDate(this.state.planDate);
+      this.toast('This day has been cleared. History is kept.', 'success');
+    } catch (err) {
+      this.reportError(err, 'Could not clear the day.');
+    }
+  }
+
+  // ---------- settings and data ----------
+  async saveSettings(partial: Partial<Settings>): Promise<void> {
+    const settings = this.state.settings;
+    if (!settings) return;
+    try {
+      const next = await this.getRepo().saveSettings({ ...settings, ...partial });
+      this.set({ settings: next });
+      this.toast('Settings saved.', 'success');
+    } catch (err) {
+      this.reportError(err, 'Could not save settings.');
+    }
+  }
+
+  async savePreferences(partial: Partial<Settings['defaultPreferences']>): Promise<Plan | null> {
+    const settings = this.state.settings;
+    if (!settings) return null;
+    const prefs = { ...settings.defaultPreferences, ...partial };
+    try {
+      const next = await this.getRepo().saveSettings({ ...settings, defaultPreferences: prefs });
+      this.set({ settings: next });
+      const plan = this.state.plan;
+      if (plan) {
+        const horizon = dayHorizon(plan.localDate, plan.timeZone, prefs.dayStartLocal, prefs.dayEndLocal);
+        const updated = await this.getRepo().mutatePlan(plan.id, (draft) => {
+          draft.preferences = prefs;
+          draft.horizon = horizon;
+        }, { summary: 'Updated preferences', allowConflicts: true });
+        this.set({ plan: updated });
+        await this.refreshPlan();
+        return updated;
+      }
+      this.toast('Preferences saved.', 'success');
+      return null;
+    } catch (err) {
+      this.reportError(err, 'Could not save preferences.');
+      return null;
+    }
+  }
+
+  validateDraft(activity: Activity): ValidationIssue[] {
+    const plan = this.state.plan;
+    if (!plan) return [];
+    const probe: Plan = {
+      ...plan,
+      activities: plan.activities.some((a) => a.id === activity.id)
+        ? plan.activities.map((a) => (a.id === activity.id ? activity : a))
+        : [...plan.activities, activity],
+    };
+    return validatePlanStructure(probe).issues;
+  }
+
+  getPlan(): Plan | null {
+    return this.state.plan;
+  }
+
+  changedCount(proposal: Proposal): number {
+    return changedChanges(proposal.changes).length;
+  }
+}
+
+function draftTitle(plan: Plan, id: ID): string {
+  return plan.activities.find((a) => a.id === id)?.title ?? 'activity';
+}
+
+export const store = new PlanShiftStore();
+
+export function useApp(): AppState {
+  return useSyncExternalStore(store.subscribe, store.getSnapshot, store.getSnapshot);
+}
