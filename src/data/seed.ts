@@ -1,11 +1,28 @@
 import { newActivity, type NewActivityInput } from '../domain/factory';
-import type { Activity, Plan, Preferences } from '../domain/schemas';
+import type { Activity, DisruptionKind, Plan, Preferences } from '../domain/schemas';
 import { dayHorizon, wallToEpoch } from '../domain/time';
+
+/** A report the example starts from, expressed against the built plan. */
+export interface SampleDisruption {
+  kind: DisruptionKind;
+  targetTitle?: string;
+  delayMin?: number;
+  durationUnknown?: boolean;
+  resourceName?: string;
+  /** Local wall time when the resource returns, e.g. "14:00". */
+  unavailableUntilLocal?: string;
+  availabilityUnknown?: boolean;
+}
 
 export interface SampleFixture {
   id: string;
   name: string;
   description: string;
+  /** Short, concrete outcome shown before the example starts. */
+  outcomeHint: string;
+  /** The fixed example clock, in local wall time. */
+  simulatedTime: string;
+  disruption: SampleDisruption;
   build: (localDate: string, tz: string, now: number, idGen: () => string, prefs: Preferences) => Plan;
 }
 
@@ -17,6 +34,10 @@ function at(localDate: string, tz: string, hhmm: string): number {
   return r.epoch;
 }
 
+function withTimes(localDate: string, tz: string, start: string, end: string) {
+  return { start: at(localDate, tz, start), end: at(localDate, tz, end) };
+}
+
 function planFor(
   localDate: string,
   tz: string,
@@ -24,10 +45,13 @@ function planFor(
   idGen: () => string,
   prefs: Preferences,
   label: string,
+  scenario: string,
+  simulatedTime: string,
   activities: NewActivityInput[],
   resources: Plan['resources'] = [],
 ): Plan {
   const horizon = dayHorizon(localDate, tz, prefs.dayStartLocal, prefs.dayEndLocal);
+  const demoNow = at(localDate, tz, simulatedTime);
   const base: Plan = {
     id: idGen(),
     localDate,
@@ -41,35 +65,39 @@ function planFor(
     updatedAt: now,
     synthetic: true,
     syntheticLabel: label,
+    demoNow,
+    demoScenario: scenario,
   };
   base.activities = activities.map((a) => newActivity(base, a, now, idGen()));
   return base;
 }
 
-function withTimes(localDate: string, tz: string, start: string, end: string) {
-  return { start: at(localDate, tz, start), end: at(localDate, tz, end) };
-}
-
 /**
- * Sample days are synthetic and labelled. They exist to demonstrate the
- * workflow; the planner runs on arbitrary user input.
+ * Sample days are synthetic and labelled. They run on their own fixed clock so
+ * an in-progress example is never contradicted by the real time of day. The
+ * clock never affects ordinary plans, and every result still comes from the
+ * real deterministic planner.
  */
 export const SAMPLE_FIXTURES: SampleFixture[] = [
   {
     id: 'lecture-overrun',
-    name: 'Lecture overrun',
-    description: 'A class runs 45 minutes over. Lunch, a meeting and completed breakfast must stay.',
+    name: 'Lecture runs 45 minutes over',
+    description: 'A 9:00 lecture is still going at 11:15. Lunch and a fixed meeting must stay.',
+    outcomeHint: 'The lecture ends at 11:45. Lunch stays at 12:00.',
+    simulatedTime: '11:15',
+    disruption: { kind: 'overrun', targetTitle: 'Lecture', delayMin: 45 },
     build: (localDate, tz, now, idGen, prefs) => {
       const laptopId = idGen();
       const classStart = at(localDate, tz, '09:00');
-      const classEnd = at(localDate, tz, '11:00');
       const plan = planFor(
         localDate,
         tz,
         now,
         idGen,
         prefs,
-        'Synthetic sample day: lecture overrun',
+        'Example day: lecture overrun',
+        'lecture-overrun',
+        '11:15',
         [
           {
             title: 'Breakfast',
@@ -85,7 +113,7 @@ export const SAMPLE_FIXTURES: SampleFixture[] = [
             priority: 'essential',
             flexibility: 'fixed',
             durationMin: 120,
-            scheduled: { start: classStart, end: classEnd },
+            scheduled: { start: classStart, end: at(localDate, tz, '11:00') },
           },
           {
             title: 'Lunch',
@@ -137,8 +165,8 @@ export const SAMPLE_FIXTURES: SampleFixture[] = [
       );
       const breakfast = plan.activities[0];
       breakfast.status = 'completed';
-      breakfast.actualStart = plan.activities[0].scheduled!.start;
-      breakfast.actualEnd = plan.activities[0].scheduled!.end;
+      breakfast.actualStart = breakfast.scheduled!.start;
+      breakfast.actualEnd = breakfast.scheduled!.end;
       breakfast.remainingMin = 0;
       const lecture = plan.activities[1];
       lecture.status = 'in-progress';
@@ -147,21 +175,98 @@ export const SAMPLE_FIXTURES: SampleFixture[] = [
     },
   },
   {
-    id: 'household-resource',
-    name: 'No water',
-    description: 'Washing needs water that is off until 14:00; hanging laundry depends on the wash.',
+    id: 'lecture-knock-on',
+    name: 'Lecture overrun moves two things',
+    description: 'A lecture runs 45 minutes over and pushes a flexible assignment and a walk, while lunch and a meeting stay fixed.',
+    outcomeHint: 'The assignment moves after lunch. Lunch and the 4:00 meeting stay put.',
+    simulatedTime: '11:00',
+    disruption: { kind: 'overrun', targetTitle: 'Lecture', delayMin: 45 },
     build: (localDate, tz, now, idGen, prefs) => {
-      const waterId = idGen();
-      const washId = idGen();
-      const wash: Activity | null = null;
-      void wash;
+      const classStart = at(localDate, tz, '09:00');
       const plan = planFor(
         localDate,
         tz,
         now,
         idGen,
         prefs,
-        'Synthetic sample day: household resource failure',
+        'Example day: lecture overrun with knock-on changes',
+        'lecture-knock-on',
+        '11:00',
+        [
+          {
+            title: 'Lecture',
+            category: 'study',
+            priority: 'essential',
+            flexibility: 'fixed',
+            durationMin: 105,
+            scheduled: { start: classStart, end: at(localDate, tz, '10:45') },
+          },
+          {
+            title: 'Assignment',
+            category: 'study',
+            priority: 'essential',
+            flexibility: 'flexible',
+            durationMin: 60,
+            minDurationMin: 30,
+            canShorten: true,
+            deadline: at(localDate, tz, '15:00'),
+            scheduled: withTimes(localDate, tz, '11:00', '12:00'),
+          },
+          {
+            title: 'Lunch',
+            category: 'rest',
+            priority: 'essential',
+            flexibility: 'fixed',
+            locked: true,
+            durationMin: 45,
+            scheduled: withTimes(localDate, tz, '12:00', '12:45'),
+          },
+          {
+            title: 'Walk',
+            category: 'health',
+            priority: 'optional',
+            flexibility: 'flexible',
+            durationMin: 30,
+            scheduled: withTimes(localDate, tz, '12:45', '13:15'),
+          },
+          {
+            title: 'Team meeting',
+            category: 'work',
+            priority: 'essential',
+            flexibility: 'fixed',
+            durationMin: 30,
+            scheduled: withTimes(localDate, tz, '16:00', '16:30'),
+          },
+        ],
+      );
+      const lecture = plan.activities[0];
+      lecture.status = 'in-progress';
+      lecture.actualStart = classStart;
+      return plan;
+    },
+  },
+  {
+    id: 'household-resource',
+    name: 'Water is off until 2:00 PM',
+    description: 'Washing clothes needs water. Hanging laundry depends on the wash; lunch is protected.',
+    outcomeHint: 'Wash starts after 2:00 PM, then laundry. Lunch stays at 1:00 PM.',
+    simulatedTime: '10:15',
+    disruption: {
+      kind: 'resource-unavailable',
+      resourceName: 'Water supply',
+      unavailableUntilLocal: '14:00',
+    },
+    build: (localDate, tz, now, idGen, prefs) => {
+      const waterId = idGen();
+      const plan = planFor(
+        localDate,
+        tz,
+        now,
+        idGen,
+        prefs,
+        'Example day: water unavailable until 2:00 PM',
+        'household-resource',
+        '10:15',
         [
           {
             title: 'Wash clothes',
@@ -194,7 +299,7 @@ export const SAMPLE_FIXTURES: SampleFixture[] = [
             priority: 'optional',
             flexibility: 'flexible',
             durationMin: 45,
-            scheduled: withTimes(localDate, tz, '10:00', '10:45'),
+            scheduled: withTimes(localDate, tz, '09:00', '09:45'),
           },
           {
             title: 'Lunch',
@@ -209,74 +314,163 @@ export const SAMPLE_FIXTURES: SampleFixture[] = [
         [{ id: waterId, name: 'Water supply', available: true, alternatives: [] }],
       );
       plan.activities[1].dependencyIds = [plan.activities[0].id];
-      void washId;
+      return plan;
+    },
+  },
+  {
+    id: 'resource-unknown',
+    name: 'Water is off, return time unknown',
+    description: 'Water is unavailable and nobody knows when it returns. PlanShift must not invent a time.',
+    outcomeHint: 'Washing stays unresolved. Everything that does not need water can stay.',
+    simulatedTime: '10:15',
+    disruption: {
+      kind: 'resource-unavailable',
+      resourceName: 'Water supply',
+      availabilityUnknown: true,
+    },
+    build: (localDate, tz, now, idGen, prefs) => {
+      const waterId = idGen();
+      const plan = planFor(
+        localDate,
+        tz,
+        now,
+        idGen,
+        prefs,
+        'Example day: water unavailable, return time unknown',
+        'resource-unknown',
+        '10:15',
+        [
+          {
+            title: 'Wash clothes',
+            category: 'personal',
+            priority: 'important',
+            flexibility: 'flexible',
+            durationMin: 60,
+            scheduled: withTimes(localDate, tz, '10:00', '11:00'),
+            resourceIds: [waterId],
+          },
+          {
+            title: 'Hang laundry',
+            category: 'personal',
+            priority: 'important',
+            flexibility: 'flexible',
+            durationMin: 30,
+            scheduled: withTimes(localDate, tz, '11:00', '11:30'),
+          },
+          {
+            title: 'Read a chapter',
+            category: 'study',
+            priority: 'important',
+            flexibility: 'flexible',
+            durationMin: 40,
+            scheduled: withTimes(localDate, tz, '11:30', '12:10'),
+          },
+          {
+            title: 'Lunch',
+            category: 'rest',
+            priority: 'essential',
+            flexibility: 'fixed',
+            locked: true,
+            durationMin: 45,
+            scheduled: withTimes(localDate, tz, '13:00', '13:45'),
+          },
+        ],
+        [{ id: waterId, name: 'Water supply', available: true, alternatives: [] }],
+      );
+      plan.activities[1].dependencyIds = [plan.activities[0].id];
       return plan;
     },
   },
   {
     id: 'appointment-cancelled',
-    name: 'Appointment cancelled',
-    description: 'A 14:00 appointment is cancelled. Free time is allowed to stay free.',
+    name: 'Appointment is cancelled',
+    description: 'A 2:00 PM appointment is cancelled. The free hour is allowed to stay free.',
+    outcomeHint: 'The 2:00 PM hour becomes free. Nothing else is rearranged.',
+    simulatedTime: '13:30',
+    disruption: { kind: 'cancelled', targetTitle: 'Doctor appointment' },
     build: (localDate, tz, now, idGen, prefs) =>
-      planFor(localDate, tz, now, idGen, prefs, 'Synthetic sample day: cancelled appointment', [
-        {
-          title: 'Doctor appointment',
-          category: 'health',
-          priority: 'essential',
-          flexibility: 'fixed',
-          durationMin: 60,
-          scheduled: withTimes(localDate, tz, '14:00', '15:00'),
-        },
-        {
-          title: 'Protected rest',
-          category: 'rest',
-          priority: 'essential',
-          flexibility: 'fixed',
-          locked: true,
-          durationMin: 30,
-          scheduled: withTimes(localDate, tz, '15:00', '15:30'),
-        },
-        {
-          title: 'Errands',
-          category: 'personal',
-          priority: 'optional',
-          flexibility: 'flexible',
-          durationMin: 60,
-          scheduled: withTimes(localDate, tz, '16:00', '17:00'),
-        },
-      ]),
+      planFor(
+        localDate,
+        tz,
+        now,
+        idGen,
+        prefs,
+        'Example day: cancelled appointment',
+        'appointment-cancelled',
+        '13:30',
+        [
+          {
+            title: 'Doctor appointment',
+            category: 'health',
+            priority: 'essential',
+            flexibility: 'fixed',
+            durationMin: 60,
+            scheduled: withTimes(localDate, tz, '14:00', '15:00'),
+          },
+          {
+            title: 'Protected rest',
+            category: 'rest',
+            priority: 'essential',
+            flexibility: 'fixed',
+            locked: true,
+            durationMin: 30,
+            scheduled: withTimes(localDate, tz, '15:00', '15:30'),
+          },
+          {
+            title: 'Errands',
+            category: 'personal',
+            priority: 'optional',
+            flexibility: 'flexible',
+            durationMin: 60,
+            scheduled: withTimes(localDate, tz, '16:00', '17:00'),
+          },
+        ],
+      ),
   },
   {
     id: 'impossible',
-    name: 'Impossible constraints',
-    description: 'A reschedule creates two overlapping fixed commitments. The app must not invent a fix.',
+    name: 'Two fixed commitments overlap',
+    description: 'A rescheduled appointment lands on top of a client meeting. PlanShift must not invent a fix.',
+    outcomeHint: 'The overlap is shown clearly. You choose what to change, or record it as it is.',
+    simulatedTime: '13:45',
+    disruption: { kind: 'rescheduled', targetTitle: 'Doctor appointment' },
     build: (localDate, tz, now, idGen, prefs) =>
-      planFor(localDate, tz, now, idGen, prefs, 'Synthetic sample day: impossible constraints', [
-        {
-          title: 'Client meeting',
-          category: 'work',
-          priority: 'essential',
-          flexibility: 'fixed',
-          durationMin: 60,
-          scheduled: withTimes(localDate, tz, '14:00', '15:00'),
-        },
-        {
-          title: 'Doctor appointment',
-          category: 'health',
-          priority: 'essential',
-          flexibility: 'fixed',
-          durationMin: 60,
-          scheduled: withTimes(localDate, tz, '14:30', '15:30'),
-        },
-        {
-          title: 'Evening walk',
-          category: 'health',
-          priority: 'optional',
-          flexibility: 'flexible',
-          durationMin: 30,
-          scheduled: withTimes(localDate, tz, '17:00', '17:30'),
-        },
-      ]),
+      planFor(
+        localDate,
+        tz,
+        now,
+        idGen,
+        prefs,
+        'Example day: two fixed commitments overlap',
+        'impossible',
+        '13:45',
+        [
+          {
+            title: 'Client meeting',
+            category: 'work',
+            priority: 'essential',
+            flexibility: 'fixed',
+            durationMin: 60,
+            scheduled: withTimes(localDate, tz, '14:00', '15:00'),
+          },
+          {
+            title: 'Doctor appointment',
+            category: 'health',
+            priority: 'essential',
+            flexibility: 'fixed',
+            durationMin: 60,
+            scheduled: withTimes(localDate, tz, '14:30', '15:30'),
+          },
+          {
+            title: 'Evening walk',
+            category: 'health',
+            priority: 'optional',
+            flexibility: 'flexible',
+            durationMin: 30,
+            scheduled: withTimes(localDate, tz, '17:00', '17:30'),
+          },
+        ],
+      ),
   },
 ];
 
@@ -291,4 +485,43 @@ export function buildSample(
   const fixture = SAMPLE_FIXTURES.find((f) => f.id === fixtureId);
   if (!fixture) throw new Error('Unknown sample day');
   return fixture.build(localDate, tz, now, idGen, prefs);
+}
+
+/** Resolve a fixture's report against the plan it just built. */
+export function sampleDisruptionFor(fixture: SampleFixture, plan: Plan): {
+  kind: DisruptionKind;
+  affectedIds: string[];
+  delayMin?: number;
+  durationUnknown?: boolean;
+  resourceId?: string;
+  unavailableUntil?: number;
+  availabilityUnknown?: boolean;
+  newInterval?: { start: number; end: number };
+} | null {
+  const d = fixture.disruption;
+  const target = d.targetTitle ? plan.activities.find((a) => a.title === d.targetTitle) : undefined;
+  if (d.targetTitle && !target) return null;
+  if (fixture.id === 'impossible') {
+    const appointment = plan.activities.find((a) => a.title === 'Doctor appointment');
+    const client = plan.activities.find((a) => a.title === 'Client meeting');
+    if (!appointment || !client) return null;
+    return {
+      kind: 'rescheduled',
+      affectedIds: [appointment.id],
+      newInterval: { start: client.scheduled!.start + 30 * 60000, end: client.scheduled!.end + 30 * 60000 },
+    };
+  }
+  const resource = d.resourceName ? plan.resources.find((r) => r.name === d.resourceName) : undefined;
+  if (d.resourceName && !resource) return null;
+  return {
+    kind: d.kind,
+    affectedIds: target ? [target.id] : [],
+    delayMin: d.delayMin,
+    durationUnknown: d.durationUnknown,
+    resourceId: resource?.id,
+    unavailableUntil: d.unavailableUntilLocal
+      ? wallToEpoch(plan.localDate, d.unavailableUntilLocal, plan.timeZone).epoch ?? undefined
+      : undefined,
+    availabilityUnknown: d.availabilityUnknown,
+  };
 }

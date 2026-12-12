@@ -8,6 +8,7 @@ import {
   DEFAULT_PREFERENCES,
   LIMITS,
   PlanSchema,
+  PreferencesSchema,
   type Backup,
   type Disruption,
   type Draft,
@@ -91,7 +92,15 @@ export class Repository {
   async init(timeZone: string, preferences: Preferences = DEFAULT_PREFERENCES): Promise<Settings> {
     return this.run(async (tx) => {
       const existing = await tx.getSettings();
-      if (existing) return existing;
+      if (existing) {
+        const parsedPrefs = PreferencesSchema.safeParse(existing.defaultPreferences);
+        if (parsedPrefs.success && JSON.stringify(parsedPrefs.data) !== JSON.stringify(existing.defaultPreferences)) {
+          const migrated: Settings = { ...existing, defaultPreferences: parsedPrefs.data, updatedAt: this.clock.now() };
+          await tx.putSettings(migrated);
+          return migrated;
+        }
+        return existing;
+      }
       const settings: Settings = {
         id: 'app',
         timeZone,
@@ -162,6 +171,8 @@ export class Repository {
     resources?: Plan['resources'];
     synthetic?: boolean;
     syntheticLabel?: string;
+    demoNow?: number;
+    demoScenario?: string;
   }): Promise<Plan> {
     const now = this.clock.now();
     const plan: Plan = {
@@ -177,6 +188,8 @@ export class Repository {
       updatedAt: now,
       synthetic: input.synthetic,
       syntheticLabel: input.syntheticLabel,
+      demoNow: input.demoNow,
+      demoScenario: input.demoScenario,
     };
     plan.activities = plan.activities.map((a) => ({ ...a, planId: plan.id }));
     assertPlan(plan, true);
@@ -226,7 +239,7 @@ export class Repository {
       if (current.revision !== proposal.baseRevision) {
         throw new RepoError('stale', 'The plan changed while you were reviewing. Please calculate again.');
       }
-      if (proposal.validUntil && now > proposal.validUntil + 5 * 60000) {
+      if (!current.synthetic && proposal.validUntil && now > proposal.validUntil + 5 * 60000) {
         throw new RepoError('stale', 'This suggestion is too old to apply safely. Please calculate again.');
       }
       if (proposal.status === 'infeasible') {

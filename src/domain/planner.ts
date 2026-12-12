@@ -189,6 +189,8 @@ export function optionsFor(reason: UnresolvedReason): string[] {
       return ['Finish or resolve the activity it depends on', 'Remove the dependency in Edit', 'Leave it unresolved for now'];
     case 'resource_unavailable':
       return ['Mark the resource available again', 'Add an approved alternative in Edit', 'Leave it unresolved for now'];
+    case 'resource_unknown':
+      return ['Tell PlanShift when it is available again', 'Add an approved alternative in Edit', 'Leave it unresolved for now'];
     case 'deadline_impossible':
       return ['Change the finish time in Edit', 'Allow it to be shorter', 'Leave it unresolved for now'];
     case 'capacity_exceeded':
@@ -335,7 +337,29 @@ function planStrategy(
 
   const ordered = orderMovable(movable, strategy);
 
+  // Stability first: keep an activity where it is when its existing block is
+  // still valid after the reported change. Only genuinely affected work moves.
   for (const a of ordered) {
+    const original = originals.get(a.id);
+    if (!original) continue;
+    if (original.start < now - 60000) continue;
+    const dep = dependencyReadyAt(a, candidate, placed);
+    if (dep.blocked || (dep.ready ?? 0) > original.start) continue;
+    const originalMinutes = Math.round((original.end - original.start) / 60000);
+    const attempt = attemptPlacement(ctx, a, original.start, originalMinutes);
+    if (!attempt.ok) continue;
+    a.scheduled = { ...original };
+    a.updatedAt = now;
+    placed.set(a.id, a);
+    busy.push({
+      start: original.start - a.bufferBeforeMin * 60000,
+      end: original.end + a.bufferAfterMin * 60000,
+    });
+    reasonCodes.set(a.id, 'kept_as_planned');
+  }
+
+  for (const a of ordered) {
+    if (placed.has(a.id)) continue;
     const dep = dependencyReadyAt(a, candidate, placed);
     if (dep.blocked) {
       unresolved.push({ activityId: a.id, reason: 'dependency_blocked', options: optionsFor('dependency_blocked') });
@@ -391,7 +415,10 @@ function planStrategy(
         });
       } else {
         const diag = diagnose(ctx, probe, false);
-        unresolved.push({ ...diag, reason: diag.reason === 'no_valid_window' ? failure : diag.reason });
+        const diagnosed = diag.reason === 'no_valid_window' ? failure : diag.reason;
+        const reason: UnresolvedReason =
+          diagnosed === 'resource_unavailable' && disruption.availabilityUnknown ? 'resource_unknown' : diagnosed;
+        unresolved.push({ ...diag, reason, options: optionsFor(reason) });
         a.status = 'deferred';
         reasonCodes.set(a.id, 'deferred_to_keep_day_feasible');
       }

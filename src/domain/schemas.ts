@@ -131,6 +131,12 @@ export const PreferencesSchema = z.strictObject({
   theme: z.enum(['system', 'light', 'dark']),
   aiEnabled: z.boolean(),
   aiShareConsentVersion: z.string().max(40).nullable(),
+  /** Information density. Calm is a separate switch and can combine with either. */
+  experience: z.enum(['standard', 'advanced']).default('standard'),
+  /** Progress counters are optional and hidden in Calm Mode. */
+  progressVisible: z.boolean().default(true),
+  /** "soft" tones down saturated fills without reducing text contrast. */
+  colorIntensity: z.enum(['full', 'soft']).default('full'),
 });
 
 export const PlanSchema = z
@@ -147,6 +153,9 @@ export const PlanSchema = z
     updatedAt: EpochMsSchema,
     synthetic: z.boolean().optional(),
     syntheticLabel: z.string().max(120).optional(),
+    /** Example days run on a fixed, labelled clock so demonstrations stay consistent. */
+    demoNow: EpochMsSchema.optional(),
+    demoScenario: z.string().max(80).optional(),
   })
   .superRefine((plan, ctx) => {
     const ids = new Set<string>();
@@ -215,6 +224,10 @@ export const DisruptionSchema = z.strictObject({
   newLocationId: IdSchema.optional(),
   source: z.enum(['manual', 'ai-confirmed', 'user-confirmed-observation']),
   note: z.string().max(500).optional(),
+  /** The user does not know how long the change lasts. Never converted to a made-up duration. */
+  durationUnknown: z.boolean().optional(),
+  /** The user does not know when a resource returns. */
+  availabilityUnknown: z.boolean().optional(),
 });
 
 export const EvidenceSchema = z.strictObject({
@@ -231,6 +244,7 @@ export const EvidenceSchema = z.strictObject({
 
 export const ChangeKindSchema = z.enum([
   'move',
+  'extend',
   'shorten',
   'split',
   'defer',
@@ -256,6 +270,7 @@ export const UnresolvedSchema = z.strictObject({
     'fixed_conflict',
     'deadline_impossible',
     'resource_unavailable',
+    'resource_unknown',
     'dependency_blocked',
     'capacity_exceeded',
     'travel_time_unknown',
@@ -417,6 +432,9 @@ export const DEFAULT_PREFERENCES: Preferences = {
   theme: 'system',
   aiEnabled: false,
   aiShareConsentVersion: null,
+  experience: 'standard',
+  progressVisible: true,
+  colorIntensity: 'full',
 };
 
 export const AI_CONSENT_VERSION = '2026-12-12.1';

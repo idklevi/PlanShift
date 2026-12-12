@@ -41,13 +41,17 @@ export function validateDisruption(plan: Plan, disruption: Disruption): Disrupti
     }
   }
   if (disruption.kind === 'delay') {
-    if (disruption.delayMin === undefined || disruption.delayMin <= 0) errors.push('Enter how many minutes late.');
+    if (!disruption.durationUnknown && (disruption.delayMin === undefined || disruption.delayMin <= 0)) {
+      errors.push('Enter how many minutes late, or say that you do not know yet.');
+    }
   }
   if (disruption.kind === 'rescheduled') {
     if (!disruption.newInterval) errors.push('Enter the new start and end time.');
   }
   if (disruption.kind === 'overrun') {
-    if (disruption.delayMin === undefined || disruption.delayMin <= 0) errors.push('Enter how many minutes over.');
+    if (!disruption.durationUnknown && (disruption.delayMin === undefined || disruption.delayMin <= 0)) {
+      errors.push('Enter how many minutes over, or say that you do not know yet.');
+    }
   }
   if (disruption.kind === 'interrupted') {
     if (disruption.replacementDurationMin === undefined) errors.push('Enter how much time is still needed.');

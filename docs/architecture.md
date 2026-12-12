@@ -99,12 +99,31 @@ Provider keys exist only in Worker secrets or the demo server's environment. The
 | `src/domain/validate.ts` | structure checks, conflicts, independent candidate validation |
 | `src/domain/disruptions.ts` | report validation and application |
 | `src/domain/diff.ts`, `rank.ts`, `explain.ts` | change rows, scoring, plain-language explanations |
+| `src/domain/interpret.ts` | small deterministic offline phrase checker; returns nothing rather than guessing |
+| `src/domain/guidance.ts` | conditional guidance when a duration or resource return time is unknown |
 | `src/domain/revisions.ts`, `routines.ts`, `factory.ts` | undo/restore snapshots, routine templates, new entities |
 | `src/data/db.ts`, `store.ts`, `repository.ts`, `seed.ts` | persistence, transactions, backups, synthetic fixtures |
 | `src/integrations/calendar.ts` | RFC 5545 export, bounded ical.js import |
 | `src/integrations/ai.ts` | capability check, projection, bounded interpret call |
 | `src/app/store.tsx` | application state, actions, error reporting |
+| `src/hooks/usePlanNow.ts` | real clock, or the fixed simulated clock of an example plan |
 | `src/app/pwa.ts` | service-worker registration and update control |
 | `worker/gateway.mjs` | shared AI gateway (validation, prompt, limits, provider call) |
 | `worker/index.ts` | Cloudflare Worker routing and per-isolate limiter |
 | `server/demo-server.mjs` | static hosting + the same API for local/demo use |
+
+## PlanShift 2.0 experience layer
+
+The recovery engine is unchanged in its trust model. The experience layer adds:
+
+- **Preferences** for `experience` (`standard` | `advanced`), `calmMode`, `progressVisible` and `colorIntensity`. Older stored settings are parsed through the Zod defaults on `init`, so no destructive migration is needed.
+- **Guided recovery** in `screens/Recovery.tsx`: a situation step, a details step that only renders relevant fields, duration presets, “I don’t know yet”, a deterministic offline parser, and optional AI/voice gated by preference, consent and capability.
+- **Recovery drafts** stored in the existing `drafts` table under `recovery:<planId>`, with `baseRevision` and `savedAt`. A draft from a different revision is shown as out of date and is rechecked rather than applied.
+- **Single-plan review** in `screens/Review.tsx`: one recommendation, protected “Stays unchanged” rows, concrete change rows (including `extend`), unresolved activities, and alternatives inside “Show other options”.
+- **One-Step** in `screens/Focus.tsx`: context-aware primary action, expected finish as a time (never a countdown), an after-this preview, and secondary recovery actions.
+- **Calm mode** as document-level data attributes (`data-calm`, `data-color`) that remove decoration, animation, dots and progress, and soften borders and shadows. The layout and information hierarchy do not change.
+- **Example clock** (`Plan.demoNow`, `Plan.demoScenario`): `nowForPlan` and `usePlanNow` use the simulated time for recovery, status changes and screens. Proposal expiry is skipped for synthetic plans.
+- **Stability pre-pass** in the planner: an activity whose original interval still validates keeps that interval before the placement loop runs. This prevents cosmetic movement of lunch, fixed meetings and other unaffected work.
+- **Uncertainty**: `durationUnknown` and `availabilityUnknown` are stored on the disruption. Guidance names at-risk commitments without inventing an end or return time; resource-dependent work becomes `resource_unknown`.
+
+The navigation shell removes the bottom bar on Recovery, Review and One-Step, moves focus to `main` on route changes, and provides a skip link. Styles for the new surfaces and calm mode live in `src/styles/planshift2.css`, loaded after the existing neo-brutalist component styles.

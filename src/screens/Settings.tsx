@@ -129,7 +129,7 @@ export function SettingsScreen() {
       <div className="screen-header">
         <p className="eyebrow">PlanShift</p>
         <h1>Settings</h1>
-        <p className="muted">Everything here is stored in this browser. There is no account.</p>
+        <p className="muted">Everything here is stored in this browser. There is no account, and nothing is sent anywhere unless you turn on AI help.</p>
       </div>
 
       {notice ? (
@@ -139,220 +139,283 @@ export function SettingsScreen() {
       ) : null}
 
       <div className="settings-grid">
-      <section className="card stack" aria-labelledby="time-heading">
-        <h2 id="time-heading">Time and day</h2>
-        <div className="field">
-          <label htmlFor="tz">Time zone</label>
-          <select id="tz" value={settings.timeZone} onChange={(e) => void store.saveSettings({ timeZone: e.target.value })}>
-            {[settings.timeZone, ...zones.filter((z) => z !== settings.timeZone)].map((z) => (
-              <option key={z} value={z}>
-                {z}
-              </option>
-            ))}
-          </select>
-          <span className="field-help">Detected from this device. Times and daylight-saving changes use this zone.</span>
-        </div>
-        <div className="grid-2">
-          <div className="field">
-            <label htmlFor="dayStart">Day starts</label>
-            <input id="dayStart" type="time" value={prefs.dayStartLocal} onChange={(e) => void store.savePreferences({ dayStartLocal: e.target.value })} />
-          </div>
-          <div className="field">
-            <label htmlFor="dayEnd">Day ends</label>
-            <input id="dayEnd" type="time" value={prefs.dayEndLocal} onChange={(e) => void store.savePreferences({ dayEndLocal: e.target.value })} />
-          </div>
-        </div>
-        <label className="checkbox">
-          <input type="checkbox" checked={settings.hour12} onChange={(e) => void store.saveSettings({ hour12: e.target.checked })} />
-          <span>Use 12-hour clock labels</span>
-        </label>
-      </section>
+        <section className="card stack" aria-labelledby="experience-heading">
+          <h2 id="experience-heading">How PlanShift looks and works</h2>
+          <fieldset className="experience-options">
+            <legend className="field-help">Choose the amount of detail you want to see.</legend>
+            <label className={`experience-option${prefs.experience === 'standard' ? ' is-selected' : ''}`}>
+              <input
+                type="radio"
+                name="experience"
+                checked={prefs.experience === 'standard'}
+                onChange={() => void store.savePreferences({ experience: 'standard' })}
+              />
+              <span>
+                <strong>Standard</strong>
+                <span className="field-help" style={{ display: 'block' }}>
+                  One recommended plan, the details you need, and extra options tucked away.
+                </span>
+              </span>
+            </label>
+            <label className={`experience-option${prefs.experience === 'advanced' ? ' is-selected' : ''}`}>
+              <input
+                type="radio"
+                name="experience"
+                checked={prefs.experience === 'advanced'}
+                onChange={() => void store.savePreferences({ experience: 'advanced' })}
+              />
+              <span>
+                <strong>Advanced</strong>
+                <span className="field-help" style={{ display: 'block' }}>
+                  Adds scores, search details and full lists for planning and debugging.
+                </span>
+              </span>
+            </label>
+            <label className={`experience-option${prefs.calmMode ? ' is-selected' : ''}`}>
+              <input
+                type="checkbox"
+                checked={prefs.calmMode}
+                onChange={(e) => void store.savePreferences({ calmMode: e.target.checked })}
+              />
+              <span>
+                <strong>Calm</strong>
+                <span className="field-help" style={{ display: 'block' }}>
+                  Fewer counts, softer colours and no decoration. This can be combined with Standard or Advanced.
+                </span>
+              </span>
+            </label>
+          </fieldset>
 
-      <section className="card stack" aria-labelledby="recovery-heading">
-        <h2 id="recovery-heading">Recovery preferences</h2>
-        <label className="checkbox">
-          <input type="checkbox" checked={prefs.preserveFamiliar} onChange={(e) => void store.savePreferences({ preserveFamiliar: e.target.checked })} />
-          <span>
-            Prefer keeping things where they are
-            <span className="field-help" style={{ display: 'block' }}>
-              The first option will try to leave unchanged activities alone.
+          <div className="card-inset stack-sm">
+            <strong>One-Step</strong>
+            <p className="field-help">A screen with one thing at a time and one main button. It is always available; it is not a separate saved mode.</p>
+            <button type="button" className="btn btn-secondary" onClick={() => navigate('/focus')}>
+              Open One-Step now
+            </button>
+          </div>
+
+          <div className="grid-2">
+            <div className="field">
+              <label htmlFor="theme">Theme</label>
+              <select id="theme" value={prefs.theme} onChange={(e) => void store.savePreferences({ theme: e.target.value as 'system' | 'light' | 'dark' })}>
+                <option value="system">Follow system</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="scale">Text size</label>
+              <select
+                id="scale"
+                value={prefs.textScale}
+                onChange={(e) => void store.savePreferences({ textScale: e.target.value as 'normal' | 'large' | 'extra-large' })}
+              >
+                <option value="normal">Normal</option>
+                <option value="large">Large</option>
+                <option value="extra-large">Extra large</option>
+              </select>
+            </div>
+          </div>
+
+          <label className="checkbox">
+            <input type="checkbox" checked={prefs.reduceMotion} onChange={(e) => void store.savePreferences({ reduceMotion: e.target.checked })} />
+            <span>Reduce motion</span>
+          </label>
+          <label className="checkbox">
+            <input type="checkbox" checked={prefs.progressVisible} onChange={(e) => void store.savePreferences({ progressVisible: e.target.checked })} />
+            <span>
+              Show “done” counts
+              <span className="field-help" style={{ display: 'block' }}>
+                When off, PlanShift never shows how many tasks are finished. Calm mode hides them too.
+              </span>
             </span>
-          </span>
-        </label>
-        <label className="checkbox">
-          <input type="checkbox" checked={prefs.allowOptionalDeferral} onChange={(e) => void store.savePreferences({ allowOptionalDeferral: e.target.checked })} />
-          <span>Allow optional activities to be left off a recovery</span>
-        </label>
-        <label className="checkbox">
-          <input type="checkbox" checked={prefs.preferRest} onChange={(e) => void store.savePreferences({ preferRest: e.target.checked })} />
-          <span>Keep protected breaks and leave gaps unfilled</span>
-        </label>
-        <div className="field">
-          <label htmlFor="choices">How many options to show</label>
-          <select
-            id="choices"
-            value={prefs.maxChoices}
-            onChange={(e) => void store.savePreferences({ maxChoices: Number(e.target.value) as 1 | 2 | 3 })}
-          >
-            <option value={1}>1 — one clear option</option>
-            <option value={2}>2 — recommended</option>
-            <option value={3}>3 — show all</option>
-          </select>
-        </div>
-      </section>
-
-      <section className="card stack" aria-labelledby="look-heading">
-        <h2 id="look-heading">Look and feel</h2>
-        <div className="grid-2">
+          </label>
           <div className="field">
-            <label htmlFor="theme">Theme</label>
-            <select id="theme" value={prefs.theme} onChange={(e) => void store.savePreferences({ theme: e.target.value as 'system' | 'light' | 'dark' })}>
-              <option value="system">Follow system</option>
-              <option value="light">Light</option>
-              <option value="dark">Dark</option>
-            </select>
-          </div>
-          <div className="field">
-            <label htmlFor="scale">Text size</label>
+            <label htmlFor="colour">Colour intensity</label>
             <select
-              id="scale"
-              value={prefs.textScale}
-              onChange={(e) => void store.savePreferences({ textScale: e.target.value as 'normal' | 'large' | 'extra-large' })}
+              id="colour"
+              value={prefs.colorIntensity}
+              onChange={(e) => void store.savePreferences({ colorIntensity: e.target.value as 'full' | 'soft' })}
             >
-              <option value="normal">Normal</option>
-              <option value="large">Large</option>
-              <option value="extra-large">Extra large</option>
+              <option value="full">Full colour</option>
+              <option value="soft">Softer colour</option>
             </select>
           </div>
-        </div>
-        <label className="checkbox">
-          <input type="checkbox" checked={prefs.reduceMotion} onChange={(e) => void store.savePreferences({ reduceMotion: e.target.checked })} />
-          <span>Reduce motion</span>
-        </label>
-        <label className="checkbox">
-          <input type="checkbox" checked={prefs.calmMode} onChange={(e) => void store.savePreferences({ calmMode: e.target.checked })} />
-          <span>
-            Calm mode
-            <span className="field-help" style={{ display: 'block' }}>
-              Hides progress counts and time-left estimates.
+        </section>
+
+        <section className="card stack" aria-labelledby="planning-heading">
+          <h2 id="planning-heading">Planning</h2>
+          <div className="field">
+            <label htmlFor="tz">Time zone</label>
+            <select id="tz" value={settings.timeZone} onChange={(e) => void store.saveSettings({ timeZone: e.target.value })}>
+              {[settings.timeZone, ...zones.filter((z) => z !== settings.timeZone)].map((z) => (
+                <option key={z} value={z}>
+                  {z}
+                </option>
+              ))}
+            </select>
+            <span className="field-help">Detected from this device. Times and daylight-saving changes use this zone.</span>
+          </div>
+          <div className="grid-2">
+            <div className="field">
+              <label htmlFor="dayStart">Day starts</label>
+              <input id="dayStart" type="time" value={prefs.dayStartLocal} onChange={(e) => void store.savePreferences({ dayStartLocal: e.target.value })} />
+            </div>
+            <div className="field">
+              <label htmlFor="dayEnd">Day ends</label>
+              <input id="dayEnd" type="time" value={prefs.dayEndLocal} onChange={(e) => void store.savePreferences({ dayEndLocal: e.target.value })} />
+            </div>
+          </div>
+          <label className="checkbox">
+            <input type="checkbox" checked={settings.hour12} onChange={(e) => void store.saveSettings({ hour12: e.target.checked })} />
+            <span>Use 12-hour clock labels</span>
+          </label>
+          <label className="checkbox">
+            <input type="checkbox" checked={prefs.preserveFamiliar} onChange={(e) => void store.savePreferences({ preserveFamiliar: e.target.checked })} />
+            <span>
+              Prefer keeping things where they are
+              <span className="field-help" style={{ display: 'block' }}>
+                The recommended plan will try to leave unchanged activities alone.
+              </span>
             </span>
-          </span>
-        </label>
-      </section>
+          </label>
+          <label className="checkbox">
+            <input type="checkbox" checked={prefs.allowOptionalDeferral} onChange={(e) => void store.savePreferences({ allowOptionalDeferral: e.target.checked })} />
+            <span>Allow optional activities to be left off a recovery</span>
+          </label>
+          <label className="checkbox">
+            <input type="checkbox" checked={prefs.preferRest} onChange={(e) => void store.savePreferences({ preferRest: e.target.checked })} />
+            <span>Keep protected breaks and leave gaps unfilled</span>
+          </label>
+          <div className="field">
+            <label htmlFor="choices">How many alternatives to show under “Show other options”</label>
+            <select
+              id="choices"
+              value={prefs.maxChoices}
+              onChange={(e) => void store.savePreferences({ maxChoices: Number(e.target.value) as 1 | 2 | 3 })}
+            >
+              <option value={1}>1 — recommended only</option>
+              <option value={2}>2 — one alternative</option>
+              <option value={3}>3 — show all</option>
+            </select>
+          </div>
+        </section>
 
-      <section className="card stack" aria-labelledby="ai-heading">
-        <h2 id="ai-heading">Optional AI interpretation</h2>
-        <AiStatus capabilities={app.capabilities} />
-        <label className="checkbox">
-          <input
-            type="checkbox"
-            checked={prefs.aiEnabled}
-            onChange={(e) => {
-              if (!e.target.checked) {
-                void store.savePreferences({ aiEnabled: false, aiShareConsentVersion: null });
-              } else {
-                void store.savePreferences({ aiEnabled: true });
-              }
-            }}
-          />
-          <span>
-            Allow AI to help fill in the change form
-            <span className="field-help" style={{ display: 'block' }}>
-              Off by default. You still confirm every field. The manual form always works. Consent to send one small summary is asked each time
-              consent is not recorded.
+        <section className="card stack" aria-labelledby="ai-heading">
+          <h2 id="ai-heading">Privacy and AI</h2>
+          <AiStatus capabilities={app.capabilities} />
+          <label className="checkbox">
+            <input
+              type="checkbox"
+              checked={prefs.aiEnabled}
+              onChange={(e) => {
+                if (!e.target.checked) {
+                  void store.savePreferences({ aiEnabled: false, aiShareConsentVersion: null });
+                } else {
+                  void store.savePreferences({ aiEnabled: true });
+                }
+              }}
+            />
+            <span>
+              Allow AI to help fill in the change form
+              <span className="field-help" style={{ display: 'block' }}>
+                Off by default. You still confirm every field. The offline form and phrase checker always work without AI. Consent to send one small summary is asked each time consent is not recorded.
+              </span>
             </span>
-          </span>
-        </label>
-        <p className="faint">
-          Consent version {prefs.aiShareConsentVersion ?? 'not given'}. Current policy version {AI_CONSENT_VERSION}.{' '}
-          {prefs.aiShareConsentVersion ? (
-            <button type="button" className="btn btn-sm btn-ghost" onClick={() => void store.savePreferences({ aiShareConsentVersion: null })}>
-              Withdraw consent
-            </button>
-          ) : null}
-        </p>
-        <p className="faint">
-          The AI never schedules, never saves and never books anything. Requests go through a server-side gateway, are capped, and are never
-          retried automatically.
-        </p>
-      </section>
+          </label>
+          <p className="faint">
+            Consent version {prefs.aiShareConsentVersion ?? 'not given'}. Current policy version {AI_CONSENT_VERSION}.{' '}
+            {prefs.aiShareConsentVersion ? (
+              <button type="button" className="btn btn-sm btn-ghost" onClick={() => void store.savePreferences({ aiShareConsentVersion: null })}>
+                Withdraw consent
+              </button>
+            ) : null}
+          </p>
+          <p className="faint">
+            The AI never schedules, never saves and never books anything. Requests go through a server-side gateway, are capped, and are never retried automatically. Plans stay on this device.
+          </p>
+        </section>
 
-      <section className="card stack" aria-labelledby="reminders-heading">
-        <h2 id="reminders-heading">Reminders</h2>
-        <p className="muted">
-          PlanShift shows what is due while it is open. Browsers cannot guarantee reminders when the app is closed, and this app does not promise
-          background alarms.
-        </p>
-        <div className="btn-row">
-          <button type="button" className="btn btn-secondary" onClick={() => void requestNotifications()}>
-            Allow notifications (while open)
-          </button>
-          {app.plan ? (
-            <button type="button" className="btn btn-secondary" onClick={() => downloadICS(`planshift-${app.plan!.localDate}.ics`, exportPlanICS(app.plan!))}>
-              Export day for calendar alerts
+        <section className="card stack" aria-labelledby="reminders-heading">
+          <h2 id="reminders-heading">Reminders</h2>
+          <p className="muted">
+            PlanShift shows what is due while it is open. Browsers cannot guarantee reminders when the app is closed, and this app does not promise background alarms.
+          </p>
+          <div className="btn-row">
+            <button type="button" className="btn btn-secondary" onClick={() => void requestNotifications()}>
+              Allow notifications (while open)
             </button>
-          ) : null}
-        </div>
-      </section>
+            {app.plan ? (
+              <button type="button" className="btn btn-secondary" onClick={() => downloadICS(`planshift-${app.plan!.localDate}.ics`, exportPlanICS(app.plan!))}>
+                Export day for calendar alerts
+              </button>
+            ) : null}
+          </div>
+        </section>
 
-      <section className="card stack card-wide" aria-labelledby="data-heading">
-        <h2 id="data-heading">Your data</h2>
-        <div className="btn-row">
-          <button type="button" className="btn btn-secondary" onClick={() => void exportBackup()}>
-            Export backup (.json)
-          </button>
-          <button type="button" className="btn btn-secondary" onClick={() => fileRef.current?.click()}>
-            Import backup
-          </button>
-          <input
+        <section className="card stack card-wide" aria-labelledby="data-heading">
+          <h2 id="data-heading">Your data</h2>
+          <div className="btn-row">
+            <button type="button" className="btn btn-secondary" onClick={() => void exportBackup()}>
+              Export backup (.json)
+            </button>
+            <button type="button" className="btn btn-secondary" onClick={() => fileRef.current?.click()}>
+              Import backup
+            </button>
+            <input
             ref={fileRef}
             type="file"
+            aria-label="Import backup file"
             accept="application/json,.json"
-            className="visually-hidden"
-            onChange={(e) => void onFile(e.target.files?.[0] ?? null)}
-          />
-        </div>
-        <p className="field-help">Backups contain your schedules and are not encrypted. Keep the file private. Import is validated before anything changes.</p>
-        <div className="btn-row">
-          <button type="button" className="btn btn-secondary" onClick={() => void requestPersist()}>
-            Ask browser to keep storage
-          </button>
-          <button type="button" className="btn btn-danger" onClick={() => setConfirmClear(true)}>
-            Delete all local data
-          </button>
-        </div>
-      </section>
+              className="visually-hidden"
+              onChange={(e) => void onFile(e.target.files?.[0] ?? null)}
+            />
+          </div>
+          <p className="field-help">Backups contain your schedules and are not encrypted. Keep the file private. Import is validated before anything changes.</p>
+          <div className="btn-row">
+            <button type="button" className="btn btn-secondary" onClick={() => void requestPersist()}>
+              Ask browser to keep storage
+            </button>
+            <button type="button" className="btn btn-danger" onClick={() => setConfirmClear(true)}>
+              Delete all local data
+            </button>
+          </div>
+        </section>
 
-      <section className="card stack" aria-labelledby="about-heading">
-        <h2 id="about-heading">About</h2>
-        <dl>
-          <div className="kv">
-            <dt>Version</dt>
-            <dd>1.0.0</dd>
+        <section className="card stack" aria-labelledby="help-heading">
+          <h2 id="help-heading">Help</h2>
+          <p className="muted">A short guide, example days, accessibility notes and known limits.</p>
+          <div className="btn-row">
+            <button type="button" className="btn btn-secondary" onClick={() => navigate('/help')}>
+              Open Help
+            </button>
+            <button type="button" className="btn btn-ghost" onClick={() => navigate('/install')}>
+              Install and offline help
+            </button>
+            <button type="button" className="btn btn-ghost" onClick={() => navigate('/privacy')}>
+              Privacy
+            </button>
           </div>
-          <div className="kv">
-            <dt>Storage</dt>
-            <dd>{app.storageMode === 'indexeddb' ? 'This browser (IndexedDB)' : 'Temporary memory only'}</dd>
-          </div>
-          <div className="kv">
-            <dt>Offline</dt>
-            <dd>{app.online ? 'Online now' : 'Offline — local plans still work'}</dd>
-          </div>
-          <div className="kv">
-            <dt>AI</dt>
-            <dd>{app.capabilities?.aiEnabled ? (app.capabilities.aiAuthorized ? 'Configured' : 'Needs demo access') : 'Disabled'}</dd>
-          </div>
-        </dl>
-        <div className="btn-row">
-          <button type="button" className="btn btn-ghost" onClick={() => navigate('/install')}>
-            Install and offline help
-          </button>
-          <button type="button" className="btn btn-ghost" onClick={() => navigate('/privacy')}>
-            Privacy
-          </button>
-        </div>
-        <p className="faint">Not a medical device. No diagnosis, treatment or emergency service. Uses open-source components listed in THIRD_PARTY_NOTICES.md.</p>
-      </section>
+          <dl>
+            <div className="kv">
+              <dt>Version</dt>
+              <dd>PlanShift 2.0</dd>
+            </div>
+            <div className="kv">
+              <dt>Storage</dt>
+              <dd>{app.storageMode === 'indexeddb' ? 'This browser (IndexedDB)' : 'Temporary memory only'}</dd>
+            </div>
+            <div className="kv">
+              <dt>Offline</dt>
+              <dd>{app.online ? 'Online now' : 'Offline — local plans still work'}</dd>
+            </div>
+            <div className="kv">
+              <dt>AI</dt>
+              <dd>{app.capabilities?.aiEnabled ? (app.capabilities.aiAuthorized ? 'Configured' : 'Needs demo access') : 'Disabled'}</dd>
+            </div>
+          </dl>
+          <p className="faint">Not a medical device. No diagnosis, treatment or emergency service. Uses open-source components listed in THIRD_PARTY_NOTICES.md.</p>
+        </section>
       </div>
 
       {importPreview ? (
@@ -376,8 +439,7 @@ export function SettingsScreen() {
           ) : (
             <div className="stack-sm">
               <p>
-                {importPreview.planCount} days and {importPreview.routineCount} routines. There {importPreview.existing === 1 ? 'is' : 'are'}{' '}
-                {importPreview.existing} existing day(s) in this browser.
+                {importPreview.planCount} days and {importPreview.routineCount} routines. There {importPreview.existing === 1 ? 'is' : 'are'} {importPreview.existing} existing day(s) in this browser.
               </p>
               <fieldset>
                 <legend>How should it be applied?</legend>
@@ -426,9 +488,7 @@ export function SettingsScreen() {
 
 function AiStatus({ capabilities }: { capabilities: Capabilities | null }) {
   if (!capabilities) {
-    return (
-      <p className="faint">The AI gateway could not be reached. Manual recovery works normally.</p>
-    );
+    return <p className="faint">The AI gateway could not be reached. Manual recovery works normally.</p>;
   }
   if (!capabilities.aiEnabled) return <p className="faint">AI is disabled on this deployment. Manual recovery works normally.</p>;
   if (!capabilities.aiAuthorized) return <p className="faint">AI is configured but needs a demo access code. You will be asked for it in the change form.</p>;

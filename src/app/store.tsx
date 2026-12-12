@@ -2,16 +2,18 @@ import { useSyncExternalStore } from 'react';
 import { DexieStore, MemoryStore } from '../data/store';
 import { openDatabase } from '../data/db';
 import { Repository, RepoError, systemClock } from '../data/repository';
-import { buildSample } from '../data/seed';
+import { buildSample, SAMPLE_FIXTURES, sampleDisruptionFor } from '../data/seed';
 import { blankPlan, newActivity, type NewActivityInput } from '../domain/factory';
-import { computeRecovery } from '../domain/planner';
+import { computeRecovery, nextActionFor } from '../domain/planner';
 import { instantiateRoutine, routineFromPlan } from '../domain/routines';
 import { detectTimeZone, dayHorizon, localDateOf } from '../domain/time';
 import { validatePlanStructure } from '../domain/validate';
 import { changedChanges } from '../domain/diff';
+import { canUndo } from '../domain/revisions';
 import type {
   Activity,
   Disruption,
+  DisruptionKind,
   ID,
   Plan,
   Proposal,
@@ -45,6 +47,22 @@ export interface RecoverySession {
   computing: boolean;
   interpretation: InterpretResult | null;
   truncated: boolean;
+  /** Recovery opened from a particular activity keeps that activity as context. */
+  contextActivityId: ID | null;
+  presetKind: DisruptionKind | null;
+  presetDelayMin: number | null;
+  presetResourceId: string | null;
+  presetAvailabilityUnknown: boolean;
+}
+
+export interface CompletionInfo {
+  planId: ID;
+  revision: number;
+  nextTitle: string | null;
+  nextKind: string;
+  nextAt: number | null;
+  afterTitle: string | null;
+  afterAt: number | null;
 }
 
 export interface AppState {
@@ -62,6 +80,7 @@ export interface AppState {
   message: AppMessage | null;
   recovery: RecoverySession | null;
   lastUndo: { planId: ID; revision: number } | null;
+  completion: CompletionInfo | null;
   online: boolean;
   updateReady: boolean;
 }
@@ -82,6 +101,7 @@ function initialState(): AppState {
     message: null,
     recovery: null,
     lastUndo: null,
+    completion: null,
     online: typeof navigator === 'undefined' ? true : navigator.onLine,
     updateReady: false,
   };
@@ -177,7 +197,14 @@ export class PlanShiftStore {
     try {
       const plan = await this.repo.getPlanForDate(date);
       const revisions = plan ? await this.repo.listRevisions(plan.id) : [];
-      this.set({ planDate: date, plan, revisions });
+      const keepCompletion = this.state.completion && this.state.completion.planId === plan?.id;
+      this.set({
+        planDate: date,
+        plan,
+        revisions,
+        completion: keepCompletion ? this.state.completion : null,
+        recovery: plan && this.state.recovery?.planId === plan.id ? this.state.recovery : null,
+      });
     } catch (err) {
       this.set({ planDate: date, plan: null, revisions: [] });
       this.reportError(err, 'This day could not be loaded.');
@@ -344,7 +371,7 @@ export class PlanShiftStore {
     try {
       const plan = this.state.plan;
       if (!plan) return;
-      const now = systemClock.now();
+      const now = this.nowForPlan(plan);
       const updated = await this.getRepo().mutatePlan(plan.id, (draft) => {
         const a = draft.activities.find((x) => x.id === activityId);
         if (!a) throw new RepoError('missing', 'That activity no longer exists.');
@@ -399,7 +426,7 @@ export class PlanShiftStore {
       const plan = this.state.plan;
       if (!plan) return;
       const updated = await this.getRepo().undo(plan.id);
-      this.set({ plan: updated, lastUndo: null });
+      this.set({ plan: updated, lastUndo: null, completion: null });
       await this.refreshPlan();
       this.toast('Undone. Your earlier version is back as a new revision.', 'success');
     } catch (err) {
@@ -481,7 +508,19 @@ export class PlanShiftStore {
   }
 
   // ---------- recovery ----------
-  async beginRecovery(): Promise<boolean> {
+  /** Example days use their own fixed clock; real days always use the real clock. */
+  nowForPlan(plan: Plan | null = this.state.plan): number {
+    if (plan?.synthetic && plan.demoNow) return plan.demoNow;
+    return systemClock.now();
+  }
+
+  async beginRecovery(context: {
+    activityId?: ID | null;
+    kind?: DisruptionKind;
+    delayMin?: number;
+    resourceId?: string;
+    availabilityUnknown?: boolean;
+  } = {}): Promise<boolean> {
     const plan = await this.ensurePlan();
     if (!plan) return false;
     if (plan.activities.length === 0) {
@@ -499,6 +538,11 @@ export class PlanShiftStore {
         computing: false,
         interpretation: null,
         truncated: false,
+        contextActivityId: context.activityId ?? null,
+        presetKind: context.kind ?? null,
+        presetDelayMin: context.delayMin ?? null,
+        presetResourceId: context.resourceId ?? null,
+        presetAvailabilityUnknown: context.availabilityUnknown ?? false,
       },
     });
     return true;
@@ -523,7 +567,7 @@ export class PlanShiftStore {
       const result = computeRecovery({
         base: plan,
         disruption,
-        now: systemClock.now(),
+        now: this.nowForPlan(plan),
         idGen: this.idGen,
       });
       if (result.error) {
@@ -565,10 +609,26 @@ export class PlanShiftStore {
     this.set({ busy: true });
     try {
       const { plan } = await this.getRepo().commitProposal(proposal, r.disruption);
+      const now = this.nowForPlan(plan);
+      const next = nextActionFor(plan, now);
+      const nextActivity = next.activityId ? plan.activities.find((a) => a.id === next.activityId) ?? null : null;
+      const later = plan.activities
+        .filter((a) => a.status !== 'completed' && a.status !== 'cancelled' && a.status !== 'skipped' && a.scheduled && a.scheduled.start > now)
+        .sort((a, b) => a.scheduled!.start - b.scheduled!.start)
+        .find((a) => a.id !== nextActivity?.id) ?? null;
       this.set({
         plan,
         recovery: null,
         lastUndo: { planId: plan.id, revision: plan.revision },
+        completion: {
+          planId: plan.id,
+          revision: plan.revision,
+          nextTitle: nextActivity?.title ?? null,
+          nextKind: next.kind,
+          nextAt: next.at,
+          afterTitle: later?.title ?? null,
+          afterAt: later?.scheduled?.start ?? null,
+        },
         busy: false,
       });
       await this.refreshPlan();
@@ -596,6 +656,41 @@ export class PlanShiftStore {
     }
   }
 
+  dismissCompletion(): void {
+    this.set({ completion: null });
+  }
+
+  undoCheck(): { allowed: boolean; reason: string | null } {
+    const plan = this.state.plan;
+    if (!plan) return { allowed: false, reason: 'No day is open.' };
+    return canUndo(plan, this.state.revisions);
+  }
+
+  async saveRecoveryDraft(plan: Plan, data: unknown): Promise<void> {
+    try {
+      await this.getRepo().saveDraft({ id: `recovery:${plan.id}`, planId: plan.id, kind: 'recovery', data });
+    } catch {
+      // A draft is a convenience; the workflow itself still works.
+    }
+  }
+
+  async getRecoveryDraft(planId: ID): Promise<{ data: unknown; updatedAt: number } | null> {
+    try {
+      const draft = await this.getRepo().getDraft(`recovery:${planId}`);
+      return draft ? { data: draft.data, updatedAt: draft.updatedAt } : null;
+    } catch {
+      return null;
+    }
+  }
+
+  async clearRecoveryDraft(planId: ID): Promise<void> {
+    try {
+      await this.getRepo().clearDraft(`recovery:${planId}`);
+    } catch {
+      // Ignore; a stale draft is ignored by the resume check.
+    }
+  }
+
   // ---------- samples ----------
   async loadSample(fixtureId: string): Promise<boolean> {
     this.set({ busy: true });
@@ -604,22 +699,38 @@ export class PlanShiftStore {
       if (!settings) return false;
       const date = this.state.planDate;
       const existing = await this.getRepo().getPlanForDate(date);
-      if (existing) {
-        this.toast('This day already has a plan. Delete it or pick another day before adding a sample.', 'error');
+      if (existing && !existing.synthetic) {
+        this.toast('This day has your real plan. Choose a day without plans before starting an example.', 'error');
         return false;
       }
       const now = systemClock.now();
       const sample = buildSample(fixtureId, date, now, this.idGen, settings.defaultPreferences, settings.timeZone);
-      const created = await this.getRepo().createPlan({
-        localDate: date,
-        timeZone: settings.timeZone,
-        horizon: sample.horizon,
-        preferences: settings.defaultPreferences,
-        activities: sample.activities,
-        resources: sample.resources,
-        synthetic: true,
-        syntheticLabel: sample.syntheticLabel,
-      });
+      let created: Plan;
+      if (existing) {
+        created = await this.getRepo().mutatePlan(existing.id, (draft) => {
+          draft.horizon = sample.horizon;
+          draft.preferences = settings.defaultPreferences;
+          draft.activities = sample.activities.map((a) => ({ ...a, planId: existing.id }));
+          draft.resources = sample.resources;
+          draft.synthetic = true;
+          draft.syntheticLabel = sample.syntheticLabel;
+          draft.demoNow = sample.demoNow;
+          draft.demoScenario = sample.demoScenario;
+        }, { summary: 'Restarted the example day', allowConflicts: true });
+      } else {
+        created = await this.getRepo().createPlan({
+          localDate: date,
+          timeZone: settings.timeZone,
+          horizon: sample.horizon,
+          preferences: settings.defaultPreferences,
+          activities: sample.activities,
+          resources: sample.resources,
+          synthetic: true,
+          syntheticLabel: sample.syntheticLabel,
+          demoNow: sample.demoNow,
+          demoScenario: sample.demoScenario,
+        });
+      }
       const nextSettings: Settings = {
         ...settings,
         samplePlanIds: [...new Set([...settings.samplePlanIds, created.id])].slice(0, 20),
@@ -627,7 +738,7 @@ export class PlanShiftStore {
       await this.getRepo().saveSettings(nextSettings);
       this.set({ settings: nextSettings, plan: created });
       await this.refreshPlan();
-      this.toast('Sample day added. It is clearly marked as synthetic.', 'success');
+      this.toast('Example ready. It uses an example clock, not your real time.', 'success');
       return true;
     } catch (err) {
       this.reportError(err, 'Could not add the sample day.');
@@ -635,6 +746,47 @@ export class PlanShiftStore {
     } finally {
       this.set({ busy: false });
     }
+  }
+
+  /** Load an example and open recovery already knowing what the example reports. */
+  async startSample(fixtureId: string): Promise<boolean> {
+    const loaded = await this.loadSample(fixtureId);
+    if (!loaded) return false;
+    const plan = this.state.plan;
+    const fixture = SAMPLE_FIXTURES.find((f) => f.id === fixtureId);
+    if (!plan || !fixture) return false;
+    const spec = sampleDisruptionFor(fixture, plan);
+    if (!spec) {
+      this.toast('This example could not be prepared.', 'error');
+      return false;
+    }
+    const disruption: Disruption = {
+      id: this.idGen(),
+      planId: plan.id,
+      baseRevision: plan.revision,
+      kind: spec.kind,
+      affectedIds: spec.affectedIds,
+      occurredAt: this.nowForPlan(plan),
+      delayMin: spec.delayMin,
+      durationUnknown: spec.durationUnknown,
+      resourceId: spec.resourceId,
+      unavailableUntil: spec.unavailableUntil,
+      availabilityUnknown: spec.availabilityUnknown,
+      newInterval: spec.newInterval,
+      source: 'manual',
+      note: `Example: ${fixture.name}`,
+    };
+    const opened = await this.beginRecovery({
+      activityId: spec.affectedIds[0] ?? null,
+      kind: spec.kind,
+      delayMin: spec.delayMin,
+      resourceId: spec.resourceId,
+      availabilityUnknown: spec.availabilityUnknown,
+    });
+    if (opened && this.state.recovery) {
+      this.set({ recovery: { ...this.state.recovery, disruption, baseConflicts: [] } });
+    }
+    return opened;
   }
 
   async deleteDay(): Promise<void> {
@@ -655,19 +807,19 @@ export class PlanShiftStore {
   }
 
   // ---------- settings and data ----------
-  async saveSettings(partial: Partial<Settings>): Promise<void> {
+  async saveSettings(partial: Partial<Settings>, opts: { silent?: boolean } = {}): Promise<void> {
     const settings = this.state.settings;
     if (!settings) return;
     try {
       const next = await this.getRepo().saveSettings({ ...settings, ...partial });
       this.set({ settings: next });
-      this.toast('Settings saved.', 'success');
+      if (!opts.silent) this.toast('Settings saved.', 'success');
     } catch (err) {
       this.reportError(err, 'Could not save settings.');
     }
   }
 
-  async savePreferences(partial: Partial<Settings['defaultPreferences']>): Promise<Plan | null> {
+  async savePreferences(partial: Partial<Settings['defaultPreferences']>, opts: { silent?: boolean } = {}): Promise<Plan | null> {
     const settings = this.state.settings;
     if (!settings) return null;
     const prefs = { ...settings.defaultPreferences, ...partial };
@@ -685,7 +837,7 @@ export class PlanShiftStore {
         await this.refreshPlan();
         return updated;
       }
-      this.toast('Preferences saved.', 'success');
+      if (!opts.silent) this.toast('Preferences saved.', 'success');
       return null;
     } catch (err) {
       this.reportError(err, 'Could not save preferences.');

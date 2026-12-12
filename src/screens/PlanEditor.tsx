@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { goBack, navigate } from '../app/router';
 import { store, useApp } from '../app/store';
 import { ConfirmDialog } from '../components/ConfirmDialog';
@@ -94,6 +94,38 @@ export function PlanEditor({ activityId }: { activityId?: string }) {
   const [conflicts, setConflicts] = useState<string[]>([]);
   const [newResource, setNewResource] = useState('');
   const [saving, setSaving] = useState(false);
+  const [savedDraft, setSavedDraft] = useState<{ form: FormState; advanced: boolean; savedAt: number } | null>(null);
+  const [draftChecked, setDraftChecked] = useState(false);
+  const draftKey = plan ? `planshift:editor:${plan.id}:${activityId ?? 'new'}` : '';
+  const initialJson = useMemo(() => JSON.stringify(formFrom(existing, tz)), [existing, tz]);
+
+  useEffect(() => {
+    if (!draftKey) return;
+    try {
+      const raw = localStorage.getItem(draftKey);
+      if (raw) {
+        const parsed = JSON.parse(raw) as { form?: FormState; advanced?: boolean; savedAt?: number };
+        if (parsed.form && JSON.stringify(parsed.form) !== initialJson) {
+          setSavedDraft({ form: parsed.form, advanced: Boolean(parsed.advanced), savedAt: parsed.savedAt ?? Date.now() });
+        }
+      }
+    } catch {
+      // Unsaved-work recovery is optional; ignore unreadable drafts.
+    }
+    setDraftChecked(true);
+  }, [draftKey, initialJson]);
+
+  useEffect(() => {
+    if (!draftKey || !draftChecked || JSON.stringify(form) === initialJson) return;
+    const timer = setTimeout(() => {
+      try {
+        localStorage.setItem(draftKey, JSON.stringify({ form, advanced, savedAt: Date.now() }));
+      } catch {
+        // Storage can be full or blocked; saving the activity still works.
+      }
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [form, advanced, draftKey, draftChecked, initialJson]);
 
   if (!plan) {
     return (
@@ -263,7 +295,10 @@ export function PlanEditor({ activityId }: { activityId?: string }) {
       }
       if (existing) {
         const ok = await store.updateActivity(built.activity, { allowConflicts });
-        if (ok) goBack('/');
+        if (ok) {
+          localStorage.removeItem(draftKey);
+          goBack('/');
+        }
       } else {
         const created = await store.addActivity({
           title: built.activity.title,
@@ -284,7 +319,10 @@ export function PlanEditor({ activityId }: { activityId?: string }) {
           resourceIds: built.activity.resourceIds,
           locationId: built.activity.locationId,
         });
-        if (created) goBack('/');
+        if (created) {
+          localStorage.removeItem(draftKey);
+          goBack('/');
+        }
       }
       if (!allowConflicts) {
         const probe = { ...plan, activities: existing ? plan.activities.map((a) => (a.id === existing.id ? built.activity! : a)) : [...plan.activities, built.activity] };
@@ -316,6 +354,38 @@ export function PlanEditor({ activityId }: { activityId?: string }) {
         </button>
         <h1>{existing ? 'Edit activity' : 'New activity'}</h1>
       </div>
+
+      {savedDraft ? (
+        <div className="banner banner-info" role="status">
+          <div className="stack-sm">
+            <p className="banner-title">You have unsaved changes from earlier</p>
+            <p className="faint">Saved {formatTime(savedDraft.savedAt, tz)}. Restore them, or keep editing the saved activity.</p>
+            <div className="btn-row">
+              <button
+                type="button"
+                className="btn btn-sm btn-secondary"
+                onClick={() => {
+                  setForm(savedDraft.form);
+                  setAdvanced(savedDraft.advanced);
+                  setSavedDraft(null);
+                }}
+              >
+                Restore changes
+              </button>
+              <button
+                type="button"
+                className="btn btn-sm btn-ghost"
+                onClick={() => {
+                  localStorage.removeItem(draftKey);
+                  setSavedDraft(null);
+                }}
+              >
+                Discard them
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       {errors.length > 0 ? (
         <div className="banner banner-danger" role="alert">
@@ -370,7 +440,7 @@ export function PlanEditor({ activityId }: { activityId?: string }) {
         noValidate
       >
         <div className="field">
-          <label htmlFor="title">Title</label>
+          <label htmlFor="title">What do you need to do?</label>
           <input
             id="title"
             type="text"
@@ -380,95 +450,114 @@ export function PlanEditor({ activityId }: { activityId?: string }) {
             aria-required="true"
             aria-invalid={errors.some((x) => x.toLowerCase().includes('title'))}
             autoComplete="off"
+            placeholder="e.g. Read one chapter"
+            aria-describedby="title-help"
           />
-        </div>
-
-        <div className="grid-2">
-          <div className="field">
-            <label htmlFor="category">Category</label>
-            <select id="category" value={form.category} onChange={(e) => update('category', e.target.value as Category)}>
-              {['personal', 'study', 'work', 'travel', 'health', 'social', 'rest', 'other'].map((c) => (
-                <option key={c} value={c}>
-                  {c[0].toUpperCase() + c.slice(1)}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="field">
-            <label htmlFor="priority">Priority</label>
-            <select id="priority" value={form.priority} onChange={(e) => update('priority', e.target.value as Priority)}>
-              <option value="essential">Essential</option>
-              <option value="important">Important</option>
-              <option value="optional">Optional</option>
-            </select>
-          </div>
+          <span className="field-help" id="title-help">
+            A short name you will recognise later. This is the only required text.
+          </span>
+          {errors.some((x) => x.toLowerCase().includes('title')) ? <span className="field-error">Enter a title above.</span> : null}
         </div>
 
         <fieldset>
-          <legend>How firm is the time?</legend>
-          <div className="segmented" role="group" aria-label="Flexibility">
+          <legend>Can its time change?</legend>
+          <div className="segmented" role="group" aria-label="Can its time change?">
             {(['fixed', 'flexible', 'anytime'] as const).map((f) => (
               <button key={f} type="button" aria-pressed={form.flexibility === f} onClick={() => update('flexibility', f)}>
-                {f === 'fixed' ? 'Fixed time' : f === 'flexible' ? 'Flexible' : 'Anytime today'}
+                {f === 'fixed' ? 'No, fixed time' : f === 'flexible' ? 'Yes, it can move' : 'Anytime today'}
               </button>
             ))}
           </div>
           <p className="field-help">
             {form.flexibility === 'fixed'
-              ? 'Fixed activities are never moved automatically. Only a change you report can move them.'
+              ? 'A fixed activity stays where it is. PlanShift will only move it if you report a change.'
               : form.flexibility === 'flexible'
-                ? 'Flexible activities can move within your limits when something changes.'
-                : 'Anytime activities stay unscheduled until you give them a time.'}
+                ? 'PlanShift may move it inside the limits you set below when something changes.'
+                : 'It stays on your list without a time until you give it one.'}
           </p>
         </fieldset>
 
         {form.flexibility !== 'anytime' ? (
-          <div className="grid-2">
-            <div className="field">
-              <label htmlFor="start">Start time</label>
-              <input id="start" type="time" value={form.startTime} onChange={(e) => update('startTime', e.target.value)} />
-            </div>
-            <div className="field">
-              <label htmlFor="duration">Duration (minutes)</label>
-              <input
-                id="duration"
-                type="number"
-                inputMode="numeric"
-                min={1}
-                max={1440}
-                step={5}
-                value={form.durationMin}
-                onChange={(e) => update('durationMin', e.target.value)}
-              />
-            </div>
+          <div className="field">
+            <label htmlFor="start">When does it start?</label>
+            <input id="start" type="time" value={form.startTime} onChange={(e) => update('startTime', e.target.value)} />
+            <span className="field-help">Leave this empty if you do not know yet.</span>
           </div>
         ) : null}
+
+        <fieldset>
+          <legend>How long do you expect it to take?</legend>
+          <div className="segmented segmented--wrap" role="group" aria-label="Common durations">
+            {[15, 30, 45, 60, 90].map((min) => (
+              <button key={min} type="button" aria-pressed={Number(form.durationMin) === min} onClick={() => update('durationMin', String(min))}>
+                {min} min
+              </button>
+            ))}
+          </div>
+          <div className="field" style={{ marginTop: 10 }}>
+            <label htmlFor="duration">Or enter minutes</label>
+            <input
+              id="duration"
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={1440}
+              step={5}
+              value={form.durationMin}
+              onChange={(e) => update('durationMin', e.target.value)}
+              aria-describedby="duration-help"
+            />
+            <span className="field-help" id="duration-help">
+              This is an estimate. PlanShift can shorten it only if you allow that under More options.
+            </span>
+          </div>
+        </fieldset>
 
         <div className="field">
           <label htmlFor="notes">Notes (optional)</label>
           <textarea id="notes" value={form.notes} maxLength={LIMITS.notes} onChange={(e) => update('notes', e.target.value)} />
         </div>
 
-        <label className="checkbox">
-          <input type="checkbox" checked={form.protectedBreak} onChange={(e) => update('protectedBreak', e.target.checked)} />
-          <span>
-            Protect this time (meals, rest, appointments)
+          <label className="checkbox">
+            <input type="checkbox" checked={form.protectedBreak} onChange={(e) => update('protectedBreak', e.target.checked)} />
+            <span>
+            Keep this time protected
             <span className="field-help" style={{ display: 'block' }}>
-              Protected activities are never moved or shortened automatically.
+              Use this for meals, rest, or appointments. PlanShift will never move or shorten protected time on its own.
             </span>
           </span>
         </label>
 
         <details open={advanced} onToggle={(e) => setAdvanced((e.target as HTMLDetailsElement).open)}>
-          <summary style={{ cursor: 'pointer', minHeight: 44, paddingTop: 10, fontWeight: 650 }}>Advanced constraints</summary>
+          <summary style={{ cursor: 'pointer', minHeight: 44, paddingTop: 10, fontWeight: 650 }}>More options</summary>
           <div className="stack" style={{ marginTop: 12 }}>
+            <div className="grid-2">
+              <div className="field">
+                <label htmlFor="category">What kind of activity is this?</label>
+                <select id="category" value={form.category} onChange={(e) => update('category', e.target.value as Category)}>
+                  {['personal', 'study', 'work', 'travel', 'health', 'social', 'rest', 'other'].map((c) => (
+                    <option key={c} value={c}>
+                      {c[0].toUpperCase() + c.slice(1)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="field">
+                <label htmlFor="priority">How much does it matter today?</label>
+                <select id="priority" value={form.priority} onChange={(e) => update('priority', e.target.value as Priority)}>
+                  <option value="essential">Must happen</option>
+                  <option value="important">Should happen</option>
+                  <option value="optional">Would be nice</option>
+                </select>
+              </div>
+            </div>
             <label className="checkbox">
               <input type="checkbox" checked={form.canShorten} onChange={(e) => update('canShorten', e.target.checked)} />
-              <span>May be shortened if time is short</span>
+              <span>It can be shorter if time is short</span>
             </label>
             {form.canShorten ? (
               <div className="field">
-                <label htmlFor="minDuration">Shortest acceptable length (minutes)</label>
+                <label htmlFor="minDuration">Shortest length that still counts (minutes)</label>
                 <input
                   id="minDuration"
                   type="number"
@@ -481,41 +570,41 @@ export function PlanEditor({ activityId }: { activityId?: string }) {
             ) : null}
 
             <div className="field">
-              <label htmlFor="deadline">Finish by (optional)</label>
+              <label htmlFor="deadline">It must finish by (optional)</label>
               <input id="deadline" type="time" value={form.deadlineTime} onChange={(e) => update('deadlineTime', e.target.value)} />
             </div>
 
             <div className="grid-2">
               <div className="field">
-                <label htmlFor="windowFrom">Only between (from)</label>
+                <label htmlFor="windowFrom">Only do it after (optional)</label>
                 <input id="windowFrom" type="time" value={form.windowFrom} onChange={(e) => update('windowFrom', e.target.value)} />
               </div>
               <div className="field">
-                <label htmlFor="windowTo">Only between (to)</label>
+                <label htmlFor="windowTo">…and before</label>
                 <input id="windowTo" type="time" value={form.windowTo} onChange={(e) => update('windowTo', e.target.value)} />
               </div>
             </div>
 
             <div className="grid-2">
               <div className="field">
-                <label htmlFor="bufferBefore">Buffer before (minutes)</label>
+                <label htmlFor="bufferBefore">Extra time before (minutes)</label>
                 <input id="bufferBefore" type="number" min={0} max={240} value={form.bufferBefore} onChange={(e) => update('bufferBefore', e.target.value)} />
               </div>
               <div className="field">
-                <label htmlFor="bufferAfter">Buffer after (minutes)</label>
+                <label htmlFor="bufferAfter">Extra time after (minutes)</label>
                 <input id="bufferAfter" type="number" min={0} max={240} value={form.bufferAfter} onChange={(e) => update('bufferAfter', e.target.value)} />
               </div>
             </div>
 
             <div className="field">
-              <label htmlFor="location">Place (optional)</label>
+              <label htmlFor="location">Where? (optional)</label>
               <input id="location" type="text" maxLength={60} value={form.location} onChange={(e) => update('location', e.target.value)} placeholder="e.g. Home, Library" />
               <span className="field-help">Changing place needs travel time. PlanShift does not guess how long that takes.</span>
             </div>
 
             {others.length > 0 ? (
               <fieldset>
-                <legend>Can only start after</legend>
+                <legend>What needs to happen first?</legend>
                 <div className="stack-sm">
                   {others.map((o) => (
                     <label key={o.id} className="checkbox">
@@ -537,8 +626,8 @@ export function PlanEditor({ activityId }: { activityId?: string }) {
             ) : null}
 
             <fieldset>
-              <legend>Needs</legend>
-              {plan.resources.length === 0 ? <p className="field-help">No resources yet. Add one below if this activity needs something.</p> : null}
+              <legend>What do you need for this?</legend>
+              {plan.resources.length === 0 ? <p className="field-help">Nothing listed yet. Add something below if this activity needs it.</p> : null}
               <div className="stack-sm">
                 {plan.resources.map((r) => (
                   <label key={r.id} className="checkbox">

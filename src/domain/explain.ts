@@ -1,5 +1,5 @@
 import type { Change, Plan, Proposal } from './schemas';
-import { formatDuration, formatRange } from './time';
+import { formatDuration, formatRange, formatTime } from './time';
 import { optionsFor } from './planner';
 
 export interface Explanation {
@@ -13,6 +13,8 @@ export interface Explanation {
 
 const REASON_TEXT: Record<string, string> = {
   moved_to_fit: 'to fit around what changed',
+  moved_earlier: 'to an earlier time',
+  extended_by_report: 'because you reported it is taking longer',
   shortened_to_fit: 'because there is not enough time for the full length',
   kept_as_planned: 'kept at its planned time',
   delayed_report: 'moved by the delay you reported',
@@ -25,6 +27,7 @@ const REASON_TEXT: Record<string, string> = {
   capacity_exceeded: 'outside the time you have available today',
   dependency_blocked: 'blocked until what it depends on is resolved',
   overlap_unresolved: 'still overlaps something else',
+  resource_unknown: 'because you do not know when it will be available again',
   removed: 'removed from the plan',
   scheduled: 'scheduled for the first time',
   location_changed: 'at the new place you reported',
@@ -38,6 +41,7 @@ function timeText(interval: { start: number; end: number } | null, tz: string): 
 export function explainProposal(proposal: Proposal, tz: string): Explanation {
   const changed = proposal.changes.filter((c) => c.kind !== 'unchanged' && c.kind !== 'conflict');
   const moved = changed.filter((c) => c.kind === 'move').length;
+  const extended = changed.filter((c) => c.kind === 'extend').length;
   const shortened = changed.filter((c) => c.kind === 'shorten').length;
   const deferred = changed.filter((c) => c.kind === 'defer').length;
   const cancelled = changed.filter((c) => c.kind === 'cancel').length;
@@ -46,6 +50,7 @@ export function explainProposal(proposal: Proposal, tz: string): Explanation {
 
   const facts: string[] = [];
   if (moved) facts.push(`${moved} ${moved === 1 ? 'activity moves' : 'activities move'}`);
+  if (extended) facts.push(`${extended} ${extended === 1 ? 'activity takes longer' : 'activities take longer'}`);
   if (shortened) facts.push(`${shortened} ${shortened === 1 ? 'activity is' : 'activities are'} shorter`);
   if (deferred) facts.push(`${deferred} ${deferred === 1 ? 'activity is' : 'activities are'} left off for now`);
   if (cancelled) facts.push(`${cancelled} ${cancelled === 1 ? 'activity is' : 'activities are'} marked cancelled or missed`);
@@ -65,6 +70,13 @@ export function explainProposal(proposal: Proposal, tz: string): Explanation {
       case 'move':
         text = `${title} moves from ${timeText(before?.scheduled ?? null, tz)} to ${timeText(after?.scheduled ?? null, tz)}, ${reason}.`;
         break;
+      case 'extend': {
+        const beforeMin = before?.scheduled ? Math.round((before.scheduled.end - before.scheduled.start) / 60000) : 0;
+        const afterMin = after?.scheduled ? Math.round((after.scheduled.end - after.scheduled.start) / 60000) : 0;
+        const extra = Math.max(0, afterMin - beforeMin);
+        text = `${title} now ends at ${after?.scheduled ? formatTime(after.scheduled.end, tz) : 'a later time'}, ${formatDuration(extra)} later than planned. Its planned work length stays ${formatDuration(before?.durationMin ?? beforeMin)}; the extra time is the overrun you reported.`;
+        break;
+      }
       case 'shorten': {
         const beforeMin = before?.scheduled ? Math.round((before.scheduled.end - before.scheduled.start) / 60000) : 0;
         const afterMin = after?.scheduled ? Math.round((after.scheduled.end - after.scheduled.start) / 60000) : 0;
@@ -105,6 +117,7 @@ export function explainProposal(proposal: Proposal, tz: string): Explanation {
       fixed_conflict: 'collides with a protected commitment',
       deadline_impossible: 'cannot finish before its deadline',
       resource_unavailable: 'needs something that is not available',
+      resource_unknown: 'needs something that is not available, and you do not know when it returns',
       dependency_blocked: 'is waiting on something else',
       capacity_exceeded: 'does not fit in the time you have left',
       travel_time_unknown: 'needs travel time that is not known',
@@ -118,13 +131,22 @@ export function explainProposal(proposal: Proposal, tz: string): Explanation {
 
   let headline: string;
   if (proposal.status === 'infeasible') {
-    headline = 'This change cannot be scheduled safely without your decision.';
+    headline = proposal.hardViolations.some((v) => /overlap/i.test(v))
+      ? 'These commitments overlap.'
+      : 'This change cannot be made safe automatically.';
   } else if (proposal.status === 'partial') {
-    headline = 'Some of your day can be repaired; one or more items still need your decision.';
+    const names = proposal.unresolved
+      .map((u) => proposal.candidate.activities.find((a) => a.id === u.activityId)?.title)
+      .filter((x): x is string => Boolean(x));
+    headline = names.length > 0
+      ? `Most of your day can stay. ${names.slice(0, 2).join(' and ')} still ${names.length === 1 ? 'needs' : 'need'} a time.`
+      : 'Most of your day can stay. One item still needs a decision.';
   } else if (changed.length === 0) {
     headline = 'Nothing needs to change. Your plan still works.';
+  } else if (changed.length === 1) {
+    headline = 'Only one thing needs to change.';
   } else {
-    headline = 'Your day can be repaired without touching protected commitments.';
+    headline = 'Your day can be adjusted. Your fixed commitments stay put.';
   }
 
   const next = proposal.nextActionId

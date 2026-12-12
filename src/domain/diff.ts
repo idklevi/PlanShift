@@ -65,18 +65,29 @@ export function diffPlans(base: Plan, candidate: Plan, opts: DiffOptions = {}): 
         reason = opts.reasonCodes?.get(id) ?? 'resource_alternative';
       }
       if (kind === 'unchanged' && !sameInterval(before.scheduled, after.scheduled)) {
-        if (before.scheduled === null && after.scheduled !== null) {
+        const beforeScheduled = before.scheduled;
+        const afterScheduled = after.scheduled;
+        if (beforeScheduled === null && afterScheduled !== null) {
           kind = 'move';
           reason = opts.reasonCodes?.get(id) ?? 'scheduled';
-        } else if (after.scheduled === null) {
+        } else if (afterScheduled === null) {
           kind = 'defer';
           reason = opts.reasonCodes?.get(id) ?? 'deferred';
-        } else if (minutes(after.scheduled) < minutes(before.scheduled)) {
-          kind = 'shorten';
-          reason = opts.reasonCodes?.get(id) ?? 'shortened_to_fit';
-        } else {
-          kind = 'move';
-          reason = opts.reasonCodes?.get(id) ?? 'moved_to_fit';
+        } else if (beforeScheduled !== null) {
+          const beforeStart = beforeScheduled.start;
+          const afterStart = afterScheduled.start;
+          const beforeEnd = beforeScheduled.end;
+          const afterEnd = afterScheduled.end;
+          if (afterStart === beforeStart && afterEnd > beforeEnd) {
+            kind = 'extend';
+            reason = opts.reasonCodes?.get(id) ?? 'extended_by_report';
+          } else if (minutes(after.scheduled) < minutes(before.scheduled)) {
+            kind = 'shorten';
+            reason = opts.reasonCodes?.get(id) ?? 'shortened_to_fit';
+          } else {
+            kind = 'move';
+            reason = opts.reasonCodes?.get(id) ?? (afterStart < beforeStart ? 'moved_earlier' : 'moved_to_fit');
+          }
         }
       }
       if (kind === 'unchanged' && before.locationId !== after.locationId) {

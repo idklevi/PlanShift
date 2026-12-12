@@ -12,7 +12,7 @@ This is an honest list of what PlanShift does not do, what was not tested, and w
 - **Heuristic placement.** The planner is deterministic but greedy per activity with bounded candidate search (1,000 checks, 1.5 s per proposal). On very dense days it may report `partial` or `infeasible` even when a better packing exists. It will never return an invalid schedule.
 - **No optimization across strategies.** Each strategy is computed independently; the score is a transparent weighted sum, not a global optimum.
 - **No automatic completion.** Time passing never marks work complete. You record actual start/end yourself.
-- **No notifications or reminders.** No push, no alarms, no background sync.
+- **No reliable notifications or reminders.** The browser permission can be requested, but the app does not promise background alarms, push or sync. Use the `.ics` export for calendar alerts.
 - **Fixed appointments that cannot fit are shown as conflicts**, never moved to another day. If you want to move them, edit them explicitly.
 
 ## Data and sync
@@ -20,7 +20,7 @@ This is an honest list of what PlanShift does not do, what was not tested, and w
 - **No accounts, cloud sync or multi-device merge.** Data lives in this browser profile only.
 - **Storage can be evicted** by the browser or OS (especially under storage pressure or private browsing). Export JSON backups.
 - **Memory fallback is temporary.** If IndexedDB cannot be opened, the app runs in a clearly labelled memory mode; everything is lost on reload.
-- **No migrations yet.** Only database schema v1 exists. A future version change will need a migration; older fixtures were not migrated in tests.
+- **Settings migration only.** Older settings are filled with new 2.0 preference defaults by schema parsing, and this is covered by an integration test. There is no general database-version migration beyond schema v1.
 - **History is capped** at 50 revisions per plan; older snapshots are pruned.
 - **Two tabs are not synchronised live.** The repository rejects stale commits, but the UI does not listen for changes from another tab; reload to see them.
 - **Backup import limits:** 5 MB, validated with Zod, duplicate plan IDs rejected. Replacing data requires confirmation in the UI.
@@ -35,7 +35,7 @@ This is an honest list of what PlanShift does not do, what was not tested, and w
 - **Updates are prompt-based.** A new version waits for the user to tap "Reload"; there is no silent reload.
 - **No push notifications**, so no background reminders.
 - **Offline API calls fail** rather than returning cached HTML; AI is simply unavailable offline.
-- **Bundle size** is about 748 KB raw / 225 KB gzip in one chunk. There is no route-level code splitting yet; first load on slow networks may be noticeable. Workbox precaches 15 entries (~767 KiB).
+- **Bundle size** is about 803 KB raw / 239 KB gzip in one chunk. There is no route-level code splitting yet; first load on slow networks may be noticeable. Workbox precaches 20 entries (~1,003 KiB).
 - **Browser storage persistence** (`navigator.storage.persist`) is not requested.
 
 ## AI
@@ -52,8 +52,13 @@ This is an honest list of what PlanShift does not do, what was not tested, and w
 
 ## Accessibility and UX
 
-- **No formal accessibility audit.** Native controls, focus trapping/restoration, live-region toasts, reduced-motion support and 320 px layout are implemented, but no screen-reader or axe run was recorded.
-- **Keyboard journey and zoom were not end-to-end tested.**
+- **Automated accessibility checks, not a formal audit.** Playwright + axe scans Today, Recovery, Review and Settings with WCAG 2.0/2.1/2.2 A/AA tags and reports no serious or critical violations. No screen-reader session, disabled-user study or manual WCAG conformance audit has been completed.
+- **Keyboard and zoom are covered by implementation and layout tests, not a full manual journey.** Focus moves to main on route change, dialogs trap focus and Escape closes them, and layouts are checked at 320, 390, 430, 768 and 1280 px. 200% text zoom and all browser/OS combinations are not exhaustively tested.
+- **Calm mode is a visual and information-reduction option.** It is not a clinical intervention and has not been evaluated for anxiety, attention or fatigue.
+- **One-Step is a route, not a separate saved experience.** It always opens on the current step and does not keep its own plan or history.
+- **Unknown values stay unknown.** When a duration or return time is missing, PlanShift shows conditional guidance rather than producing a complete schedule. A person who wants an exact new plan must supply the missing value.
+- **The offline phrase checker is deliberately small.** It recognises a limited set of English phrases and returns nothing for anything else. It is not a general natural-language system.
+- **AI help requires a configured gateway.** When the gateway is absent or offline, the AI option is unavailable; the manual and offline paths still work.
 - **English-only UI** in this build.
 - **12-hour clock** is a setting; default is 24-hour.
 
@@ -61,4 +66,4 @@ This is an honest list of what PlanShift does not do, what was not tested, and w
 
 - The demo server has no TLS of its own; it is meant to sit behind a TLS terminator. Do not expose it directly on the public internet over HTTP.
 - No structured logging, metrics or error reporting service is configured. The gateway logs nothing about user text; provider errors are returned as generic codes.
-- No CI pipeline is included; commands are documented in the README.
+- No CI pipeline is included; commands are documented in the README. The 2.0 evidence was produced by running the commands locally in this sandbox.

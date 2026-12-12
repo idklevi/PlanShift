@@ -1,27 +1,39 @@
 # PlanShift
 
-PlanShift is an offline-first, mobile-first **plan recovery PWA**. You keep the day you actually have: report what changed, review up to three deterministic recovery options, and approve one. Nothing changes until you approve it, completed work and protected commitments are never silently moved, and every accepted change can be undone or inspected in History.
+PlanShift 2.0 is an offline-first, mobile-first **plan recovery PWA** built for cognitively accessible use. You keep the day you actually have: say what changed, review one recommended plan, and approve it. Nothing changes until you approve it, completed work and protected commitments are never silently moved, and every accepted change can be undone or inspected in History.
+
+Four experience options share the same data and engine: **Standard** (one clear recommendation), **Calm** (no decoration or progress counts), **One-Step** (one activity and one main button), and **Advanced** (scores and full search details). Recovery is guided, unknown durations and return times stay unknown, and unfinished reports are saved against the plan revision.
 
 Built for the TechX CogniCraft 2026 solo hackathon. The app is a real installable PWA (not an APK or WebView), the scheduler is deterministic and local, and AI is an optional helper behind a server-side gateway.
 
-- Live preview (while the task sandbox is running): <https://4173-iz2ouisjifv4nxnl1uren-57f66c5c.sg1.manus.computer>
+- Live site (owner-only visibility): <https://planshift-aswqea7c.manus.space>
+- Preview while the sandbox is running: <https://4173-iz2ouisjifv4nxnl1uren-57f66c5c.sg1.manus.computer>
 - Source archive: `dist/planshift-source.zip` (created next to the project, excludes `node_modules`, `.git`, real `.env` files)
+
+The 2.0 feature matrix, screenshots and verified results are in [`docs/planshift-2.0.md`](docs/planshift-2.0.md). A usability session plan is in [`docs/usability-guide.md`](docs/usability-guide.md), and a five-minute presentation is in [`docs/demo-script.md`](docs/demo-script.md).
 
 ## What works
 
 | Area | Status |
 | --- | --- |
 | Day planning: add/edit/delete fixed or flexible activities, dependencies, buffers, resources, deadlines, allowed windows | Working |
-| Timeline, current/next action, progress, Focus mode | Working |
+| Today dashboard: current card, one primary action, next step, completion card, undo, full-day details | Working |
+| Experience options: Standard, Calm, One-Step, Advanced on the same plans | Working |
+| Guided recovery with presets, offline phrase checker, optional AI/voice, “I don’t know what to do” | Working |
+| Unknown duration and unknown resource availability: conditional guidance, no invented values | Working |
+| Persistent recovery drafts tied to plan and revision, with stale warnings | Working |
+| Six isolated example scenarios with consistent simulated clocks | Working |
+| Onboarding, replayable welcome, Help screen, plain-language activity editor | Working |
+| Recovery drafts, progress visibility, colour intensity and calm-mode settings | Working |
 | Disruption reporting: 11 kinds (missed, delay, cancelled, rescheduled, overrun, resource unavailable, new commitment, reduced capacity, location change, interrupted, other) | Working |
 | Deterministic local recovery engine with three strategies (Familiar, Protect what matters, Lighter day) | Working |
 | Independent candidate validator (completed, locked, fixed, overlap, dependency, resource, horizon, past-move checks) | Working |
-| Review → approve → undo → revision history → restore | Working |
+| Review → one recommended plan → approve → undo → revision history → restore | Working |
 | IndexedDB persistence (Dexie), memory fallback that is clearly labelled | Working |
 | Offline app shell and saved days (Workbox service worker, prompt-based updates) | Working |
 | JSON backup export/import (replace or merge) | Working |
 | Calendar `.ics` export and bounded import | Working |
-| Optional AI interpretation of a free-text report (consent-gated, server-side key, demo code optional) | Working locally; Worker source included, not deployed |
+| Optional AI interpretation of a free-text report (consent-gated, off by default, server-side key) | Working when a gateway is configured; Worker source included, not deployed |
 | Routines (save a set of activities, apply to another day) | Working |
 | Activity splitting, automatic travel-time estimation, push notifications, cross-device sync | **Not implemented** — see `docs/limitations.md` |
 
@@ -57,9 +69,9 @@ AI_ENABLED=false npm run demo:serve            # static PWA + /api/capabilities 
 
 ```bash
 npm run typecheck             # tsc -b, strict
-npm test                      # Vitest: unit, integration (fake IndexedDB) and gateway tests
+npm test                      # Vitest: 107 unit, integration (fake IndexedDB) and gateway tests
 npx playwright install chromium
-npm run test:e2e              # builds, previews on 127.0.0.1:4175, runs Chromium E2E
+npm run test:e2e              # builds, previews on 127.0.0.1:4175, runs 14 Chromium tests including axe
 ```
 
 Latest measured results are recorded in `docs/evidence.md`. The mandatory-case matrix (D01–D45) is mapped to tests in `docs/validation.md`.

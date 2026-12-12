@@ -15,6 +15,7 @@ import { HistoryScreen } from '../screens/History';
 import { SettingsScreen } from '../screens/Settings';
 import { InstallHelpScreen } from '../screens/InstallHelp';
 import { PrivacyScreen } from '../screens/Privacy';
+import { HelpScreen } from '../screens/Help';
 import { useInstall } from '../hooks/useInstall';
 import { useConnectivity } from '../hooks/useConnectivity';
 
@@ -22,7 +23,7 @@ const NAV: Array<{ href: string; label: string; icon: IconName; match: (p: strin
   { href: '/', label: 'Today', icon: 'today', match: (p) => p === '/' },
   { href: '/routines', label: 'Routines', icon: 'routines', match: (p) => p.startsWith('/routines') },
   { href: '/history', label: 'History', icon: 'history', match: (p) => p.startsWith('/history') },
-  { href: '/settings', label: 'Settings', icon: 'settings', match: (p) => p.startsWith('/settings') || p.startsWith('/privacy') || p.startsWith('/install') },
+  { href: '/settings', label: 'Settings', icon: 'settings', match: (p) => p.startsWith('/settings') || p.startsWith('/privacy') || p.startsWith('/install') || p.startsWith('/help') },
 ];
 
 function useTheme() {
@@ -30,6 +31,8 @@ function useTheme() {
   const theme = app.settings?.defaultPreferences.theme ?? 'system';
   const textScale = app.settings?.defaultPreferences.textScale ?? 'normal';
   const reduceMotion = app.settings?.defaultPreferences.reduceMotion ?? false;
+  const calmMode = app.settings?.defaultPreferences.calmMode ?? false;
+  const colorIntensity = app.settings?.defaultPreferences.colorIntensity ?? 'full';
 
   useEffect(() => {
     const root = document.documentElement;
@@ -46,7 +49,9 @@ function useTheme() {
   useEffect(() => {
     document.documentElement.dataset.textScale = textScale;
     document.body.classList.toggle('reduce-motion', reduceMotion);
-  }, [textScale, reduceMotion]);
+    document.documentElement.dataset.calm = calmMode ? 'true' : 'false';
+    document.documentElement.dataset.color = colorIntensity;
+  }, [textScale, reduceMotion, calmMode, colorIntensity]);
 }
 
 function Routes({ path }: { path: string }) {
@@ -62,6 +67,7 @@ function Routes({ path }: { path: string }) {
   if (path === '/settings') return <SettingsScreen />;
   if (path === '/install') return <InstallHelpScreen />;
   if (path === '/privacy') return <PrivacyScreen />;
+  if (path === '/help') return <HelpScreen />;
   return (
     <div className="screen screen--narrow">
       <h1>That page does not exist</h1>
@@ -113,6 +119,7 @@ export function App() {
   const path = usePath();
   useTheme();
   useConnectivity();
+  const hideNav = path === '/recovery' || path === '/review' || path === '/focus';
 
   useEffect(() => {
     void store.init();
@@ -122,6 +129,13 @@ export function App() {
     if (!app.ready) return;
     void import('./pwa').then((m) => m.registerServiceWorker());
   }, [app.ready]);
+
+  useEffect(() => {
+    const main = document.getElementById('main');
+    if (!main) return;
+    main.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [path]);
 
   return (
     <div className="app-shell">
@@ -181,7 +195,7 @@ export function App() {
 
       <InstallBar />
 
-      <nav className="bottom-nav" aria-label="Main">
+      {!hideNav ? <nav className="bottom-nav" aria-label="Main">
         <div className="bottom-nav-inner">
           <span className="nav-brand">
             <BrandMark />
@@ -200,7 +214,7 @@ export function App() {
             </button>
           ))}
         </div>
-      </nav>
+      </nav> : null}
 
       <AccessibleToast />
     </div>

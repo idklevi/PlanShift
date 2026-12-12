@@ -6,11 +6,13 @@ Commands:
 
 ```bash
 npm run typecheck     # tsc -b, strict: pass
-npm test              # Vitest: 5 files, 93 tests: pass
-npm run test:e2e      # Playwright production build + preview, 6 tests: pass
+npm test              # Vitest: 6 files, 107 tests: pass
+npm run test:e2e      # Playwright production build + preview, 14 tests: pass
 ```
 
-Latest run: 2026-12-12, 93/93 unit+integration+gateway tests and 6/6 E2E tests passed. Raw output excerpts are in `docs/evidence.md`.
+Latest run: 2026-12-12 (PlanShift 2.0), 107/107 unit+integration+gateway tests and 14/14 E2E tests passed. E2E coverage includes onboarding, guided recovery, unknown-duration guidance, One-Step, calm mode, persistence, offline reload, history, axe scans of four screens, and layouts at 320/390/430/768/1280 px.
+
+The 2.0 additions are covered by `tests/unit/features.test.ts` (offline phrase checker, extension classification, planner stability, unknown duration/resource, conditional guidance, sample clocks and the water example), the settings migration test in `tests/integration/repository.test.ts`, and `tests/e2e/app.spec.ts`.
 
 ## Mandatory domain cases (section 12.1)
 
@@ -112,7 +114,7 @@ The provider is mocked at the gateway boundary (`tests/gateway/gateway.test.mjs`
 | E07 no AI key / 429 / slow provider | Gateway tests cover AI off and 429; UI fallback not browser-tested |
 | E08 two tabs stale proposal | Not automated |
 | E09 app update | Not automated (prompt-mode update banner exists) |
-| E10 320 px | Pass (no horizontal overflow); 390 px default in E2E; 768/1280, zoom and keyboard-only journey not automated |
+| E10 | 320 px | Pass (no horizontal overflow); E2E also checks 390/430/768/1280 px; 200% zoom and a full keyboard-only journey are not automated |
 | E11 backup import/export, ICS export | Repository + ICS tests pass; browser download/upload not automated |
 | E12 no external requests in offline core | Not verified with a network log; the app has no runtime API calls except optional AI |
 | E13 real mobile install/airplane mode | **Not run** — no physical device |
@@ -125,5 +127,5 @@ The provider is mocked at the gateway boundary (`tests/gateway/gateway.test.mjs`
 
 - No physical-device install test; no iOS Safari test. Installability is verified through the manifest, icons, service worker and Chromium only.
 - The Cloudflare Worker was bundle-checked with esbuild but never deployed or run under `wrangler dev` here.
-- No automated accessibility audit (axe or manual screen reader). Native controls, focus management and 320 px layout were implemented but not audited.
+- Automated axe scans report no serious or critical violations on Today, Recovery, Review and Settings. This is not a full manual WCAG audit, and no screen-reader session has been recorded.
 - Splitting (D18) and travel-time inference (D23) are not implemented and are documented as such.

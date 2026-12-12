@@ -76,6 +76,34 @@ afterEach(async () => {
 });
 
 describe('persistence and revisions', () => {
+  it('fills new 2.0 preferences when older settings are opened', async () => {
+    const database = freshDb();
+    const store = new DexieStore(database);
+    const legacyPrefs = { ...DEFAULT_PREFERENCES } as Record<string, unknown>;
+    delete legacyPrefs.experience;
+    delete legacyPrefs.progressVisible;
+    delete legacyPrefs.colorIntensity;
+    await database.settings.put({
+      id: 'app',
+      timeZone: TZ,
+      hour12: false,
+      onboarded: true,
+      aiEnabled: false,
+      aiShareConsentVersion: null,
+      defaultPreferences: legacyPrefs as unknown as typeof DEFAULT_PREFERENCES,
+      samplePlanIds: [],
+      installPromptDismissedAt: null,
+      notificationsAsked: false,
+      updatedAt: NOW,
+    });
+    const repo = new Repository(store, clock());
+    const settings = await repo.init(TZ, DEFAULT_PREFERENCES);
+    expect(settings.onboarded).toBe(true);
+    expect(settings.defaultPreferences.experience).toBe('standard');
+    expect(settings.defaultPreferences.progressVisible).toBe(true);
+    expect(settings.defaultPreferences.colorIntensity).toBe('full');
+  });
+
   it('D01 persists a plan across database re-open', async () => {
     const database = freshDb();
     const repo = new Repository(new DexieStore(database), clock());
