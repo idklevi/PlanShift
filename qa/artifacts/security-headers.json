@@ -1,10 +1,10 @@
 {
   "headers": {
-    "date": "Sat, 12 Dec 2026 15:42:15 GMT",
+    "date": "Sat, 12 Dec 2026 15:46:59 GMT",
     "content-type": "text/html; charset=utf-8",
     "transfer-encoding": "chunked",
     "connection": "keep-alive",
-    "cf-ray": "a68dd67cf9379c65-SIN",
+    "cf-ray": "a68ddd6d8a2ff930-SIN",
     "cache-control": "no-cache, no-store, must-revalidate",
     "expires": "0",
     "server": "cloudflare",
@@ -14,7 +14,7 @@
     "permissions-policy": "camera=(), microphone=(), geolocation=()",
     "referrer-policy": "strict-origin-when-cross-origin",
     "service-worker-allowed": "/",
-    "x-cloud-trace-context": "351d02e7362a083995dc312e535534ec",
+    "x-cloud-trace-context": "a65c529f6734d4b7b3c136ada51773a8",
     "x-content-type-options": "nosniff",
     "x-frame-options": "DENY",
     "x-manus-proxy-mode": "routed-server/1",
