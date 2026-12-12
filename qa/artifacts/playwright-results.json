@@ -5,9 +5,7 @@
       "/home/ubuntu/planshift/node_modules/.bin/playwright",
       "test",
       "-c",
-      "playwright.qa.config.ts",
-      "-g",
-      "QA-001|QA-007|QA-011|QA-003"
+      "playwright.qa.config.ts"
     ],
     "configFile": "/home/ubuntu/planshift/playwright.qa.config.ts",
     "rootDir": "/home/ubuntu/planshift/tests/qa",
@@ -37,7 +35,7 @@
         "testDir": "/home/ubuntu/planshift/tests/qa",
         "testIgnore": [],
         "testMatch": [
-          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+          "/.*\\.spec\\.ts/"
         ],
         "timeout": 45000
       }
@@ -56,7 +54,7 @@
         "testDir": "/home/ubuntu/planshift/tests/qa",
         "snapshotDir": "/home/ubuntu/planshift/tests/qa",
         "testIgnore": [],
-        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "testMatch": {},
         "timeout": 45000,
         "use": {
           "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/160.0.8195.19 Safari/537.36",
@@ -72,7 +70,7 @@
             "width": 1920,
             "height": 1080
           },
-          "baseURL": "https://planshift-aswqea7c.manus.space",
+          "baseURL": "http://127.0.0.1:4176",
           "trace": "retain-on-failure",
           "screenshot": "only-on-failure"
         },
@@ -137,12 +135,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 3623,
+                      "duration": 476,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T15:46:49.491Z",
+                      "startTime": "2026-12-12T16:50:01.002Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -153,6 +151,40 @@
               "id": "45efdff6a4d2e1f7e786-da506947d8ca2459b39d",
               "file": "audit.spec.ts",
               "line": 45,
+              "column": 3
+            },
+            {
+              "title": "QA-002 route manifest lists every public app route",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 22,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:50:01.605Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "45efdff6a4d2e1f7e786-e187ba7eb20f90b1b6b3",
+              "file": "audit.spec.ts",
+              "line": 56,
               "column": 3
             },
             {
@@ -171,12 +203,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 4196,
+                      "duration": 2386,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T15:46:53.294Z",
+                      "startTime": "2026-12-12T16:50:01.632Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -187,6 +219,108 @@
               "id": "45efdff6a4d2e1f7e786-b486004661db98bf5f23",
               "file": "audit.spec.ts",
               "line": 66,
+              "column": 3
+            },
+            {
+              "title": "QA-004 early journey warns inline and persists after explicit day extension",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2214,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:50:04.027Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "45efdff6a4d2e1f7e786-71c6a13b15bf2a21b865",
+              "file": "audit.spec.ts",
+              "line": 104,
+              "column": 3
+            },
+            {
+              "title": "QA-005 train delay warning does not move downstream dinner",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1429,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:50:06.245Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "45efdff6a4d2e1f7e786-2008cf703251d2436742",
+              "file": "audit.spec.ts",
+              "line": 142,
+              "column": 3
+            },
+            {
+              "title": "QA-006 snooze hides the current check-in",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 993,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:50:07.681Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "45efdff6a4d2e1f7e786-f112f647b044c87fc814",
+              "file": "audit.spec.ts",
+              "line": 157,
               "column": 3
             },
             {
@@ -205,12 +339,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1275,
+                      "duration": 31,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T15:46:57.495Z",
+                      "startTime": "2026-12-12T16:50:08.678Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -221,6 +355,142 @@
               "id": "45efdff6a4d2e1f7e786-147bf815b9e45a551948",
               "file": "audit.spec.ts",
               "line": 165,
+              "column": 3
+            },
+            {
+              "title": "QA-008 UI explains unavailable live lookup and keeps manual entry usable",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 750,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:50:08.712Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "45efdff6a4d2e1f7e786-bba2d15bd3c2a7d54f96",
+              "file": "audit.spec.ts",
+              "line": 197,
+              "column": 3
+            },
+            {
+              "title": "QA-009 mocked real alternative is staged and committed only on approval",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1423,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:50:09.466Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "45efdff6a4d2e1f7e786-4c3d91b2f652f1e1e617",
+              "file": "audit.spec.ts",
+              "line": 206,
+              "column": 3
+            },
+            {
+              "title": "QA-022 keeping the original plan after staging leaves no mutation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1161,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:50:10.894Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "45efdff6a4d2e1f7e786-a159a55220d25d4e8e83",
+              "file": "audit.spec.ts",
+              "line": 289,
+              "column": 3
+            },
+            {
+              "title": "QA-010 accessibility scan of transport surfaces",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3396,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:50:12.059Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "45efdff6a4d2e1f7e786-64dc7852f5514741c33d",
+              "file": "audit.spec.ts",
+              "line": 339,
               "column": 3
             },
             {
@@ -239,12 +509,12 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 616,
+                      "duration": 14,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-12T15:46:58.775Z",
+                      "startTime": "2026-12-12T16:50:15.460Z",
                       "annotations": [],
                       "attachments": []
                     }
@@ -256,6 +526,380 @@
               "file": "audit.spec.ts",
               "line": 357,
               "column": 3
+            },
+            {
+              "title": "QA-012 performance and resource transfer evidence",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 349,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:50:15.477Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "45efdff6a4d2e1f7e786-7bee36318a08bcf92a34",
+              "file": "audit.spec.ts",
+              "line": 387,
+              "column": 3
+            },
+            {
+              "title": "QA-013 mobile 320px reflow on journey form",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 524,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:50:15.829Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "45efdff6a4d2e1f7e786-7ecede2398f721086515",
+              "file": "audit.spec.ts",
+              "line": 408,
+              "column": 3
+            },
+            {
+              "title": "QA-014 manifest and service worker are reachable",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 18,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:50:16.357Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "45efdff6a4d2e1f7e786-39383c28665cb2af0e4d",
+              "file": "audit.spec.ts",
+              "line": 416,
+              "column": 3
+            },
+            {
+              "title": "QA-015 station aliases resolve to canonical station identity",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2296,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:50:16.377Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "45efdff6a4d2e1f7e786-221df8361bc9d46ff805",
+              "file": "audit.spec.ts",
+              "line": 426,
+              "column": 3
+            },
+            {
+              "title": "QA-016 Malayalam title persists without corruption",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 813,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:50:18.676Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "45efdff6a4d2e1f7e786-b6c7cadcfd1e30153ee4",
+              "file": "audit.spec.ts",
+              "line": 453,
+              "column": 3
+            },
+            {
+              "title": "QA-017 keyboard focus reaches and operates the journey form",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 813,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:50:19.493Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "45efdff6a4d2e1f7e786-3b71608665ec2694bd61",
+              "file": "audit.spec.ts",
+              "line": 469,
+              "column": 3
+            },
+            {
+              "title": "QA-018 200 percent text zoom does not create horizontal overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 996,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:50:20.309Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "45efdff6a4d2e1f7e786-09e347478f1ed71b3179",
+              "file": "audit.spec.ts",
+              "line": 485,
+              "column": 3
+            },
+            {
+              "title": "QA-019 unknown route shows a recoverable 404 screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 438,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:50:21.309Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "45efdff6a4d2e1f7e786-0062fe53fda476b0a568",
+              "file": "audit.spec.ts",
+              "line": 514,
+              "column": 3
+            },
+            {
+              "title": "QA-020 help route works and is registered in the manifest",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 332,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:50:21.751Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "45efdff6a4d2e1f7e786-d9ab293f0efb9bb4f39f",
+              "file": "audit.spec.ts",
+              "line": 521,
+              "column": 3
+            },
+            {
+              "title": "QA-021 privacy screen states local-only storage",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 303,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:50:22.086Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "45efdff6a4d2e1f7e786-d727366043b6e3a72937",
+              "file": "audit.spec.ts",
+              "line": 529,
+              "column": 3
+            },
+            {
+              "title": "QA-023 200 percent text zoom reflows across all required widths",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3413,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-12T16:50:22.392Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "45efdff6a4d2e1f7e786-bf717351d89c15efeeca",
+              "file": "audit.spec.ts",
+              "line": 535,
+              "column": 3
             }
           ]
         }
@@ -264,9 +908,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-12T15:46:48.509Z",
-    "duration": 10932.344000000001,
-    "expected": 4,
+    "startTime": "2026-12-12T16:50:00.052Z",
+    "duration": 25812.815,
+    "expected": 23,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

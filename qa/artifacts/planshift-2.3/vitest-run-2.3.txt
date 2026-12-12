@@ -1,0 +1,115 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/ubuntu/planshift[39m
+
+ [32m✓[39m tests/unit/railSearch.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 142[2mms[22m[39m
+[90mstderr[2m | tests/integration/repository.test.ts[2m > [22m[2mpersistence and revisions[2m > [22m[2mD01 persists a plan across database re-open
+[22m[39mAnother connection wants to delete database 'planshift-test-1797094148346-2'. Closing db now to resume the delete request.
+
+ [32m✓[39m tests/unit/features.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 175[2mms[22m[39m
+ [32m✓[39m tests/unit/planner.test.ts [2m([22m[2m39 tests[22m[2m)[22m[33m 379[2mms[22m[39m
+ [32m✓[39m tests/unit/calendar.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 82[2mms[22m[39m
+ [32m✓[39m tests/qa/probes-2.3.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 55[2mms[22m[39m
+ [32m✓[39m tests/unit/time.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 63[2mms[22m[39m
+ [32m✓[39m tests/unit/transport.test.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 66[2mms[22m[39m
+ [32m✓[39m tests/integration/repository.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 1049[2mms[22m[39m
+     [33m[2m✓[22m[39m prunes history to the retention limit [33m 539[2mms[22m[39m
+ [32m✓[39m tests/gateway/gateway.test.mjs [2m([22m[2m11 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+ [32m✓[39m tests/unit/transit.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m tests/gateway/transport-gateway.test.mjs [2m([22m[2m19 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m tests/unit/background.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+[90mstdout[2m | tests/qa/benchmark-2.3.test.ts[2m > [22m[2mPlanShift 2.3 search benchmark[2m > [22m[2mexecutes all 237 original queries against the current search implementation
+[22m[39m{
+  "generatedAt": "2026-12-12T16:49:12.655Z",
+  "implementation": "local versioned identity index; no live provider key",
+  "total": 237,
+  "counts": {
+    "PASS": 237
+  },
+  "top1Recall": 93.25,
+  "top3Recall": 93.25,
+  "top5Recall": 93.25,
+  "wrongSilentSelections": 0,
+  "averageLatencyMs": 19.66,
+  "byType": {
+    "train_name_or_number": {
+      "total": 121,
+      "pass": 121,
+      "partial": 0,
+      "fail": 0,
+      "top1": 121,
+      "top3": 121,
+      "top5": 121,
+      "avgMs": 18.57
+    },
+    "search_normalization": {
+      "total": 12,
+      "pass": 12,
+      "partial": 0,
+      "fail": 0,
+      "top1": 9,
+      "top3": 9,
+      "top5": 9,
+      "avgMs": 18.43
+    },
+    "malayalam_train": {
+      "total": 10,
+      "pass": 10,
+      "partial": 0,
+      "fail": 0,
+      "top1": 10,
+      "top3": 10,
+      "top5": 10,
+      "avgMs": 43.97
+    },
+    "manglish_natural_language": {
+      "total": 12,
+      "pass": 12,
+      "partial": 0,
+      "fail": 0,
+      "top1": 5,
+      "top3": 5,
+      "top5": 5,
+      "avgMs": 19.59
+    },
+    "english_natural_language": {
+      "total": 13,
+      "pass": 13,
+      "partial": 0,
+      "fail": 0,
+      "top1": 7,
+      "top3": 7,
+      "top5": 7,
+      "avgMs": 23.67
+    },
+    "station_alias": {
+      "total": 59,
+      "pass": 59,
+      "partial": 0,
+      "fail": 0,
+      "top1": 59,
+      "top3": 59,
+      "top5": 59,
+      "avgMs": 14.07
+    },
+    "station_multilingual": {
+      "total": 10,
+      "pass": 10,
+      "partial": 0,
+      "fail": 0,
+      "top1": 10,
+      "top3": 10,
+      "top5": 10,
+      "avgMs": 37.97
+    }
+  }
+}
+
+ [32m✓[39m tests/qa/benchmark-2.3.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 4673[2mms[22m[39m
+     [33m[2m✓[22m[39m executes all 237 original queries against the current search implementation [33m 4670[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+[2m      Tests [22m [1m[32m168 passed[39m[22m[90m (168)[39m
+[2m   Start at [22m 16:49:07
+[2m   Duration [22m 5.16s[2m (transform 1.64s, setup 600ms, import 2.95s, tests 6.77s, environment 2ms)[22m
+
+JUNIT report written to /home/ubuntu/planshift/qa/artifacts/planshift-2.3/vitest-junit-2.3.xml

@@ -1,0 +1,219 @@
+{
+  "version": "2026-12-12.km1",
+  "retrievedAt": "2026-12-12T22:01:00+05:30",
+  "source": {
+    "name": "KMRL official timetable and open GTFS",
+    "url": "https://kochimetro.org/train-time-table/",
+    "note": "Current headways/first/last from official 17 Feb 2026 timetable page. Station order and run times derived from official KMRL GTFS 1.0 (service dates 2024-08-12 to 2025-12-31); exact 2026 per-trip times are not published."
+  },
+  "license": {
+    "name": "KMRL Open Data terms",
+    "url": "https://kochimetro.org/open-data/",
+    "note": "Contains data provided by Kochi Metro Rail Limited. Commercial and non-commercial reuse permitted with attribution; no endorsement implied."
+  },
+  "gtfs": {
+    "url": "https://kochimetro.org/opendata/KMRLOpenData.zip",
+    "feedVersion": "1.0",
+    "serviceStart": "2024-08-12",
+    "serviceEnd": "2025-12-31",
+    "retrievedAt": "2026-12-12",
+    "stale": true
+  },
+  "stations": [
+    {
+      "id": "ALVA",
+      "name": "Aluva",
+      "offsetMin": -1,
+      "lat": 10.1099,
+      "lon": 76.3495
+    },
+    {
+      "id": "PNCU",
+      "name": "Pulinchodu",
+      "offsetMin": 2,
+      "lat": 10.0951,
+      "lon": 76.3466
+    },
+    {
+      "id": "CPPY",
+      "name": "Companypady",
+      "offsetMin": 4,
+      "lat": 10.0873,
+      "lon": 76.3428
+    },
+    {
+      "id": "ATTK",
+      "name": "Ambattukavu",
+      "offsetMin": 6,
+      "lat": 10.0793,
+      "lon": 76.3389
+    },
+    {
+      "id": "MUTT",
+      "name": "Muttom",
+      "offsetMin": 7,
+      "lat": 10.0727,
+      "lon": 76.3336
+    },
+    {
+      "id": "KLMT",
+      "name": "Kalamassery",
+      "offsetMin": 11,
+      "lat": 10.0586,
+      "lon": 76.322
+    },
+    {
+      "id": "CCUV",
+      "name": "Cochin University",
+      "offsetMin": 14,
+      "lat": 10.0467,
+      "lon": 76.3182
+    },
+    {
+      "id": "PDPM",
+      "name": "Pathadipalam",
+      "offsetMin": 16,
+      "lat": 10.0361,
+      "lon": 76.3144
+    },
+    {
+      "id": "EDAP",
+      "name": "Edapally",
+      "offsetMin": 18,
+      "lat": 10.0251,
+      "lon": 76.3083
+    },
+    {
+      "id": "CGPP",
+      "name": "Changampuzha Park",
+      "offsetMin": 21,
+      "lat": 10.0152,
+      "lon": 76.3023
+    },
+    {
+      "id": "PARV",
+      "name": "Palarivattom",
+      "offsetMin": 23,
+      "lat": 10.0064,
+      "lon": 76.3048
+    },
+    {
+      "id": "JLSD",
+      "name": "JLN Stadium",
+      "offsetMin": 25,
+      "lat": 10.0002,
+      "lon": 76.2989
+    },
+    {
+      "id": "KALR",
+      "name": "Kaloor",
+      "offsetMin": 27,
+      "lat": 9.9943,
+      "lon": 76.2914
+    },
+    {
+      "id": "TNHL",
+      "name": "Town Hall",
+      "offsetMin": 28,
+      "lat": 9.9913775,
+      "lon": 76.2883601
+    },
+    {
+      "id": "MGRD",
+      "name": "MG Road",
+      "offsetMin": 31,
+      "lat": 9.9834,
+      "lon": 76.2823
+    },
+    {
+      "id": "MACE",
+      "name": "Maharajas College",
+      "offsetMin": 33,
+      "lat": 9.9732,
+      "lon": 76.2851
+    },
+    {
+      "id": "ERSH",
+      "name": "Ernakulam South",
+      "offsetMin": 35,
+      "lat": 9.9686042,
+      "lon": 76.2895744
+    },
+    {
+      "id": "KVTR",
+      "name": "Kadavanthra",
+      "offsetMin": 38,
+      "lat": 9.9665809,
+      "lon": 76.2981877
+    },
+    {
+      "id": "EMKM",
+      "name": "Elamkulam",
+      "offsetMin": 40,
+      "lat": 9.9671248,
+      "lon": 76.3084899
+    },
+    {
+      "id": "VYTA",
+      "name": "Vyttila",
+      "offsetMin": 43,
+      "lat": 9.9675457,
+      "lon": 76.3203664
+    },
+    {
+      "id": "THYK",
+      "name": "Thykoodam",
+      "offsetMin": 45,
+      "lat": 9.9600311,
+      "lon": 76.3236762
+    },
+    {
+      "id": "PETT",
+      "name": "Pettah",
+      "offsetMin": 47,
+      "lat": 9.9524842,
+      "lon": 76.3302101
+    },
+    {
+      "id": "VAKK",
+      "name": "Vadakkekotta",
+      "offsetMin": 50,
+      "lat": 9.952838,
+      "lon": 76.3394827
+    },
+    {
+      "id": "SNJN",
+      "name": "SN Junction",
+      "offsetMin": 51,
+      "lat": 9.9547532,
+      "lon": 76.3458505
+    },
+    {
+      "id": "TPHT",
+      "name": "Tripunithura",
+      "offsetMin": 54,
+      "lat": 9.95078,
+      "lon": 76.35183
+    }
+  ],
+  "patterns": {
+    "monday_saturday": {
+      "first": "06:00",
+      "last": "23:00",
+      "peakHeadwayMin": 7.2167,
+      "offPeakHeadwayMin": 8.5
+    },
+    "sunday": {
+      "first": "07:30",
+      "last": "23:00",
+      "headwayMin": 9.0833
+    },
+    "public_holiday": {
+      "first": "06:00",
+      "last": "23:00",
+      "peakHeadwayMin": 9.75,
+      "offPeakHeadwayMin": 11.1
+    }
+  },
+  "directionMinutes": 54
+}

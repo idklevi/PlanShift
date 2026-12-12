@@ -7,10 +7,14 @@ import { addDaysLocal, formatDuration, formatTime, wallToEpoch } from '../domain
 import { transportModeLabel } from '../domain/transport';
 import { RAIL_CATALOG, type RailService } from '../data/railCatalog';
 import { searchServices, serviceDirectionLabel, stationForCode } from '../domain/railSearch';
+import { searchKochiMetro, searchWaterMetro, transitSnapshotInfo, transitStations, type TransitDeparture } from '../domain/transit';
 import type { ReservationStatus, TransportDetails, TransportMode, TransportStatus } from '../domain/schemas';
 import {
+  fetchTrainSchedule,
   fetchTransportCapabilities,
+  searchTrainIdentities,
   searchTrainJourneys,
+  type ProviderTrainIdentity,
   type TrainService,
   type TransportCapabilities,
   type TransportMeta,
@@ -41,6 +45,11 @@ export function JourneyPlanner() {
   const [searchMode, setSearchMode] = useState<'identity' | 'route'>('identity');
   const [trainQuery, setTrainQuery] = useState('');
   const [chosenIdentity, setChosenIdentity] = useState<RailService | null>(null);
+  const [remoteIdentities, setRemoteIdentities] = useState<ProviderTrainIdentity[]>([]);
+  const [remoteIdentityMeta, setRemoteIdentityMeta] = useState<TransportMeta | null>(null);
+  const [remoteIdentityLoading, setRemoteIdentityLoading] = useState(false);
+  const [remoteIdentityError, setRemoteIdentityError] = useState('');
+  const [identitySource, setIdentitySource] = useState<'local' | 'provider' | null>(null);
   const [routeSearched, setRouteSearched] = useState(false);
   const [results, setResults] = useState<TrainService[]>([]);
   const [meta, setMeta] = useState<TransportMeta | null>(null);
@@ -63,6 +72,11 @@ export function JourneyPlanner() {
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const [creatingDay, setCreatingDay] = useState(!plan);
+  const [transitFrom, setTransitFrom] = useState('');
+  const [transitTo, setTransitTo] = useState('');
+  const [transitEarliest, setTransitEarliest] = useState('');
+  const [transitResults, setTransitResults] = useState<TransitDeparture[]>([]);
+  const [transitError, setTransitError] = useState('');
 
   useEffect(() => {
     if (plan) {
@@ -92,6 +106,39 @@ export function JourneyPlanner() {
   const attribution = caps?.providers.find((p) => p.id === 'railradar')?.attribution;
   const others = useMemo(() => plan?.activities.filter((a) => !a.transport) ?? [], [plan]);
   const identityMatches = useMemo(() => (trainQuery.trim().length >= 2 ? searchServices(trainQuery) : []), [trainQuery]);
+
+  useEffect(() => {
+    const q = trainQuery.trim();
+    if (!configured || q.length < 3) {
+      setRemoteIdentities([]);
+      setRemoteIdentityMeta(null);
+      setRemoteIdentityError('');
+      setRemoteIdentityLoading(false);
+      return;
+    }
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      setRemoteIdentityLoading(true);
+      setRemoteIdentityError('');
+      searchTrainIdentities(q)
+        .then((result) => {
+          if (cancelled) return;
+          setRemoteIdentities(result.trains);
+          setRemoteIdentityMeta(result.meta);
+        })
+        .catch((err: Error) => {
+          if (!cancelled) setRemoteIdentityError(err.message);
+        })
+        .finally(() => {
+          if (!cancelled) setRemoteIdentityLoading(false);
+        });
+    }, 350);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [configured, trainQuery]);
+
   const routeMatches = useMemo(
     () => (routeSearched && fromCode && toCode ? searchServices('', { from: fromCode, to: toCode, limit: 10 }) : []),
     [routeSearched, fromCode, toCode],
@@ -159,6 +206,7 @@ export function JourneyPlanner() {
     const startIndex = stops.indexOf(start);
     const end = to && stops.includes(to) && stops.indexOf(to) > startIndex ? to : stops[startIndex + 1] ?? '';
     setChosenIdentity(service);
+    setIdentitySource('local');
     setSelected(null);
     setManual(true);
     setTrainQuery(`${service.number} ${service.name}`);
@@ -173,6 +221,51 @@ export function JourneyPlanner() {
     setError('');
   };
 
+  const chooseProviderIdentity = async (identity: ProviderTrainIdentity) => {
+    setError('');
+    setRemoteIdentityError('');
+    try {
+      const result = await fetchTrainSchedule(identity.number, date);
+      const stops = result.schedule.stops.map((stop) => stop.from).filter((stop) => Boolean(stop.code));
+      const first = stops[0];
+      const last = stops[stops.length - 1];
+      if (!first?.code || !last?.code) {
+        setError('The provider identity has no usable station order. Enter the journey manually.');
+        return;
+      }
+      setChosenIdentity({
+        number: identity.number,
+        name: identity.name,
+        description: `${first.name} → ${last.name}`,
+        type: identity.type ?? 'Train',
+        stops: stops.map((stop) => stop.code as string),
+        aliases: [],
+      });
+      setIdentitySource('provider');
+      setSelected(null);
+      setManual(true);
+      setTrainQuery(`${identity.number} ${identity.name}`);
+      setServiceNumber(identity.number);
+      setServiceName(identity.name);
+      setFromCode(first.code);
+      setFromName(first.name);
+      setToCode(last.code);
+      setToName(last.name);
+      const dep = result.schedule.segment?.scheduledDeparture ?? result.schedule.legs[0]?.scheduledDeparture ?? null;
+      const arr = result.schedule.segment?.scheduledArrival ?? result.schedule.legs[result.schedule.legs.length - 1]?.scheduledArrival ?? null;
+      const clock = (value: number | null | undefined) => value
+        ? new Date(value).toLocaleTimeString('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false })
+        : '';
+      setDepTime(clock(dep));
+      setArrTime(clock(arr));
+      setArrivalDayOffset(dep && arr && arr > dep ? Math.max(0, Math.floor((arr - dep) / 86_400_000)) : 0);
+      setMeta(result.meta);
+      setDegraded(result.degraded);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not load that provider schedule. Enter the journey manually.');
+    }
+  };
+
   const useIdentityDetails = () => {
     if (!chosenIdentity || !fromCode || !toCode) {
       setError('Choose a boarding station and a destination after the train identity.');
@@ -182,6 +275,46 @@ export function JourneyPlanner() {
     setToName(stationForCode(toCode)?.name ?? toName);
     setServiceNumber(chosenIdentity.number);
     setServiceName(chosenIdentity.name);
+    document.getElementById('journey-details-heading')?.scrollIntoView({ block: 'start' });
+  };
+
+  const searchTransit = () => {
+    setTransitError('');
+    setTransitResults([]);
+    if (!transitFrom || !transitTo) {
+      setTransitError('Choose a boarding station and a destination.');
+      return;
+    }
+    if (transitFrom === transitTo) {
+      setTransitError('Choose two different stations.');
+      return;
+    }
+    const earliest = transitEarliest || undefined;
+    const found = mode === 'metro'
+      ? searchKochiMetro({ from: transitFrom, to: transitTo, date, earliest, limit: 8 }).departures
+      : searchWaterMetro({ from: transitFrom, to: transitTo, earliest, limit: 8 });
+    setTransitResults(found);
+    if (found.length === 0) {
+      setTransitError(mode === 'metro'
+        ? 'No metro departure matches that direction, station pair and time. Check the last service or choose manual entry.'
+        : 'No published boat departure matches that direction and time. Check the route list or choose manual entry.');
+    }
+  };
+
+  const chooseTransit = (departure: TransitDeparture) => {
+    const clock = (value: number) => `${String(Math.floor(value / 60)).padStart(2, '0')}:${String(value % 60).padStart(2, '0')}`;
+    setFromCode('');
+    setToCode('');
+    setFromName(departure.from.name);
+    setToName(departure.to.name);
+    setDepTime(clock(departure.departure));
+    setArrTime(clock(departure.arrival));
+    setArrivalDayOffset(departure.arrival >= 1440 ? 1 : 0);
+    setServiceNumber('');
+    setServiceName(`${departure.operator} ${departure.route}`);
+    setSelected(null);
+    setManual(true);
+    setTransitError('');
     document.getElementById('journey-details-heading')?.scrollIntoView({ block: 'start' });
   };
 
@@ -314,6 +447,52 @@ export function JourneyPlanner() {
         {mode !== 'train' ? <p className="field-help">Verified live data is not configured for {transportModeLabel(mode)}. Enter real details yourself; PlanShift will not invent a service or time.</p> : null}
       </fieldset>
 
+      {(mode === 'metro' || mode === 'water-metro') ? (
+        <section className="card card-flat stack-sm" aria-labelledby="transit-search-heading">
+          <h2 id="transit-search-heading">{mode === 'metro' ? 'Kochi Metro timetable' : 'Kochi Water Metro schedule'}</h2>
+          <p className="field-help">
+            {mode === 'metro'
+              ? 'Official first/last trains and 2026 headways. Exact departure is a headway window, not live tracking.'
+              : 'Official published boat departure and arrival times. Weather and operations can change them.'}
+          </p>
+          <div className="grid-2">
+            <div className="field">
+              <label htmlFor="transitFrom">Boarding station</label>
+              <select id="transitFrom" value={transitFrom} onChange={(event) => { setTransitFrom(event.target.value); setTransitResults([]); }}>
+                <option value="">Choose station</option>
+                {transitStations(mode).map((station) => <option key={station.id} value={station.id}>{station.name}</option>)}
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="transitTo">Destination station</label>
+              <select id="transitTo" value={transitTo} onChange={(event) => { setTransitTo(event.target.value); setTransitResults([]); }}>
+                <option value="">Choose station</option>
+                {transitStations(mode).map((station) => <option key={station.id} value={station.id}>{station.name}</option>)}
+              </select>
+            </div>
+          </div>
+          <div className="grid-2">
+            <div className="field"><label htmlFor="transitEarliest">Earliest departure (optional)</label><input id="transitEarliest" type="time" value={transitEarliest} onChange={(event) => setTransitEarliest(event.target.value)} /></div>
+            <div className="field align-end"><button type="button" className="btn btn-secondary" onClick={searchTransit}>Find timetable departures</button></div>
+          </div>
+          {transitError ? <p className="banner banner-warn" role="status">{transitError}</p> : null}
+          {transitResults.length > 0 ? (
+            <div className="identity-results" aria-live="polite">
+              <p className="field-help">{transitResults.length} timetable {transitResults.length === 1 ? 'departure' : 'departures'} — choose one to review, not a confirmed ticket.</p>
+              {transitResults.map((departure) => (
+                <button key={departure.id} type="button" className="identity-result" onClick={() => chooseTransit(departure)}>
+                  <strong>{String(Math.floor(departure.departure / 60)).padStart(2, '0')}:{String(departure.departure % 60).padStart(2, '0')} → {String(Math.floor((departure.arrival % 1440) / 60)).padStart(2, '0')}:{String(departure.arrival % 60).padStart(2, '0')}</strong>
+                  <span>{departure.from.name} → {departure.to.name} · {departure.operator}</span>
+                  <span className="faint">{departure.serviceClass}. {departure.scheduleQuality === 'official-exact' ? 'Published exact time.' : `Frequency-derived; next departure within about ${Math.max(1, (departure.departureWindowEnd ?? departure.departure + 1) - departure.departure)} minutes.`} {departure.ticket}</span>
+                </button>
+              ))}
+              <p className="transport-freshness">{transitSnapshotInfo().attribution} Source versions {transitSnapshotInfo().metro} / {transitSnapshotInfo().water}; retrieved {transitSnapshotInfo().retrievedAt}. Not live.</p>
+            </div>
+          ) : null}
+          <p className="field-help">Reservation status is separate from service existence. A timetable result never means a seat, ticket or reservation is confirmed.</p>
+        </section>
+      ) : null}
+
       {mode === 'train' ? (
         <section className="card card-flat stack-sm" aria-labelledby="train-search-heading">
           <h2 id="train-search-heading">Find your train</h2>
@@ -366,6 +545,28 @@ export function JourneyPlanner() {
                   </div>
                 )
               ) : null}
+              {configured ? (
+                <div className="identity-results" aria-live="polite">
+                  <p className="field-help">
+                    {remoteIdentityLoading
+                      ? 'Checking the provider index…'
+                      : remoteIdentities.length > 0
+                        ? `${remoteIdentities.length} provider identities — choose one`
+                        : 'Provider identity index'}
+                  </p>
+                  {remoteIdentityError ? <p className="banner banner-warn" role="status">{remoteIdentityError} Manual entry still works.</p> : null}
+                  {remoteIdentities.map((identity) => (
+                    <button key={`provider-${identity.number}`} type="button" className="identity-result" onClick={() => void chooseProviderIdentity(identity)}>
+                      <strong>{identity.number} · {identity.name}</strong>
+                      <span>{identity.source?.name ?? 'Origin'} → {identity.destination?.name ?? 'Destination'}{identity.type ? ` · ${identity.type}` : ''}</span>
+                      <span className="faint">Provider identity. The dated route is loaded before any times can be used.</span>
+                    </button>
+                  ))}
+                  {remoteIdentityMeta ? <p className="transport-freshness">{remoteIdentityMeta.cached ? 'Cached provider identity index. ' : 'Fresh provider identity index. '}Updated {formatTime(remoteIdentityMeta.fetchedAt, tz)}.</p> : null}
+                </div>
+              ) : (
+                <p className="field-help">Provider-wide discovery needs an owner-configured server-side RAILRADAR_API_KEY. The dated local identity index remains available offline.</p>
+              )}
             </div>
           ) : (
             <div role="tabpanel" className="stack-sm" aria-label="Find a train">
@@ -412,7 +613,12 @@ export function JourneyPlanner() {
 
           {chosenIdentity ? (
             <div className="card card-flat stack-sm">
-              <p className="transport-freshness">Chosen identity: {chosenIdentity.number} {chosenIdentity.name}. Dated route index {RAIL_CATALOG.version}, retrieved {RAIL_CATALOG.retrievedAt}. Not a timetable.</p>
+              <p className="transport-freshness">
+                Chosen identity: {chosenIdentity.number} {chosenIdentity.name}.{' '}
+                {identitySource === 'provider'
+                  ? 'Provider identity and dated schedule loaded; confirm times and ticket status before travel.'
+                  : `Dated route index ${RAIL_CATALOG.version}, retrieved ${RAIL_CATALOG.retrievedAt}. Not a timetable.`}
+              </p>
               <div className="grid-2">
                 <div className="field"><label htmlFor="identityFrom">Boarding station on this route</label><select id="identityFrom" value={fromCode} onChange={(event) => { const code = event.target.value; setFromCode(code); setFromName(stationForCode(code)?.name ?? code); if (chosenIdentity.stops.indexOf(toCode) <= chosenIdentity.stops.indexOf(code)) { const next = chosenIdentity.stops.slice(chosenIdentity.stops.indexOf(code) + 1).find((stop) => stationForCode(stop)) ?? ''; setToCode(next); setToName(stationForCode(next)?.name ?? next); } }}>{knownStops.map((code) => <option key={code} value={code}>{stationForCode(code)?.name ?? code}</option>)}</select></div>
                 <div className="field"><label htmlFor="identityTo">Destination after boarding</label><select id="identityTo" value={toCode} onChange={(event) => { const code = event.target.value; setToCode(code); setToName(stationForCode(code)?.name ?? code); }}>{destinationStops.map((code) => <option key={code} value={code}>{stationForCode(code)?.name ?? code}</option>)}</select></div>

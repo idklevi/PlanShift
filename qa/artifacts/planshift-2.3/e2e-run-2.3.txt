@@ -1,0 +1,24 @@
+
+Running 20 tests using 1 worker
+
+[1/20] [chromium] › tests/e2e/app.spec.ts:38:1 › welcomes a new person, starts a sample day, and persists it
+[2/20] [chromium] › tests/e2e/app.spec.ts:53:1 › guided recovery shows one plan, applies it, and can be undone
+[3/20] [chromium] › tests/e2e/app.spec.ts:72:1 › unknown duration shows guidance instead of invented times
+[4/20] [chromium] › tests/e2e/app.spec.ts:85:1 › one-step gives one main action and no countdown
+[5/20] [chromium] › tests/e2e/app.spec.ts:98:1 › calm mode turns off decoration and persists
+[6/20] [chromium] › tests/e2e/app.spec.ts:108:1 › serves the manifest, icons and service worker
+[7/20] [chromium] › tests/e2e/app.spec.ts:126:1 › works offline after the first visit
+[8/20] [chromium] › tests/e2e/app.spec.ts:149:1 › shows history with the recovery revision
+[9/20] [chromium] › tests/e2e/app.spec.ts:161:3 › fits a 320px wide screen without sideways scrolling
+[10/20] [chromium] › tests/e2e/app.spec.ts:161:3 › fits a 390px wide screen without sideways scrolling
+[11/20] [chromium] › tests/e2e/app.spec.ts:161:3 › fits a 430px wide screen without sideways scrolling
+[12/20] [chromium] › tests/e2e/app.spec.ts:161:3 › fits a 768px wide screen without sideways scrolling
+[13/20] [chromium] › tests/e2e/app.spec.ts:161:3 › fits a 1280px wide screen without sideways scrolling
+[14/20] [chromium] › tests/e2e/app.spec.ts:170:1 › has no serious automated accessibility violations on main screens
+[15/20] [chromium] › tests/e2e/app.spec.ts:187:1 › creates a manual metro journey without a provider key
+[16/20] [chromium] › tests/e2e/app.spec.ts:206:1 › adds a Kochi Metro journey from the official timetable with ticket and source labels
+[17/20] [chromium] › tests/e2e/app.spec.ts:225:1 › provider identity search hydrates a dated schedule without committing a plan
+[18/20] [chromium] › tests/e2e/app.spec.ts:280:1 › shows one proactive check-in for an activity starting now
+[19/20] [chromium] › tests/e2e/app.spec.ts:296:1 › manual journey entry still works offline
+[20/20] [chromium] › tests/e2e/app.spec.ts:310:1 › train-delay demo shows a reported delay and a protected connection
+  20 passed (33.1s)

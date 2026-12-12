@@ -190,7 +190,7 @@ test('creates a manual metro journey without a provider key', async ({ page }) =
   await expect(page.getByRole('heading', { name: 'Plan a journey' })).toBeVisible();
   await page.getByRole('button', { name: 'Metro', exact: true }).click();
   await page.getByLabel('Boarding station / stop').fill('Vyttila');
-  await page.getByLabel('Destination').fill('Maharajas College');
+  await page.getByLabel('Destination', { exact: true }).fill('Maharajas College');
   await page.getByLabel('Scheduled departure').fill('09:00');
   await page.getByLabel('Scheduled arrival').fill('09:30');
   await page.getByLabel('Reservation').selectOption('not-required');
@@ -201,6 +201,80 @@ test('creates a manual metro journey without a provider key', async ({ page }) =
   ).toEqual([]);
   await page.getByRole('button', { name: 'Add journey to today' }).click();
   await expect(page.getByRole('heading', { name: 'Metro: Vyttila → Maharajas College', exact: true })).toBeVisible();
+});
+
+test('adds a Kochi Metro journey from the official timetable with ticket and source labels', async ({ page }) => {
+  await openToday(page);
+  await page.getByRole('button', { name: 'Plan a journey' }).first().click();
+  await page.getByRole('button', { name: 'Metro', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Kochi Metro timetable' })).toBeVisible();
+  await page.getByLabel('Boarding station', { exact: true }).selectOption('ALVA');
+  await page.getByLabel('Destination station').selectOption('EDAP');
+  await page.getByLabel('Earliest departure (optional)').fill('09:00');
+  await page.getByRole('button', { name: 'Find timetable departures' }).click();
+  await expect(page.getByText(/timetable departures — choose one/)).toBeVisible();
+  await page.locator('.identity-result').first().click();
+  await expect(page.getByLabel('Scheduled departure')).not.toHaveValue('');
+  await expect(page.getByText(/not a confirmed ticket|not a confirmed seat/).first()).toBeVisible();
+  await expect(page.getByText(/Contains data provided by Kochi Metro Rail Limited/)).toBeVisible();
+  await page.getByLabel('Reservation').selectOption('not-required');
+  await page.getByRole('button', { name: 'Add journey to today' }).click();
+  await expect(page.getByRole('heading', { name: /Metro: Aluva → Edapally/ })).toBeVisible();
+});
+
+test('provider identity search hydrates a dated schedule without committing a plan', async ({ page }) => {
+  await page.route('**/api/transport/capabilities', async (route) => {
+    await route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({
+        success: true,
+        data: {
+          transportEnabled: true,
+          manualEntryAlwaysAvailable: true,
+          providers: [{ id: 'railradar', configured: true, modes: ['train'], liveStatus: true, attribution: { name: 'RailRadar', url: 'https://railradar.in', note: 'Independent provider', officialLinks: [] }, limits: { note: 'quota' } }],
+          modes: [{ id: 'train', available: true }],
+          version: 'test',
+        },
+      }),
+    });
+  });
+  await page.route('**/api/transport/trains/search?**', async (route) => {
+    await route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({
+        success: true,
+        data: { trains: [{ number: '12952', name: 'New Delhi - Mumbai Central Tejas Rajdhani Express', type: 'Rajdhani', source: { code: 'NDLS', name: 'New Delhi' }, destination: { code: 'MMCT', name: 'Mumbai Central' }, runDays: ['mon'], popularity: 100, verifiedIdentity: true, provenance: 'live-provider' }] },
+        meta: { provider: 'railradar', fetchedAt: Date.now(), cached: false, dataKind: 'schedule' },
+      }),
+    });
+  });
+  await page.route('**/api/transport/trains/12952/schedule?**', async (route) => {
+    const dep = Date.parse('2026-12-12T16:25:00+05:30');
+    const arr = Date.parse('2026-12-13T08:35:00+05:30');
+    await route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({
+        success: true,
+        data: {
+          provider: 'railradar', mode: 'train', serviceNumber: '12952', serviceName: 'New Delhi - Mumbai Central Tejas Rajdhani Express', serviceStartDate: '2026-12-12', runDays: ['mon'], classes: ['3A'],
+          from: { code: 'NDLS', name: 'New Delhi' }, to: { code: 'MMCT', name: 'Mumbai Central' },
+          stops: [{ id: 's1', mode: 'train', from: { code: 'NDLS', name: 'New Delhi' }, to: { code: 'NDLS', name: 'New Delhi' }, scheduledDeparture: dep, scheduledArrival: null }, { id: 's2', mode: 'train', from: { code: 'MMCT', name: 'Mumbai Central' }, to: { code: 'MMCT', name: 'Mumbai Central' }, scheduledDeparture: null, scheduledArrival: arr }],
+          legs: [{ id: 's1', mode: 'train', from: { code: 'NDLS', name: 'New Delhi' }, to: { code: 'MMCT', name: 'Mumbai Central' }, scheduledDeparture: dep, scheduledArrival: arr }],
+          segment: { valid: true, fromIndex: 0, toIndex: 1, from: { code: 'NDLS', name: 'New Delhi' }, to: { code: 'MMCT', name: 'Mumbai Central' }, scheduledDeparture: dep, scheduledArrival: arr },
+          sourceUrl: 'https://railradar.in/trains/12952',
+        },
+        meta: { provider: 'railradar', fetchedAt: Date.now(), cached: false, dataKind: 'schedule' },
+      }),
+    });
+  });
+  await openToday(page);
+  await page.getByRole('button', { name: 'Plan a journey' }).first().click();
+  await page.getByLabel('Train number or name').fill('12952');
+  await expect(page.getByText(/12952 · New Delhi/)).toBeVisible();
+  await page.getByText(/12952 · New Delhi/).click();
+  await expect(page.getByLabel('Boarding station / stop')).toHaveValue('New Delhi');
+  await expect(page.getByText(/Provider identity and dated schedule loaded/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Add journey to today' })).toBeEnabled();
 });
 
 test('shows one proactive check-in for an activity starting now', async ({ page }) => {

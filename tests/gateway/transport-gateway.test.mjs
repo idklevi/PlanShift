@@ -6,6 +6,7 @@ import {
   normalizeLive,
   normalizeSchedule,
   normalizeStations,
+  normalizeTrainSearch,
   ProviderError,
 } from '../../worker/providers/railradar.mjs';
 
@@ -70,6 +71,7 @@ function adapterReturning(overrides = {}) {
     id: 'railradar',
     configured: true,
     stations: vi.fn(async () => [{ code: 'ERS', name: 'Ernakulam Junction' }]),
+    trains: vi.fn(async () => normalizeTrainSearch({ data: [{ number: '12952', name: 'New Delhi - Mumbai Central Tejas Rajdhani Express', source: 'NDLS', sourceName: 'New Delhi', dest: 'MMCT', destName: 'Mumbai Central', runDays: ['mon'] }] })),
     between: vi.fn(async () => normalizeBetween(betweenFixture, 'UJN', 'INDB', '2026-12-13')),
     schedule: vi.fn(async () => normalizeSchedule(scheduleFixture, '2026-12-12', { from: 'UJN', to: 'INDB' })),
     status: vi.fn(async () => normalizeLive(liveFixture, { from: 'UJN', to: 'INDB', number: '12919', serviceDate: '2026-12-12' })),
@@ -85,6 +87,11 @@ async function call(handler, pathname, { method = 'GET', query = {}, body = '', 
 }
 
 describe('provider normalization', () => {
+  it('normalizes documented train autocomplete data', () => {
+    const rows = normalizeTrainSearch({ data: [{ number: '12952', name: 'Tejas Rajdhani', source: 'NDLS', sourceName: 'New Delhi', dest: 'MMCT', destName: 'Mumbai Central' }] });
+    expect(rows[0]).toMatchObject({ number: '12952', source: { code: 'NDLS' }, destination: { code: 'MMCT' }, verifiedIdentity: true });
+  });
+
   it('normalizes documented station search data', () => {
     expect(normalizeStations({ data: [{ code: 'NDLS', name: 'New Delhi', isActive: true }] })).toEqual([{ code: 'NDLS', name: 'New Delhi', active: true }]);
   });
@@ -163,6 +170,18 @@ describe('secure transport gateway', () => {
     expect(first.json.meta.cached).toBe(false);
     expect(second.json.meta.cached).toBe(true);
     expect(adapter.stations).toHaveBeenCalledTimes(1);
+  });
+
+  it('returns provider train identities and caches them', async () => {
+    const adapter = adapterReturning();
+    const handler = createTransportHandler(env, { adapter });
+    const first = await call(handler, '/api/transport/trains/search', { query: { q: '12952' } });
+    const second = await call(handler, '/api/transport/trains/search', { query: { q: '12952' } });
+    expect(first.status).toBe(200);
+    expect(first.json.data.trains[0].number).toBe('12952');
+    expect(first.json.meta.dataKind).toBe('schedule');
+    expect(second.json.meta.cached).toBe(true);
+    expect(adapter.trains).toHaveBeenCalledTimes(1);
   });
 
   it('returns verified journey results with boarding feasibility', async () => {

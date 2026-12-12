@@ -4,6 +4,7 @@ import { store, useApp } from '../app/store';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { Sheet } from '../components/Sheet';
 import { downloadICS, exportPlanICS } from '../integrations/calendar';
+import { backgroundCapability, enableBackgroundCheckins, saveBackgroundSnapshot } from '../app/background';
 import type { Backup } from '../domain/schemas';
 import { AI_CONSENT_VERSION } from '../domain/schemas';
 import type { Capabilities } from '../integrations/ai';
@@ -31,6 +32,7 @@ export function SettingsScreen() {
   const [importMode, setImportMode] = useState<'replace' | 'merge'>('merge');
   const [confirmClear, setConfirmClear] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [backgroundPending, setBackgroundPending] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const zones = useMemo(() => {
@@ -122,6 +124,19 @@ export function SettingsScreen() {
         ? 'Notifications allowed. PlanShift can only show a reminder while it is open; it cannot guarantee alarms when closed.'
         : 'Notifications were not allowed. The in-app indicators still work.',
     );
+  };
+
+  const requestBackground = async () => {
+    setBackgroundPending(true);
+    try {
+      const result = await enableBackgroundCheckins(app.plan);
+      setNotice(result.message);
+      if (result.enabled) await saveBackgroundSnapshot(app.plan);
+    } catch {
+      setNotice('Background check-ins could not be enabled. PlanShift will keep reminders foreground-only.');
+    } finally {
+      setBackgroundPending(false);
+    }
   };
 
   return (
@@ -381,11 +396,17 @@ export function SettingsScreen() {
         <section className="card stack" aria-labelledby="reminders-heading">
           <h2 id="reminders-heading">Reminders</h2>
           <p className="muted">
-            PlanShift shows what is due while it is open. Browsers cannot guarantee reminders when the app is closed, and this app does not promise background alarms.
+            PlanShift shows what is due while it is open. On browsers that support periodic background sync, you can optionally ask for a best-effort check-in; the browser controls the timing. Calendar export is the dependable option.
+          </p>
+          <p className="faint">
+            {backgroundCapability().reason} Only upcoming activity titles and times are saved for this; notes, locations and bookings are not.
           </p>
           <div className="btn-row">
             <button type="button" className="btn btn-secondary" onClick={() => void requestNotifications()}>
               Allow notifications (while open)
+            </button>
+            <button type="button" className="btn btn-secondary" disabled={backgroundPending} onClick={() => void requestBackground()}>
+              {backgroundPending ? 'Checking browser support…' : 'Enable best-effort background check-ins'}
             </button>
             {app.plan ? (
               <button type="button" className="btn btn-secondary" onClick={() => downloadICS(`planshift-${app.plan!.localDate}.ics`, exportPlanICS(app.plan!))}>

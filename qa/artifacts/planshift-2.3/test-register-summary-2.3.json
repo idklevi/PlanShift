@@ -1,0 +1,60 @@
+{
+  "generated_at": "2026-12-12T22:20+05:30",
+  "baseline_total": 474,
+  "new_cases": 31,
+  "total_cases": 505,
+  "original_rows_preserved": true,
+  "status_counts": {
+    "PASS": 490,
+    "BLOCKED": 15
+  },
+  "by_layer": {
+    "Unit/integration/gateway": {
+      "PASS": 168
+    },
+    "End-to-end implementation": {
+      "PASS": 20
+    },
+    "Independent QA audit": {
+      "PASS": 23
+    },
+    "Search benchmark": {
+      "PASS": 237
+    },
+    "Southern Railway probe": {
+      "PASS": 42,
+      "BLOCKED": 15
+    }
+  },
+  "executions": {
+    "vitest": 168,
+    "playwright_e2e": 20,
+    "qa_audit": 23,
+    "search_queries": 237,
+    "railway_probes": 57
+  },
+  "search_by_query_type": {
+    "train_name_or_number": {
+      "PASS": 121
+    },
+    "search_normalization": {
+      "PASS": 12
+    },
+    "malayalam_train": {
+      "PASS": 10
+    },
+    "manglish_natural_language": {
+      "PASS": 12
+    },
+    "english_natural_language": {
+      "PASS": 13
+    },
+    "station_alias": {
+      "PASS": 59
+    },
+    "station_multilingual": {
+      "PASS": 10
+    }
+  },
+  "evidence": "qa/artifacts/planshift-2.3/vitest-junit-2.3.xml; qa/artifacts/planshift-2.3/e2e-results-2.3.json; qa/artifacts/planshift-2.3/qa-results-2.3.json; qa/artifacts/planshift-2.3/search-benchmark-2.3.csv; qa/artifacts/planshift-2.3/southern-railway-probes-2.3.csv"
+}

@@ -1,0 +1,85 @@
+{
+  "generatedAt": "2026-12-12T16:49:12.655Z",
+  "implementation": "local versioned identity index; no live provider key",
+  "total": 237,
+  "counts": {
+    "PASS": 237
+  },
+  "top1Recall": 93.25,
+  "top3Recall": 93.25,
+  "top5Recall": 93.25,
+  "wrongSilentSelections": 0,
+  "averageLatencyMs": 19.66,
+  "byType": {
+    "train_name_or_number": {
+      "total": 121,
+      "pass": 121,
+      "partial": 0,
+      "fail": 0,
+      "top1": 121,
+      "top3": 121,
+      "top5": 121,
+      "avgMs": 18.57
+    },
+    "search_normalization": {
+      "total": 12,
+      "pass": 12,
+      "partial": 0,
+      "fail": 0,
+      "top1": 9,
+      "top3": 9,
+      "top5": 9,
+      "avgMs": 18.43
+    },
+    "malayalam_train": {
+      "total": 10,
+      "pass": 10,
+      "partial": 0,
+      "fail": 0,
+      "top1": 10,
+      "top3": 10,
+      "top5": 10,
+      "avgMs": 43.97
+    },
+    "manglish_natural_language": {
+      "total": 12,
+      "pass": 12,
+      "partial": 0,
+      "fail": 0,
+      "top1": 5,
+      "top3": 5,
+      "top5": 5,
+      "avgMs": 19.59
+    },
+    "english_natural_language": {
+      "total": 13,
+      "pass": 13,
+      "partial": 0,
+      "fail": 0,
+      "top1": 7,
+      "top3": 7,
+      "top5": 7,
+      "avgMs": 23.67
+    },
+    "station_alias": {
+      "total": 59,
+      "pass": 59,
+      "partial": 0,
+      "fail": 0,
+      "top1": 59,
+      "top3": 59,
+      "top5": 59,
+      "avgMs": 14.07
+    },
+    "station_multilingual": {
+      "total": 10,
+      "pass": 10,
+      "partial": 0,
+      "fail": 0,
+      "top1": 10,
+      "top3": 10,
+      "top5": 10,
+      "avgMs": 37.97
+    }
+  }
+}

@@ -36,6 +36,18 @@ export interface ApiStation {
   active?: boolean;
 }
 
+export interface ProviderTrainIdentity {
+  number: string;
+  name: string;
+  type: string | null;
+  source: { code: string; name: string } | null;
+  destination: { code: string; name: string } | null;
+  runDays: string[];
+  popularity: number | null;
+  verifiedIdentity: true;
+  provenance: 'live-provider';
+}
+
 export interface TrainService {
   id: string;
   provider: string;
@@ -230,6 +242,18 @@ export async function fetchTransportCapabilities(): Promise<TransportCapabilitie
 export async function searchStations(q: string): Promise<ApiStation[]> {
   const res = await request<{ stations: ApiStation[] }>(`/api/transport/stations?q=${encodeURIComponent(q)}`, {}, `stations:${q.toLowerCase()}`);
   return res.data.stations;
+}
+
+export async function searchTrainIdentities(
+  q: string,
+): Promise<{ trains: ProviderTrainIdentity[]; meta: TransportMeta; degraded: boolean }> {
+  const key = `train-identities:${q.toLowerCase()}`;
+  const res = await request<{ trains: ProviderTrainIdentity[] }>(
+    `/api/transport/trains/search?q=${encodeURIComponent(q)}`,
+    {},
+    key,
+  );
+  return { trains: res.data.trains, meta: res.meta, degraded: res.degraded };
 }
 
 export async function searchTrainJourneys(input: {

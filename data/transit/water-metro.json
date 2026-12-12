@@ -1,0 +1,1496 @@
+{
+  "version": "2026-12-12.wm1",
+  "retrievedAt": "2026-12-12T22:01:00+05:30",
+  "source": {
+    "name": "Kochi Water Metro official boat schedule API",
+    "url": "https://watermetro.co.in/boat-schedule",
+    "note": "Official published schedule snapshot. Static timetable only; delays and cancellations may occur."
+  },
+  "license": {
+    "name": "Kochi Water Metro website data",
+    "url": "https://watermetro.co.in/",
+    "note": "Published by Kochi Water Metro Limited for passenger information; attribution required."
+  },
+  "routes": [
+    {
+      "from": "Fort Kochi",
+      "to": "HighCourt",
+      "times": [
+        {
+          "departure": "08:25",
+          "arrival": "08:45"
+        },
+        {
+          "departure": "08:55",
+          "arrival": "09:15"
+        },
+        {
+          "departure": "09:25",
+          "arrival": "09:45"
+        },
+        {
+          "departure": "09:55",
+          "arrival": "10:15"
+        },
+        {
+          "departure": "10:15",
+          "arrival": "10:35"
+        },
+        {
+          "departure": "10:35",
+          "arrival": "10:55"
+        },
+        {
+          "departure": "10:50",
+          "arrival": "11:10"
+        },
+        {
+          "departure": "11:05",
+          "arrival": "11:25"
+        },
+        {
+          "departure": "11:25",
+          "arrival": "11:45"
+        },
+        {
+          "departure": "11:45",
+          "arrival": "12:05"
+        },
+        {
+          "departure": "12:00",
+          "arrival": "12:20"
+        },
+        {
+          "departure": "12:15",
+          "arrival": "12:35"
+        },
+        {
+          "departure": "12:35",
+          "arrival": "12:55"
+        },
+        {
+          "departure": "12:55",
+          "arrival": "13:15"
+        },
+        {
+          "departure": "13:15",
+          "arrival": "13:35"
+        },
+        {
+          "departure": "13:30",
+          "arrival": "13:50"
+        },
+        {
+          "departure": "13:50",
+          "arrival": "14:10"
+        },
+        {
+          "departure": "14:10",
+          "arrival": "14:30"
+        },
+        {
+          "departure": "14:25",
+          "arrival": "14:45"
+        },
+        {
+          "departure": "14:40",
+          "arrival": "15:00"
+        },
+        {
+          "departure": "15:00",
+          "arrival": "15:20"
+        },
+        {
+          "departure": "15:20",
+          "arrival": "15:40"
+        },
+        {
+          "departure": "15:35",
+          "arrival": "15:55"
+        },
+        {
+          "departure": "15:50",
+          "arrival": "16:10"
+        },
+        {
+          "departure": "16:10",
+          "arrival": "16:30"
+        },
+        {
+          "departure": "16:30",
+          "arrival": "16:50"
+        },
+        {
+          "departure": "16:50",
+          "arrival": "17:10"
+        },
+        {
+          "departure": "17:10",
+          "arrival": "17:30"
+        },
+        {
+          "departure": "17:35",
+          "arrival": "17:55"
+        },
+        {
+          "departure": "18:00",
+          "arrival": "18:20"
+        },
+        {
+          "departure": "18:20",
+          "arrival": "18:40"
+        },
+        {
+          "departure": "18:45",
+          "arrival": "19:05"
+        },
+        {
+          "departure": "19:10",
+          "arrival": "19:30"
+        },
+        {
+          "departure": "19:30",
+          "arrival": "19:50"
+        },
+        {
+          "departure": "19:55",
+          "arrival": "20:15"
+        },
+        {
+          "departure": "20:25",
+          "arrival": "20:45"
+        },
+        {
+          "departure": "20:55",
+          "arrival": "21:15"
+        }
+      ]
+    },
+    {
+      "from": "Kakkanad",
+      "to": "Vytilla",
+      "times": [
+        {
+          "departure": "08:05",
+          "arrival": "08:35"
+        },
+        {
+          "departure": "08:25",
+          "arrival": "08:55"
+        },
+        {
+          "departure": "08:45",
+          "arrival": "09:15"
+        },
+        {
+          "departure": "09:05",
+          "arrival": "09:30"
+        },
+        {
+          "departure": "09:25",
+          "arrival": "09:50"
+        },
+        {
+          "departure": "09:50",
+          "arrival": "10:15"
+        },
+        {
+          "departure": "10:20",
+          "arrival": "10:45"
+        },
+        {
+          "departure": "10:50",
+          "arrival": "11:15"
+        },
+        {
+          "departure": "11:25",
+          "arrival": "11:50"
+        },
+        {
+          "departure": "11:55",
+          "arrival": "12:25"
+        },
+        {
+          "departure": "12:30",
+          "arrival": "13:00"
+        },
+        {
+          "departure": "13:05",
+          "arrival": "13:35"
+        },
+        {
+          "departure": "13:40",
+          "arrival": "14:10"
+        },
+        {
+          "departure": "14:15",
+          "arrival": "14:45"
+        },
+        {
+          "departure": "14:50",
+          "arrival": "15:15"
+        },
+        {
+          "departure": "15:20",
+          "arrival": "15:45"
+        },
+        {
+          "departure": "15:50",
+          "arrival": "16:15"
+        },
+        {
+          "departure": "16:20",
+          "arrival": "16:45"
+        },
+        {
+          "departure": "16:55",
+          "arrival": "17:25"
+        },
+        {
+          "departure": "17:15",
+          "arrival": "17:45"
+        },
+        {
+          "departure": "17:35",
+          "arrival": "18:05"
+        },
+        {
+          "departure": "17:55",
+          "arrival": "18:25"
+        },
+        {
+          "departure": "18:15",
+          "arrival": "18:40"
+        },
+        {
+          "departure": "18:35",
+          "arrival": "19:00"
+        },
+        {
+          "departure": "19:00",
+          "arrival": "19:25"
+        },
+        {
+          "departure": "19:30",
+          "arrival": "19:55"
+        }
+      ]
+    },
+    {
+      "from": "Vytilla",
+      "to": "Kakkanad",
+      "times": [
+        {
+          "departure": "07:35",
+          "arrival": "08:00"
+        },
+        {
+          "departure": "07:55",
+          "arrival": "08:20"
+        },
+        {
+          "departure": "08:15",
+          "arrival": "08:40"
+        },
+        {
+          "departure": "08:35",
+          "arrival": "09:00"
+        },
+        {
+          "departure": "08:55",
+          "arrival": "09:20"
+        },
+        {
+          "departure": "09:15",
+          "arrival": "09:40"
+        },
+        {
+          "departure": "09:45",
+          "arrival": "10:10"
+        },
+        {
+          "departure": "10:15",
+          "arrival": "10:40"
+        },
+        {
+          "departure": "10:45",
+          "arrival": "11:15"
+        },
+        {
+          "departure": "11:15",
+          "arrival": "11:45"
+        },
+        {
+          "departure": "11:50",
+          "arrival": "12:20"
+        },
+        {
+          "departure": "12:25",
+          "arrival": "12:55"
+        },
+        {
+          "departure": "13:00",
+          "arrival": "13:30"
+        },
+        {
+          "departure": "13:35",
+          "arrival": "14:05"
+        },
+        {
+          "departure": "14:10",
+          "arrival": "14:40"
+        },
+        {
+          "departure": "14:45",
+          "arrival": "15:10"
+        },
+        {
+          "departure": "15:15",
+          "arrival": "15:40"
+        },
+        {
+          "departure": "15:45",
+          "arrival": "16:10"
+        },
+        {
+          "departure": "16:15",
+          "arrival": "16:45"
+        },
+        {
+          "departure": "16:45",
+          "arrival": "17:10"
+        },
+        {
+          "departure": "17:05",
+          "arrival": "17:30"
+        },
+        {
+          "departure": "17:25",
+          "arrival": "17:50"
+        },
+        {
+          "departure": "17:45",
+          "arrival": "18:10"
+        },
+        {
+          "departure": "18:05",
+          "arrival": "18:30"
+        },
+        {
+          "departure": "18:30",
+          "arrival": "18:55"
+        },
+        {
+          "departure": "19:00",
+          "arrival": "19:25"
+        }
+      ]
+    },
+    {
+      "from": "Vypin",
+      "to": "Fort Kochi",
+      "times": [
+        {
+          "departure": "09:18",
+          "arrival": "09:23"
+        },
+        {
+          "departure": "10:08",
+          "arrival": "10:13"
+        },
+        {
+          "departure": "10:43",
+          "arrival": "10:48"
+        },
+        {
+          "departure": "11:38",
+          "arrival": "11:43"
+        },
+        {
+          "departure": "12:28",
+          "arrival": "12:33"
+        },
+        {
+          "departure": "13:23",
+          "arrival": "13:28"
+        },
+        {
+          "departure": "14:18",
+          "arrival": "14:23"
+        },
+        {
+          "departure": "15:13",
+          "arrival": "15:18"
+        },
+        {
+          "departure": "16:23",
+          "arrival": "16:28"
+        },
+        {
+          "departure": "17:03",
+          "arrival": "17:08"
+        },
+        {
+          "departure": "17:53",
+          "arrival": "17:58"
+        },
+        {
+          "departure": "18:38",
+          "arrival": "18:43"
+        },
+        {
+          "departure": "19:23",
+          "arrival": "19:28"
+        }
+      ]
+    },
+    {
+      "from": "HighCourt",
+      "to": "Vypin",
+      "times": [
+        {
+          "departure": "09:00",
+          "arrival": "09:16"
+        },
+        {
+          "departure": "09:50",
+          "arrival": "10:06"
+        },
+        {
+          "departure": "10:25",
+          "arrival": "10:41"
+        },
+        {
+          "departure": "11:20",
+          "arrival": "11:36"
+        },
+        {
+          "departure": "12:10",
+          "arrival": "12:26"
+        },
+        {
+          "departure": "13:05",
+          "arrival": "13:21"
+        },
+        {
+          "departure": "14:00",
+          "arrival": "14:16"
+        },
+        {
+          "departure": "14:55",
+          "arrival": "15:11"
+        },
+        {
+          "departure": "16:05",
+          "arrival": "16:21"
+        },
+        {
+          "departure": "16:45",
+          "arrival": "17:01"
+        },
+        {
+          "departure": "17:35",
+          "arrival": "17:51"
+        },
+        {
+          "departure": "18:20",
+          "arrival": "18:36"
+        },
+        {
+          "departure": "19:05",
+          "arrival": "19:21"
+        }
+      ]
+    },
+    {
+      "from": "HighCourt",
+      "to": "South Chittoor",
+      "times": [
+        {
+          "departure": "09:10",
+          "arrival": "09:45"
+        },
+        {
+          "departure": "16:45",
+          "arrival": "17:20"
+        },
+        {
+          "departure": "17:30",
+          "arrival": "18:05"
+        }
+      ]
+    },
+    {
+      "from": "HighCourt",
+      "to": "Cheranalloor",
+      "times": [
+        {
+          "departure": "09:10",
+          "arrival": "10:28"
+        },
+        {
+          "departure": "16:45",
+          "arrival": "18:03"
+        },
+        {
+          "departure": "17:30",
+          "arrival": "18:48"
+        }
+      ]
+    },
+    {
+      "from": "HighCourt",
+      "to": "Eloor",
+      "times": [
+        {
+          "departure": "09:10",
+          "arrival": "10:22"
+        },
+        {
+          "departure": "16:45",
+          "arrival": "17:57"
+        },
+        {
+          "departure": "17:30",
+          "arrival": "18:42"
+        }
+      ]
+    },
+    {
+      "from": "HighCourt",
+      "to": "Fort Kochi",
+      "times": [
+        {
+          "departure": "08:00",
+          "arrival": "08:20"
+        },
+        {
+          "departure": "08:30",
+          "arrival": "08:50"
+        },
+        {
+          "departure": "09:00",
+          "arrival": "09:23"
+        },
+        {
+          "departure": "09:30",
+          "arrival": "09:50"
+        },
+        {
+          "departure": "09:50",
+          "arrival": "10:13"
+        },
+        {
+          "departure": "10:10",
+          "arrival": "10:30"
+        },
+        {
+          "departure": "10:25",
+          "arrival": "10:48"
+        },
+        {
+          "departure": "10:40",
+          "arrival": "11:00"
+        },
+        {
+          "departure": "11:00",
+          "arrival": "11:20"
+        },
+        {
+          "departure": "11:20",
+          "arrival": "11:43"
+        },
+        {
+          "departure": "11:35",
+          "arrival": "11:55"
+        },
+        {
+          "departure": "11:50",
+          "arrival": "12:10"
+        },
+        {
+          "departure": "12:10",
+          "arrival": "12:33"
+        },
+        {
+          "departure": "12:30",
+          "arrival": "12:50"
+        },
+        {
+          "departure": "12:50",
+          "arrival": "13:10"
+        },
+        {
+          "departure": "13:05",
+          "arrival": "13:28"
+        },
+        {
+          "departure": "13:25",
+          "arrival": "13:45"
+        },
+        {
+          "departure": "13:45",
+          "arrival": "14:05"
+        },
+        {
+          "departure": "14:00",
+          "arrival": "14:23"
+        },
+        {
+          "departure": "14:15",
+          "arrival": "14:35"
+        },
+        {
+          "departure": "14:35",
+          "arrival": "14:55"
+        },
+        {
+          "departure": "14:55",
+          "arrival": "15:18"
+        },
+        {
+          "departure": "15:10",
+          "arrival": "15:30"
+        },
+        {
+          "departure": "15:25",
+          "arrival": "15:45"
+        },
+        {
+          "departure": "15:45",
+          "arrival": "16:05"
+        },
+        {
+          "departure": "16:05",
+          "arrival": "16:28"
+        },
+        {
+          "departure": "16:25",
+          "arrival": "16:45"
+        },
+        {
+          "departure": "16:45",
+          "arrival": "17:08"
+        },
+        {
+          "departure": "17:10",
+          "arrival": "17:30"
+        },
+        {
+          "departure": "17:35",
+          "arrival": "17:58"
+        },
+        {
+          "departure": "17:55",
+          "arrival": "18:15"
+        },
+        {
+          "departure": "18:20",
+          "arrival": "18:43"
+        },
+        {
+          "departure": "18:45",
+          "arrival": "19:05"
+        },
+        {
+          "departure": "19:05",
+          "arrival": "19:28"
+        },
+        {
+          "departure": "19:30",
+          "arrival": "19:50"
+        },
+        {
+          "departure": "20:00",
+          "arrival": "20:20"
+        },
+        {
+          "departure": "20:30",
+          "arrival": "20:50"
+        }
+      ]
+    },
+    {
+      "from": "HighCourt",
+      "to": "Mattancherry",
+      "times": [
+        {
+          "departure": "07:55",
+          "arrival": "08:23"
+        },
+        {
+          "departure": "08:25",
+          "arrival": "08:53"
+        },
+        {
+          "departure": "08:55",
+          "arrival": "09:23"
+        },
+        {
+          "departure": "09:25",
+          "arrival": "09:53"
+        },
+        {
+          "departure": "09:55",
+          "arrival": "10:23"
+        },
+        {
+          "departure": "10:25",
+          "arrival": "10:53"
+        },
+        {
+          "departure": "10:55",
+          "arrival": "11:23"
+        },
+        {
+          "departure": "11:25",
+          "arrival": "11:53"
+        },
+        {
+          "departure": "11:55",
+          "arrival": "12:23"
+        },
+        {
+          "departure": "11:55",
+          "arrival": "12:23"
+        },
+        {
+          "departure": "12:15",
+          "arrival": "12:43"
+        },
+        {
+          "departure": "12:45",
+          "arrival": "13:13"
+        },
+        {
+          "departure": "13:15",
+          "arrival": "13:43"
+        },
+        {
+          "departure": "13:45",
+          "arrival": "14:13"
+        },
+        {
+          "departure": "14:15",
+          "arrival": "14:43"
+        },
+        {
+          "departure": "14:45",
+          "arrival": "15:13"
+        },
+        {
+          "departure": "15:15",
+          "arrival": "15:43"
+        },
+        {
+          "departure": "15:45",
+          "arrival": "16:13"
+        },
+        {
+          "departure": "16:15",
+          "arrival": "16:43"
+        },
+        {
+          "departure": "16:45",
+          "arrival": "17:13"
+        },
+        {
+          "departure": "17:15",
+          "arrival": "17:43"
+        },
+        {
+          "departure": "17:45",
+          "arrival": "18:13"
+        },
+        {
+          "departure": "18:15",
+          "arrival": "18:43"
+        },
+        {
+          "departure": "18:45",
+          "arrival": "19:13"
+        },
+        {
+          "departure": "19:15",
+          "arrival": "19:43"
+        }
+      ]
+    },
+    {
+      "from": "HighCourt",
+      "to": "Willingdon Island",
+      "times": [
+        {
+          "departure": "07:55",
+          "arrival": "08:15"
+        },
+        {
+          "departure": "08:25",
+          "arrival": "08:45"
+        },
+        {
+          "departure": "08:55",
+          "arrival": "09:15"
+        },
+        {
+          "departure": "09:25",
+          "arrival": "09:45"
+        },
+        {
+          "departure": "09:55",
+          "arrival": "10:15"
+        },
+        {
+          "departure": "10:25",
+          "arrival": "10:45"
+        },
+        {
+          "departure": "10:55",
+          "arrival": "11:15"
+        },
+        {
+          "departure": "11:25",
+          "arrival": "11:45"
+        },
+        {
+          "departure": "11:55",
+          "arrival": "12:15"
+        },
+        {
+          "departure": "12:15",
+          "arrival": "12:35"
+        },
+        {
+          "departure": "12:45",
+          "arrival": "13:05"
+        },
+        {
+          "departure": "13:15",
+          "arrival": "13:35"
+        },
+        {
+          "departure": "13:45",
+          "arrival": "14:05"
+        },
+        {
+          "departure": "14:15",
+          "arrival": "14:35"
+        },
+        {
+          "departure": "14:45",
+          "arrival": "15:05"
+        },
+        {
+          "departure": "15:15",
+          "arrival": "15:35"
+        },
+        {
+          "departure": "15:45",
+          "arrival": "16:05"
+        },
+        {
+          "departure": "16:15",
+          "arrival": "16:35"
+        },
+        {
+          "departure": "16:45",
+          "arrival": "17:05"
+        },
+        {
+          "departure": "17:15",
+          "arrival": "17:35"
+        }
+      ]
+    },
+    {
+      "from": "South Chittoor",
+      "to": "HighCourt",
+      "times": [
+        {
+          "departure": "08:15",
+          "arrival": "08:50"
+        },
+        {
+          "departure": "08:57",
+          "arrival": "09:32"
+        },
+        {
+          "departure": "16:32",
+          "arrival": "17:07"
+        }
+      ]
+    },
+    {
+      "from": "South Chittoor",
+      "to": "Cheranalloor",
+      "times": [
+        {
+          "departure": "07:30",
+          "arrival": "08:03"
+        },
+        {
+          "departure": "09:55",
+          "arrival": "10:28"
+        },
+        {
+          "departure": "11:30",
+          "arrival": "12:03"
+        },
+        {
+          "departure": "13:25",
+          "arrival": "13:58"
+        },
+        {
+          "departure": "15:00",
+          "arrival": "15:33"
+        },
+        {
+          "departure": "17:30",
+          "arrival": "18:03"
+        },
+        {
+          "departure": "18:15",
+          "arrival": "18:48"
+        }
+      ]
+    },
+    {
+      "from": "South Chittoor",
+      "to": "Eloor",
+      "times": [
+        {
+          "departure": "07:30",
+          "arrival": "07:57"
+        },
+        {
+          "departure": "09:55",
+          "arrival": "10:22"
+        },
+        {
+          "departure": "11:30",
+          "arrival": "11:57"
+        },
+        {
+          "departure": "13:25",
+          "arrival": "13:52"
+        },
+        {
+          "departure": "15:00",
+          "arrival": "15:27"
+        },
+        {
+          "departure": "17:30",
+          "arrival": "17:57"
+        },
+        {
+          "departure": "18:15",
+          "arrival": "18:42"
+        }
+      ]
+    },
+    {
+      "from": "Cheranalloor",
+      "to": "HighCourt",
+      "times": [
+        {
+          "departure": "07:30",
+          "arrival": "08:50"
+        },
+        {
+          "departure": "08:15",
+          "arrival": "09:32"
+        },
+        {
+          "departure": "15:50",
+          "arrival": "17:07"
+        }
+      ]
+    },
+    {
+      "from": "Cheranalloor",
+      "to": "South Chittoor",
+      "times": [
+        {
+          "departure": "07:30",
+          "arrival": "08:05"
+        },
+        {
+          "departure": "08:15",
+          "arrival": "08:47"
+        },
+        {
+          "departure": "10:40",
+          "arrival": "11:07"
+        },
+        {
+          "departure": "12:15",
+          "arrival": "12:42"
+        },
+        {
+          "departure": "14:10",
+          "arrival": "14:37"
+        },
+        {
+          "departure": "15:50",
+          "arrival": "16:22"
+        },
+        {
+          "departure": "18:20",
+          "arrival": "18:52"
+        }
+      ]
+    },
+    {
+      "from": "Cheranalloor",
+      "to": "Eloor",
+      "times": [
+        {
+          "departure": "07:30",
+          "arrival": "07:34"
+        },
+        {
+          "departure": "08:15",
+          "arrival": "08:19"
+        },
+        {
+          "departure": "15:50",
+          "arrival": "15:54"
+        },
+        {
+          "departure": "18:20",
+          "arrival": "18:24"
+        }
+      ]
+    },
+    {
+      "from": "Eloor",
+      "to": "HighCourt",
+      "times": [
+        {
+          "departure": "07:38",
+          "arrival": "08:50"
+        },
+        {
+          "departure": "08:20",
+          "arrival": "09:32"
+        },
+        {
+          "departure": "15:55",
+          "arrival": "17:07"
+        }
+      ]
+    },
+    {
+      "from": "Eloor",
+      "to": "South Chittoor",
+      "times": [
+        {
+          "departure": "07:38",
+          "arrival": "08:05"
+        },
+        {
+          "departure": "08:20",
+          "arrival": "08:47"
+        },
+        {
+          "departure": "15:55",
+          "arrival": "16:22"
+        },
+        {
+          "departure": "18:25",
+          "arrival": "18:52"
+        }
+      ]
+    },
+    {
+      "from": "Eloor",
+      "to": "Cheranalloor",
+      "times": [
+        {
+          "departure": "07:58",
+          "arrival": "08:03"
+        },
+        {
+          "departure": "10:23",
+          "arrival": "10:28"
+        },
+        {
+          "departure": "11:58",
+          "arrival": "12:03"
+        },
+        {
+          "departure": "13:53",
+          "arrival": "13:58"
+        },
+        {
+          "departure": "15:28",
+          "arrival": "15:33"
+        },
+        {
+          "departure": "17:58",
+          "arrival": "18:03"
+        },
+        {
+          "departure": "18:43",
+          "arrival": "18:48"
+        }
+      ]
+    },
+    {
+      "from": "Mattancherry",
+      "to": "HighCourt",
+      "times": [
+        {
+          "departure": "07:20",
+          "arrival": "07:45"
+        },
+        {
+          "departure": "08:10",
+          "arrival": "08:38"
+        },
+        {
+          "departure": "08:45",
+          "arrival": "09:13"
+        },
+        {
+          "departure": "09:15",
+          "arrival": "09:43"
+        },
+        {
+          "departure": "09:45",
+          "arrival": "10:13"
+        },
+        {
+          "departure": "10:15",
+          "arrival": "10:43"
+        },
+        {
+          "departure": "10:45",
+          "arrival": "11:13"
+        },
+        {
+          "departure": "11:15",
+          "arrival": "11:43"
+        },
+        {
+          "departure": "11:45",
+          "arrival": "12:13"
+        },
+        {
+          "departure": "12:15",
+          "arrival": "12:43"
+        },
+        {
+          "departure": "12:45",
+          "arrival": "13:13"
+        },
+        {
+          "departure": "13:15",
+          "arrival": "13:43"
+        },
+        {
+          "departure": "13:45",
+          "arrival": "14:13"
+        },
+        {
+          "departure": "14:15",
+          "arrival": "14:43"
+        },
+        {
+          "departure": "14:35",
+          "arrival": "15:03"
+        },
+        {
+          "departure": "15:05",
+          "arrival": "15:33"
+        },
+        {
+          "departure": "15:35",
+          "arrival": "16:03"
+        },
+        {
+          "departure": "16:05",
+          "arrival": "16:33"
+        },
+        {
+          "departure": "16:35",
+          "arrival": "17:03"
+        },
+        {
+          "departure": "17:05",
+          "arrival": "17:33"
+        },
+        {
+          "departure": "17:35",
+          "arrival": "18:03"
+        },
+        {
+          "departure": "18:05",
+          "arrival": "18:33"
+        },
+        {
+          "departure": "18:35",
+          "arrival": "19:03"
+        },
+        {
+          "departure": "19:30",
+          "arrival": "19:58"
+        }
+      ]
+    },
+    {
+      "from": "Mattancherry",
+      "to": "Willingdon Island",
+      "times": [
+        {
+          "departure": "08:10",
+          "arrival": "08:17"
+        },
+        {
+          "departure": "08:45",
+          "arrival": "08:52"
+        },
+        {
+          "departure": "09:15",
+          "arrival": "09:22"
+        },
+        {
+          "departure": "09:45",
+          "arrival": "09:52"
+        },
+        {
+          "departure": "10:15",
+          "arrival": "10:22"
+        },
+        {
+          "departure": "10:45",
+          "arrival": "10:52"
+        },
+        {
+          "departure": "11:15",
+          "arrival": "11:22"
+        },
+        {
+          "departure": "11:45",
+          "arrival": "11:52"
+        },
+        {
+          "departure": "12:15",
+          "arrival": "12:22"
+        },
+        {
+          "departure": "12:45",
+          "arrival": "12:52"
+        },
+        {
+          "departure": "13:15",
+          "arrival": "13:22"
+        },
+        {
+          "departure": "13:45",
+          "arrival": "13:52"
+        },
+        {
+          "departure": "14:15",
+          "arrival": "14:22"
+        },
+        {
+          "departure": "14:35",
+          "arrival": "14:42"
+        },
+        {
+          "departure": "15:05",
+          "arrival": "15:12"
+        },
+        {
+          "departure": "15:35",
+          "arrival": "15:42"
+        },
+        {
+          "departure": "16:05",
+          "arrival": "16:12"
+        },
+        {
+          "departure": "16:35",
+          "arrival": "16:42"
+        },
+        {
+          "departure": "17:05",
+          "arrival": "17:12"
+        },
+        {
+          "departure": "19:30",
+          "arrival": "19:37"
+        }
+      ]
+    },
+    {
+      "from": "Willingdon Island",
+      "to": "Mattancherry",
+      "times": [
+        {
+          "departure": "08:16",
+          "arrival": "08:23"
+        },
+        {
+          "departure": "08:46",
+          "arrival": "08:53"
+        },
+        {
+          "departure": "09:16",
+          "arrival": "09:23"
+        },
+        {
+          "departure": "09:46",
+          "arrival": "09:53"
+        },
+        {
+          "departure": "10:16",
+          "arrival": "10:23"
+        },
+        {
+          "departure": "10:46",
+          "arrival": "10:53"
+        },
+        {
+          "departure": "11:16",
+          "arrival": "11:23"
+        },
+        {
+          "departure": "11:46",
+          "arrival": "11:53"
+        },
+        {
+          "departure": "12:16",
+          "arrival": "12:23"
+        },
+        {
+          "departure": "12:36",
+          "arrival": "12:43"
+        },
+        {
+          "departure": "13:06",
+          "arrival": "13:13"
+        },
+        {
+          "departure": "13:36",
+          "arrival": "13:43"
+        },
+        {
+          "departure": "14:06",
+          "arrival": "14:13"
+        },
+        {
+          "departure": "14:36",
+          "arrival": "14:43"
+        },
+        {
+          "departure": "15:06",
+          "arrival": "15:13"
+        },
+        {
+          "departure": "15:36",
+          "arrival": "15:43"
+        },
+        {
+          "departure": "16:06",
+          "arrival": "16:13"
+        },
+        {
+          "departure": "16:36",
+          "arrival": "16:43"
+        },
+        {
+          "departure": "17:06",
+          "arrival": "17:13"
+        }
+      ]
+    },
+    {
+      "from": "Willingdon Island",
+      "to": "HighCourt",
+      "times": [
+        {
+          "departure": "08:18",
+          "arrival": "08:38"
+        },
+        {
+          "departure": "08:53",
+          "arrival": "09:13"
+        },
+        {
+          "departure": "09:23",
+          "arrival": "09:43"
+        },
+        {
+          "departure": "09:53",
+          "arrival": "10:13"
+        },
+        {
+          "departure": "10:23",
+          "arrival": "10:43"
+        },
+        {
+          "departure": "10:53",
+          "arrival": "11:13"
+        },
+        {
+          "departure": "11:23",
+          "arrival": "11:43"
+        },
+        {
+          "departure": "11:53",
+          "arrival": "12:13"
+        },
+        {
+          "departure": "12:23",
+          "arrival": "12:43"
+        },
+        {
+          "departure": "12:53",
+          "arrival": "13:13"
+        },
+        {
+          "departure": "13:23",
+          "arrival": "13:43"
+        },
+        {
+          "departure": "13:53",
+          "arrival": "14:13"
+        },
+        {
+          "departure": "14:23",
+          "arrival": "14:43"
+        },
+        {
+          "departure": "14:43",
+          "arrival": "15:03"
+        },
+        {
+          "departure": "15:13",
+          "arrival": "15:33"
+        },
+        {
+          "departure": "15:43",
+          "arrival": "16:03"
+        },
+        {
+          "departure": "16:13",
+          "arrival": "16:33"
+        },
+        {
+          "departure": "16:43",
+          "arrival": "17:03"
+        },
+        {
+          "departure": "17:13",
+          "arrival": "17:33"
+        },
+        {
+          "departure": "19:38",
+          "arrival": "19:58"
+        }
+      ]
+    }
+  ]
+}

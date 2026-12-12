@@ -66,4 +66,9 @@ describe('rail identity search', () => {
     expect(searchServices('zzzzzzzz')).toEqual([]);
     expect(searchStations('zzzzzzzz')).toEqual([]);
   });
+
+  it('never silently substitutes a fuzzy service for an unknown exact train number', () => {
+    expect(searchServices('12695 Chennai Superfast')).toEqual([]);
+    expect(searchServices('99999')).toEqual([]);
+  });
 });

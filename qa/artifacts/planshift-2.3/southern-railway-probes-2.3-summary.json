@@ -1,0 +1,9 @@
+{
+  "total": 57,
+  "preserved": 55,
+  "added_holdouts": 2,
+  "counts": {
+    "PASS": 42,
+    "BLOCKED": 15
+  }
+}

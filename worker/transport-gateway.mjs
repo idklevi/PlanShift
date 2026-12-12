@@ -71,9 +71,9 @@ export function capabilities(env, adapter) {
       ],
       modes: [
         { id: 'train', available: configured, reason: configured ? 'Provider configured' : 'No server provider key configured' },
-        { id: 'metro', available: false, reason: 'No verified live metro feed is configured. Manual entry only.' },
-        { id: 'water-metro', available: false, reason: 'No verified live Water Metro feed is configured. Manual entry only.' },
-        { id: 'bus', available: false, reason: 'No verified live bus feed is configured. Manual entry only.' },
+        { id: 'metro', available: true, liveStatus: false, scheduleKind: 'official-static', reason: 'Official KMRL timetable snapshot. No live metro feed is configured.' },
+        { id: 'water-metro', available: true, liveStatus: false, scheduleKind: 'official-static', reason: 'Official Kochi Water Metro schedule snapshot. No live feed is configured.' },
+        { id: 'bus', available: false, reason: 'No current licensed KSRTC/private-bus feed is configured. Manual entry only.' },
         { id: 'walk', available: true, manualOnly: true },
         { id: 'road', available: true, manualOnly: true },
         { id: 'multimodal', available: true, manualOnly: true },
@@ -135,12 +135,14 @@ export function createTransportHandler(env, deps = {}) {
     const knownRoute =
       pathname === '/api/transport/stations' ||
       pathname === '/api/transport/trains' ||
+      pathname === '/api/transport/trains/search' ||
       pathname === '/api/transport/journeys/search' ||
       /^\/api\/transport\/trains\/[^/]+\/(schedule|status)$/.test(pathname);
     if (!knownRoute) return fail(404, 'not_found', 'Unknown transport route.');
     const isReadRoute =
       pathname === '/api/transport/stations' ||
       pathname === '/api/transport/trains' ||
+      pathname === '/api/transport/trains/search' ||
       /^\/api\/transport\/trains\/[^/]+\/(schedule|status)$/.test(pathname);
     if (isReadRoute && method !== 'GET') return fail(405, 'method_not_allowed', 'Use GET for this lookup.', { allow: 'GET' });
     if (pathname === '/api/transport/journeys/search' && method !== 'POST') return fail(405, 'method_not_allowed', 'Use POST for journey search.', { allow: 'POST' });
@@ -158,6 +160,17 @@ export function createTransportHandler(env, deps = {}) {
         return json(200, {
           success: true,
           data: { stations: result.value, attribution: providerAttribution },
+          meta: { provider: 'railradar', fetchedAt: result.fetchedAt, cached: result.cached, dataKind: 'schedule' },
+        });
+      }
+
+      if (pathname === '/api/transport/trains/search') {
+        const q = (searchParams.get('q') ?? '').trim();
+        if (q.length < 2 || q.length > 100) return fail(400, 'validation_error', 'Enter at least two characters.');
+        const result = await withCache(`train-search:${q.toLowerCase()}`, 6 * 3600_000, () => adapter.trains(q));
+        return json(200, {
+          success: true,
+          data: { trains: result.value, attribution: providerAttribution },
           meta: { provider: 'railradar', fetchedAt: result.fetchedAt, cached: result.cached, dataKind: 'schedule' },
         });
       }

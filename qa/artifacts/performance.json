@@ -1,8 +1,8 @@
 {
-  "domContentLoadedMs": 979,
-  "loadEventMs": 980,
-  "transferSizeBytes": 1760,
-  "jsRequests": 6,
-  "jsTransferBytes": 267375,
-  "resourceCount": 10
+  "domContentLoadedMs": 118,
+  "loadEventMs": 118,
+  "transferSizeBytes": 1928,
+  "jsRequests": 3,
+  "jsTransferBytes": 938673,
+  "resourceCount": 8
 }

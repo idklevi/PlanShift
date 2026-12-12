@@ -133,6 +133,13 @@ export function App() {
   }, [app.ready]);
 
   useEffect(() => {
+    if (!app.ready || !app.plan) return;
+    void import('./background').then(async (m) => {
+      if (await m.backgroundEnabled()) await m.saveBackgroundSnapshot(app.plan);
+    });
+  }, [app.ready, app.plan]);
+
+  useEffect(() => {
     const main = document.getElementById('main');
     if (!main) return;
     main.focus({ preventScroll: true });

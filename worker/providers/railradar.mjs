@@ -107,6 +107,22 @@ export function normalizeStations(payload) {
   }));
 }
 
+/** Normalize the documented /v1/lookup/search/trains autocomplete response. */
+export function normalizeTrainSearch(payload) {
+  if (!Array.isArray(payload?.data)) throw new ProviderError('provider_bad_shape', 'The provider returned an unexpected train search result.', 502);
+  return payload.data.slice(0, 20).map((t) => ({
+    number: String(t.number ?? '').slice(0, 20),
+    name: String(t.name ?? '').slice(0, 160),
+    type: t.type ? String(t.type).slice(0, 60) : null,
+    source: t.source ? { code: String(t.source).slice(0, 10), name: String(t.sourceName ?? t.source).slice(0, 120) } : null,
+    destination: t.dest ? { code: String(t.dest).slice(0, 10), name: String(t.destName ?? t.destination ?? t.dest).slice(0, 120) } : null,
+    runDays: Array.isArray(t.runDays) ? t.runDays.slice(0, 7).map(String) : [],
+    popularity: Number.isFinite(Number(t.popularity)) ? Number(t.popularity) : null,
+    verifiedIdentity: true,
+    provenance: 'live-provider',
+  })).filter((t) => t.number && t.name);
+}
+
 /** Convert a schedule route (HH:mm + day offsets) into absolute legs. */
 export function normalizeSchedule(payload, serviceDate, opts = {}) {
   const data = payload?.data;
@@ -308,6 +324,9 @@ export function createRailRadarAdapter(env, deps = {}) {
     configured: Boolean(key),
     async stations(q) {
       return normalizeStations(await call('/v1/lookup/search/stations', { q, limit: 10 }));
+    },
+    async trains(q) {
+      return normalizeTrainSearch(await call('/v1/lookup/search/trains', { q, limit: 10, lang: 'en' }));
     },
     async between(from, to, date) {
       return normalizeBetween(await call(`/v1/trains/between/${encodeURIComponent(from)}/${encodeURIComponent(to)}`, { date, live: true }), from, to, date);
