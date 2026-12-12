@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-12T20:15:00+05:30",
+  "total_cases": 237,
+  "by_type": {
+    "train_name_or_number": 121,
+    "search_normalization": 12,
+    "malayalam_train": 10,
+    "manglish_natural_language": 12,
+    "english_natural_language": 13,
+    "station_alias": 59,
+    "station_multilingual": 10
+  },
+  "executable_cases": 0,
+  "passed": 0,
+  "failed": 0,
+  "not_implemented": 237,
+  "blocked": 0,
+  "exact_match_accuracy": "Not measurable: train search absent",
+  "partial_name_success_rate": "Not measurable: train search absent",
+  "typo_tolerance": "Not measurable: train search absent",
+  "alias_recognition": "Not measurable: train search absent",
+  "train_number_resolution": "Not measurable: train search absent",
+  "malayalam_support": "Not implemented",
+  "manglish_support": "Not implemented",
+  "ambiguous_query_handling": "Not implemented",
+  "wrong_direction_selection_rate": "Not measurable: no ranking exists",
+  "empty_result_frequency": "Not measurable: no query can be submitted",
+  "station_autocomplete": "Not implemented"
+}

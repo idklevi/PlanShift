@@ -1,0 +1,7 @@
+{
+  "status": 200,
+  "contentType": "text/html; charset=utf-8",
+  "bodyStart": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta",
+  "expected": "JSON transport capabilities",
+  "actual": "SPA HTML fallback"
+}

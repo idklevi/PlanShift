@@ -1,0 +1,37 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests/qa/audit.spec.ts:382:3 › PlanShift QA audit › QA-018 200 percent text zoom does not create horizontal overflow
+  1) tests/qa/audit.spec.ts:382:3 › PlanShift QA audit › QA-018 200 percent text zoom does not create horizontal overflow 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    14
+
+      406 |     await page.screenshot({ path: path.join(artifacts, 'screenshots', 'qa-018-text-zoom-200.png'), fullPage: true });
+      407 |     fs.writeFileSync(path.join(artifacts, 'text-zoom.json'), JSON.stringify(zoom, null, 2));
+    > 408 |     expect(zoom.overflow).toBeLessThanOrEqual(1);
+          |                           ^
+      409 |   });
+      410 |
+      411 |   test('QA-019 unknown route shows a recoverable 404 screen', async ({ page }) => {
+        at /home/ubuntu/planshift/tests/qa/audit.spec.ts:408:27
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/audit-PlanShift-QA-audit-Q-dce47--create-horizontal-overflow/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/audit-PlanShift-QA-audit-Q-dce47--create-horizontal-overflow/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/audit-PlanShift-QA-audit-Q-dce47--create-horizontal-overflow/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/audit-PlanShift-QA-audit-Q-dce47--create-horizontal-overflow/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  1 failed
+    tests/qa/audit.spec.ts:382:3 › PlanShift QA audit › QA-018 200 percent text zoom does not create horizontal overflow 

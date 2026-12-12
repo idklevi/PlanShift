@@ -1,0 +1,1147 @@
+{
+  "base": "http://127.0.0.1:4176",
+  "capturedAt": "2026-12-12T14:44:19.368Z",
+  "routes": [
+    {
+      "path": "/",
+      "title": "PlanShift — recover your day",
+      "h1": [
+        "Saturday, December 12",
+        "When plans change, find your next step."
+      ],
+      "buttons": [
+        {
+          "text": "",
+          "aria": "Previous day",
+          "disabled": false
+        },
+        {
+          "text": "",
+          "aria": "Next day",
+          "disabled": false
+        },
+        {
+          "text": "Calm off",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "One step",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Start planning",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Try an example",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Skip introduction",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Add an activity",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Plan a journey",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Use a routine",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Try an example day",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Today",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Routines",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "History",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Settings",
+          "aria": null,
+          "disabled": false
+        }
+      ],
+      "inputs": [
+        {
+          "tag": "input",
+          "type": "date",
+          "id": "",
+          "label": null,
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": "radio",
+          "id": "",
+          "label": null,
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": "radio",
+          "id": "",
+          "label": null,
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": "radio",
+          "id": "",
+          "label": null,
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": "radio",
+          "id": "",
+          "label": null,
+          "placeholder": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#main"
+        }
+      ],
+      "requested": "/",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
+    },
+    {
+      "path": "/activity/new",
+      "title": "PlanShift — recover your day",
+      "h1": [
+        "No day is open"
+      ],
+      "buttons": [
+        {
+          "text": "Go to Today",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Today",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Routines",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "History",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Settings",
+          "aria": null,
+          "disabled": false
+        }
+      ],
+      "inputs": [],
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#main"
+        }
+      ],
+      "requested": "/activity/new",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
+    },
+    {
+      "path": "/journey/new",
+      "title": "PlanShift — recover your day",
+      "h1": [
+        "Plan a journey"
+      ],
+      "buttons": [
+        {
+          "text": "",
+          "aria": "Back",
+          "disabled": false
+        },
+        {
+          "text": "Train",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Metro",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Water Metro",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Bus",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Walk",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Road",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Multimodal",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Search trains",
+          "aria": null,
+          "disabled": true
+        },
+        {
+          "text": "Cancel",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Add journey to today",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Today",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Routines",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "History",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Settings",
+          "aria": null,
+          "disabled": false
+        }
+      ],
+      "inputs": [
+        {
+          "tag": "input",
+          "type": null,
+          "id": "fromCode",
+          "label": "From station code",
+          "placeholder": "ERS"
+        },
+        {
+          "tag": "input",
+          "type": null,
+          "id": "toCode",
+          "label": "To station code",
+          "placeholder": "KTYM"
+        },
+        {
+          "tag": "input",
+          "type": "date",
+          "id": "journeyDate",
+          "label": "Boarding date",
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": null,
+          "id": "fromName",
+          "label": "Boarding station / stop",
+          "placeholder": "Ernakulam Junction"
+        },
+        {
+          "tag": "input",
+          "type": null,
+          "id": "toName",
+          "label": "Destination",
+          "placeholder": "Kottayam"
+        },
+        {
+          "tag": "input",
+          "type": null,
+          "id": "serviceNumber",
+          "label": "Service number (optional)",
+          "placeholder": "12625"
+        },
+        {
+          "tag": "input",
+          "type": null,
+          "id": "serviceName",
+          "label": "Service name (optional)",
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": "time",
+          "id": "depTime",
+          "label": "Scheduled departure",
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": "time",
+          "id": "arrTime",
+          "label": "Scheduled arrival",
+          "placeholder": null
+        },
+        {
+          "tag": "select",
+          "type": null,
+          "id": "arrOffset",
+          "label": "Arrival day",
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": null,
+          "id": "platform",
+          "label": "Platform (optional)",
+          "placeholder": null
+        },
+        {
+          "tag": "select",
+          "type": null,
+          "id": "reservation",
+          "label": "Reservation",
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": null,
+          "id": "pnr",
+          "label": "PNR (optional)",
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": null,
+          "id": "coach",
+          "label": "Coach (optional)",
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": null,
+          "id": "seat",
+          "label": "Seat (optional)",
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": "number",
+          "id": "boardingBuffer",
+          "label": "Boarding buffer (min)",
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": "number",
+          "id": "transferBuffer",
+          "label": "Transfer buffer after arrival (min)",
+          "placeholder": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#main"
+        }
+      ],
+      "requested": "/journey/new",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
+    },
+    {
+      "path": "/focus",
+      "title": "PlanShift — recover your day",
+      "h1": [
+        "You have some free time."
+      ],
+      "buttons": [
+        {
+          "text": "",
+          "aria": "Back to the day",
+          "disabled": false
+        },
+        {
+          "text": "See my free time",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Something changed",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "View my day",
+          "aria": null,
+          "disabled": false
+        }
+      ],
+      "inputs": [],
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#main"
+        }
+      ],
+      "requested": "/focus",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
+    },
+    {
+      "path": "/recovery",
+      "title": "PlanShift — recover your day",
+      "h1": [
+        "What happened?"
+      ],
+      "buttons": [
+        {
+          "text": "",
+          "aria": "Exit without changing the plan",
+          "disabled": false
+        },
+        {
+          "text": "This is taking longerIt is still going, past its planned end.",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "I am running lateSomething starts later than planned.",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Something was cancelledIt will not happen today.",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Something new came upSomething needs time today.",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "I need to do less todayYou want to stop earlier or take things off.",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Something I need isn't availableWater, power, a room, a laptop, or a person.",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "I missed somethingSomething did not happen, like a train or a slot.",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Something moved to a new timeIt has a new, known time.",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "I had to stop part-wayYou stopped part-way through.",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "The place changedIt is happening somewhere else.",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Something else changedDescribe it in your own words.",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "I don't know what to do",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Read my words on this device",
+          "aria": null,
+          "disabled": true
+        },
+        {
+          "text": "Speak instead",
+          "aria": null,
+          "disabled": false
+        }
+      ],
+      "inputs": [
+        {
+          "tag": "textarea",
+          "type": null,
+          "id": "note",
+          "label": "What changed?",
+          "placeholder": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#main"
+        }
+      ],
+      "requested": "/recovery",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
+    },
+    {
+      "path": "/review",
+      "title": "PlanShift — recover your day",
+      "h1": [
+        "No plan to review"
+      ],
+      "buttons": [
+        {
+          "text": "Report a change",
+          "aria": null,
+          "disabled": false
+        }
+      ],
+      "inputs": [],
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#main"
+        }
+      ],
+      "requested": "/review",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
+    },
+    {
+      "path": "/routines",
+      "title": "PlanShift — recover your day",
+      "h1": [
+        "Routines"
+      ],
+      "buttons": [
+        {
+          "text": "Create from this day",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Back to Today",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Today",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Routines",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "History",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Settings",
+          "aria": null,
+          "disabled": false
+        }
+      ],
+      "inputs": [],
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#main"
+        }
+      ],
+      "requested": "/routines",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
+    },
+    {
+      "path": "/history",
+      "title": "PlanShift — recover your day",
+      "h1": [
+        "History"
+      ],
+      "buttons": [
+        {
+          "text": "Undo the last change",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Export day as .ics",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "View",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Today",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Routines",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "History",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Settings",
+          "aria": null,
+          "disabled": false
+        }
+      ],
+      "inputs": [],
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#main"
+        }
+      ],
+      "requested": "/history",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
+    },
+    {
+      "path": "/settings",
+      "title": "PlanShift — recover your day",
+      "h1": [
+        "Settings"
+      ],
+      "buttons": [
+        {
+          "text": "Open One-Step now",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Allow notifications (while open)",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Export day for calendar alerts",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Export backup (.json)",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Import backup",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Ask browser to keep storage",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Delete all local data",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Open Help",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Install and offline help",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Privacy",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Today",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Routines",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "History",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Settings",
+          "aria": null,
+          "disabled": false
+        }
+      ],
+      "inputs": [
+        {
+          "tag": "input",
+          "type": "radio",
+          "id": "",
+          "label": null,
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": "radio",
+          "id": "",
+          "label": null,
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "id": "",
+          "label": null,
+          "placeholder": null
+        },
+        {
+          "tag": "select",
+          "type": null,
+          "id": "theme",
+          "label": "Theme",
+          "placeholder": null
+        },
+        {
+          "tag": "select",
+          "type": null,
+          "id": "scale",
+          "label": "Text size",
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "id": "",
+          "label": null,
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "id": "",
+          "label": null,
+          "placeholder": null
+        },
+        {
+          "tag": "select",
+          "type": null,
+          "id": "colour",
+          "label": "Colour intensity",
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "id": "",
+          "label": null,
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "id": "",
+          "label": null,
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "id": "",
+          "label": null,
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "id": "",
+          "label": null,
+          "placeholder": null
+        },
+        {
+          "tag": "select",
+          "type": null,
+          "id": "tz",
+          "label": "Time zone",
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": "time",
+          "id": "dayStart",
+          "label": "Day starts",
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": "time",
+          "id": "dayEnd",
+          "label": "Day ends",
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "id": "",
+          "label": null,
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "id": "",
+          "label": null,
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "id": "",
+          "label": null,
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "id": "",
+          "label": null,
+          "placeholder": null
+        },
+        {
+          "tag": "select",
+          "type": null,
+          "id": "choices",
+          "label": "How many alternatives to show under “Show other options”",
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": "checkbox",
+          "id": "",
+          "label": null,
+          "placeholder": null
+        },
+        {
+          "tag": "input",
+          "type": "file",
+          "id": "",
+          "label": null,
+          "placeholder": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#main"
+        }
+      ],
+      "requested": "/settings",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
+    },
+    {
+      "path": "/install",
+      "title": "PlanShift — recover your day",
+      "h1": [
+        "Keep PlanShift on your phone"
+      ],
+      "buttons": [
+        {
+          "text": "Back to Today",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Today",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Routines",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "History",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Settings",
+          "aria": null,
+          "disabled": false
+        }
+      ],
+      "inputs": [],
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#main"
+        }
+      ],
+      "requested": "/install",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
+    },
+    {
+      "path": "/privacy",
+      "title": "PlanShift — recover your day",
+      "h1": [
+        "Where your plans live"
+      ],
+      "buttons": [
+        {
+          "text": "Back to Settings",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Today",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Routines",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "History",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Settings",
+          "aria": null,
+          "disabled": false
+        }
+      ],
+      "inputs": [],
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#main"
+        }
+      ],
+      "requested": "/privacy",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
+    },
+    {
+      "path": "/help",
+      "title": "PlanShift — recover your day",
+      "h1": [
+        "How PlanShift works"
+      ],
+      "buttons": [
+        {
+          "text": "←",
+          "aria": "Back",
+          "disabled": false
+        },
+        {
+          "text": "Try it",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Try it",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Try it",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Try it",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Try it",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Try it",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Try it",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Read the privacy page",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Install and offline help",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Replay welcome",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Today",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Routines",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "History",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Settings",
+          "aria": null,
+          "disabled": false
+        }
+      ],
+      "inputs": [],
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#main"
+        }
+      ],
+      "requested": "/help",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
+    },
+    {
+      "path": "/missing-route",
+      "title": "PlanShift — recover your day",
+      "h1": [
+        "That page does not exist"
+      ],
+      "buttons": [
+        {
+          "text": "Go to Today",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Today",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Routines",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "History",
+          "aria": null,
+          "disabled": false
+        },
+        {
+          "text": "Settings",
+          "aria": null,
+          "disabled": false
+        }
+      ],
+      "inputs": [],
+      "links": [
+        {
+          "text": "Skip to content",
+          "href": "#main"
+        }
+      ],
+      "requested": "/missing-route",
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
+    }
+  ]
+}

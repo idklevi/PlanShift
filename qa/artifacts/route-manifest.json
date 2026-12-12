@@ -1,0 +1,19 @@
+{
+  "paths": [
+    "/",
+    "/activity/new",
+    "/activity/:id",
+    "/focus",
+    "/recovery",
+    "/review",
+    "/routines",
+    "/history",
+    "/settings",
+    "/install",
+    "/privacy"
+  ],
+  "missing": [
+    "/journey/new",
+    "/help"
+  ]
+}

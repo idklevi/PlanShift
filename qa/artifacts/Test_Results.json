@@ -1,0 +1,108 @@
+{
+  "audit": {
+    "target": "https://planshift-aswqea7c.manus.space",
+    "commit": "ebd147f",
+    "bundle": "index-DPMqeU4T.js",
+    "window_ist": "2026-12-12 20:12\u201320:24",
+    "timezone": "Asia/Kolkata"
+  },
+  "counts": {
+    "registered_cases": 474,
+    "pass": 181,
+    "fail": 1,
+    "not_implemented": 267,
+    "blocked": 25,
+    "unique_automated": 182,
+    "automated_executions": 203,
+    "live_provider_calls": 0,
+    "defects": 11,
+    "p1": 3,
+    "p2": 7,
+    "p3": 1
+  },
+  "suites": {
+    "vitest": {
+      "cases": 143,
+      "passed": 143
+    },
+    "e2e": {
+      "cases": 18,
+      "passed": 18
+    },
+    "qa_local": {
+      "cases": 21,
+      "passed": 21
+    },
+    "qa_live": {
+      "cases": 21,
+      "passed": 20,
+      "failed": 1
+    }
+  },
+  "search_benchmark": {
+    "generated_at": "2026-12-12T20:15:00+05:30",
+    "total_cases": 237,
+    "by_type": {
+      "train_name_or_number": 121,
+      "search_normalization": 12,
+      "malayalam_train": 10,
+      "manglish_natural_language": 12,
+      "english_natural_language": 13,
+      "station_alias": 59,
+      "station_multilingual": 10
+    },
+    "executable_cases": 0,
+    "passed": 0,
+    "failed": 0,
+    "not_implemented": 237,
+    "blocked": 0,
+    "exact_match_accuracy": "Not measurable: train search absent",
+    "partial_name_success_rate": "Not measurable: train search absent",
+    "typo_tolerance": "Not measurable: train search absent",
+    "alias_recognition": "Not measurable: train search absent",
+    "train_number_resolution": "Not measurable: train search absent",
+    "malayalam_support": "Not implemented",
+    "manglish_support": "Not implemented",
+    "ambiguous_query_handling": "Not implemented",
+    "wrong_direction_selection_rate": "Not measurable: no ranking exists",
+    "empty_result_frequency": "Not measurable: no query can be submitted",
+    "station_autocomplete": "Not implemented"
+  },
+  "score": {
+    "total": 52,
+    "grade": "D",
+    "breakdown": {
+      "core_rail": 10,
+      "search": 0,
+      "scheduling_recovery": 11,
+      "reliability_offline": 11,
+      "accessibility": 10,
+      "security_privacy": 7,
+      "performance": 3
+    }
+  },
+  "verdicts": {
+    "hackathon_demo": "CONDITIONAL GO",
+    "controlled_beta": "NO-GO",
+    "public_release": "NO-GO",
+    "rail_recovery": "NO-GO / INSUFFICIENT EVIDENCE",
+    "search": "NO-GO",
+    "kochi_multimodal": "NOT IMPLEMENTED",
+    "cognitive_accessibility": "CONDITIONAL GO",
+    "offline": "CONDITIONAL GO",
+    "security_privacy": "CONDITIONAL GO (private) / NO-GO (public)"
+  },
+  "defect_ids": [
+    "D-001",
+    "D-002",
+    "D-003",
+    "D-004",
+    "D-005",
+    "D-006",
+    "D-007",
+    "D-008",
+    "D-009",
+    "D-010",
+    "D-011"
+  ]
+}

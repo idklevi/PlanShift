@@ -1,0 +1,30 @@
+{
+  "total_cases": 474,
+  "status_counts": {
+    "PASS": 181,
+    "FAIL": 1,
+    "NOT IMPLEMENTED": 267,
+    "BLOCKED": 25
+  },
+  "by_layer": {
+    "Unit/integration/gateway": {
+      "PASS": 143
+    },
+    "End-to-end implementation": {
+      "PASS": 18
+    },
+    "Independent QA audit": {
+      "PASS": 20,
+      "FAIL": 1
+    },
+    "Search benchmark": {
+      "NOT IMPLEMENTED": 237
+    },
+    "Southern Railway probe": {
+      "NOT IMPLEMENTED": 30,
+      "BLOCKED": 25
+    }
+  },
+  "automated_unique": 182,
+  "automated_executions": 203
+}

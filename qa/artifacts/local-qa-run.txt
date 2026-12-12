@@ -1,0 +1,26 @@
+
+Running 21 tests using 1 worker
+
+  ✓   1 tests/qa/audit.spec.ts:45:3 › PlanShift QA audit › QA-001 live deployment and bundle identity (472ms)
+  ✓   2 tests/qa/audit.spec.ts:56:3 › PlanShift QA audit › QA-002 route manifest records missing app routes (19ms)
+  ✓   3 tests/qa/audit.spec.ts:67:3 › PlanShift QA audit › QA-003 train name and number search are not implemented (747ms)
+  ✓   4 tests/qa/audit.spec.ts:95:3 › PlanShift QA audit › QA-004 manual train journey within horizon persists; early journey is rejected (2.5s)
+  ✓   5 tests/qa/audit.spec.ts:132:3 › PlanShift QA audit › QA-005 train delay warning does not move downstream dinner (1.5s)
+  ✓   6 tests/qa/audit.spec.ts:147:3 › PlanShift QA audit › QA-006 snooze hides the current check-in (991ms)
+  ✓   7 tests/qa/audit.spec.ts:155:3 › PlanShift QA audit › QA-007 live transport API route is a static HTML fallback (14ms)
+  ✓   8 tests/qa/audit.spec.ts:176:3 › PlanShift QA audit › QA-008 UI explains unavailable live lookup and keeps manual entry usable (741ms)
+  ✓   9 tests/qa/audit.spec.ts:185:3 › PlanShift QA audit › QA-009 mocked real alternative mutates plan before approval (1.5s)
+  ✓  10 tests/qa/audit.spec.ts:252:3 › PlanShift QA audit › QA-010 accessibility scan of transport surfaces (2.3s)
+  ✓  11 tests/qa/audit.spec.ts:265:3 › PlanShift QA audit › QA-011 security headers on live deployment (14ms)
+  ✓  12 tests/qa/audit.spec.ts:289:3 › PlanShift QA audit › QA-012 performance and resource transfer evidence (367ms)
+  ✓  13 tests/qa/audit.spec.ts:310:3 › PlanShift QA audit › QA-013 mobile 320px reflow on journey form (552ms)
+  ✓  14 tests/qa/audit.spec.ts:318:3 › PlanShift QA audit › QA-014 manifest and service worker are reachable (20ms)
+  ✓  15 tests/qa/audit.spec.ts:328:3 › PlanShift QA audit › QA-015 station alias is accepted as free text but not canonicalised (778ms)
+  ✓  16 tests/qa/audit.spec.ts:347:3 › PlanShift QA audit › QA-016 Malayalam title persists without corruption (813ms)
+  ✓  17 tests/qa/audit.spec.ts:363:3 › PlanShift QA audit › QA-017 keyboard focus reaches and operates the journey form (594ms)
+  ✓  18 tests/qa/audit.spec.ts:376:3 › PlanShift QA audit › QA-018 200 percent text zoom does not create horizontal overflow (778ms)
+  ✓  19 tests/qa/audit.spec.ts:388:3 › PlanShift QA audit › QA-019 unknown route shows a recoverable 404 screen (437ms)
+  ✓  20 tests/qa/audit.spec.ts:395:3 › PlanShift QA audit › QA-020 help route works but is absent from the route manifest (316ms)
+  ✓  21 tests/qa/audit.spec.ts:400:3 › PlanShift QA audit › QA-021 privacy screen states local-only storage (324ms)
+
+  21 passed (17.3s)

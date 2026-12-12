@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="143" failures="0" errors="0" time="1.762755999">
+    <testsuite name="tests/gateway/gateway.test.mjs" timestamp="2026-12-12T14:52:14.659Z" hostname="9013498e78b7" tests="11" failures="0" errors="0" skipped="0" time="0.039032831">
+        <testcase classname="tests/gateway/gateway.test.mjs" name="capabilities &gt; stays off without a key or with the flag off" time="0.003493837">
+        </testcase>
+        <testcase classname="tests/gateway/gateway.test.mjs" name="capabilities &gt; requires a demo code when configured" time="0.000659956">
+        </testcase>
+        <testcase classname="tests/gateway/gateway.test.mjs" name="interpret gateway &gt; refuses before calling the provider when AI is off or unconfigured" time="0.006451475">
+        </testcase>
+        <testcase classname="tests/gateway/gateway.test.mjs" name="interpret gateway &gt; rejects a wrong or missing demo code without calling the provider" time="0.000567346">
+        </testcase>
+        <testcase classname="tests/gateway/gateway.test.mjs" name="interpret gateway &gt; rejects malformed, oversized and schema-invalid bodies" time="0.007505551">
+        </testcase>
+        <testcase classname="tests/gateway/gateway.test.mjs" name="interpret gateway &gt; returns a validated result and never trusts model-supplied ids" time="0.004107722">
+        </testcase>
+        <testcase classname="tests/gateway/gateway.test.mjs" name="interpret gateway &gt; maps provider failures without retrying" time="0.002729603">
+        </testcase>
+        <testcase classname="tests/gateway/gateway.test.mjs" name="interpret gateway &gt; rejects invalid model output, unknown ids and missing confirmation" time="0.004575359">
+        </testcase>
+        <testcase classname="tests/gateway/gateway.test.mjs" name="interpret gateway &gt; applies the limiter before any provider call" time="0.001434757">
+        </testcase>
+        <testcase classname="tests/gateway/gateway.test.mjs" name="interpret gateway &gt; enforces per-IP and daily caps" time="0.001057818">
+        </testcase>
+        <testcase classname="tests/gateway/gateway.test.mjs" name="interpret gateway &gt; never includes the provider key in responses" time="0.000976285">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/gateway/transport-gateway.test.mjs" timestamp="2026-12-12T14:52:14.664Z" hostname="9013498e78b7" tests="17" failures="0" errors="0" skipped="0" time="0.025294782">
+        <testcase classname="tests/gateway/transport-gateway.test.mjs" name="provider normalization &gt; normalizes documented station search data" time="0.002856428">
+        </testcase>
+        <testcase classname="tests/gateway/transport-gateway.test.mjs" name="provider normalization &gt; computes origin date separately from an overnight boarding date" time="0.00152736">
+        </testcase>
+        <testcase classname="tests/gateway/transport-gateway.test.mjs" name="provider normalization &gt; builds absolute schedule legs across midnight and validates a segment" time="0.000819314">
+        </testcase>
+        <testcase classname="tests/gateway/transport-gateway.test.mjs" name="provider normalization &gt; normalizes live delay, expected times and a valid segment" time="0.001170235">
+        </testcase>
+        <testcase classname="tests/gateway/transport-gateway.test.mjs" name="provider normalization &gt; turns cancellation exceptions into a cancelled status" time="0.00035015">
+        </testcase>
+        <testcase classname="tests/gateway/transport-gateway.test.mjs" name="secure transport gateway &gt; reports provider configuration without exposing a key" time="0.002520416">
+        </testcase>
+        <testcase classname="tests/gateway/transport-gateway.test.mjs" name="secure transport gateway &gt; stays usable with manual entry when no provider key exists" time="0.00117652">
+        </testcase>
+        <testcase classname="tests/gateway/transport-gateway.test.mjs" name="secure transport gateway &gt; validates stations, dates and methods before calling the provider" time="0.001895381">
+        </testcase>
+        <testcase classname="tests/gateway/transport-gateway.test.mjs" name="secure transport gateway &gt; rejects an unlisted browser origin" time="0.001281045">
+        </testcase>
+        <testcase classname="tests/gateway/transport-gateway.test.mjs" name="secure transport gateway &gt; caches station results and deduplicates concurrent requests" time="0.001323432">
+        </testcase>
+        <testcase classname="tests/gateway/transport-gateway.test.mjs" name="secure transport gateway &gt; returns verified journey results with boarding feasibility" time="0.001196057">
+        </testcase>
+        <testcase classname="tests/gateway/transport-gateway.test.mjs" name="secure transport gateway &gt; returns live status without pretending cached data is live" time="0.001057539">
+        </testcase>
+        <testcase classname="tests/gateway/transport-gateway.test.mjs" name="secure transport gateway &gt; enforces the per-IP limiter" time="0.000491777">
+        </testcase>
+        <testcase classname="tests/gateway/transport-gateway.test.mjs" name="RailRadar adapter failures &gt; sends the key only in the server Authorization header" time="0.001115968">
+        </testcase>
+        <testcase classname="tests/gateway/transport-gateway.test.mjs" name="RailRadar adapter failures &gt; maps provider quota errors to a safe message" time="0.002002587">
+        </testcase>
+        <testcase classname="tests/gateway/transport-gateway.test.mjs" name="RailRadar adapter failures &gt; rejects a train that is not running on the date without inventing times" time="0.000550164">
+        </testcase>
+        <testcase classname="tests/gateway/transport-gateway.test.mjs" name="RailRadar adapter failures &gt; does not expose provider bodies through the gateway" time="0.000830834">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/integration/repository.test.ts" timestamp="2026-12-12T14:52:14.668Z" hostname="9013498e78b7" tests="21" failures="0" errors="0" skipped="0" time="0.930998334">
+        <testcase classname="tests/integration/repository.test.ts" name="persistence and revisions &gt; fills new 2.0 preferences when older settings are opened" time="0.031602545">
+        </testcase>
+        <testcase classname="tests/integration/repository.test.ts" name="persistence and revisions &gt; D01 persists a plan across database re-open" time="0.05033542">
+            <system-err>
+Another connection wants to delete database &apos;planshift-test-1797087133734-2&apos;. Closing db now to resume the delete request.
+
+            </system-err>
+        </testcase>
+        <testcase classname="tests/integration/repository.test.ts" name="persistence and revisions &gt; D08 commit keeps completed work and records a recovery revision" time="0.041811936">
+        </testcase>
+        <testcase classname="tests/integration/repository.test.ts" name="persistence and revisions &gt; D37 rejects a second acceptance of the same stale proposal" time="0.024018669">
+        </testcase>
+        <testcase classname="tests/integration/repository.test.ts" name="persistence and revisions &gt; rejects an expired proposal" time="0.013839546">
+        </testcase>
+        <testcase classname="tests/integration/repository.test.ts" name="persistence and revisions &gt; D38 refuses a tampered candidate" time="0.02175429">
+        </testcase>
+        <testcase classname="tests/integration/repository.test.ts" name="persistence and revisions &gt; D39 undo restores the previous schedule as a new revision" time="0.024951442">
+        </testcase>
+        <testcase classname="tests/integration/repository.test.ts" name="persistence and revisions &gt; blocks undo after new completions" time="0.026737629">
+        </testcase>
+        <testcase classname="tests/integration/repository.test.ts" name="persistence and revisions &gt; restores an explicit older snapshot" time="0.034475458">
+        </testcase>
+        <testcase classname="tests/integration/repository.test.ts" name="persistence and revisions &gt; records a disruption without changing the schedule" time="0.017528728">
+        </testcase>
+        <testcase classname="tests/integration/repository.test.ts" name="persistence and revisions &gt; prunes history to the retention limit" time="0.469895739">
+        </testcase>
+        <testcase classname="tests/integration/repository.test.ts" name="persistence and revisions &gt; rejects invalid edits before saving" time="0.013446755">
+        </testcase>
+        <testcase classname="tests/integration/repository.test.ts" name="persistence and revisions &gt; rolls back a failed transaction" time="0.012366101">
+        </testcase>
+        <testcase classname="tests/integration/repository.test.ts" name="persistence and revisions &gt; D40 leaves a corrupt record untouched and reports it" time="0.018633602">
+        </testcase>
+        <testcase classname="tests/integration/repository.test.ts" name="persistence and revisions &gt; backs up and restores everything" time="0.040680928">
+        </testcase>
+        <testcase classname="tests/integration/repository.test.ts" name="persistence and revisions &gt; merges without overwriting newer local work" time="0.016313366">
+        </testcase>
+        <testcase classname="tests/integration/repository.test.ts" name="persistence and revisions &gt; rejects malformed and duplicate imports with a readable error" time="0.012909793">
+        </testcase>
+        <testcase classname="tests/integration/repository.test.ts" name="persistence and revisions &gt; applies a routine with fresh IDs and remapped dependencies" time="0.014962701">
+        </testcase>
+        <testcase classname="tests/integration/repository.test.ts" name="persistence and revisions &gt; creates one plan per day" time="0.018326669">
+        </testcase>
+        <testcase classname="tests/integration/repository.test.ts" name="memory fallback &gt; behaves like the real store for a full recovery cycle" time="0.015851873">
+        </testcase>
+        <testcase classname="tests/integration/repository.test.ts" name="memory fallback &gt; rolls back failed transactions" time="0.007063226">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/calendar.test.ts" timestamp="2026-12-12T14:52:14.673Z" hostname="9013498e78b7" tests="12" failures="0" errors="0" skipped="0" time="0.066705737">
+        <testcase classname="tests/unit/calendar.test.ts" name="ICS export &gt; produces a well-formed calendar with CRLF line endings" time="0.014985528">
+        </testcase>
+        <testcase classname="tests/unit/calendar.test.ts" name="ICS export &gt; writes UTC instants that match the local schedule" time="0.002229211">
+        </testcase>
+        <testcase classname="tests/unit/calendar.test.ts" name="ICS export &gt; escapes separators and newlines and folds long lines safely" time="0.004401749">
+        </testcase>
+        <testcase classname="tests/unit/calendar.test.ts" name="ICS export &gt; uses stable UIDs and revision sequence numbers" time="0.007005191">
+        </testcase>
+        <testcase classname="tests/unit/calendar.test.ts" name="ICS export &gt; omits completed and cancelled activities by default and includes them on request" time="0.005974294">
+        </testcase>
+        <testcase classname="tests/unit/calendar.test.ts" name="ICS export &gt; exports actual times for completed work" time="0.002096879">
+        </testcase>
+        <testcase classname="tests/unit/calendar.test.ts" name="ICS import &gt; round-trips an exported plan" time="0.011057447">
+        </testcase>
+        <testcase classname="tests/unit/calendar.test.ts" name="ICS import &gt; imports events with TZID time zones" time="0.003432332">
+        </testcase>
+        <testcase classname="tests/unit/calendar.test.ts" name="ICS import &gt; marks all-day events and excludes them from activities" time="0.002712569">
+        </testcase>
+        <testcase classname="tests/unit/calendar.test.ts" name="ICS import &gt; bounds recurring events and flags unsupported frequencies" time="0.004483299">
+        </testcase>
+        <testcase classname="tests/unit/calendar.test.ts" name="ICS import &gt; rejects malformed or oversized input with a warning instead of throwing" time="0.001151381">
+        </testcase>
+        <testcase classname="tests/unit/calendar.test.ts" name="ICS import &gt; converts imported events to fixed activities" time="0.004219055">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/features.test.ts" timestamp="2026-12-12T14:52:14.676Z" hostname="9013498e78b7" tests="13" failures="0" errors="0" skipped="0" time="0.164849369">
+        <testcase classname="tests/unit/features.test.ts" name="offline phrase checker &gt; recognises a cancelled activity and names it" time="0.014438013">
+        </testcase>
+        <testcase classname="tests/unit/features.test.ts" name="offline phrase checker &gt; reads an overrun duration and leaves unknown durations unknown" time="0.012385539">
+        </testcase>
+        <testcase classname="tests/unit/features.test.ts" name="offline phrase checker &gt; recognises an unavailable resource and asks for the return time" time="0.005495514">
+        </testcase>
+        <testcase classname="tests/unit/features.test.ts" name="offline phrase checker &gt; returns nothing for vague text instead of guessing" time="0.005933441">
+        </testcase>
+        <testcase classname="tests/unit/features.test.ts" name="change descriptions &gt; describes a longer activity as an extension, not a move" time="0.006635661">
+        </testcase>
+        <testcase classname="tests/unit/features.test.ts" name="change descriptions &gt; describes a later start as a move, not a length change" time="0.005529113">
+        </testcase>
+        <testcase classname="tests/unit/features.test.ts" name="planner stability and uncertainty &gt; extends the lecture and leaves lunch and the fixed meeting where they are" time="0.034467654">
+        </testcase>
+        <testcase classname="tests/unit/features.test.ts" name="planner stability and uncertainty &gt; does not invent an end time when the overrun duration is unknown" time="0.009513004">
+        </testcase>
+        <testcase classname="tests/unit/features.test.ts" name="planner stability and uncertainty &gt; keeps a laptop-dependent activity unresolved when availability is unknown" time="0.016699725">
+        </testcase>
+        <testcase classname="tests/unit/features.test.ts" name="conditional guidance &gt; names what is still going and what is at risk without inventing a finish" time="0.007720195">
+        </testcase>
+        <testcase classname="tests/unit/features.test.ts" name="conditional guidance &gt; names dependants of an unavailable resource and says when to resume" time="0.006005917">
+        </testcase>
+        <testcase classname="tests/unit/features.test.ts" name="sample days &gt; uses a fixed example clock for every fixture" time="0.027286449">
+        </testcase>
+        <testcase classname="tests/unit/features.test.ts" name="sample days &gt; keeps the water example from scheduling a dependent activity before the water returns" time="0.008169331">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/planner.test.ts" timestamp="2026-12-12T14:52:14.679Z" hostname="9013498e78b7" tests="39" failures="0" errors="0" skipped="0" time="0.389579639">
+        <testcase classname="tests/unit/planner.test.ts" name="time and day handling &gt; D28 rejects nonexistent DST times and exposes ambiguous ones" time="0.007873137">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="time and day handling &gt; D29 rejects an activity that crosses the day horizon" time="0.018039353">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="structure and dependencies &gt; D02 allows two flexible activities that touch at a boundary" time="0.005751552">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="structure and dependencies &gt; D03 reports fixed-fixed overlap instead of moving anything" time="0.013322522">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="structure and dependencies &gt; D11 rejects dependency cycles and self-loops" time="0.00455364">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="structure and dependencies &gt; D30 keeps same-titled activities distinct and targets only the chosen one" time="0.0090501">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D04 moves a delayed flexible task around a fixed class and keeps the class" time="0.007307023">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D05 refuses to pretend an overrun that hits a protected appointment is valid" time="0.00435064">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D06 cancels only the reported fixed target" time="0.015066742">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D07 marks a missed departure as missed, never completed" time="0.003183514">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D08 preserves completed work exactly" time="0.009141488">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D09/D25 only recommends a task whose prerequisite is completed" time="0.002291397">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D10 propagates a delay through a dependency chain" time="0.00449948">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D12 blocks resource consumers and their dependents, leaving others alone" time="0.006369769">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D13 schedules no earlier than a resource returns" time="0.005039896">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D14 reports an impossible deadline instead of accepting a violation" time="0.003919908">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D15 never shortens below the minimum duration" time="0.003880237">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D16 shortens only when allowed and records the change" time="0.003558952">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D17 never splits an activity into multiple blocks" time="0.007417282">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D19 shows a new fixed commitment as a conflict without removing existing work" time="0.003799532">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D20 leaves optional work off for a lighter day and keeps protected breaks" time="0.014828836">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D21 allows free time to stay free after a cancellation" time="0.003139428">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D22 keeps unaffected flexible work at its original time in the familiar option" time="0.006565435">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D24 does not mark anything complete just because time passed" time="0.00326074">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D26 reports the day complete only when everything is closed" time="0.001666329">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D27 handles a day where everything is blocked without crashing" time="0.001258358">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D31 deduplicates identical strategies into one option" time="0.001911167">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D32 is deterministic for the same inputs" time="0.007952488">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D41 applies only a user-approved resource alternative" time="0.00516467">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D42 never moves an impossible fixed appointment to another day" time="0.002177798">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D45 rejects a report that targets a missing or closed activity" time="0.002188415">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D43 treats a malicious title as plain text" time="0.006523023">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="recovery behaviour &gt; D44 rejects invalid durations and empty titles before saving" time="0.006053383">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="validation and performance &gt; D33 rejects a candidate that changes completed or protected work" time="0.008846074">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="validation and performance &gt; D34 rejects candidates with missing references or bad durations" time="0.008763843">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="validation and performance &gt; D35 plans 100 activities within the bounded budget" time="0.098512342">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="validation and performance &gt; D36 random plans only ever produce valid candidates" time="0.050098156">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="validation and performance &gt; produces explanations and diffs with no hidden changed rows" time="0.011788073">
+        </testcase>
+        <testcase classname="tests/unit/planner.test.ts" name="time zone integrity &gt; keeps the plan time zone and date" time="0.005006928">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/time.test.ts" timestamp="2026-12-12T14:52:14.687Z" hostname="9013498e78b7" tests="11" failures="0" errors="0" skipped="0" time="0.071942071">
+        <testcase classname="tests/unit/time.test.ts" name="wall clock conversion &gt; maps local wall time to epoch in the plan zone" time="0.036072372">
+        </testcase>
+        <testcase classname="tests/unit/time.test.ts" name="wall clock conversion &gt; flags the spring-forward gap in New York" time="0.002922652">
+        </testcase>
+        <testcase classname="tests/unit/time.test.ts" name="wall clock conversion &gt; flags the fall-back overlap and keeps both instants" time="0.002309037">
+        </testcase>
+        <testcase classname="tests/unit/time.test.ts" name="wall clock conversion &gt; rejects invalid times, dates and zones" time="0.005181499">
+        </testcase>
+        <testcase classname="tests/unit/time.test.ts" name="wall clock conversion &gt; builds day boundaries and horizons" time="0.013399051">
+        </testcase>
+        <testcase classname="tests/unit/time.test.ts" name="wall clock conversion &gt; adds local days across a DST change without shifting the wall time" time="0.001428431">
+        </testcase>
+        <testcase classname="tests/unit/time.test.ts" name="interval math &gt; merges overlapping and touching intervals" time="0.000766153">
+        </testcase>
+        <testcase classname="tests/unit/time.test.ts" name="interval math &gt; computes gaps within bounds" time="0.00093558">
+        </testcase>
+        <testcase classname="tests/unit/time.test.ts" name="formatting &gt; formats times in 12 and 24 hour modes" time="0.003735385">
+        </testcase>
+        <testcase classname="tests/unit/time.test.ts" name="formatting &gt; formats durations compactly" time="0.000591698">
+        </testcase>
+        <testcase classname="tests/unit/time.test.ts" name="formatting &gt; is stable across offsets" time="0.001468587">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/transport.test.ts" timestamp="2026-12-12T14:52:14.690Z" hostname="9013498e78b7" tests="19" failures="0" errors="0" skipped="0" time="0.074353236">
+        <testcase classname="tests/unit/transport.test.ts" name="time-aware attention &gt; does not raise a question hours before departure" time="0.007233398">
+        </testcase>
+        <testcase classname="tests/unit/transport.test.ts" name="time-aware attention &gt; asks whether the person is on the way before a train" time="0.012527667">
+        </testcase>
+        <testcase classname="tests/unit/transport.test.ts" name="time-aware attention &gt; advances to a boarding question after an on-my-way check-in" time="0.003980732">
+        </testcase>
+        <testcase classname="tests/unit/transport.test.ts" name="time-aware attention &gt; does not change status from the clock alone after departure" time="0.002539501">
+        </testcase>
+        <testcase classname="tests/unit/transport.test.ts" name="time-aware attention &gt; prioritises a cancellation and offers recovery, not a fabricated alternative" time="0.00397">
+        </testcase>
+        <testcase classname="tests/unit/transport.test.ts" name="time-aware attention &gt; suppresses a dismissed question and respects a snooze" time="0.003572146">
+        </testcase>
+        <testcase classname="tests/unit/transport.test.ts" name="time-aware attention &gt; raises one generic question for overdue in-progress work" time="0.002558544">
+        </testcase>
+        <testcase classname="tests/unit/transport.test.ts" name="time-aware attention &gt; never questions completed work" time="0.002549322">
+        </testcase>
+        <testcase classname="tests/unit/transport.test.ts" name="time-aware attention &gt; returns only the highest-priority item as primary" time="0.004567885">
+        </testcase>
+        <testcase classname="tests/unit/transport.test.ts" name="time-aware attention &gt; labels provider freshness and never calls manual data live" time="0.004687211">
+        </testcase>
+        <testcase classname="tests/unit/transport.test.ts" name="service dates and segments &gt; keeps the origin date distinct from an overnight boarding date" time="0.003678032">
+        </testcase>
+        <testcase classname="tests/unit/transport.test.ts" name="service dates and segments &gt; validates station order instead of trusting a search hit" time="0.00057144">
+        </testcase>
+        <testcase classname="tests/unit/transport.test.ts" name="service dates and segments &gt; checks weekly running days" time="0.000986803">
+        </testcase>
+        <testcase classname="tests/unit/transport.test.ts" name="service dates and segments &gt; detects a cross-day arrival" time="0.002293087">
+        </testcase>
+        <testcase classname="tests/unit/transport.test.ts" name="catchability and downstream impact &gt; classifies comfortable, tight and departed journeys without changing status" time="0.006749252">
+        </testcase>
+        <testcase classname="tests/unit/transport.test.ts" name="catchability and downstream impact &gt; identifies late and protected downstream commitments" time="0.003053079">
+        </testcase>
+        <testcase classname="tests/unit/transport.test.ts" name="catchability and downstream impact &gt; does not invent a connection margin when arrival is unknown" time="0.002274338">
+        </testcase>
+        <testcase classname="tests/unit/transport.test.ts" name="alternative ranking &gt; excludes past, cached and unknown-arrival services when a deadline is hard" time="0.001819484">
+        </testcase>
+        <testcase classname="tests/unit/transport.test.ts" name="alternative ranking &gt; can explicitly allow cached data but still labels it" time="0.000972346">
+        </testcase>
+    </testsuite>
+</testsuites>

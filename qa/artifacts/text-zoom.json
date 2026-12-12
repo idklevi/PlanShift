@@ -1,0 +1,167 @@
+{
+  "viewport": 390,
+  "scrollWidth": 404,
+  "overflow": 14,
+  "elements": [
+    {
+      "tag": "A",
+      "className": "skip-link",
+      "text": "Skip to content",
+      "left": -9999,
+      "right": -9715,
+      "width": 284
+    },
+    {
+      "tag": "DIV",
+      "className": "field",
+      "text": "From station code",
+      "left": 32,
+      "right": 404,
+      "width": 372
+    },
+    {
+      "tag": "LABEL",
+      "className": "",
+      "text": "From station code",
+      "left": 32,
+      "right": 404,
+      "width": 372
+    },
+    {
+      "tag": "INPUT",
+      "className": "",
+      "text": "",
+      "left": 32,
+      "right": 404,
+      "width": 372
+    },
+    {
+      "tag": "DIV",
+      "className": "field",
+      "text": "To station code",
+      "left": 32,
+      "right": 404,
+      "width": 372
+    },
+    {
+      "tag": "LABEL",
+      "className": "",
+      "text": "To station code",
+      "left": 32,
+      "right": 404,
+      "width": 372
+    },
+    {
+      "tag": "INPUT",
+      "className": "",
+      "text": "",
+      "left": 32,
+      "right": 404,
+      "width": 372
+    },
+    {
+      "tag": "DIV",
+      "className": "field",
+      "text": "Boarding station / stop",
+      "left": 32,
+      "right": 404,
+      "width": 372
+    },
+    {
+      "tag": "LABEL",
+      "className": "",
+      "text": "Boarding station / stop",
+      "left": 32,
+      "right": 404,
+      "width": 372
+    },
+    {
+      "tag": "INPUT",
+      "className": "",
+      "text": "",
+      "left": 32,
+      "right": 404,
+      "width": 372
+    },
+    {
+      "tag": "DIV",
+      "className": "field",
+      "text": "Destination",
+      "left": 32,
+      "right": 404,
+      "width": 372
+    },
+    {
+      "tag": "LABEL",
+      "className": "",
+      "text": "Destination",
+      "left": 32,
+      "right": 404,
+      "width": 372
+    },
+    {
+      "tag": "INPUT",
+      "className": "",
+      "text": "",
+      "left": 32,
+      "right": 404,
+      "width": 372
+    },
+    {
+      "tag": "DIV",
+      "className": "field",
+      "text": "Service number (optional)",
+      "left": 32,
+      "right": 404,
+      "width": 372
+    },
+    {
+      "tag": "LABEL",
+      "className": "",
+      "text": "Service number (optional)",
+      "left": 32,
+      "right": 404,
+      "width": 372
+    },
+    {
+      "tag": "INPUT",
+      "className": "",
+      "text": "",
+      "left": 32,
+      "right": 404,
+      "width": 372
+    },
+    {
+      "tag": "DIV",
+      "className": "field",
+      "text": "Service name (optional)",
+      "left": 32,
+      "right": 404,
+      "width": 372
+    },
+    {
+      "tag": "LABEL",
+      "className": "",
+      "text": "Service name (optional)",
+      "left": 32,
+      "right": 404,
+      "width": 372
+    },
+    {
+      "tag": "INPUT",
+      "className": "",
+      "text": "",
+      "left": 32,
+      "right": 404,
+      "width": 372
+    },
+    {
+      "tag": "DIV",
+      "className": "field",
+      "text": "Arrival daySame dayNext dayTwo days laterThree days later",
+      "left": 32,
+      "right": 404,
+      "width": 372
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+
+Running 18 tests using 1 worker
+
+  ✓   1 [chromium] › tests/e2e/app.spec.ts:38:1 › welcomes a new person, starts a sample day, and persists it (1.2s)
+  ✓   2 [chromium] › tests/e2e/app.spec.ts:53:1 › guided recovery shows one plan, applies it, and can be undone (1.2s)
+  ✓   3 [chromium] › tests/e2e/app.spec.ts:72:1 › unknown duration shows guidance instead of invented times (1.0s)
+  ✓   4 [chromium] › tests/e2e/app.spec.ts:85:1 › one-step gives one main action and no countdown (1.0s)
+  ✓   5 [chromium] › tests/e2e/app.spec.ts:98:1 › calm mode turns off decoration and persists (664ms)
+  ✓   6 [chromium] › tests/e2e/app.spec.ts:108:1 › serves the manifest, icons and service worker (379ms)
+  ✓   7 [chromium] › tests/e2e/app.spec.ts:126:1 › works offline after the first visit (6.1s)
+  ✓   8 [chromium] › tests/e2e/app.spec.ts:149:1 › shows history with the recovery revision (1.3s)
+  ✓   9 [chromium] › tests/e2e/app.spec.ts:161:3 › fits a 320px wide screen without sideways scrolling (924ms)
+  ✓  10 [chromium] › tests/e2e/app.spec.ts:161:3 › fits a 390px wide screen without sideways scrolling (888ms)
+  ✓  11 [chromium] › tests/e2e/app.spec.ts:161:3 › fits a 430px wide screen without sideways scrolling (942ms)
+  ✓  12 [chromium] › tests/e2e/app.spec.ts:161:3 › fits a 768px wide screen without sideways scrolling (920ms)
+  ✓  13 [chromium] › tests/e2e/app.spec.ts:161:3 › fits a 1280px wide screen without sideways scrolling (868ms)
+  ✓  14 [chromium] › tests/e2e/app.spec.ts:170:1 › has no serious automated accessibility violations on main screens (4.5s)
+  ✓  15 [chromium] › tests/e2e/app.spec.ts:187:1 › creates a manual metro journey without a provider key (1.8s)
+  ✓  16 [chromium] › tests/e2e/app.spec.ts:206:1 › shows one proactive check-in for an activity starting now (729ms)
+  ✓  17 [chromium] › tests/e2e/app.spec.ts:222:1 › manual journey entry still works offline (1.7s)
+  ✓  18 [chromium] › tests/e2e/app.spec.ts:236:1 › train-delay demo shows a reported delay and a protected connection (1.8s)
+
+  18 passed (29.1s)

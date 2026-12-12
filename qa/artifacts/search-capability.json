@@ -1,0 +1,9 @@
+{
+  "stationCodePairSearch": true,
+  "stationAutocomplete": false,
+  "trainNameSearch": false,
+  "trainNumberSearch": false,
+  "fuzzySearch": false,
+  "malayalamSearch": false,
+  "providerConfigured": false
+}
