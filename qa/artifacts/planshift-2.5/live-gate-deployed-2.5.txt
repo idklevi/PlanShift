@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ✓  1 tests/qa/live-2.5.spec.ts:29:1 › live Loko dated search can be selected and saved as a real journey (9.3s)
+  ✓  2 tests/qa/live-2.5.spec.ts:73:1 › live missed-train recovery uses Loko, stages one replacement and Undo restores the day (9.8s)
+  ✓  3 tests/qa/live-2.5.spec.ts:136:1 › live-status action performs one permitted Loko status lookup and never invents boarding (10.7s)
+
+  3 passed (30.9s)

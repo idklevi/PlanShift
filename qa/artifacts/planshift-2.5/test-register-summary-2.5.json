@@ -3,13 +3,12 @@
   "release": "2.5",
   "baseline_total": 505,
   "baseline_preserved": true,
-  "new_cases": 54,
-  "total_cases": 559,
+  "new_cases": 48,
+  "total_cases": 553,
   "status_counts": {
-    "PASS": 540,
+    "PASS": 535,
     "BLOCKED": 15,
-    "NOT TESTED": 3,
-    "FAIL": 1
+    "NOT TESTED": 3
   },
   "by_layer": {
     "Unit/integration/gateway": {
@@ -20,7 +19,7 @@
       "PASS": 23
     },
     "Independent QA audit": {
-      "PASS": 29,
+      "PASS": 23,
       "NOT TESTED": 2
     },
     "Search benchmark": {
@@ -34,18 +33,17 @@
       "PASS": 13
     },
     "Live Loko release gate": {
-      "PASS": 2,
-      "FAIL": 1
+      "PASS": 3
     }
   },
   "executions": {
     "vitest": 194,
     "playwright_chromium_e2e": 23,
-    "qa_audit": 29,
+    "qa_audit": 23,
     "search_benchmark": 237,
     "search_holdout": 30,
     "ui_silent_selection": 13,
     "live_loko_gate": 3
   },
-  "evidence": "artifacts/planshift-2.5/vitest-junit-2.5.xml; artifacts/planshift-2.5/e2e-results-2.5.json; artifacts/planshift-2.5/qa-results-2.5.json; artifacts/planshift-2.5/search-benchmark-2.5.csv; artifacts/planshift-2.5/search-holdout-2.5.csv; artifacts/planshift-2.5/ui-silent-selection-2.5.json"
+  "evidence": "artifacts/planshift-2.5/vitest-junit-2.5.xml; artifacts/planshift-2.5/e2e-results-2.5.json; artifacts/planshift-2.5/qa-results-deployed-2.5.json; artifacts/planshift-2.5/search-benchmark-2.5.csv; artifacts/planshift-2.5/search-holdout-2.5.csv; artifacts/planshift-2.5/ui-silent-selection-2.5.json"
 }

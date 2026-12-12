@@ -1,0 +1,12 @@
+metric,passed,denominator,scope,claim,source
+intent_classification,35,35,frozen 237-case corpus,Query-intent classification only.,search-benchmark-2.5-summary.json
+train_identity_retrieval_top3,141,141,frozen 237-case corpus,"Curated/national identity retrieval, not live timetable accuracy.",search-benchmark-2.5-summary.json
+station_identification_top1,75,75,frozen 237-case corpus,Station identity and alias resolution.,search-benchmark-2.5-summary.json
+positive_retrieval_case_pass,237,237,frozen 237-case corpus,All category-specific assertions for each frozen query.,search-benchmark-2.5-summary.json
+negative_result_integrity,3,3,frozen 237-case corpus,Queries expected to produce no identity must not invent one.,search-benchmark-2.5-summary.json
+holdout_case_pass,30,30,independent 30-case holdout,"Same rules, independent holdout.",search-holdout-2.5-summary.json
+holdout_intent_classification,9,9,independent 30-case holdout,Holdout intent subset.,search-holdout-2.5-summary.json
+ui_silent_selection_safety,13,13,13 ambiguous queries in the actual UI,No service or route may be silently selected from an ambiguous query.,ui-silent-selection-2.5.json
+actual_dated_journey_creation,1,1,"deployed app, real Loko","User-initiated dated search, selection and save.",qa/artifacts/planshift-2.5/live-loko-dated-search.json
+actual_missed_train_recovery,1,1,"deployed app, real Loko","Missed-train trigger, replacement staging, approval and Undo.",qa/artifacts/planshift-2.5/live-loko-missed-recovery.json
+actual_live_status_check,1,1,"deployed app, real Loko",User-initiated status lookup; boarding remains explicit/unknown when not proven.,qa/artifacts/planshift-2.5/live-loko-status.json

@@ -26,11 +26,14 @@
 - Live Loko gate on local preview: 3/3 (dated search/save, missed recovery/approval/Undo, live status).
 - Frozen 2.4 evidence restored from Git and kept separate from 2.5 evidence.
 
-## Remaining release steps
-- Commit and publish through the authorized Webdev project.
-- Re-run the live Loko gate against the deployed URL.
-- Capture deployed bundle/header/health evidence, final register, defect register and QA PDF.
-- Tag `planshift-2.5` and verify the public URL.
+## Release result
+- Deployed commit `c07ce8156a3c0629abdbe7fd9d219310e56748f3` at https://planshift-aswqea7c.manus.space.
+- Served bundle `assets/index-wCu0ldnM.js`; health and capabilities return JSON with HTTP 200.
+- Deployed QA: 30/30 passed, including the three real Loko workflows.
+- Final per-case register: 505 original rows preserved, 553 total cases, 535 PASS, 15 preserved provider-blocked probes, 3 legacy rows not tested.
+- Final defect register: 33 rows, 29 fixed, 1 mitigated, 2 partial and 1 unverified human study.
+- QA report and PDF: `docs/PLANSHIFT_2.5_QA_REPORT.md`, `qa/artifacts/planshift-2.5/PlanShift_2.5_QA_Report.pdf`.
+- Tag `planshift-2.5` records the deployed runtime commit; documentation/evidence are committed after it.
 
 ## Constraints
 - Loko is browser-direct only, user-initiated, no proxy/polling/bulk requests.

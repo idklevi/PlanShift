@@ -21,7 +21,7 @@ SUMMARY = E / "test-register-summary-2.5.json"
 EVIDENCE = "; ".join(str(p.relative_to(ROOT)) for p in [
     E / "vitest-junit-2.5.xml",
     E / "e2e-results-2.5.json",
-    E / "qa-results-2.5.json",
+    E / "qa-results-deployed-2.5.json",
     E / "search-benchmark-2.5.csv",
     E / "search-holdout-2.5.csv",
     E / "ui-silent-selection-2.5.json",
@@ -58,7 +58,11 @@ for tc in ET.parse(E / "vitest-junit-2.5.xml").getroot().findall(".//testcase"):
     vitest[name] = passed
 
 e2e = {title: ok for title, ok, _statuses, _suite in playwright_specs(json.loads((E / "e2e-results-2.5.json").read_text()))}
-qa = {title.split(" ")[0]: ok for title, ok, _statuses, _suite in playwright_specs(json.loads((E / "qa-results-2.5.json").read_text()))}
+qa = {
+    title.split(" ")[0]: ok
+    for title, ok, _statuses, _suite in playwright_specs(json.loads((E / "qa-results-deployed-2.5.json").read_text()))
+    if title.split(" ")[0].startswith("QA-")
+}
 benchmark = {r["case_id"]: r for r in read_csv(E / "search-benchmark-2.5.csv")}
 holdout = {r["case_id"]: r for r in read_csv(E / "search-holdout-2.5.csv")}
 selection = json.loads((E / "ui-silent-selection-2.5.json").read_text())
@@ -98,7 +102,7 @@ for original in baseline:
             used_qa.add(test_id)
             row["status"] = "PASS" if passed else "FAIL"
             row["notes"] = "Re-executed against the production-shaped local server; live-provider coverage is in the separate live gate."
-        row["evidence"] = "qa/artifacts/planshift-2.5/qa-results-2.5.json"
+        row["evidence"] = "qa/artifacts/planshift-2.5/qa-results-deployed-2.5.json"
     elif layer == "Search benchmark":
         result = benchmark.get(row["test_id"]) or holdout.get(row["test_id"])
         if result:
@@ -162,7 +166,7 @@ for test_id, passed in qa.items():
     if test_id not in used_qa:
         add("Independent QA audit", "new 2.5 QA", test_id,
             "Chromium headless / production-shaped local server", "PASS" if passed else "FAIL",
-            "qa/artifacts/planshift-2.5/qa-results-2.5.json",
+            "qa/artifacts/planshift-2.5/qa-results-deployed-2.5.json",
             "Added or retained in 2.5 for atomic approval, recovery and accessibility checks.")
 
 for case in selection["cases"]:

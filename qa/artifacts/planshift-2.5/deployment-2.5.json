@@ -1,0 +1,31 @@
+{
+  "release": "2.5",
+  "deployedAt": "2026-12-12T20:20:25.310027+00:00",
+  "url": "https://planshift-aswqea7c.manus.space",
+  "commit": "c07ce8156a3c0629abdbe7fd9d219310e56748f3",
+  "servedBundle": "assets/index-wCu0ldnM.js",
+  "health": "{\"status\":\"ok\",\"service\":\"planshift\",\"transport\":\"gateway-ready\"}\nHTTP:200",
+  "apiCapabilities": "{\"aiEnabled\":false,\"aiAuthorized\":false,\"webSearchEnabled\":false,\"providers\":[{\"id\":\"openai\",\"enabled\":false}],\"version\":\"1.0.0\",\"requiresDemoCode\":false}\nHTTP:200",
+  "manifestOk": true,
+  "routesOk": true,
+  "headers": [
+    "HTTP/2 200 ",
+    "date: Sat, 12 Dec 2026 20:20:23 GMT",
+    "content-type: text/html; charset=utf-8",
+    "cf-ray: a68f6dee9f015880-SIN",
+    "cache-control: no-cache, no-store, must-revalidate",
+    "expires: 0",
+    "server: cloudflare",
+    "strict-transport-security: max-age=31536000; includeSubDomains; preload",
+    "pragma: no-cache",
+    "content-security-policy: default-src 'self'; script-src 'self' https://manus-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://lokox.devh.in https://manus-analytics.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    "permissions-policy: camera=(), microphone=(), geolocation=()",
+    "referrer-policy: strict-origin-when-cross-origin",
+    "service-worker-allowed: /",
+    "x-cloud-trace-context: 8423d2863b2b0f7abef948b8aed34d1c",
+    "x-content-type-options: nosniff",
+    "x-frame-options: DENY",
+    "x-manus-proxy-mode: routed-server/1"
+  ],
+  "note": "Captured from the public URL after the automatic 2.5 publication."
+}

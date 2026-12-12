@@ -1,0 +1,237 @@
+{
+  "release": "2.5",
+  "generatedFrom": [
+    "qa/artifacts/planshift-2.5/search-benchmark-2.5.csv",
+    "qa/artifacts/planshift-2.5/search-benchmark-2.5-summary.json",
+    "qa/artifacts/planshift-2.5/search-holdout-2.5.csv",
+    "qa/artifacts/planshift-2.5/search-holdout-2.5-summary.json",
+    "qa/artifacts/planshift-2.5/ui-silent-selection-2.5.json",
+    "qa/artifacts/planshift-2.5/live-loko-dated-search.json",
+    "qa/artifacts/planshift-2.5/live-loko-missed-recovery.json",
+    "qa/artifacts/planshift-2.5/live-loko-status.json"
+  ],
+  "preservedCorpus": {
+    "queries": 237,
+    "holdouts": 30,
+    "identityPass": 237,
+    "holdoutPass": 30
+  },
+  "metrics": [
+    {
+      "metric": "intent_classification",
+      "passed": 35,
+      "denominator": 35,
+      "scope": "frozen 237-case corpus",
+      "source": "search-benchmark-2.5-summary.json",
+      "claim": "Query-intent classification only."
+    },
+    {
+      "metric": "train_identity_retrieval_top3",
+      "passed": 141,
+      "denominator": 141,
+      "scope": "frozen 237-case corpus",
+      "source": "search-benchmark-2.5-summary.json",
+      "claim": "Curated/national identity retrieval, not live timetable accuracy."
+    },
+    {
+      "metric": "station_identification_top1",
+      "passed": 75,
+      "denominator": 75,
+      "scope": "frozen 237-case corpus",
+      "source": "search-benchmark-2.5-summary.json",
+      "claim": "Station identity and alias resolution."
+    },
+    {
+      "metric": "positive_retrieval_case_pass",
+      "passed": 237,
+      "denominator": 237,
+      "scope": "frozen 237-case corpus",
+      "source": "search-benchmark-2.5-summary.json",
+      "claim": "All category-specific assertions for each frozen query."
+    },
+    {
+      "metric": "negative_result_integrity",
+      "passed": 3,
+      "denominator": 3,
+      "scope": "frozen 237-case corpus",
+      "source": "search-benchmark-2.5-summary.json",
+      "claim": "Queries expected to produce no identity must not invent one."
+    },
+    {
+      "metric": "holdout_case_pass",
+      "passed": 30,
+      "denominator": 30,
+      "scope": "independent 30-case holdout",
+      "source": "search-holdout-2.5-summary.json",
+      "claim": "Same rules, independent holdout."
+    },
+    {
+      "metric": "holdout_intent_classification",
+      "passed": 9,
+      "denominator": 9,
+      "scope": "independent 30-case holdout",
+      "source": "search-holdout-2.5-summary.json",
+      "claim": "Holdout intent subset."
+    },
+    {
+      "metric": "ui_silent_selection_safety",
+      "passed": 13,
+      "denominator": 13,
+      "scope": "13 ambiguous queries in the actual UI",
+      "source": "ui-silent-selection-2.5.json",
+      "claim": "No service or route may be silently selected from an ambiguous query."
+    },
+    {
+      "metric": "actual_dated_journey_creation",
+      "passed": 1,
+      "denominator": 1,
+      "source": "qa/artifacts/planshift-2.5/live-loko-dated-search.json",
+      "base": "https://planshift-aswqea7c.manus.space/",
+      "note": "One user-initiated dated Loko route search from the deployed planner. No proxy, polling or bulk lookup.",
+      "scope": "deployed app, real Loko",
+      "claim": "User-initiated dated search, selection and save."
+    },
+    {
+      "metric": "actual_missed_train_recovery",
+      "passed": 1,
+      "denominator": 1,
+      "source": "qa/artifacts/planshift-2.5/live-loko-missed-recovery.json",
+      "base": "https://planshift-aswqea7c.manus.space/",
+      "note": "Controlled missed report on a labelled example, then one permitted browser-direct Loko route lookup. Nothing changed before approval.",
+      "scope": "deployed app, real Loko",
+      "claim": "Missed-train trigger, replacement staging, approval and Undo."
+    },
+    {
+      "metric": "actual_live_status_check",
+      "passed": 1,
+      "denominator": 1,
+      "source": "qa/artifacts/planshift-2.5/live-loko-status.json",
+      "base": "https://planshift-aswqea7c.manus.space/",
+      "note": "One user-initiated live-status action. Train-wide location is not treated as proof of boarding at the user station.",
+      "scope": "deployed app, real Loko",
+      "claim": "User-initiated status lookup; boarding remains explicit/unknown when not proven."
+    }
+  ],
+  "byQueryType": {
+    "train_name_or_number": {
+      "total": 121,
+      "pass": 121,
+      "fail": 0,
+      "top1": 121,
+      "top3": 121,
+      "intentApplicable": 0,
+      "intentCorrect": 0,
+      "stationApplicable": 0,
+      "stationTop1": 0,
+      "stationTop3": 0,
+      "serviceApplicable": 121,
+      "serviceTop1": 121,
+      "serviceTop3": 121,
+      "noResultApplicable": 0,
+      "noResultCorrect": 0
+    },
+    "search_normalization": {
+      "total": 12,
+      "pass": 12,
+      "fail": 0,
+      "top1": 6,
+      "top3": 6,
+      "intentApplicable": 0,
+      "intentCorrect": 0,
+      "stationApplicable": 0,
+      "stationTop1": 0,
+      "stationTop3": 0,
+      "serviceApplicable": 6,
+      "serviceTop1": 6,
+      "serviceTop3": 6,
+      "noResultApplicable": 3,
+      "noResultCorrect": 3
+    },
+    "malayalam_train": {
+      "total": 10,
+      "pass": 10,
+      "fail": 0,
+      "top1": 9,
+      "top3": 9,
+      "intentApplicable": 10,
+      "intentCorrect": 10,
+      "stationApplicable": 0,
+      "stationTop1": 0,
+      "stationTop3": 0,
+      "serviceApplicable": 9,
+      "serviceTop1": 9,
+      "serviceTop3": 9,
+      "noResultApplicable": 0,
+      "noResultCorrect": 0
+    },
+    "manglish_natural_language": {
+      "total": 12,
+      "pass": 12,
+      "fail": 0,
+      "top1": 5,
+      "top3": 5,
+      "intentApplicable": 12,
+      "intentCorrect": 12,
+      "stationApplicable": 3,
+      "stationTop1": 3,
+      "stationTop3": 3,
+      "serviceApplicable": 2,
+      "serviceTop1": 2,
+      "serviceTop3": 2,
+      "noResultApplicable": 0,
+      "noResultCorrect": 0
+    },
+    "english_natural_language": {
+      "total": 13,
+      "pass": 13,
+      "fail": 0,
+      "top1": 6,
+      "top3": 6,
+      "intentApplicable": 13,
+      "intentCorrect": 13,
+      "stationApplicable": 3,
+      "stationTop1": 3,
+      "stationTop3": 3,
+      "serviceApplicable": 3,
+      "serviceTop1": 3,
+      "serviceTop3": 3,
+      "noResultApplicable": 0,
+      "noResultCorrect": 0
+    },
+    "station_alias": {
+      "total": 59,
+      "pass": 59,
+      "fail": 0,
+      "top1": 59,
+      "top3": 59,
+      "intentApplicable": 0,
+      "intentCorrect": 0,
+      "stationApplicable": 59,
+      "stationTop1": 59,
+      "stationTop3": 59,
+      "serviceApplicable": 0,
+      "serviceTop1": 0,
+      "serviceTop3": 0,
+      "noResultApplicable": 0,
+      "noResultCorrect": 0
+    },
+    "station_multilingual": {
+      "total": 10,
+      "pass": 10,
+      "fail": 0,
+      "top1": 10,
+      "top3": 10,
+      "intentApplicable": 0,
+      "intentCorrect": 0,
+      "stationApplicable": 10,
+      "stationTop1": 10,
+      "stationTop3": 10,
+      "serviceApplicable": 0,
+      "serviceTop1": 0,
+      "serviceTop3": 0,
+      "noResultApplicable": 0,
+      "noResultCorrect": 0
+    }
+  },
+  "interpretation": "The 237 + 30 corpus measures identity, intent, station and negative-result behaviour. It does not measure live timetable accuracy. Live journey creation, recovery and status are separate one-case deployed checks backed by direct browser network evidence."
+}

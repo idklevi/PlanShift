@@ -107,10 +107,14 @@ test('live missed-train recovery uses Loko, stages one replacement and Undo rest
   await expect(page.getByRole('heading', { name: 'Find another train' })).toBeVisible();
   await expect(page.getByText(/Using Loko directly from this browser/)).toBeVisible();
   await expect(page.locator('.journey-result').first()).toBeVisible({ timeout: 30_000 });
+  const lokoResultCount = await page.locator('.journey-result').count();
+  const replacementText = (await page.locator('.journey-result').first().innerText()).replace(/\s+/g, ' ').trim();
   const replacement = page.getByRole('button', { name: 'Review this replacement' }).first();
   await expect(replacement).toBeVisible();
   await replacement.click();
   await expect(page.getByRole('heading', { name: 'Here is a way forward' })).toBeVisible();
+  const downstreamImpact = (await page.locator('section[aria-labelledby="changes-heading"]').innerText()).replace(/\s+/g, ' ').trim();
+  await page.screenshot({ path: path.join(artifacts, 'live-loko-recovery-review.png'), fullPage: true });
   await page.getByRole('button', { name: /Use this (partial )?plan/ }).click();
   await expect(page.getByText('Plan updated', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Undo', exact: true }).click();
@@ -119,6 +123,9 @@ test('live missed-train recovery uses Loko, stages one replacement and Undo rest
     measuredAt: new Date().toISOString(),
     base: page.url(),
     directBrowserRequests: lokoRequests,
+    replacementText,
+    downstreamImpact,
+    lokoResultCount,
     replacementStaged: true,
     approved: true,
     undoRestored: true,
