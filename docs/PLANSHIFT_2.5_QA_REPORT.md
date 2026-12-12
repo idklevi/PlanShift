@@ -1,10 +1,10 @@
-# PlanShift 2.5 — Final acceptance and QA report
+# PlanShift 2.5.1 — Targeted patch acceptance and QA report
 
-**Release:** 2.5  
+**Release:** 2.5.1 (targeted patch on the accepted 2.5 runtime)  
 **Final audit date:** 13 December 2026  
 **Deployed URL:** https://planshift-aswqea7c.manus.space  
-**Runtime commit:** `ff5fc16de708e62b22d93721ec1977dbb0191b1e`  
-**Served bundle:** `assets/index-DsJHB0_I.js`  
+**Runtime commit:** `cc532ef68d9b787328f1892c4098707a52e318fa`  
+**Served bundle:** `assets/index-CIC-q6UD.js`  
 **Health:** HTTP 200
 
 ## 1. Executive summary
@@ -18,7 +18,7 @@ Two release-blocking product defects were found and fixed during this audit:
 1. **Arrival deadlines:** a station arrival margin was treated as a final-destination margin. PlanShift now distinguishes station arrival, exit, walking, road transfer, accessibility buffer and user buffer; unknown transfer remains unknown.
 2. **Provider route segments:** Loko returned some corridor segments that did not board at the requested station. The planner now shows only exact requested station pairs and discloses excluded mismatches.
 
-The final deployed app passes all fresh automated suites. Two P3 first-time usability issues remain open: the journey action is hidden inside “View full day” after an activity exists, and Calm mode did not consistently expose “I missed it” after departure. Physical-device and human screen-reader validation was not available and is not claimed.
+The 2.5.1 targeted patch fixes both first-time usability defects. **D-037 (P2, fixed)** promotes journey creation to the primary Today surface in every mode; **D-038 (P1, fixed)** adds a deterministic passed-departure journey question with boarding, missed, waiting, delay and later actions; **D-039 (P2, fixed)** reduces arrival-chain entry to one total in Standard and keeps details in Advanced; **D-040 (P3, fixed)** corrects the arrival-deadline report to 3 minutes late. The final deployed app passes all fresh automated suites. Physical-device and human screen-reader validation was not available and is not claimed.
 
 ## 2. Corrected register
 
@@ -101,27 +101,28 @@ It distinguishes:
 - unknown transfer (not zero);
 - station-only deadlines (not silently converted to destination deadlines).
 
-A seven-minute station margin no longer establishes that a seven-minutes-later appointment is reachable. Six focused unit tests and the 28-case matrix cover the behaviour. The journey form exposes the chain fields; blank means unknown.
+A seven-minute station margin no longer establishes that a seven-minutes-later appointment is reachable. The worked example is now explicit: 20:00 arrival, 20:07 appointment and a 10-minute chain give a latest safe station arrival of 19:57, so the arrival is **3 minutes too late**, not 10. Six focused unit tests and the 28-case matrix cover the behaviour. Standard asks for one plain-language total and an explicit no-transfer option; Advanced retains the detailed fields; blank means unknown and zero is explicit.
 
 ## 5. First-time usability
 
-Evidence: `qa/artifacts/planshift-2.5/first-time-ux-2.5.json`, `docs/PLANSHIFT_2.5_FIRST_TIME_UX_REPORT.md`.
+Evidence: `qa/artifacts/planshift-2.5.1/first-time-ux-2.5.1.json`, `docs/PLANSHIFT_2.5_FIRST_TIME_UX_REPORT.md`.
 
 Clean-profile Standard, Calm and One-Step flows all completed: create activity, add a real train from a partial name, miss it, review a replacement, approve, see the next action and Undo.
 
 | Measure | Standard | Calm | One-Step |
 |---|---:|---:|---:|
 | Completed | Yes | Yes | Yes |
-| Taps | 12 | 13 | 14 |
-| Typed characters | 38 | 38 | 38 |
+| Taps | 11 | 12 | 13 |
+| Typed characters | 36 | 36 | 36 |
 | Decisions | 3 | 3 | 3 |
 | Repeated questions | 0 | 0 | 0 |
-| Navigation steps | 3 | 3 | 4 |
+| Navigation steps | 2 | 2 | 3 |
 
-Open P3 issues:
+Resolved in 2.5.1:
 
-- **D-037:** “Plan a journey” is hidden in the collapsed “View full day” section after an activity exists.
-- **D-038:** Calm mode did not consistently expose “I missed it” after departure.
+- **D-037 (P2):** one primary **Add activity / Plan a journey** row is visible outside “View full day” in Standard, Calm, One-Step and Advanced.
+- **D-038 (P1):** an unanswered journey keeps a direct question with **I boarded**, **I missed it**, **I’m still waiting**, **It is delayed** and **Answer later** after departure, without treating elapsed time as a miss.
+- **D-039 (P2):** arrival-chain entry uses one total in Standard and a detailed breakdown in Advanced.
 
 The Loko route response is mocked for the recovery fixture; identity, app state, approval and Undo are real. This is not a moderated human study.
 
@@ -150,15 +151,38 @@ Not executed: physical Android Chrome, installed PWA, iPhone Safari, TalkBack, V
 - RailRadar is optional; Loko workflows are not blocked by its absence.
 - No bus data is invented and no guaranteed background tracking is claimed.
 
+### 7.1 Essential-action parity audit
+
+Presentation differs by mode; availability and correctness do not. The primary Today surface now exposes creation directly, and the journey card exposes recovery directly. Advanced tools remain behind disclosure.
+
+| Essential action | Standard | Calm | One-Step | Advanced | Evidence |
+|---|---|---|---|---|---|
+| Create activity | Yes | Yes | Yes | Yes | Primary Create row / empty state |
+| Create journey | Yes | Yes | Yes | Yes | D-037 parity test |
+| Confirm boarding | Yes | Yes | Yes | Yes | Journey question and actions |
+| Report missed transport | Yes | Yes | Yes | Yes | D-038 parity test |
+| Report delay | Yes | Yes | Yes | Yes | Journey question includes It is delayed |
+| Check live status | Yes | Yes | Yes | Yes | CheckinCard user-initiated lookup |
+| Confirm arrival | Yes | Yes | Yes | Yes | Arrival follow-up after boarding |
+| Find another journey | Yes | Yes | Yes | Yes | Recovery panel |
+| Review recovery | Yes | Yes | Yes | Yes | Review screen |
+| Approve | Yes | Yes | Yes | Yes | Explicit Use this plan |
+| Cancel | Yes | Yes | Yes | Yes | Keep original plan |
+| Undo | Yes | Yes | Yes | Yes | Today and completion card |
+| Return to day | Yes | Yes | Yes | Yes | One-Step Back to the day |
+
+Calm does not display every advanced control. It uses contextual prioritisation: one journey question, five direct actions and a link to deeper recovery only after an explicit report.
+
 ## 8. Test execution
 
 | Suite | Result |
 |---|---|
-| Vitest unit/integration/gateway | 200/200 |
+| Vitest unit/integration/gateway | 202/202 |
 | Chromium E2E | 23/23 |
 | Firefox E2E | 23/23 |
 | WebKit E2E | 23/23 |
 | Deployed QA audit | 23/23 |
+| Deployed 2.5.1 parity suite | 8/8 |
 | Deployed live Loko gate | 3/3 |
 | Live route searches | 5/5 HTTP 200 |
 | Railway matrix | 28/28 |
@@ -168,13 +192,12 @@ Not executed: physical Android Chrome, installed PWA, iPhone Safari, TalkBack, V
 
 ## 9. Defects
 
-The defect register has 38 entries. New entries:
+The defect register has 40 entries. 2.5.1 entries:
 
-- **D-034 (P1, fixed):** station margin vs final-destination deadline.
-- **D-035 (P1, fixed):** provider segments shown for the wrong station pair.
-- **D-036 (P1, fixed):** duplicate IDs and historical/legacy rows counted as fresh.
-- **D-037 (P3, open):** hidden journey action.
-- **D-038 (P3, open):** Calm-mode missed action visibility.
+- **D-037 (P2, fixed):** hidden journey action.
+- **D-038 (P1, fixed):** non-deterministic Calm missed-train recovery.
+- **D-039 (P2, fixed):** expert-only arrival-chain entry.
+- **D-040 (P3, fixed):** arrival report said 10 minutes instead of 3.
 
 Evidence: `qa/artifacts/planshift-2.5/defect-register-2.5.csv`.
 
@@ -182,21 +205,19 @@ Evidence: `qa/artifacts/planshift-2.5/defect-register-2.5.csv`.
 
 ### Hackathon
 
-**PASS.** The deployed app demonstrates the core promise with real Loko-backed railway recovery, explicit uncertainty, approval-before-change, Undo and a clear next step. The remaining P3 discoverability issues do not block a demo.
+**PASS.** The deployed app demonstrates the core promise with real Loko-backed railway recovery, explicit uncertainty, approval-before-change, Undo and a clear next step. Journey creation and missed-train recovery are now directly discoverable.
 
 ### Controlled beta
 
-**PASS with documented limitations.** Fresh automated coverage is green across three browsers, the deployed QA audit and the live gate. Safeguards hold. Beta users should be told that physical-device accessibility validation is pending and that the journey action may require opening “View full day”.
+**PASS with documented limitations.** Fresh automated coverage is green across three browsers, the deployed QA audit, the deployed 2.5.1 parity suite and the live gate. Safeguards hold. Beta users should be told that physical-device accessibility validation is pending.
 
 ### Public release
 
-**NOT YET APPROVED.** The product logic and safeguards are ready, but public release should wait for:
+**CONDITIONALLY APPROVED for public release after human accessibility validation.** The product logic, safeguards and targeted 2.5.1 fixes are ready. Public release should still wait for:
 
 1. physical Android/iPhone and TalkBack/VoiceOver validation using the supplied checklist;
-2. a fix for D-037 (visible journey action);
-3. a fix or explicit design decision for D-038 (Calm-mode missed action);
-4. confirmation that the provider route segment filtering is acceptable for the target audience;
-5. a decision on RailRadar coverage, which remains unconfigured.
+2. confirmation that the provider route segment filtering is acceptable for the target audience;
+3. a decision on RailRadar coverage, which remains unconfigured.
 
 This is a conditional verdict, not a claim of failure in the tested paths.
 
@@ -214,6 +235,13 @@ This is a conditional verdict, not a claim of failure in the tested paths.
 - `qa/artifacts/planshift-2.5/e2e-results-2.5.json`
 - `qa/artifacts/planshift-2.5/qa-results-deployed-2.5.json`
 - `qa/artifacts/planshift-2.5/deployment-2.5.json`
+- `qa/artifacts/planshift-2.5.1/deployment-2.5.1.json`
+- `qa/artifacts/planshift-2.5.1/first-time-ux-2.5.1.json`
+- `qa/artifacts/planshift-2.5.1/before-2.5-d037-populated.png`
+- `qa/artifacts/planshift-2.5.1/after-2.5.1-d037-populated.png`
+- `qa/artifacts/planshift-2.5.1/before-2.5-d038-calm-recovery.png`
+- `qa/artifacts/planshift-2.5.1/after-2.5.1-d038-calm-recovery.png`
+- `tests/acceptance/experience-parity-2.5.1.spec.ts`
 
 ## 12. Limitations
 

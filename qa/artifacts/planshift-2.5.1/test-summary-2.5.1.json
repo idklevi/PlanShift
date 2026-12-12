@@ -1,0 +1,101 @@
+{
+  "release": "2.5.1",
+  "runtime_commit": "cc532ef68d9b787328f1892c4098707a52e318fa",
+  "served_bundle": "assets/index-CIC-q6UD.js",
+  "deployed_url": "https://planshift-aswqea7c.manus.space",
+  "executions": {
+    "vitest_unit_integration_gateway": {
+      "passed": 202,
+      "total": 202
+    },
+    "chromium_e2e": {
+      "passed": 23,
+      "total": 23
+    },
+    "firefox_e2e": {
+      "passed": 23,
+      "total": 23
+    },
+    "webkit_e2e": {
+      "passed": 23,
+      "total": 23
+    },
+    "deployed_qa_audit": {
+      "passed": 23,
+      "total": 23
+    },
+    "deployed_live_loko_gate": {
+      "passed": 3,
+      "total": 3
+    },
+    "live_route_searches": {
+      "passed": 5,
+      "total": 5
+    },
+    "railway_matrix": {
+      "passed": 28,
+      "total": 28
+    },
+    "benchmark": {
+      "passed": 237,
+      "total": 237
+    },
+    "holdout": {
+      "passed": 30,
+      "total": 30
+    },
+    "ui_silent_selection": {
+      "passed": 13,
+      "total": 13
+    },
+    "d037_d038_d039_parity_deployed": {
+      "passed": 8,
+      "total": 8
+    }
+  },
+  "first_time_ux": {
+    "standard": {
+      "taps": 11,
+      "typingCharacters": 36,
+      "navigation": 2,
+      "decisions": 3,
+      "repeatedQuestions": 0,
+      "terminologyIssues": 0
+    },
+    "calm": {
+      "taps": 12,
+      "typingCharacters": 36,
+      "navigation": 2,
+      "decisions": 3,
+      "repeatedQuestions": 0,
+      "terminologyIssues": 0
+    },
+    "one_step": {
+      "taps": 13,
+      "typingCharacters": 36,
+      "navigation": 3,
+      "decisions": 3,
+      "repeatedQuestions": 0,
+      "terminologyIssues": 0
+    }
+  },
+  "canonical_register": {
+    "preserved_rows": 622,
+    "distinct_ids": 622,
+    "duplicate_ids": 0,
+    "fresh_2_5_rows": 558,
+    "historical_probe_rows": 42,
+    "blocked_rows": 15,
+    "superseded_rows": 7,
+    "not_tested_rows": 0,
+    "note": "The 622-row 2.5 register is preserved unchanged. The eight 2.5.1 parity regressions are additional evidence and are not mixed into the historical execution classes."
+  },
+  "defects": {
+    "total": 40,
+    "d037": "P2 FIXED",
+    "d038": "P1 FIXED",
+    "d039": "P2 FIXED",
+    "d040": "P3 FIXED"
+  },
+  "physical_device_validation": "PENDING - no physical Android/iPhone, TalkBack, VoiceOver or human participant available; browser emulation is not claimed as human AT validation."
+}

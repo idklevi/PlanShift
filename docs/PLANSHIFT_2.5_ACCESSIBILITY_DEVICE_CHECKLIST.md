@@ -1,6 +1,6 @@
-# PlanShift 2.5 — Accessibility and physical-device checklist
+# PlanShift 2.5.1 — Accessibility and physical-device checklist
 
-**Release:** 2.5  
+**Release:** 2.5.1  
 **Date:** 13 December 2026
 
 ## 1. What was actually executed
@@ -13,7 +13,9 @@
 | 200% text zoom / reflow | Chromium QA-018 and QA-023 | Passed; no horizontal overflow. |
 | Keyboard focus reaches and operates journey form | Chromium QA-017 | Passed. |
 | Mobile 390 × 844 viewport | Chromium, Firefox, WebKit | Passed all 23 E2E cases per browser. |
-| Clean-profile first-time flow | Chromium | Standard, Calm and One-Step all completed. |
+| Clean-profile first-time flow | Chromium | Standard, Calm and One-Step all completed; 11/12/13 taps and 2/2/3 navigation steps. |
+| Primary journey creation | Chromium, Firefox, WebKit | Visible outside View full day in Standard, Calm, One-Step and Advanced; keyboard Enter opens it. |
+| Passed-departure recovery | Chromium, Firefox, WebKit | Boarding, missed, waiting, delay and later actions visible at 09:59, 10:00, 10:01, 10:31 and 11:30; tested offline and after background resume. |
 
 These are automated or emulated checks. They are **not** a substitute for a person using a screen reader on a physical device.
 
@@ -46,11 +48,12 @@ Use a clean browser profile or a fresh install. Record the build/bundle, device,
 ### 3.2 Create and recover
 
 1. Add an activity at 12:00.
-2. Add a train with a partial name, e.g. “Chennai”, and choose the visible 12602 identity.
-3. Enter boarding/destination and a 10-minute arrival chain: exit 5, walking 5, road 0, accessibility 0.
-4. Set the clock after departure and reload.
-5. Use **I missed it**, review the replacement, confirm **What changes**, approve, then Undo.
-6. Confirm nothing changes before approval and the original journey returns after Undo.
+2. Confirm **Plan a journey** is visible on the main day screen without opening **View full day**.
+3. Add a train with a partial name, e.g. “Chennai”, and choose the visible 12602 identity.
+4. Enter boarding/destination and the simple arrival total of 10 minutes. Separately, test the **No transfer needed** checkbox and confirm it saves an explicit zero.
+5. Set the clock after departure and reload. Confirm the journey question and all five actions are visible without navigating elsewhere.
+6. Use **I missed it**, review the replacement, confirm **What changes**, approve, then Undo.
+7. Confirm nothing changes before approval and the original journey returns after Undo.
 
 ### 3.3 TalkBack / VoiceOver
 
@@ -58,7 +61,7 @@ Use a clean browser profile or a fresh install. Record the build/bundle, device,
 2. Swipe through the day screen. Every button must announce a meaningful name, role and state.
 3. Confirm the journey form fields announce labels, units and whether they are optional.
 4. Confirm the “I missed it”, “Find a way forward”, “Use this plan” and “Undo” actions are reachable and announced once.
-5. Confirm the arrival-chain fields announce “Station exit”, “Walking time”, “Road transfer” and “Accessibility / mobility buffer” with “minutes”.
+5. In Standard, confirm the single total announces its label and “minutes”; in Advanced, confirm the exit, walking, road, accessibility and personal-buffer fields each announce their labels and units.
 6. Confirm the review heading and “What changes” list are read in a logical order.
 7. Confirm errors and status messages are announced without moving focus unexpectedly.
 
@@ -83,7 +86,9 @@ Use a clean browser profile or a fresh install. Record the build/bundle, device,
 |---|---|---|---|
 | Install / launch | | | |
 | Offline relaunch | | | |
-| Activity + train + chain | | | |
+| Activity + train + arrival total | | | |
+| Primary Plan a journey visible | | | |
+| Five journey actions after departure | | | |
 | Missed / review / approve / Undo | | | |
 | Screen-reader labels | | | |
 | 200% text / 320 px | | | |

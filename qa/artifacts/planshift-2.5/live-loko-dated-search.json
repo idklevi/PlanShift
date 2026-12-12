@@ -1,7 +1,7 @@
 {
-  "measuredAt": "2026-12-12T21:35:41.061Z",
+  "measuredAt": "2026-12-12T22:10:20.288Z",
   "base": "https://planshift-aswqea7c.manus.space/",
-  "servedBundle": "/assets/index-DsJHB0_I.js",
+  "servedBundle": "/assets/index-CIC-q6UD.js",
   "directBrowserRequests": [
     "POST https://lokox.devh.in/api/v1/search/route"
   ],

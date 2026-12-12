@@ -1,49 +1,40 @@
 {
   "release": "2.5",
-  "measuredAt": "2026-12-12T21:30:05.399Z",
-  "base": "http://127.0.0.1:4176/",
+  "measuredAt": "2026-12-12T22:00:28.020Z",
+  "base": "http://127.0.0.1:4177/",
   "note": "Clean Playwright browser contexts; no saved storage. Loko route response mocked only to make the recovery fixture deterministic.",
   "results": [
     {
       "mode": "standard",
       "completed": true,
-      "taps": 12,
-      "typingCharacters": 38,
+      "taps": 11,
+      "typingCharacters": 36,
       "decisions": 3,
       "repeatedQuestions": 0,
-      "navigation": 3,
-      "terminologyIssues": [
-        "After adding an activity, \"Plan a journey\" is hidden inside the collapsed \"View full day\" section; a first-time user must discover the disclosure to add a train.",
-        "The missed-train action was not visible after departure without opening another surface."
-      ],
+      "navigation": 2,
+      "terminologyIssues": [],
       "fixtureData": "Loko route response mocked; identity, app state and recovery logic are real."
     },
     {
       "mode": "calm",
       "completed": true,
-      "taps": 13,
-      "typingCharacters": 38,
+      "taps": 12,
+      "typingCharacters": 36,
       "decisions": 3,
       "repeatedQuestions": 0,
-      "navigation": 3,
-      "terminologyIssues": [
-        "After adding an activity, \"Plan a journey\" is hidden inside the collapsed \"View full day\" section; a first-time user must discover the disclosure to add a train.",
-        "The missed-train action was not visible after departure without opening another surface."
-      ],
+      "navigation": 2,
+      "terminologyIssues": [],
       "fixtureData": "Loko route response mocked; identity, app state and recovery logic are real."
     },
     {
       "mode": "one-step",
       "completed": true,
-      "taps": 14,
-      "typingCharacters": 38,
+      "taps": 13,
+      "typingCharacters": 36,
       "decisions": 3,
       "repeatedQuestions": 0,
-      "navigation": 4,
-      "terminologyIssues": [
-        "After adding an activity, \"Plan a journey\" is hidden inside the collapsed \"View full day\" section; a first-time user must discover the disclosure to add a train.",
-        "The missed-train action was not visible after departure without opening another surface."
-      ],
+      "navigation": 3,
+      "terminologyIssues": [],
       "fixtureData": "Loko route response mocked; identity, app state and recovery logic are real."
     }
   ]

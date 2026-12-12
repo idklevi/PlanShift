@@ -6,7 +6,7 @@
       "test",
       "-c",
       "playwright.acceptance.config.ts",
-      "tests/acceptance/live-routes.spec.ts"
+      "tests/acceptance/experience-parity-2.5.1.spec.ts"
     ],
     "configFile": "/home/ubuntu/planshift/playwright.acceptance.config.ts",
     "rootDir": "/home/ubuntu/planshift/tests/acceptance",
@@ -95,18 +95,18 @@
   },
   "suites": [
     {
-      "title": "live-routes.spec.ts",
-      "file": "live-routes.spec.ts",
+      "title": "experience-parity-2.5.1.spec.ts",
+      "file": "experience-parity-2.5.1.spec.ts",
       "column": 0,
       "line": 0,
       "specs": [
         {
-          "title": "five representative live route searches through the app",
+          "title": "D-037: Plan a journey stays on the primary Today surface for every presentation mode",
           "ok": true,
           "tags": [],
           "tests": [
             {
-              "timeout": 180000,
+              "timeout": 120000,
               "annotations": [],
               "expectedStatus": "passed",
               "projectId": "",
@@ -116,12 +116,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 17971,
+                  "duration": 4646,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-12T21:36:08.983Z",
+                  "startTime": "2026-12-12T22:10:43.766Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -129,9 +129,247 @@
               "status": "expected"
             }
           ],
-          "id": "d2146d8cfa6e802e56bf-608fb105733bf68049ea",
-          "file": "live-routes.spec.ts",
-          "line": 14,
+          "id": "ecbf2145dc90a3939229-2abe3afdc7ed1fdd8f26",
+          "file": "experience-parity-2.5.1.spec.ts",
+          "line": 47,
+          "column": 1
+        },
+        {
+          "title": "D-037: two journeys can be added from Today without opening View full day",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5993,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T22:10:48.531Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ecbf2145dc90a3939229-a96626ec4a27af49f778",
+          "file": "experience-parity-2.5.1.spec.ts",
+          "line": 78,
+          "column": 1
+        },
+        {
+          "title": "D-038: Calm shows the missed-train question and all four direct actions after departure",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5189,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T22:10:54.528Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ecbf2145dc90a3939229-56534024c98ed2179be3",
+          "file": "experience-parity-2.5.1.spec.ts",
+          "line": 90,
+          "column": 1
+        },
+        {
+          "title": "D-038: boarding and follow-up actions survive every presentation mode",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7122,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T22:10:59.721Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ecbf2145dc90a3939229-49c0948a08afb72d5a48",
+          "file": "experience-parity-2.5.1.spec.ts",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "D-038: exact, just-before and just-after departure never auto-mark the train missed",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7833,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T22:11:06.847Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ecbf2145dc90a3939229-a2166667b3f54fd7f22a",
+          "file": "experience-parity-2.5.1.spec.ts",
+          "line": 120,
+          "column": 1
+        },
+        {
+          "title": "D-038: multiple unresolved journeys are answered one at a time without repeating a report",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7255,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T22:11:14.688Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ecbf2145dc90a3939229-544899e4124095245198",
+          "file": "experience-parity-2.5.1.spec.ts",
+          "line": 131,
+          "column": 1
+        },
+        {
+          "title": "D-038: recovery remains available offline and after a background resume",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5655,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T22:11:21.947Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ecbf2145dc90a3939229-9ccd52ae4367a4c2e235",
+          "file": "experience-parity-2.5.1.spec.ts",
+          "line": 145,
+          "column": 1
+        },
+        {
+          "title": "D-039: Standard asks for one arrival total while Advanced retains the detailed breakdown",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4888,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-12T22:11:27.606Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ecbf2145dc90a3939229-6ef671f1aef666b44bf2",
+          "file": "experience-parity-2.5.1.spec.ts",
+          "line": 163,
           "column": 1
         }
       ]
@@ -139,9 +377,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-12T21:36:08.330Z",
-    "duration": 18790.814,
-    "expected": 1,
+    "startTime": "2026-12-12T22:10:43.086Z",
+    "duration": 49464.280999999995,
+    "expected": 8,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

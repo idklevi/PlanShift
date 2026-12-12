@@ -1,0 +1,41 @@
+{
+  "release": "2.5.1",
+  "measuredAt": "2026-12-12T22:03:06.833Z",
+  "base": "http://127.0.0.1:4177/",
+  "note": "Clean Playwright browser contexts; no saved storage. Loko route response mocked only to make the recovery fixture deterministic.",
+  "results": [
+    {
+      "mode": "standard",
+      "completed": true,
+      "taps": 11,
+      "typingCharacters": 36,
+      "decisions": 3,
+      "repeatedQuestions": 0,
+      "navigation": 2,
+      "terminologyIssues": [],
+      "fixtureData": "Loko route response mocked; identity, app state and recovery logic are real."
+    },
+    {
+      "mode": "calm",
+      "completed": true,
+      "taps": 12,
+      "typingCharacters": 36,
+      "decisions": 3,
+      "repeatedQuestions": 0,
+      "navigation": 2,
+      "terminologyIssues": [],
+      "fixtureData": "Loko route response mocked; identity, app state and recovery logic are real."
+    },
+    {
+      "mode": "one-step",
+      "completed": true,
+      "taps": 13,
+      "typingCharacters": 36,
+      "decisions": 3,
+      "repeatedQuestions": 0,
+      "navigation": 3,
+      "terminologyIssues": [],
+      "fixtureData": "Loko route response mocked; identity, app state and recovery logic are real."
+    }
+  ]
+}

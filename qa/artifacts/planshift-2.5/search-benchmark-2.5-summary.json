@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T21:22:08.208Z",
+  "generatedAt": "2026-12-12T21:54:41.883Z",
   "implementation": "local 36-service catalog plus national index available lazily in the UI; benchmark measures domain identity/intent only",
   "denominator": 237,
   "pass": 237,
@@ -144,7 +144,7 @@
   "selectionMeasurement": {
     "measured": true,
     "release": "2.5",
-    "measuredAt": "2026-12-12T20:11:19.734Z",
+    "measuredAt": "2026-12-12T21:29:39.750Z",
     "source": "tests/e2e/silent-selection-2.5.spec.ts driving the actual production UI",
     "method": "After Interpret description, no service row may be marked selected, no chosen-identity card may appear and the service-number field must stay empty. A route may only be prefilled when the query explicitly names both stations.",
     "cases": [

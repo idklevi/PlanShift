@@ -1,0 +1,30 @@
+{
+  "release": "2.5.1",
+  "deployedAt": "2026-12-12T22:12:00+00:00",
+  "url": "https://planshift-aswqea7c.manus.space",
+  "commit": "cc532ef68d9b787328f1892c4098707a52e318fa",
+  "servedBundle": "assets/index-CIC-q6UD.js",
+  "health": "{\"status\":\"ok\",\"service\":\"planshift\",\"transport\":\"gateway-ready\"}HTTP:200",
+  "manifestOk": true,
+  "routesOk": true,
+  "headers": [
+    "HTTP/2 200",
+    "date: Sat, 12 Dec 2026 22:11:43 GMT",
+    "content-type: text/html; charset=utf-8",
+    "cf-ray: a6901101585cce7d-SIN",
+    "cache-control: no-cache, no-store, must-revalidate",
+    "expires: 0",
+    "server: cloudflare",
+    "strict-transport-security: max-age=31536000; includeSubDomains; preload",
+    "pragma: no-cache",
+    "content-security-policy: default-src 'self'; script-src 'self' https://manus-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://lokox.devh.in https://manus-analytics.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    "permissions-policy: camera=(), microphone=(), geolocation=()",
+    "referrer-policy: strict-origin-when-cross-origin",
+    "service-worker-allowed: /",
+    "x-cloud-trace-context: 0a735edf57d9b4b3e8a652158037b972",
+    "x-content-type-options: nosniff",
+    "x-frame-options: DENY",
+    "x-manus-proxy-mode: routed-server/1"
+  ],
+  "note": "Captured from the public URL after automatic publication of the 2.5.1 targeted patch (primary journey creation, deterministic journey follow-up, simplified arrival-chain entry)."
+}
