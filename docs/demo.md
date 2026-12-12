@@ -26,3 +26,11 @@ Setup before the clock starts: open the preview on a phone-sized window, add the
 - *"Does it call an LLM to schedule?"* No. The planner is deterministic TypeScript; AI only interprets text, and every field is reviewable.
 - *"Where is my data?"* IndexedDB on the device; no account; export/import for portability.
 - *"Can it move my fixed meeting?"* No — fixed and locked work is preserved or shown as a conflict; only explicit edits change it.
+
+## 2.3 extension beats
+
+Open **Plan a journey** and type a Malayalam or Manglish train phrase, then a five-digit number that is not in the local data. The app shows an honest empty state rather than a similar train. With a provider key configured, the same field discovers provider identities; without a key, the manual path stays available.
+
+In the Kochi transit panel, choose Aluva to Edappally and inspect the official-frequency window and KMRL attribution. Switch to a Water Metro route to see published departure times labelled static. Explain that exact 2026 metro trip times are not published and the GTFS service period is stale.
+
+In Settings, show the best-effort background check-in action. If the browser supports periodic sync, enable it and explain that timing is browser-controlled; if not, read the honest fallback aloud. Point to calendar export as the dependable alert path.

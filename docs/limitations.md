@@ -5,14 +5,14 @@ This is an honest list of what PlanShift does not do, what was not tested, and w
 ## Scheduling model
 
 - **No splitting.** `canSplit` exists in the data model but the planner never splits an activity. D18 is not implemented.
-- **No automatic travel-time estimation.** Locations are stored and shown, and structured journeys can record boarding/transfer buffers, but the app never queries maps and never invents travel durations. Because there is no automatic travel model, an unknown transition is not claimed to be feasible; D23 is not implemented.
+- **No automatic map routing.** Locations are stored and shown, and structured journeys can assess walking, access and boarding buffers. The app never queries maps and never invents travel durations; an unknown transition is not claimed to be feasible.
 - **No recurring routines.** A routine is a template you apply to a day; it does not repeat automatically.
-- **No automatic rescheduling in the background.** Recovery runs only when you report a change or answer a check-in. Check-ins are evaluated while the app is open or resumed, not by a background service.
+- **No automatic rescheduling in the background.** Recovery runs only when you report a change or answer a check-in. Optional periodic background sync can show a best-effort reminder on supported browsers, but it cannot change a plan or guarantee an alarm.
 - **No multi-day planning.** One plan per local date; a day's horizon is fixed when the plan is created.
 - **Heuristic placement.** The planner is deterministic but greedy per activity with bounded candidate search (1,000 checks, 1.5 s per proposal). On very dense days it may report `partial` or `infeasible` even when a better packing exists. It will never return an invalid schedule.
 - **No optimization across strategies.** Each strategy is computed independently; the score is a transparent weighted sum, not a global optimum.
 - **No automatic completion.** Time passing never marks work complete. You record actual start/end yourself.
-- **No reliable notifications or reminders.** The browser permission can be requested, but the app does not promise background alarms, push or sync. Use the `.ics` export for calendar alerts.
+- **No guaranteed notifications or alarms.** A consented periodic background check-in is available only where the browser supports periodic sync; the browser controls timing. Use the `.ics` export for dependable calendar alerts.
 - **Fixed appointments that cannot fit are shown as conflicts**, never moved to another day. If you want to move them, edit them explicitly.
 
 ## Data and sync
@@ -33,9 +33,9 @@ This is an honest list of what PlanShift does not do, what was not tested, and w
 - **Install prompt** depends on browser support and engagement heuristics; the app shows manual install instructions when the prompt is unavailable.
 - **Service worker requires HTTPS** (or localhost). The public preview is served through an HTTPS tunnel.
 - **Updates are prompt-based.** A new version waits for the user to tap "Reload"; there is no silent reload.
-- **No push notifications**, so no background reminders.
+- **No push service.** Background reminders are limited to optional periodic sync on supported browsers; there is no server push and no closed-app guarantee.
 - **Offline API calls fail** rather than returning cached HTML. A normalized transport result may be served from the bounded local cache and is labelled cached; AI is unavailable offline.
-- **Bundle size** is about 851 KB raw / 253 KB gzip in one chunk. There is no route-level code splitting yet; first load on slow networks may be noticeable. Workbox precaches 20 entries (~1,051 KiB).
+- **Bundle size** is about 931 KB raw / 273 KB gzip in one chunk. There is no route-level code splitting yet; first load on slow networks may be noticeable. Workbox precaches 21 entries (~1,132 KiB).
 - **Browser storage persistence** (`navigator.storage.persist`) is not requested.
 
 ## AI
@@ -64,13 +64,13 @@ This is an honest list of what PlanShift does not do, what was not tested, and w
 
 ## Proactive check-ins and transport (2.1)
 
-- **Live railway lookup is not configured on the deployed site.** The Webdev project is static-only and no `RAILRADAR_API_KEY` was provided. The UI says live lookup is unavailable; manual entry and official links work.
+- **Live railway lookup is not configured on the deployed site.** The container gateway is implemented, but no `RAILRADAR_API_KEY` was provided. The UI says live lookup is unavailable; manual entry and official links work.
 - **The transport gateway is fixture-tested, not credential-tested.** Schedule, live-status, segment, date, rate-limit and failure paths are tested against deterministic mocks. No real RailRadar response was exercised in this environment.
-- **Static hosting cannot run the gateway.** `worker/transport-gateway.mjs` and `server/demo-server.mjs` are implemented, but the deployed PWA has no `/api/transport/*` backend. Enabling server hosting would be a separate, one-way deployment change.
+- **The gateway is server-mounted, not a static fallback.** `worker/transport-gateway.mjs` and `server/demo-server.mjs` are part of the container image, and `/api/*` is routed before the SPA fallback. Without a key it returns explicit JSON 503 responses.
 - **RailRadar is not an official Indian Railways API.** It is an independent aggregator; reservation data is not authoritative. Verify travel with NTES/IRCTC and at the station.
 - **No booking, fare payment, PNR enrichment or seat availability.** The app records a PNR if you enter one but does not query it.
-- **No Kochi Metro GTFS, Water Metro or bus real-time feed.** Those modes are structured manual entry only; the app never claims a live service.
-- **No background train tracking or push alerts.** Status refreshes only while the app is open/resumed and a provider is configured.
+- **No live Kochi transit feed.** Official static Kochi Metro and Water Metro timetables are integrated with attribution. Metro results are frequency-derived because exact 2026 trip times are not published; the GTFS service dates are stale and labelled. KSRTC and private buses remain manual-only.
+- **No background train tracking.** Status refreshes only while the app is open or resumed and a provider is configured. Optional periodic check-ins cover saved activities, not train positions.
 - **No automatic fleet-wide event ingestion.** The adapter normalizes cancellations, diversions, reschedules and skipped stations when returned for the requested service; there is no independent live test of every provider event shape.
 - **No ticket or platform guarantees.** A platform or expected time is displayed only when supplied; it can change.
 - **Cached data can become stale.** Cached provider results are explicitly labelled and should be refreshed before acting.

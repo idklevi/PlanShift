@@ -181,3 +181,13 @@ Cross-day arrivals are represented as real epoch instants. The planner keeps the
 | `worker/providers/railradar.mjs` | server-only RailRadar authentication and normalization |
 | `tests/unit/transport.test.ts` | pure attention and transport rules |
 | `tests/gateway/transport-gateway.test.mjs` | endpoint, adapter and failure fixtures |
+
+## PlanShift 2.3 provider, official transit and background layer
+
+The railway identity boundary has two sources. A dated local catalog (`src/data/railCatalog.ts`) supplies deterministic number, name, alias, typo and route-direction matching. When a server-side provider key exists, `/api/transport/trains/search` returns additional identities from RailRadar; the client hydrates a schedule only after the user selects one. A five-digit query is treated as an exact identity, so an unknown number produces no result rather than a fuzzy substitute. Provider routes and running status remain optional and are never inferred from the local catalog.
+
+Kochi transit is data-driven, not hardcoded in components. `data/transit/kochi-metro.json` records the official 25-station order, GTFS provenance, dated headways and stale-feed disclosure. `data/transit/water-metro.json` records directed route schedules. `src/domain/transit.ts` performs direction-aware search, ticket/source labels and buffer assessment. Unknown transfer times stay unknown. KSRTC, private and feeder buses remain manual until a current licensed feed exists.
+
+Background check-ins use a separate consent boundary. Settings requests notification permission and periodic-sync registration only on supported browsers. A bounded snapshot in the Cache API contains at most eight upcoming activity titles and times; notes and bookings are excluded. `public/background-checkins.js` is imported into the Workbox service worker and handles due reminders and notification clicks. If any capability or permission is missing, the UI reports the limitation and stays foreground-only.
+
+The service worker remains prompt-based and never claims a guaranteed closed-app alarm. Atomic recovery, IndexedDB persistence and revision compare-and-swap are unchanged.

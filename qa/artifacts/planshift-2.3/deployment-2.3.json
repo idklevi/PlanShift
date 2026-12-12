@@ -1,0 +1,122 @@
+{
+  "verified_at": "2026-12-12T16:54:30.754917+00:00",
+  "url": "https://planshift-aswqea7c.manus.space/",
+  "deploy_revision": "d3f6a47fc68039a96c6af01607a18dea5bb94ee9",
+  "status": 200,
+  "bundle": "assets/index-DtTnQ8Mg.js",
+  "expected_bundle": "assets/index-DtTnQ8Mg.js",
+  "bundle_matches": true,
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "service": "planshift",
+      "transport": "gateway-ready"
+    }
+  },
+  "capabilities": {
+    "status": 200,
+    "content_type": "application/json; charset=utf-8",
+    "transportEnabled": false,
+    "manualEntryAlwaysAvailable": true,
+    "providers": [
+      {
+        "id": "railradar",
+        "configured": false,
+        "modes": [
+          "train"
+        ],
+        "liveStatus": false,
+        "attribution": {
+          "name": "RailRadar",
+          "url": "https://railradar.in",
+          "note": "RailRadar is an independent provider and is not affiliated with Indian Railways, CRIS or IRCTC. Live positions use anonymised GPS reports; verify critical travel details on official channels.",
+          "officialLinks": [
+            {
+              "label": "NTES train enquiry",
+              "url": "https://enquiry.indianrail.gov.in/ntes/"
+            },
+            {
+              "label": "IRCTC",
+              "url": "https://www.irctc.co.in/"
+            }
+          ]
+        },
+        "limits": {
+          "note": "Server-side quota applies. Cached results are labelled and do not claim to be live."
+        }
+      }
+    ]
+  },
+  "unknown_api": {
+    "status": 404,
+    "content_type": "application/json; charset=utf-8",
+    "body": {
+      "success": false,
+      "error": {
+        "code": "not_found",
+        "message": "Unknown transport route."
+      }
+    }
+  },
+  "unconfigured_search": {
+    "status": 503,
+    "content_type": "application/json; charset=utf-8",
+    "body": {
+      "success": false,
+      "error": {
+        "code": "provider_not_configured",
+        "message": "Live train data is not configured. You can still enter journey details manually."
+      }
+    }
+  },
+  "headers": {
+    "Date": "Sat, 12 Dec 2026 16:54:29 GMT",
+    "Content-Type": "text/html; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "close",
+    "CF-Ray": "a68e404c0af91ff3-SIN",
+    "Cache-Control": "no-cache, no-store, must-revalidate",
+    "Expires": "0",
+    "Server": "cloudflare",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+    "Pragma": "no-cache",
+    "content-security-policy": "default-src 'self'; script-src 'self' https://manus-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://manus-analytics.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    "permissions-policy": "camera=(), microphone=(), geolocation=()",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "service-worker-allowed": "/",
+    "x-cloud-trace-context": "20d9f6b72057d505ce2741d4ec3a9318;o=1",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-manus-proxy-mode": "routed-server/1"
+  },
+  "header_checks": {
+    "csp": true,
+    "nosniff": true,
+    "frame_deny": true,
+    "referrer": true,
+    "permissions": true,
+    "hsts": true,
+    "server_routed": true
+  },
+  "headers_lowercase": {
+    "date": "Sat, 12 Dec 2026 16:54:29 GMT",
+    "content-type": "text/html; charset=utf-8",
+    "transfer-encoding": "chunked",
+    "connection": "close",
+    "cf-ray": "a68e404c0af91ff3-SIN",
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "expires": "0",
+    "server": "cloudflare",
+    "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+    "pragma": "no-cache",
+    "content-security-policy": "default-src 'self'; script-src 'self' https://manus-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://manus-analytics.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    "permissions-policy": "camera=(), microphone=(), geolocation=()",
+    "referrer-policy": "strict-origin-when-cross-origin",
+    "service-worker-allowed": "/",
+    "x-cloud-trace-context": "20d9f6b72057d505ce2741d4ec3a9318;o=1",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "DENY",
+    "x-manus-proxy-mode": "routed-server/1"
+  }
+}

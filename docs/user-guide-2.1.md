@@ -98,3 +98,11 @@ Export a JSON backup from Settings before clearing browser data or moving to ano
 - **A cached result looks old**: refresh when online; do not treat the cached time as live.
 - **A saved day is missing**: check that you are on the same browser profile, then restore a JSON backup.
 - **The plan cannot be made valid**: PlanShift keeps the old plan and explains the conflict. Nothing is forced.
+
+## Kochi Metro, Water Metro and background check-ins (2.3)
+
+Open **Plan a journey** and choose the Kochi transit panel. Select a boarding and destination station, then set the earliest time you can travel. Metro results show an official-frequency window because KMRL does not publish exact per-trip times for the current timetable; they are not live vehicle positions. Water Metro results show published departure times and are labelled static. Attribution and feed dates are shown with the results. Bus and KSRTC journeys remain manual because no current licensed feed is configured.
+
+In **Settings → Reminders**, you can request best-effort background check-ins. This asks for notification permission and only registers if your browser supports periodic background sync. The browser decides when it runs. If it is unsupported, denied or refused, PlanShift says so and stays foreground-only. Only upcoming activity titles and times are saved for this feature. Calendar export remains the dependable alert option.
+
+Train-name and number search accepts Malayalam, Manglish, typos and station aliases. When you type a five-digit train number that is not in the available data, PlanShift shows no match instead of choosing a similar train.

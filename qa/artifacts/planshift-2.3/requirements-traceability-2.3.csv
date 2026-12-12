@@ -1,0 +1,20 @@
+requirement_id,requirement,status_2_3,evidence,remaining_gap
+R-01,Deployed site identity and bundle match the reviewed commit,PASS,deployment-2.3.json,None
+R-02,Resolve 30 real train identities by number and name,PASS (local identity),southern-railway-probes-2.3.csv,Not live provider identities
+R-03,Return direct services for 25 Southern Railway station pairs,BLOCKED for live routes,southern-railway-probes-2.3.csv,No RAILRADAR_API_KEY
+R-04,"Partial, typo, alias and multilingual train/station matching",PASS,search-benchmark-2.3.csv,36-service local corpus
+R-05,Autocomplete and ambiguity handling for stations,PASS,QA-015; search unit tests,None
+R-06,Direction ranking and wrong-direction prevention,PASS,southern-railway-probes-2.3.csv,None
+R-07,Manual train/metro/bus journey entry persists with provenance,PASS,QA-004; QA-015; E2E-015,None
+R-08,Early and overnight journeys are handled with clear horizon guidance,PASS,QA-004,None
+R-09,Recovery changes require explicit approval before plan mutation,PASS,QA-009; QA-022,None
+R-10,A delay warning does not silently move protected downstream activities,PASS,QA-005,Deterministic example only
+R-11,Snooze hides the current check-in without losing the plan,PASS,QA-006,None
+R-12,"Live running status, delay, platform and cancellation data are verified",BLOCKED,api-fallback.json; gateway tests,No provider key
+R-13,"Kochi Metro, Water Metro, KSRTC and bus feeds are integrated",PARTIAL,data/transit/*.json; transit tests; docs/transit-sources.md,KSRTC/private bus feeds absent
+R-14,Automated WCAG 2.2 A/AA serious/critical violations are zero,PASS (automated),QA-010; E2E-014,No manual audit
+R-15,No horizontal reflow at 320 px and at 200% text zoom,PASS,QA-013; QA-018; QA-023,None
+R-16,"PWA manifest, service worker and offline shell work",PASS,QA-014; E2E-007; E2E-019,Background timing browser-controlled
+R-17,Security headers and privacy posture are production-appropriate,PASS,QA-011; deployment-2.3.json,None
+R-18,First load is usable on a mobile connection,PARTIAL,QA-012; performance.json,No field network study
+R-19,Plans remain local and the privacy statement is reachable,PASS,QA-021,No independent privacy review
