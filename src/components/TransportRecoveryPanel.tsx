@@ -48,8 +48,31 @@ export function TransportRecoveryPanel({
     .map((a) => a.scheduled?.start ?? null)
     .filter((n): n is number => n !== null)
     .sort((a, b) => a - b)[0] ?? null;
-  const transfer = (t?.transferBufferMin ?? 0) * 60000;
-  const mustArriveBy = earliest !== null ? earliest - transfer : activity.deadline;
+  const stationExitMin = t?.stationExitMin ?? null;
+  const walkToDestinationMin = t?.walkToDestinationMin ?? null;
+  const roadTransferMin = t?.roadTransferMin ?? null;
+  const accessibilityBufferMin = t?.accessibilityBufferMin ?? null;
+  const userBufferMin = t?.transferBufferMin ?? null;
+  const breakdownComplete = stationExitMin !== null && walkToDestinationMin !== null && roadTransferMin !== null;
+  const knownArrivalMinutes = (stationExitMin ?? 0) + (walkToDestinationMin ?? 0) + (roadTransferMin ?? 0) + (accessibilityBufferMin ?? 0);
+  const arrivalChainTotalMin = breakdownComplete
+    ? knownArrivalMinutes
+    : userBufferMin !== null && userBufferMin > 0
+      ? Math.max(userBufferMin, knownArrivalMinutes)
+      : null;
+  const arrivalChain = {
+    stationExitMin,
+    walkToDestinationMin,
+    roadTransferMin,
+    accessibilityBufferMin,
+    userBufferMin,
+    totalMin: arrivalChainTotalMin,
+    breakdownUnknown: !breakdownComplete,
+  };
+  const finalDestinationDeadline = earliest;
+  const stationDeadline = earliest === null ? activity.deadline : null;
+  const mustArriveBy = finalDestinationDeadline ?? stationDeadline;
+  const deadlineBasis: 'final-destination' | 'station' = finalDestinationDeadline !== null ? 'final-destination' : 'station';
   const boardingDate = plan.localDate;
 
   useEffect(() => {
@@ -108,6 +131,8 @@ export function TransportRecoveryPanel({
     boardingDate,
     serviceStartDate: boardingDate,
     mustArriveBy,
+    deadlineBasis,
+    arrivalChain,
     boardingBufferMin: t.boardingBufferMin ?? 30,
     accessMin: 10,
     reachStationMin: 0,
@@ -173,7 +198,8 @@ export function TransportRecoveryPanel({
           <strong>{candidate.serviceNumber} {candidate.serviceName}</strong>
           <span className="field-help" style={{ display: 'block' }}>
             Arrives {candidate.arrival ? formatTime(epoch(candidate.arrival)!, plan.timeZone) : 'unknown'}
-            {mustArriveBy ? ` · deadline ${formatTime(mustArriveBy, plan.timeZone)}` : ''}
+            {mustArriveBy ? ` · ${deadlineBasis === 'final-destination' ? 'final destination' : 'station'} deadline ${formatTime(mustArriveBy, plan.timeZone)}` : ''}
+            {assessment.latestStationArrival ? ` · latest station arrival ${formatTime(assessment.latestStationArrival, plan.timeZone)}` : ''}
           </span>
           <span className={`transport-freshness ${assessmentClass(assessment)}`}>{assessment.label}</span>
           {assessment.reasons.slice(0, 3).map((reason) => (
@@ -196,7 +222,12 @@ export function TransportRecoveryPanel({
       <h2 id="transport-recovery-heading">Find another {transportModeLabel(t.mode).toLowerCase()}</h2>
       <p className="muted">
         Reusing this journey: {t.from.name} → {t.to.name} on {boardingDate}
-        {mustArriveBy ? `, arriving by ${formatTime(mustArriveBy, plan.timeZone)}` : ''}.
+        {mustArriveBy ? `, ${deadlineBasis === 'final-destination' ? 'final destination' : 'station'} deadline ${formatTime(mustArriveBy, plan.timeZone)}` : ''}.
+        {deadlineBasis === 'final-destination'
+          ? arrivalChainTotalMin !== null
+            ? ` The latest safe station arrival allows ${arrivalChainTotalMin} min for station exit, walking and road transfer${arrivalChain.breakdownUnknown ? ' (the user buffer is known, but its breakdown is not)' : ''}.`
+            : ' The exit, walking or road transfer time is unknown, so PlanShift will not claim the final destination is reachable.'
+          : ''}
         PlanShift checks each provider result independently; a dated timetable is never presented as a guaranteed seat or a live train.
       </p>
       {providerState?.preferred === 'loko' ? (

@@ -19,6 +19,8 @@ export interface RailCandidateAssessment {
   unknownFields: string[];
   effectiveDeparture: number | null;
   arrivalDeadline: number | null;
+  latestStationArrival: number | null;
+  arrivalChainTotalMin: number | null;
 }
 
 export interface RailCandidateContext {
@@ -29,6 +31,18 @@ export interface RailCandidateContext {
   /** The origin date of the run, when known. */
   serviceStartDate?: string | null;
   mustArriveBy?: number | null;
+  /** Whether mustArriveBy is the final destination or the railway station. */
+  deadlineBasis?: 'final-destination' | 'station' | 'unknown';
+  /** Exit, walking, road and user buffers after the train reaches the station. */
+  arrivalChain?: {
+    stationExitMin: number | null;
+    walkToDestinationMin: number | null;
+    roadTransferMin: number | null;
+    accessibilityBufferMin: number | null;
+    userBufferMin: number | null;
+    totalMin: number | null;
+    breakdownUnknown: boolean;
+  } | null;
   boardingBufferMin: number | null;
   accessMin?: number | null;
   reachStationMin?: number | null;
@@ -74,6 +88,16 @@ export function validateRailCandidate(candidate: TrainService, context: RailCand
     ? knownDep
     : null;
   const arrivalDeadline = context.mustArriveBy ?? null;
+  const deadlineBasis = context.deadlineBasis ?? (context.arrivalChain ? 'final-destination' : 'station');
+  const chain = context.arrivalChain ?? null;
+  const chainTotalMin = chain?.totalMin ?? null;
+  const latestStationArrival = arrivalDeadline === null
+    ? null
+    : deadlineBasis === 'station'
+      ? arrivalDeadline
+      : chainTotalMin === null
+        ? null
+        : arrivalDeadline - chainTotalMin * 60_000;
 
   const identityOk = Boolean(candidate.serviceNumber && candidate.verified);
   checks.push({
@@ -158,20 +182,36 @@ export function validateRailCandidate(candidate: TrainService, context: RailCand
   if (knownArr === null || arrivalDeadline === null) {
     arrivalOk = null;
     unknownFields.push(knownArr === null ? 'arrival time' : 'arrival deadline');
-  } else {
+  } else if (deadlineBasis === 'station') {
     arrivalOk = knownArr <= arrivalDeadline;
-    if (!arrivalOk) reasons.push('The scheduled arrival is after the arrival deadline.');
+    if (!arrivalOk) reasons.push('The scheduled arrival is after the station deadline.');
+  } else if (latestStationArrival === null) {
+    arrivalOk = null;
+    unknownFields.push('exit, walking or road transfer time');
+  } else {
+    arrivalOk = knownArr <= latestStationArrival;
+    if (!arrivalOk) reasons.push('The scheduled arrival is after the latest safe station arrival once the exit, walking and road transfer are included.');
   }
+  if (arrivalOk === true && deadlineBasis !== 'station' && chain?.breakdownUnknown) {
+    unknownFields.push('arrival transfer breakdown');
+  }
+  const arrivalDetail = knownArr === null
+    ? 'No dated arrival time was returned.'
+    : arrivalDeadline === null
+      ? 'No arrival deadline is known; only a timetable can be shown.'
+      : deadlineBasis === 'station'
+        ? arrivalOk
+          ? `Arrival is ${Math.round((arrivalDeadline - knownArr) / 60000)} minutes before the station deadline.`
+          : 'Arrival is after the station deadline.'
+        : latestStationArrival === null
+          ? 'The final-destination deadline is known, but the exit, walking or road transfer time is unknown; station reachability cannot be established.'
+          : arrivalOk
+            ? `Arrival is ${Math.round((latestStationArrival - knownArr) / 60000)} minutes before the latest safe station arrival ${new Date(latestStationArrival).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}; final-destination deadline ${new Date(arrivalDeadline).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} minus ${chainTotalMin} minutes of exit, walking and road transfer.${chain?.breakdownUnknown ? ' The user buffer is known, but its exit/walk/road breakdown is not.' : ''}`
+            : `Arrival is after the latest safe station arrival ${new Date(latestStationArrival).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} after allowing ${chainTotalMin} minutes to reach the final destination.`;
   checks.push({
     id: 'arrival',
     ok: arrivalOk,
-    detail: knownArr === null
-      ? 'No dated arrival time was returned.'
-      : arrivalDeadline === null
-        ? 'No arrival deadline is known; only a timetable can be shown.'
-        : arrivalOk
-          ? `Arrival is ${Math.round((arrivalDeadline - knownArr) / 60000)} minutes before the deadline.`
-          : 'Arrival is after the deadline.',
+    detail: arrivalDetail,
   });
 
   const sameOriginal = Boolean(
@@ -269,6 +309,7 @@ export function validateRailCandidate(candidate: TrainService, context: RailCand
   let outcome: RailCandidateOutcome;
   if (hardFailure) outcome = 'infeasible';
   else if (departureOk === null || dateOk === null || stationsOk === null) outcome = 'uncertain';
+  else if (arrivalOk === null && deadlineBasis === 'final-destination' && arrivalDeadline !== null) outcome = 'uncertain';
   else if (candidate.dataQuality === 'dated-timetable' || unknownCount > 0) outcome = 'conditionally-feasible';
   else outcome = 'appears-feasible';
 
@@ -288,6 +329,8 @@ export function validateRailCandidate(candidate: TrainService, context: RailCand
     unknownFields: Array.from(new Set(unknownFields)),
     effectiveDeparture,
     arrivalDeadline,
+    latestStationArrival,
+    arrivalChainTotalMin: chainTotalMin,
   };
 }
 

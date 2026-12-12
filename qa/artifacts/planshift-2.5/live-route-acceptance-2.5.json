@@ -1,0 +1,193 @@
+{
+  "release": "2.5",
+  "measuredAt": "2026-12-12T21:20:38.960Z",
+  "base": "http://127.0.0.1:4176/journey/new",
+  "note": "Five bounded user-initiated live Loko route searches. No proxy, polling or bulk automation.",
+  "results": [
+    {
+      "id": "KGQ-CLT",
+      "from": "KGQ",
+      "to": "CLT",
+      "label": "Kasaragod → Kozhikode",
+      "status": 200,
+      "count": 22,
+      "renderedCards": 22,
+      "first": [
+        {
+          "number": "16649",
+          "name": "Parasuram Express",
+          "departure": "05:40",
+          "duration": "2h 47m",
+          "from": "KGQ",
+          "to": "CLT"
+        },
+        {
+          "number": "16610",
+          "name": "Mangaluru Ctrl - Palakkad Jn. Express",
+          "departure": "06:02",
+          "duration": "4h 5m",
+          "from": "KGQ",
+          "to": "CLT"
+        },
+        {
+          "number": "20631",
+          "name": "Mangaluru Ctrl - Thiruvananthapuram Ctrl Vande Bharat Express",
+          "departure": "07:00",
+          "duration": "1h 57m",
+          "from": "KGQ",
+          "to": "CLT"
+        }
+      ],
+      "live": true,
+      "source": "Loko browser-direct POST /api/v1/search/route, user-initiated through the app"
+    },
+    {
+      "id": "CAN-ERS",
+      "from": "CAN",
+      "to": "ERS",
+      "label": "Kannur → Ernakulam",
+      "status": 200,
+      "count": 17,
+      "renderedCards": 11,
+      "first": [
+        {
+          "number": "12081",
+          "name": "Kannur - Thiruvananthapuram Ctrl Jan Shatabdi Express",
+          "departure": "04:50",
+          "duration": "3h 58m",
+          "from": "CAN",
+          "to": "AWY"
+        },
+        {
+          "number": "16308",
+          "name": "Kannur - Alappuzha Executive Express",
+          "departure": "05:10",
+          "duration": "6h 5m",
+          "from": "CAN",
+          "to": "ERS"
+        },
+        {
+          "number": "16649",
+          "name": "Parasuram Express",
+          "departure": "07:05",
+          "duration": "5h 50m",
+          "from": "CAN",
+          "to": "AWY"
+        }
+      ],
+      "live": true,
+      "source": "Loko browser-direct POST /api/v1/search/route, user-initiated through the app"
+    },
+    {
+      "id": "CLT-KGQ",
+      "from": "CLT",
+      "to": "KGQ",
+      "label": "Kozhikode → Kasaragod",
+      "status": 200,
+      "count": 18,
+      "renderedCards": 18,
+      "first": [
+        {
+          "number": "20634",
+          "name": "Thiruvananthapuram Ctrl - Kasaragod Vande Bharat Express",
+          "departure": "11:05",
+          "duration": "2h 15m",
+          "from": "CLT",
+          "to": "KGQ"
+        },
+        {
+          "number": "16606",
+          "name": "Ernad Express",
+          "departure": "12:35",
+          "duration": "3h 9m",
+          "from": "CLT",
+          "to": "KGQ"
+        },
+        {
+          "number": "16323",
+          "name": "Coimbatore - Mangaluru Ctrl Express",
+          "departure": "13:20",
+          "duration": "3h 41m",
+          "from": "CLT",
+          "to": "KGQ"
+        }
+      ],
+      "live": true,
+      "source": "Loko browser-direct POST /api/v1/search/route, user-initiated through the app"
+    },
+    {
+      "id": "ERS-KTYM",
+      "from": "ERS",
+      "to": "KTYM",
+      "label": "Ernakulam Junction → Kottayam",
+      "status": 200,
+      "count": 27,
+      "renderedCards": 7,
+      "first": [
+        {
+          "number": "16303",
+          "name": "Vanchinad Express",
+          "departure": "05:10",
+          "duration": "1h 10m",
+          "from": "ERS",
+          "to": "KTYM"
+        },
+        {
+          "number": "66307",
+          "name": "Ernakulam Jn. - Kollam MEMU (via Kottayam)",
+          "departure": "06:05",
+          "duration": "1h 19m",
+          "from": "ERS",
+          "to": "KTYM"
+        },
+        {
+          "number": "16328",
+          "name": "Guruvayur - Madurai Express",
+          "departure": "07:24",
+          "duration": "2h 11m",
+          "from": "AWY",
+          "to": "KTYM"
+        }
+      ],
+      "live": true,
+      "source": "Loko browser-direct POST /api/v1/search/route, user-initiated through the app"
+    },
+    {
+      "id": "SRR-PGT",
+      "from": "SRR",
+      "to": "PGT",
+      "label": "Shoranur → Palakkad",
+      "status": 200,
+      "count": 26,
+      "renderedCards": 13,
+      "first": [
+        {
+          "number": "56604",
+          "name": "Shoranur - Coimbatore Passenger",
+          "departure": "08:20",
+          "duration": "0h 55m",
+          "from": "SRR",
+          "to": "PGT"
+        },
+        {
+          "number": "16607",
+          "name": "Kannur - Coimbatore Express",
+          "departure": "09:50",
+          "duration": "0h 50m",
+          "from": "SRR",
+          "to": "PGT"
+        },
+        {
+          "number": "13352",
+          "name": "Alappuzha - Dhanbad Express",
+          "departure": "09:55",
+          "duration": "0h 35m",
+          "from": "OTP",
+          "to": "PGT"
+        }
+      ],
+      "live": true,
+      "source": "Loko browser-direct POST /api/v1/search/route, user-initiated through the app"
+    }
+  ]
+}

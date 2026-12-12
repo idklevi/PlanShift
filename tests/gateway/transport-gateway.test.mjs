@@ -185,6 +185,8 @@ describe('secure transport gateway', () => {
   });
 
   it('returns verified journey results with boarding feasibility', async () => {
+    vi.useFakeTimers({ now: new Date('2026-12-13T00:00:00+05:30') });
+    try {
     const handler = createTransportHandler(env, { adapter: adapterReturning() });
     const res = await call(handler, '/api/transport/journeys/search', {
       method: 'POST',
@@ -194,6 +196,9 @@ describe('secure transport gateway', () => {
     expect(res.json.data.trains[0].serviceNumber).toBe('19304');
     expect(res.json.data.trains[0].feasible).toBe(false);
     expect(res.json.data.trains[0].reasons[0]).toMatch(/deadline/);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('returns live status without pretending cached data is live', async () => {

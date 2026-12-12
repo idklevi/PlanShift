@@ -60,6 +60,7 @@ export function JourneyPlanner() {
   const [identityProvider, setIdentityProvider] = useState<string | null>(null);
   const [routeSearched, setRouteSearched] = useState(false);
   const [results, setResults] = useState<TrainService[]>([]);
+  const [excludedRouteCount, setExcludedRouteCount] = useState(0);
   const [meta, setMeta] = useState<TransportMeta | null>(null);
   const [degraded, setDegraded] = useState(false);
   const [selected, setSelected] = useState<TrainService | null>(null);
@@ -76,6 +77,10 @@ export function JourneyPlanner() {
   const [seat, setSeat] = useState('');
   const [buffer, setBuffer] = useState('30');
   const [transfer, setTransfer] = useState('15');
+  const [stationExit, setStationExit] = useState('');
+  const [walkToDestination, setWalkToDestination] = useState('');
+  const [roadTransfer, setRoadTransfer] = useState('');
+  const [accessibilityBuffer, setAccessibilityBuffer] = useState('');
   const [downstreamIds, setDownstreamIds] = useState<string[]>([]);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
@@ -231,6 +236,7 @@ export function JourneyPlanner() {
   const search = async () => {
     setError('');
     setResults([]);
+    setExcludedRouteCount(0);
     setSelected(null);
     if (!/^[A-Za-z0-9]{1,10}$/.test(fromCode) || !/^[A-Za-z0-9]{1,10}$/.test(toCode)) {
       setError('Enter valid station codes, such as ERS and KTYM.');
@@ -250,10 +256,16 @@ export function JourneyPlanner() {
         { from: fromCode.toUpperCase(), to: toCode.toUpperCase(), date },
         providerState ?? undefined,
       );
-      setResults(res.trains);
+      const requestedFrom = fromCode.toUpperCase();
+      const requestedTo = toCode.toUpperCase();
+      const exact = res.trains.filter((train) => (train.from.code ?? '').toUpperCase() === requestedFrom && (train.to.code ?? '').toUpperCase() === requestedTo);
+      setResults(exact);
+      setExcludedRouteCount(res.trains.length - exact.length);
       setMeta(res.meta);
       setDegraded(Boolean(res.degraded));
-      if (res.trains.length === 0) setError('No direct service was returned for this date. Try another station pair, or enter the journey manually.');
+      if (exact.length === 0) setError(res.trains.length > 0
+        ? `Loko returned ${res.trains.length} service(s), but none boards at ${requestedFrom} and reaches ${requestedTo} on the returned segment. Check the station pair or enter the journey manually.`
+        : 'No direct service was returned for this date. Try another station pair, or enter the journey manually.');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Search failed. You can still enter the journey manually.');
     } finally {
@@ -557,6 +569,10 @@ export function JourneyPlanner() {
       } : {}),
       boardingBufferMin: Math.max(0, Math.min(180, Number(buffer) || 0)),
       transferBufferMin: Math.max(0, Math.min(180, Number(transfer) || 0)),
+      ...(stationExit.trim() !== '' ? { stationExitMin: Math.max(0, Math.min(180, Number(stationExit) || 0)) } : {}),
+      ...(walkToDestination.trim() !== '' ? { walkToDestinationMin: Math.max(0, Math.min(180, Number(walkToDestination) || 0)) } : {}),
+      ...(roadTransfer.trim() !== '' ? { roadTransferMin: Math.max(0, Math.min(180, Number(roadTransfer) || 0)) } : {}),
+      ...(accessibilityBuffer.trim() !== '' ? { accessibilityBufferMin: Math.max(0, Math.min(180, Number(accessibilityBuffer) || 0)) } : {}),
       ...(downstreamIds.length ? { downstreamActivityIds: downstreamIds } : {}),
     };
     const prefix = (selected?.serviceNumber ?? serviceNumber.trim()).trim();
@@ -897,6 +913,7 @@ export function JourneyPlanner() {
               {attribution ? <p className="faint">Data: <a href={attribution.url} target="_blank" rel="noreferrer">{attribution.name}</a>. {attribution.note}</p> : null}
               {!configured && lokoAvailable ? <p className="faint">Data: <a href="https://loko.devh.in" target="_blank" rel="noreferrer">Loko</a>, called directly by this browser only after you press the button. No server proxy or background polling.</p> : null}
               {meta ? <p className={`transport-freshness ${meta.cached ? 'is-stale' : ''}`}>{meta.cached ? 'Cached provider result — not live. ' : 'Fresh provider result. '}Updated {formatTime(meta.fetchedAt, tz)}.</p> : null}
+              {excludedRouteCount > 0 ? <p className="banner banner-warn" role="status">{excludedRouteCount} provider result(s) were excluded because the returned segment did not board at {fromCode.toUpperCase()} and reach {toCode.toUpperCase()}. They are not shown as direct options.</p> : null}
               {results.length > 0 ? (
                 <div className="stack-sm" aria-live="polite">
                   {results.map((t) => (
@@ -979,6 +996,16 @@ export function JourneyPlanner() {
           <div className="field"><label htmlFor="boardingBuffer">Boarding buffer (min)</label><input id="boardingBuffer" type="number" min={0} max={180} value={buffer} onChange={(e) => setBuffer(e.target.value)} /></div>
           <div className="field"><label htmlFor="transferBuffer">Transfer buffer after arrival (min)</label><input id="transferBuffer" type="number" min={0} max={180} value={transfer} onChange={(e) => setTransfer(e.target.value)} /></div>
         </div>
+        <fieldset>
+          <legend>Arrival to final destination</legend>
+          <p className="field-help">Optional. Enter the time after the train reaches the platform. Leave a field blank if you do not know; PlanShift will treat the final destination as uncertain rather than assume it is reachable.</p>
+          <div className="grid-2">
+            <div className="field"><label htmlFor="stationExit">Station exit (min)</label><input id="stationExit" type="number" min={0} max={180} value={stationExit} onChange={(e) => setStationExit(e.target.value)} /></div>
+            <div className="field"><label htmlFor="walkToDestination">Walking time (min)</label><input id="walkToDestination" type="number" min={0} max={180} value={walkToDestination} onChange={(e) => setWalkToDestination(e.target.value)} /></div>
+            <div className="field"><label htmlFor="roadTransfer">Road transfer (min)</label><input id="roadTransfer" type="number" min={0} max={180} value={roadTransfer} onChange={(e) => setRoadTransfer(e.target.value)} /></div>
+            <div className="field"><label htmlFor="accessibilityBuffer">Accessibility / mobility buffer (min)</label><input id="accessibilityBuffer" type="number" min={0} max={180} value={accessibilityBuffer} onChange={(e) => setAccessibilityBuffer(e.target.value)} /></div>
+          </div>
+        </fieldset>
         {others.length > 0 ? (
           <fieldset>
             <legend>What comes after this journey?</legend>

@@ -152,3 +152,76 @@ describe('service-origin date semantics', () => {
     expect(serviceOriginDate('2026-03-01', 3)).toBe('2026-02-27');
   });
 });
+
+describe('arrival deadline distinguishes station and final destination', () => {
+  const arrivalChain = (totalMin: number | null, breakdownUnknown = false) => ({
+    stationExitMin: breakdownUnknown ? null : totalMin === null ? null : 5,
+    walkToDestinationMin: breakdownUnknown ? null : totalMin === null ? null : 5,
+    roadTransferMin: breakdownUnknown ? null : totalMin === null ? null : 5,
+    accessibilityBufferMin: 0,
+    userBufferMin: totalMin,
+    totalMin,
+    breakdownUnknown,
+  });
+
+  it('does not treat a station arrival shortly before the appointment as proof the final destination is reachable', () => {
+    const result = validateRailCandidate(candidate(), context({
+      mustArriveBy: Date.parse('2026-12-13T14:40:00+05:30'),
+      deadlineBasis: 'final-destination',
+      arrivalChain: arrivalChain(15, true),
+    }));
+    expect(result.outcome).toBe('infeasible');
+    expect(result.checks.find((check) => check.id === 'arrival')?.detail).toMatch(/latest safe station arrival|after/i);
+  });
+
+  it('uses the latest safe station arrival after exit, walking and road transfer', () => {
+    const result = validateRailCandidate(candidate(), context({
+      mustArriveBy: Date.parse('2026-12-13T14:45:00+05:30'),
+      deadlineBasis: 'final-destination',
+      arrivalChain: arrivalChain(15, true),
+    }));
+    expect(result.outcome).toBe('conditionally-feasible');
+    expect(result.latestStationArrival).toBe(Date.parse('2026-12-13T14:30:00+05:30'));
+    expect(result.unknownFields).toContain('arrival transfer breakdown');
+  });
+
+  it('keeps final-destination reachability unknown when exit and walking time are unknown', () => {
+    const result = validateRailCandidate(candidate(), context({
+      mustArriveBy: Date.parse('2026-12-13T14:45:00+05:30'),
+      deadlineBasis: 'final-destination',
+      arrivalChain: arrivalChain(null, true),
+    }));
+    expect(result.outcome).toBe('uncertain');
+    expect(result.unknownFields).toContain('exit, walking or road transfer time');
+  });
+
+  it('does not invent a zero transfer from a zero user buffer', () => {
+    const result = validateRailCandidate(candidate(), context({
+      mustArriveBy: Date.parse('2026-12-13T14:45:00+05:30'),
+      deadlineBasis: 'final-destination',
+      arrivalChain: arrivalChain(null, true),
+    }));
+    expect(result.feasible).toBe(false);
+    expect(result.unknownFields).toContain('exit, walking or road transfer time');
+  });
+
+  it('treats a station deadline as a station deadline, not a destination deadline', () => {
+    const result = validateRailCandidate(candidate(), context({
+      mustArriveBy: Date.parse('2026-12-13T14:35:00+05:30'),
+      deadlineBasis: 'station',
+      arrivalChain: arrivalChain(null, true),
+    }));
+    expect(result.checks.find((check) => check.id === 'arrival')?.ok).toBe(true);
+    expect(result.checks.find((check) => check.id === 'arrival')?.detail).toMatch(/station deadline/i);
+  });
+
+  it('accepts a complete exit, walk and road breakdown without an unknown-transfer warning', () => {
+    const result = validateRailCandidate(candidate(), context({
+      mustArriveBy: Date.parse('2026-12-13T14:45:00+05:30'),
+      deadlineBasis: 'final-destination',
+      arrivalChain: arrivalChain(15, false),
+    }));
+    expect(result.latestStationArrival).toBe(Date.parse('2026-12-13T14:30:00+05:30'));
+    expect(result.unknownFields).not.toContain('arrival transfer breakdown');
+  });
+});

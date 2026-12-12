@@ -1,29 +1,41 @@
 {
-  "generated_at": "2026-12-13T01:45+05:30",
+  "generated_at": "2026-12-13T02:55+05:30",
   "release": "2.5",
-  "baseline_total": 505,
-  "baseline_preserved": true,
-  "new_cases": 48,
-  "total_cases": 553,
+  "baseline_rows": 505,
+  "baseline_rows_preserved_in_order": true,
+  "new_rows": 117,
+  "total_rows": 622,
+  "distinct_ids": 622,
+  "duplicate_ids": 0,
   "status_counts": {
-    "PASS": 535,
-    "BLOCKED": 15,
-    "NOT TESTED": 3
+    "PASS": 600,
+    "SUPERSEDED": 7,
+    "BLOCKED": 15
   },
+  "execution_class_counts": {
+    "FRESH_2.5": 558,
+    "SUPERSEDED": 7,
+    "HISTORICAL_PROBE_2.3": 42,
+    "BLOCKED": 15
+  },
+  "fresh_2_5_rows": 558,
+  "historical_probe_rows": 42,
+  "blocked_rows": 15,
+  "not_tested_rows": 0,
+  "superseded_rows": 7,
   "by_layer": {
     "Unit/integration/gateway": {
-      "PASS": 194,
-      "NOT TESTED": 1
+      "PASS": 201
     },
     "End-to-end implementation": {
       "PASS": 23
     },
     "Independent QA audit": {
       "PASS": 23,
-      "NOT TESTED": 2
+      "SUPERSEDED": 7
     },
     "Search benchmark": {
-      "PASS": 237
+      "PASS": 267
     },
     "Southern Railway probe": {
       "PASS": 42,
@@ -32,18 +44,22 @@
     "UI silent selection": {
       "PASS": 13
     },
+    "Railway acceptance matrix": {
+      "PASS": 28
+    },
     "Live Loko release gate": {
       "PASS": 3
     }
   },
   "executions": {
-    "vitest": 194,
+    "vitest": 200,
     "playwright_chromium_e2e": 23,
     "qa_audit": 23,
     "search_benchmark": 237,
     "search_holdout": 30,
     "ui_silent_selection": 13,
+    "railway_matrix": 28,
     "live_loko_gate": 3
   },
-  "evidence": "artifacts/planshift-2.5/vitest-junit-2.5.xml; artifacts/planshift-2.5/e2e-results-2.5.json; artifacts/planshift-2.5/qa-results-deployed-2.5.json; artifacts/planshift-2.5/search-benchmark-2.5.csv; artifacts/planshift-2.5/search-holdout-2.5.csv; artifacts/planshift-2.5/ui-silent-selection-2.5.json"
+  "evidence": "artifacts/planshift-2.5/vitest-junit-2.5.xml; artifacts/planshift-2.5/e2e-results-2.5.json; artifacts/planshift-2.5/qa-results-deployed-2.5.json; artifacts/planshift-2.5/search-benchmark-2.5.csv; artifacts/planshift-2.5/search-holdout-2.5.csv; artifacts/planshift-2.5/ui-silent-selection-2.5.json; artifacts/planshift-2.5/railway-matrix-2.5.json; artifacts/planshift-2.5/live-route-acceptance-2.5.json"
 }

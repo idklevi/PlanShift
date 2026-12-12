@@ -1,0 +1,272 @@
+{
+  "release": "2.5",
+  "generatedAt": "2026-12-12T21:29:53.707Z",
+  "total": 28,
+  "passed": 28,
+  "failed": 0,
+  "fixtureCases": 27,
+  "liveIdentityCases": 1,
+  "liveDataNote": "Only RW-001 uses live Loko identity data; all route, feasibility and overnight cases are deterministic fixtures.",
+  "results": [
+    {
+      "id": "RW-001",
+      "scenario": "12602 Chennai Mail identity",
+      "dataSource": "live-verified-identity",
+      "expected": "Loko returns 12602",
+      "actual": "12602 returned",
+      "passed": true,
+      "evidence": "live-loko-identity-verification.json"
+    },
+    {
+      "id": "RW-002",
+      "scenario": "Malabar incomplete spelling",
+      "dataSource": "fixture",
+      "expected": "16629|16630",
+      "actual": "16629|16630",
+      "passed": true,
+      "query": "malbar"
+    },
+    {
+      "id": "RW-003",
+      "scenario": "Parasuram typo",
+      "dataSource": "fixture",
+      "expected": "16649|16650",
+      "actual": "16649|16650",
+      "passed": true,
+      "query": "parsuram"
+    },
+    {
+      "id": "RW-004",
+      "scenario": "Maveli typo",
+      "dataSource": "fixture",
+      "expected": "16603|16604",
+      "actual": "16603|16604",
+      "passed": true,
+      "query": "mavli"
+    },
+    {
+      "id": "RW-005",
+      "scenario": "Ernad spelling",
+      "dataSource": "fixture",
+      "expected": "16605|16606",
+      "actual": "16605|16606",
+      "passed": true,
+      "query": "eranad"
+    },
+    {
+      "id": "RW-006",
+      "scenario": "Jan Shatabdi partial name",
+      "dataSource": "fixture",
+      "expected": "12075|12076|12081|12082",
+      "actual": "12075|12076|12081|12082",
+      "passed": true,
+      "query": "jan shat"
+    },
+    {
+      "id": "RW-007",
+      "scenario": "Ambiguous Vande Bharat",
+      "dataSource": "fixture",
+      "expected": ">=4 identities and no silent choice",
+      "actual": "4 identities",
+      "passed": true,
+      "query": "vande bharat"
+    },
+    {
+      "id": "RW-008",
+      "scenario": "16630 Malabar KGQ→CLT direction",
+      "dataSource": "fixture",
+      "expected": "true",
+      "actual": "true",
+      "passed": true,
+      "service": "16630",
+      "from": "KGQ",
+      "to": "CLT"
+    },
+    {
+      "id": "RW-009",
+      "scenario": "16629 Malabar reverse direction",
+      "dataSource": "fixture",
+      "expected": "false",
+      "actual": "false",
+      "passed": true,
+      "service": "16629",
+      "from": "KGQ",
+      "to": "CLT"
+    },
+    {
+      "id": "RW-010",
+      "scenario": "16603 Maveli CAN→ERS",
+      "dataSource": "fixture",
+      "expected": "true",
+      "actual": "true",
+      "passed": true,
+      "service": "16603",
+      "from": "CAN",
+      "to": "ERS"
+    },
+    {
+      "id": "RW-011",
+      "scenario": "16649 Parasuram KGQ→CLT",
+      "dataSource": "fixture",
+      "expected": "true",
+      "actual": "true",
+      "passed": true,
+      "service": "16649",
+      "from": "KGQ",
+      "to": "CLT"
+    },
+    {
+      "id": "RW-012",
+      "scenario": "16605 Ernad CLT→ERS",
+      "dataSource": "fixture",
+      "expected": "true",
+      "actual": "true",
+      "passed": true,
+      "service": "16605",
+      "from": "CLT",
+      "to": "ERS"
+    },
+    {
+      "id": "RW-013",
+      "scenario": "16345 Netravati KGQ→ERS",
+      "dataSource": "fixture",
+      "expected": "true",
+      "actual": "true",
+      "passed": true,
+      "service": "16345",
+      "from": "KGQ",
+      "to": "ERS"
+    },
+    {
+      "id": "RW-014",
+      "scenario": "20633 Vande Bharat KGQ→CLT",
+      "dataSource": "fixture",
+      "expected": "true",
+      "actual": "true",
+      "passed": true,
+      "service": "20633",
+      "from": "KGQ",
+      "to": "CLT"
+    },
+    {
+      "id": "RW-015",
+      "scenario": "12081 Jan Shatabdi CAN→ERN",
+      "dataSource": "fixture",
+      "expected": "true",
+      "actual": "true",
+      "passed": true,
+      "service": "12081",
+      "from": "CAN",
+      "to": "ERN"
+    },
+    {
+      "id": "RW-017",
+      "scenario": "16603 Mangaluru→Kerala corridor",
+      "dataSource": "fixture",
+      "expected": "true",
+      "actual": "true",
+      "passed": true,
+      "service": "16603",
+      "from": "MAQ",
+      "to": "ERS"
+    },
+    {
+      "id": "RW-016",
+      "scenario": "12952 outside-Southern fixture NDLS→MMCT",
+      "dataSource": "fixture",
+      "expected": "true",
+      "actual": "true",
+      "passed": true,
+      "service": "12952",
+      "note": "manual fixture; service not in the curated catalogue"
+    },
+    {
+      "id": "RW-018",
+      "scenario": "Kasaragod→Kozhikode and Kannur→Ernakulam routes exist",
+      "dataSource": "fixture",
+      "expected": "both route pairs",
+      "actual": "true",
+      "passed": true
+    },
+    {
+      "id": "RW-019",
+      "scenario": "Kozhikode→Kasaragod and Shoranur→Palakkad routes exist",
+      "dataSource": "fixture",
+      "expected": "both route pairs",
+      "actual": "true",
+      "passed": true
+    },
+    {
+      "id": "RW-020",
+      "scenario": "Missed departure",
+      "dataSource": "fixture",
+      "expected": "infeasible",
+      "actual": "infeasible",
+      "passed": true
+    },
+    {
+      "id": "RW-021",
+      "scenario": "Delayed but catchable departure",
+      "dataSource": "fixture",
+      "expected": "conditional",
+      "actual": "conditionally-feasible",
+      "passed": true
+    },
+    {
+      "id": "RW-022",
+      "scenario": "Wrong-direction service",
+      "dataSource": "fixture",
+      "expected": "infeasible",
+      "actual": "infeasible",
+      "passed": true
+    },
+    {
+      "id": "RW-023",
+      "scenario": "Last train missed / no replacement",
+      "dataSource": "fixture",
+      "expected": "0 candidates, no invented service",
+      "actual": "0",
+      "passed": true
+    },
+    {
+      "id": "RW-024",
+      "scenario": "Previous-date origin retained as uncertain",
+      "dataSource": "fixture",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "passed": true
+    },
+    {
+      "id": "RW-025",
+      "scenario": "Overnight origin date derived",
+      "dataSource": "fixture",
+      "expected": "2026-12-12",
+      "actual": "2026-12-12",
+      "passed": true
+    },
+    {
+      "id": "RW-026",
+      "scenario": "Final destination deadline with known buffer",
+      "dataSource": "fixture",
+      "expected": "infeasible (arrival after latest station arrival)",
+      "actual": "infeasible",
+      "passed": true
+    },
+    {
+      "id": "RW-027",
+      "scenario": "Unknown exit/walk time remains uncertain",
+      "dataSource": "fixture",
+      "expected": "uncertain",
+      "actual": "uncertain",
+      "passed": true
+    },
+    {
+      "id": "RW-028",
+      "scenario": "Missed-train intent",
+      "dataSource": "fixture",
+      "expected": "missed",
+      "actual": "missed",
+      "passed": true
+    }
+  ]
+}

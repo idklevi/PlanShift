@@ -1,0 +1,73 @@
+{
+  "measuredAt": "2026-12-12T20:55:17.247Z",
+  "base": "https://planshift-aswqea7c.manus.space/",
+  "requests": 11,
+  "results": [
+    {
+      "query": "12602",
+      "status": 200,
+      "body": "[{\"12602\":\"Mangaluru Ctrl - MGR Chennai Ctrl Mail\"},{\"12601\":\"MGR Chennai Ctrl - Mangaluru Ctrl Mail\"},{\"12603\":\"MGR Chennai Ctrl - Charlapalli SF Express\"},{\"12604\":\"Charlapalli - MGR Chennai Ctrl SF Express\"},{\"12605\":\"Pallavan Superfast Express\"},{\"12606\":\"Pallavan Superfast Express\"},{\"12607\":\"Lalbagh SF Express\"},{\"12608\":\"Lalbagh SF Express\"},{\"22602\":\"Sainagar Shirdi - MGR Chennai Ctrl SF Express\"},{\"42602\":\"Gummidipundi - Chennai Beach EMU\"}]",
+      "retrievedAt": "2026-12-12T20:55:08.473Z"
+    },
+    {
+      "query": "Chennai Mail",
+      "status": 200,
+      "body": "[{\"12602\":\"Mangaluru Ctrl - MGR Chennai Ctrl Mail\"},{\"12839\":\"M.G.R Chennai Central Mail\"},{\"12601\":\"MGR Chennai Ctrl - Mangaluru Ctrl Mail\"},{\"12623\":\"MGR Chennai Ctrl - Thiruvananthapuram Ctrl Mail\"},{\"12624\":\"Thiruvananthapuram Ctrl - MGR Chennai Ctrl Mail\"},{\"12657\":\"MGR Chennai Ctrl - KSR Bengaluru SF Mail\"},{\"12658\":\"KSR Bengaluru - MGR Chennai Ctrl SF Mail\"},{\"12840\":\"MGR Chennai Ctrl - Howrah Mail\"},{\"14613\":\"SAS Nagar Mohali - Firozpur Cantt Express\"},{\"14614\":\"Firozpur Cantt - SAS Nagar Mohali Express\"}]",
+      "retrievedAt": "2026-12-12T20:55:09.295Z"
+    },
+    {
+      "query": "Malabar Express",
+      "status": 200,
+      "body": "[{\"16629\":\"Malabar Express\"},{\"16630\":\"Malabar Express\"},{\"11079\":\"Mumbai LTT - Gorakhpur Express (via Barhni)\"},{\"12379\":\"Sealdah - Amritsar Jallianwala Bagh Express\"},{\"12380\":\"Amritsar - Sealdah Jallianwala Bagh Express\"},{\"12503\":\"SMVT Bengaluru - Agartala Humsafar Express\"},{\"12504\":\"Agartala - SMVT Bengaluru Humsafar Express\"},{\"12521\":\"Barauni - Ernakulam Jn. Rapti Sagar Express\"},{\"12522\":\"Ernakulam Jn. - Barauni Rapti Sagar Express\"},{\"12571\":\"Gorakhpur - Anand Vihar Terminal Humsafar Express (via Barhni)\"}]",
+      "retrievedAt": "2026-12-12T20:55:10.132Z"
+    },
+    {
+      "query": "Maveli Express",
+      "status": 200,
+      "body": "[{\"16604\":\"Maveli Express\"},{\"16603\":\"Dibrugarh MAVELI EXPRESS\"},{\"12084\":\"Coimbatore - Mayiladuthurai Jan Shatabdi Express\"},{\"19205\":\"Mahuva BVC - MHV EXPRESS\"},{\"19255\":\"Surat - Mahuva Express\"},{\"19256\":\"Mahuva - Surat Express\"},{\"22989\":\"Bandra Trm - Mahuva SF Express\"},{\"22990\":\"Mahuva - Bandra Trm SF Express\"},{\"11021\":\"Dadar Ctrl - Tirunelveli Chalukya Express (Via SMVT Bengaluru)\"},{\"11022\":\"Tirunelveli - Dadar Ctrl Chalukya Express (Via SMVT Bengaluru)\"}]",
+      "retrievedAt": "2026-12-12T20:55:10.991Z"
+    },
+    {
+      "query": "Parasuram Express",
+      "status": 200,
+      "body": "[{\"16649\":\"Parasuram Express\"},{\"16650\":\"Parasuram Express\"},{\"15930\":\"New Tinsukia - Tambaram Express\"},{\"16103\":\"Tambaram - Rameswaram Express\"},{\"16104\":\"Rameswaram - Tambaram Express\"},{\"16249\":\"CAPE PARASURAM EXP\"},{\"16250\":\"MAQ PARASURAM EXP\"},{\"16331\":\"Mumbai LTT - Thiruvananthapuram Ctrl Express\"},{\"16618\":\"Coimbatore - Rameswaram Express\"},{\"16622\":\"Mangaluru Ctrl - Rameswaram Weekly Express\"}]",
+      "retrievedAt": "2026-12-12T20:55:11.824Z"
+    },
+    {
+      "query": "Ernad Express",
+      "status": 200,
+      "body": "[{\"16605\":\"Ernad Express\"},{\"16606\":\"Ernad Express\"},{\"10215\":\"Madgaon - Ernakulam Jn. SF Express\"},{\"10216\":\"Ernakulam Jn. - Madgaon SF Express\"},{\"11009\":\"Sinhagad Express\"},{\"11010\":\"Sinhagad Express\"},{\"11050\":\"SCSMT Kolhapur - Ahmedabad Express\"},{\"11097\":\"Poorna Express\"},{\"11098\":\"Poorna Express\"},{\"11107\":\"Bundelkhand Express\"}]",
+      "retrievedAt": "2026-12-12T20:55:12.650Z"
+    },
+    {
+      "query": "Netravati Express",
+      "status": 200,
+      "body": "[{\"16345\":\"Netravati Express\"},{\"16346\":\"Netravati Express\"},{\"11025\":\"Pune - Amravati Express (via Manmad)\"},{\"11026\":\"Amravati - Pune Express (via Manmad)\"},{\"11035\":\"Sharavati Express\"},{\"11036\":\"Sharavati Express\"},{\"11405\":\"Pune - Amravati Express (via Latur)\"},{\"11406\":\"Amravati - Pune Express (via Latur)\"},{\"12109\":\"Panchavati Express\"},{\"12110\":\"Panchavati Express\"}]",
+      "retrievedAt": "2026-12-12T20:55:13.495Z"
+    },
+    {
+      "query": "Kerala Express",
+      "status": 200,
+      "body": "[{\"12625\":\"Kerala Express\"},{\"12626\":\"Kerala Express\"},{\"11017\":\"Mumbai LTT - Karaikal Weekly Express\"},{\"11018\":\"Karaikal - Mumbai LTT Weekly Express\"},{\"12027\":\"MGR Chennai Ctrl - KSR Bengaluru Shatabdi Express\"},{\"12028\":\"KSR Bengaluru - MGR Chennai Ctrl Shatabdi Express\"},{\"12089\":\"KSR Bengaluru - Shivamogga Town Janshatabdi Express\"},{\"12090\":\"Shivamogga Town - KSR Bengaluru Janshatabdi Express\"},{\"12217\":\"Kerala Sampark Kranti Express\"},{\"12218\":\"Kerala Sampark Kranti Express\"}]",
+      "retrievedAt": "2026-12-12T20:55:14.356Z"
+    },
+    {
+      "query": "Vande Bharat",
+      "status": 200,
+      "body": "[{\"12461\":\"Jodhpur - Sabarmati Vande Bharat Express\"},{\"12462\":\"Sabarmati - Jodhpur Vande Bharat Express\"},{\"20101\":\"Nagpur - Secunderabad Vande Bharat Express\"},{\"20102\":\"Secunderabad - Nagpur Vande Bharat Express\"},{\"20171\":\"Rani Kamalapati (Habibganj) - Hazrat Nizamuddin Vande Bharat Express\"},{\"20172\":\"Hazrat Nizamuddin - Rani Kamalapati (Habibganj) Vande Bharat Express\"},{\"20173\":\"Rani Kamalapati (Habibganj) - Rewa Vande Bharat Express\"},{\"20174\":\"Rewa - Rani Kamalapati (Habibganj) Vande Bharat Express\"},{\"20175\":\"Banaras - Agra Cantt. Vande Bharat Express\"},{\"20176\":\"Agra Cantt. - Banaras Vande Bharat Express\"}]",
+      "retrievedAt": "2026-12-12T20:55:15.197Z"
+    },
+    {
+      "query": "Jan Shatabdi",
+      "status": 200,
+      "body": "[{\"11069\":\"HNL JAN SHATABDI\"},{\"11070\":\"CSMT JAN SHATABDI\"},{\"12021\":\"Howrah - Barbil Jan Shatabdi Express\"},{\"12022\":\"Barbil - Howrah Jan Shatabdi Express\"},{\"12023\":\"Howrah - Patna Jan Shatabdi Express\"},{\"12024\":\"Patna - Howrah Jan Shatabdi Express\"},{\"12035\":\"Purnagiri Jan Shatabdi Express\"},{\"12036\":\"Purnagiri Jan Shatabdi Express\"},{\"12037\":\"Siddhabali Jan Shatabdi Express\"},{\"12038\":\"Siddhabali Jan Shatabdi Express\"}]",
+      "retrievedAt": "2026-12-12T20:55:16.043Z"
+    },
+    {
+      "query": "MEMU",
+      "status": 200,
+      "body": "[{\"10107\":\"Madgaon - Mangaluru Ctrl MEMU Express\"},{\"10108\":\"Mangaluru Ctrl - Madgaon MEMU Express\"},{\"11113\":\"Devlali - Bhusaval MEMU Express\"},{\"11114\":\"Bhusaval - Devlali MEMU Express\"},{\"11115\":\"Bhusaval - Itarsi MEMU Express\"},{\"11116\":\"Itarsi - Bhusaval MEMU Express\"},{\"11119\":\"Igatpuri - Bhusaval MEMU Express\"},{\"11120\":\"Bhusaval - Igatpuri MEMU Express\"},{\"11121\":\"Bhusaval - Wardha MEMU Express\"},{\"11122\":\"Wardha - Bhusaval MEMU Express\"}]",
+      "retrievedAt": "2026-12-12T20:55:16.845Z"
+    }
+  ]
+}

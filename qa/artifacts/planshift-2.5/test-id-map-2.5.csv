@@ -1,0 +1,623 @@
+legacy_test_id,canonical_test_id,change_type,reason
+UT-001,UT-001,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-002,UT-002,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-003,UT-003,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-004,UT-004,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-005,UT-005,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-006,UT-006,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-007,UT-007,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-008,UT-008,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-009,UT-009,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-010,UT-010,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-011,UT-011,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-012,UT-012,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-013,UT-013,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-014,UT-014,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-015,UT-015,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-016,UT-016,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-017,UT-017,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-018,UT-018,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-019,UT-019,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-020,UT-020,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-021,UT-021,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-022,UT-022,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-023,UT-023,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-024,UT-024,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-025,UT-025,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-026,UT-026,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-027,UT-027,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-028,UT-028,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-029,UT-029,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-030,UT-030,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-031,UT-031,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-032,UT-032,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-033,UT-033,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-034,UT-034,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-035,UT-035,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-036,UT-036,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-037,UT-037,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-038,UT-038,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-039,UT-039,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-040,UT-040,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-041,UT-041,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-042,UT-042,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-043,UT-043,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-044,UT-044,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-045,UT-045,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-046,UT-046,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-047,UT-047,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-048,UT-048,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-049,UT-049,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-050,UT-050,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-051,UT-051,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-052,UT-052,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-053,UT-053,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-054,UT-054,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-055,UT-055,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-056,UT-056,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-057,UT-057,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-058,UT-058,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-059,UT-059,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-060,UT-060,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-061,UT-061,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-062,UT-062,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-063,UT-063,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-064,UT-064,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-065,UT-065,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-066,UT-066,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-067,UT-067,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-068,UT-068,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-069,UT-069,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-070,UT-070,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-071,UT-071,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-072,UT-072,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-073,UT-073,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-074,UT-074,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-075,UT-075,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-076,UT-076,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-077,UT-077,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-078,UT-078,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-079,UT-079,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-080,UT-080,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-081,UT-081,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-082,UT-082,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-083,UT-083,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-084,UT-084,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-085,UT-085,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-086,UT-086,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-087,UT-087,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-088,UT-088,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-089,UT-089,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-090,UT-090,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-091,UT-091,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-092,UT-092,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-093,UT-093,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-094,UT-094,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-095,UT-095,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-096,UT-096,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-097,UT-097,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-098,UT-098,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-099,UT-099,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-100,UT-100,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-101,UT-101,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-102,UT-102,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-103,UT-103,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-104,UT-104,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-105,UT-105,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-106,UT-106,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-107,UT-107,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-108,UT-108,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-109,UT-109,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-110,UT-110,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-111,UT-111,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-112,UT-112,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-113,UT-113,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-114,UT-114,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-115,UT-115,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-116,UT-116,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-117,UT-117,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-118,UT-118,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-119,UT-119,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-120,UT-120,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-121,UT-121,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-122,UT-122,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-123,UT-123,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-124,UT-124,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-125,UT-125,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-126,UT-126,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-127,UT-127,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-128,UT-128,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-129,UT-129,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-130,UT-130,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-131,UT-131,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-132,UT-132,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-133,UT-133,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-134,UT-134,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-135,UT-135,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-136,UT-136,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-137,UT-137,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-138,UT-138,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-139,UT-139,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-140,UT-140,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-141,UT-141,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-142,UT-142,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+UT-143,UT-143,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+E2E-001,E2E-001,preserved,Exact test title re-executed on Chromium in 2.5.
+E2E-002,E2E-002,preserved,Exact test title re-executed on Chromium in 2.5.
+E2E-003,E2E-003,preserved,Exact test title re-executed on Chromium in 2.5.
+E2E-004,E2E-004,preserved,Exact test title re-executed on Chromium in 2.5.
+E2E-005,E2E-005,preserved,Exact test title re-executed on Chromium in 2.5.
+E2E-006,E2E-006,preserved,Exact test title re-executed on Chromium in 2.5.
+E2E-007,E2E-007,preserved,Exact test title re-executed on Chromium in 2.5.
+E2E-008,E2E-008,preserved,Exact test title re-executed on Chromium in 2.5.
+E2E-009,E2E-009,preserved,Exact test title re-executed on Chromium in 2.5.
+E2E-010,E2E-010,preserved,Exact test title re-executed on Chromium in 2.5.
+E2E-011,E2E-011,preserved,Exact test title re-executed on Chromium in 2.5.
+E2E-012,E2E-012,preserved,Exact test title re-executed on Chromium in 2.5.
+E2E-013,E2E-013,preserved,Exact test title re-executed on Chromium in 2.5.
+E2E-014,E2E-014,preserved,Exact test title re-executed on Chromium in 2.5.
+E2E-015,E2E-015,preserved,Exact test title re-executed on Chromium in 2.5.
+E2E-016,E2E-016,preserved,Exact test title re-executed on Chromium in 2.5.
+E2E-017,E2E-017,preserved,Exact test title re-executed on Chromium in 2.5.
+E2E-018,E2E-018,preserved,Exact test title re-executed on Chromium in 2.5.
+QA-001,QA-001,preserved,Reconciled by current QA ID/title to fresh case 'QA-001 live deployment and bundle identity'.
+QA-002,QA-002,superseded,Legacy title describes a 2.4 defect that 2.5 fixed; its 2.3 pass is not a current pass. The current positive test is added separately.
+QA-003,QA-003,superseded,Legacy title describes a 2.4 defect that 2.5 fixed; its 2.3 pass is not a current pass. The current positive test is added separately.
+QA-004,QA-004,superseded,Legacy title describes a 2.4 defect that 2.5 fixed; its 2.3 pass is not a current pass. The current positive test is added separately.
+QA-005,QA-005,preserved,Reconciled by current QA ID/title to fresh case 'QA-005 train delay warning does not move downstream dinner'.
+QA-006,QA-006,preserved,Reconciled by current QA ID/title to fresh case 'QA-006 snooze hides the current check-in'.
+QA-007,QA-007,superseded,Legacy title describes a 2.4 defect that 2.5 fixed; its 2.3 pass is not a current pass. The current positive test is added separately.
+QA-008,QA-008,preserved,Reconciled by current QA ID/title to fresh case 'QA-008 UI explains unavailable live lookup and keeps manual entry usable'.
+QA-009,QA-009,superseded,Legacy title describes a 2.4 defect that 2.5 fixed; its 2.3 pass is not a current pass. The current positive test is added separately.
+QA-010,QA-010,preserved,Reconciled by current QA ID/title to fresh case 'QA-010 accessibility scan of transport surfaces'.
+QA-011,QA-011,preserved,Reconciled by current QA ID/title to fresh case 'QA-011 security headers on live deployment'.
+QA-012,QA-012,preserved,Reconciled by current QA ID/title to fresh case 'QA-012 performance and resource transfer evidence'.
+QA-013,QA-013,preserved,Reconciled by current QA ID/title to fresh case 'QA-013 mobile 320px reflow on journey form'.
+QA-014,QA-014,preserved,Reconciled by current QA ID/title to fresh case 'QA-014 manifest and service worker are reachable'.
+QA-015,QA-015,superseded,Legacy title describes a 2.4 defect that 2.5 fixed; its 2.3 pass is not a current pass. The current positive test is added separately.
+QA-016,QA-016,preserved,Reconciled by current QA ID/title to fresh case 'QA-016 Malayalam title persists without corruption'.
+QA-017,QA-017,preserved,Reconciled by current QA ID/title to fresh case 'QA-017 keyboard focus reaches and operates the journey form'.
+QA-018,QA-018,preserved,Reconciled by current QA ID/title to fresh case 'QA-018 200 percent text zoom does not create horizontal overflow'.
+QA-019,QA-019,preserved,Reconciled by current QA ID/title to fresh case 'QA-019 unknown route shows a recoverable 404 screen'.
+QA-020,QA-020,superseded,Legacy title describes a 2.4 defect that 2.5 fixed; its 2.3 pass is not a current pass. The current positive test is added separately.
+QA-021,QA-021,preserved,Reconciled by current QA ID/title to fresh case 'QA-021 privacy screen states local-only storage'.
+SRCH-001,SRCH-001,preserved,Re-executed benchmark case.
+SRCH-002,SRCH-002,preserved,Re-executed benchmark case.
+SRCH-003,SRCH-003,preserved,Re-executed benchmark case.
+SRCH-004,SRCH-004,preserved,Re-executed benchmark case.
+SRCH-005,SRCH-005,preserved,Re-executed benchmark case.
+SRCH-006,SRCH-006,preserved,Re-executed benchmark case.
+SRCH-007,SRCH-007,preserved,Re-executed benchmark case.
+SRCH-008,SRCH-008,preserved,Re-executed benchmark case.
+SRCH-009,SRCH-009,preserved,Re-executed benchmark case.
+SRCH-010,SRCH-010,preserved,Re-executed benchmark case.
+SRCH-011,SRCH-011,preserved,Re-executed benchmark case.
+SRCH-012,SRCH-012,preserved,Re-executed benchmark case.
+SRCH-013,SRCH-013,preserved,Re-executed benchmark case.
+SRCH-014,SRCH-014,preserved,Re-executed benchmark case.
+SRCH-015,SRCH-015,preserved,Re-executed benchmark case.
+SRCH-016,SRCH-016,preserved,Re-executed benchmark case.
+SRCH-017,SRCH-017,preserved,Re-executed benchmark case.
+SRCH-018,SRCH-018,preserved,Re-executed benchmark case.
+SRCH-019,SRCH-019,preserved,Re-executed benchmark case.
+SRCH-020,SRCH-020,preserved,Re-executed benchmark case.
+SRCH-021,SRCH-021,preserved,Re-executed benchmark case.
+SRCH-022,SRCH-022,preserved,Re-executed benchmark case.
+SRCH-023,SRCH-023,preserved,Re-executed benchmark case.
+SRCH-024,SRCH-024,preserved,Re-executed benchmark case.
+SRCH-025,SRCH-025,preserved,Re-executed benchmark case.
+SRCH-026,SRCH-026,preserved,Re-executed benchmark case.
+SRCH-027,SRCH-027,preserved,Re-executed benchmark case.
+SRCH-028,SRCH-028,preserved,Re-executed benchmark case.
+SRCH-029,SRCH-029,preserved,Re-executed benchmark case.
+SRCH-030,SRCH-030,preserved,Re-executed benchmark case.
+SRCH-031,SRCH-031,preserved,Re-executed benchmark case.
+SRCH-032,SRCH-032,preserved,Re-executed benchmark case.
+SRCH-033,SRCH-033,preserved,Re-executed benchmark case.
+SRCH-034,SRCH-034,preserved,Re-executed benchmark case.
+SRCH-035,SRCH-035,preserved,Re-executed benchmark case.
+SRCH-036,SRCH-036,preserved,Re-executed benchmark case.
+SRCH-037,SRCH-037,preserved,Re-executed benchmark case.
+SRCH-038,SRCH-038,preserved,Re-executed benchmark case.
+SRCH-039,SRCH-039,preserved,Re-executed benchmark case.
+SRCH-040,SRCH-040,preserved,Re-executed benchmark case.
+SRCH-041,SRCH-041,preserved,Re-executed benchmark case.
+SRCH-042,SRCH-042,preserved,Re-executed benchmark case.
+SRCH-043,SRCH-043,preserved,Re-executed benchmark case.
+SRCH-044,SRCH-044,preserved,Re-executed benchmark case.
+SRCH-045,SRCH-045,preserved,Re-executed benchmark case.
+SRCH-046,SRCH-046,preserved,Re-executed benchmark case.
+SRCH-047,SRCH-047,preserved,Re-executed benchmark case.
+SRCH-048,SRCH-048,preserved,Re-executed benchmark case.
+SRCH-049,SRCH-049,preserved,Re-executed benchmark case.
+SRCH-050,SRCH-050,preserved,Re-executed benchmark case.
+SRCH-051,SRCH-051,preserved,Re-executed benchmark case.
+SRCH-052,SRCH-052,preserved,Re-executed benchmark case.
+SRCH-053,SRCH-053,preserved,Re-executed benchmark case.
+SRCH-054,SRCH-054,preserved,Re-executed benchmark case.
+SRCH-055,SRCH-055,preserved,Re-executed benchmark case.
+SRCH-056,SRCH-056,preserved,Re-executed benchmark case.
+SRCH-057,SRCH-057,preserved,Re-executed benchmark case.
+SRCH-058,SRCH-058,preserved,Re-executed benchmark case.
+SRCH-059,SRCH-059,preserved,Re-executed benchmark case.
+SRCH-060,SRCH-060,preserved,Re-executed benchmark case.
+SRCH-061,SRCH-061,preserved,Re-executed benchmark case.
+SRCH-062,SRCH-062,preserved,Re-executed benchmark case.
+SRCH-063,SRCH-063,preserved,Re-executed benchmark case.
+SRCH-064,SRCH-064,preserved,Re-executed benchmark case.
+SRCH-065,SRCH-065,preserved,Re-executed benchmark case.
+SRCH-066,SRCH-066,preserved,Re-executed benchmark case.
+SRCH-067,SRCH-067,preserved,Re-executed benchmark case.
+SRCH-068,SRCH-068,preserved,Re-executed benchmark case.
+SRCH-069,SRCH-069,preserved,Re-executed benchmark case.
+SRCH-070,SRCH-070,preserved,Re-executed benchmark case.
+SRCH-071,SRCH-071,preserved,Re-executed benchmark case.
+SRCH-072,SRCH-072,preserved,Re-executed benchmark case.
+SRCH-073,SRCH-073,preserved,Re-executed benchmark case.
+SRCH-074,SRCH-074,preserved,Re-executed benchmark case.
+SRCH-075,SRCH-075,preserved,Re-executed benchmark case.
+SRCH-076,SRCH-076,preserved,Re-executed benchmark case.
+SRCH-077,SRCH-077,preserved,Re-executed benchmark case.
+SRCH-078,SRCH-078,preserved,Re-executed benchmark case.
+SRCH-079,SRCH-079,preserved,Re-executed benchmark case.
+SRCH-080,SRCH-080,preserved,Re-executed benchmark case.
+SRCH-081,SRCH-081,preserved,Re-executed benchmark case.
+SRCH-082,SRCH-082,preserved,Re-executed benchmark case.
+SRCH-083,SRCH-083,preserved,Re-executed benchmark case.
+SRCH-084,SRCH-084,preserved,Re-executed benchmark case.
+SRCH-085,SRCH-085,preserved,Re-executed benchmark case.
+SRCH-086,SRCH-086,preserved,Re-executed benchmark case.
+SRCH-087,SRCH-087,preserved,Re-executed benchmark case.
+SRCH-088,SRCH-088,preserved,Re-executed benchmark case.
+SRCH-089,SRCH-089,preserved,Re-executed benchmark case.
+SRCH-090,SRCH-090,preserved,Re-executed benchmark case.
+SRCH-091,SRCH-091,preserved,Re-executed benchmark case.
+SRCH-092,SRCH-092,preserved,Re-executed benchmark case.
+SRCH-093,SRCH-093,preserved,Re-executed benchmark case.
+SRCH-094,SRCH-094,preserved,Re-executed benchmark case.
+SRCH-095,SRCH-095,preserved,Re-executed benchmark case.
+SRCH-096,SRCH-096,preserved,Re-executed benchmark case.
+SRCH-097,SRCH-097,preserved,Re-executed benchmark case.
+SRCH-098,SRCH-098,preserved,Re-executed benchmark case.
+SRCH-099,SRCH-099,preserved,Re-executed benchmark case.
+SRCH-100,SRCH-100,preserved,Re-executed benchmark case.
+SRCH-101,SRCH-101,preserved,Re-executed benchmark case.
+SRCH-102,SRCH-102,preserved,Re-executed benchmark case.
+SRCH-103,SRCH-103,preserved,Re-executed benchmark case.
+SRCH-104,SRCH-104,preserved,Re-executed benchmark case.
+SRCH-105,SRCH-105,preserved,Re-executed benchmark case.
+SRCH-106,SRCH-106,preserved,Re-executed benchmark case.
+SRCH-107,SRCH-107,preserved,Re-executed benchmark case.
+SRCH-108,SRCH-108,preserved,Re-executed benchmark case.
+SRCH-109,SRCH-109,preserved,Re-executed benchmark case.
+SRCH-110,SRCH-110,preserved,Re-executed benchmark case.
+SRCH-111,SRCH-111,preserved,Re-executed benchmark case.
+SRCH-112,SRCH-112,preserved,Re-executed benchmark case.
+SRCH-113,SRCH-113,preserved,Re-executed benchmark case.
+SRCH-114,SRCH-114,preserved,Re-executed benchmark case.
+SRCH-115,SRCH-115,preserved,Re-executed benchmark case.
+SRCH-116,SRCH-116,preserved,Re-executed benchmark case.
+SRCH-117,SRCH-117,preserved,Re-executed benchmark case.
+SRCH-118,SRCH-118,preserved,Re-executed benchmark case.
+SRCH-119,SRCH-119,preserved,Re-executed benchmark case.
+SRCH-120,SRCH-120,preserved,Re-executed benchmark case.
+SRCH-121,SRCH-121,preserved,Re-executed benchmark case.
+SRCH-122,SRCH-122,preserved,Re-executed benchmark case.
+SRCH-123,SRCH-123,preserved,Re-executed benchmark case.
+SRCH-124,SRCH-124,preserved,Re-executed benchmark case.
+SRCH-125,SRCH-125,preserved,Re-executed benchmark case.
+SRCH-126,SRCH-126,preserved,Re-executed benchmark case.
+SRCH-127,SRCH-127,preserved,Re-executed benchmark case.
+SRCH-128,SRCH-128,preserved,Re-executed benchmark case.
+SRCH-129,SRCH-129,preserved,Re-executed benchmark case.
+SRCH-130,SRCH-130,preserved,Re-executed benchmark case.
+SRCH-131,SRCH-131,preserved,Re-executed benchmark case.
+SRCH-132,SRCH-132,preserved,Re-executed benchmark case.
+SRCH-133,SRCH-133,preserved,Re-executed benchmark case.
+SRCH-134,SRCH-134,preserved,Re-executed benchmark case.
+SRCH-135,SRCH-135,preserved,Re-executed benchmark case.
+SRCH-136,SRCH-136,preserved,Re-executed benchmark case.
+SRCH-137,SRCH-137,preserved,Re-executed benchmark case.
+SRCH-138,SRCH-138,preserved,Re-executed benchmark case.
+SRCH-139,SRCH-139,preserved,Re-executed benchmark case.
+SRCH-140,SRCH-140,preserved,Re-executed benchmark case.
+SRCH-141,SRCH-141,preserved,Re-executed benchmark case.
+SRCH-142,SRCH-142,preserved,Re-executed benchmark case.
+SRCH-143,SRCH-143,preserved,Re-executed benchmark case.
+SRCH-144,SRCH-144,preserved,Re-executed benchmark case.
+SRCH-145,SRCH-145,preserved,Re-executed benchmark case.
+SRCH-146,SRCH-146,preserved,Re-executed benchmark case.
+SRCH-147,SRCH-147,preserved,Re-executed benchmark case.
+SRCH-148,SRCH-148,preserved,Re-executed benchmark case.
+SRCH-149,SRCH-149,preserved,Re-executed benchmark case.
+SRCH-150,SRCH-150,preserved,Re-executed benchmark case.
+SRCH-151,SRCH-151,preserved,Re-executed benchmark case.
+SRCH-152,SRCH-152,preserved,Re-executed benchmark case.
+SRCH-153,SRCH-153,preserved,Re-executed benchmark case.
+SRCH-154,SRCH-154,preserved,Re-executed benchmark case.
+SRCH-155,SRCH-155,preserved,Re-executed benchmark case.
+SRCH-156,SRCH-156,preserved,Re-executed benchmark case.
+SRCH-157,SRCH-157,preserved,Re-executed benchmark case.
+SRCH-158,SRCH-158,preserved,Re-executed benchmark case.
+SRCH-159,SRCH-159,preserved,Re-executed benchmark case.
+SRCH-160,SRCH-160,preserved,Re-executed benchmark case.
+SRCH-161,SRCH-161,preserved,Re-executed benchmark case.
+SRCH-162,SRCH-162,preserved,Re-executed benchmark case.
+SRCH-163,SRCH-163,preserved,Re-executed benchmark case.
+SRCH-164,SRCH-164,preserved,Re-executed benchmark case.
+SRCH-165,SRCH-165,preserved,Re-executed benchmark case.
+SRCH-166,SRCH-166,preserved,Re-executed benchmark case.
+SRCH-167,SRCH-167,preserved,Re-executed benchmark case.
+SRCH-168,SRCH-168,preserved,Re-executed benchmark case.
+SRCH-169,SRCH-169,preserved,Re-executed benchmark case.
+SRCH-170,SRCH-170,preserved,Re-executed benchmark case.
+SRCH-171,SRCH-171,preserved,Re-executed benchmark case.
+SRCH-172,SRCH-172,preserved,Re-executed benchmark case.
+SRCH-173,SRCH-173,preserved,Re-executed benchmark case.
+SRCH-174,SRCH-174,preserved,Re-executed benchmark case.
+SRCH-175,SRCH-175,preserved,Re-executed benchmark case.
+SRCH-176,SRCH-176,preserved,Re-executed benchmark case.
+SRCH-177,SRCH-177,preserved,Re-executed benchmark case.
+SRCH-178,SRCH-178,preserved,Re-executed benchmark case.
+SRCH-179,SRCH-179,preserved,Re-executed benchmark case.
+SRCH-180,SRCH-180,preserved,Re-executed benchmark case.
+SRCH-181,SRCH-181,preserved,Re-executed benchmark case.
+SRCH-182,SRCH-182,preserved,Re-executed benchmark case.
+SRCH-183,SRCH-183,preserved,Re-executed benchmark case.
+SRCH-184,SRCH-184,preserved,Re-executed benchmark case.
+SRCH-185,SRCH-185,preserved,Re-executed benchmark case.
+SRCH-186,SRCH-186,preserved,Re-executed benchmark case.
+SRCH-187,SRCH-187,preserved,Re-executed benchmark case.
+SRCH-188,SRCH-188,preserved,Re-executed benchmark case.
+SRCH-189,SRCH-189,preserved,Re-executed benchmark case.
+SRCH-190,SRCH-190,preserved,Re-executed benchmark case.
+SRCH-191,SRCH-191,preserved,Re-executed benchmark case.
+SRCH-192,SRCH-192,preserved,Re-executed benchmark case.
+SRCH-193,SRCH-193,preserved,Re-executed benchmark case.
+SRCH-194,SRCH-194,preserved,Re-executed benchmark case.
+SRCH-195,SRCH-195,preserved,Re-executed benchmark case.
+SRCH-196,SRCH-196,preserved,Re-executed benchmark case.
+SRCH-197,SRCH-197,preserved,Re-executed benchmark case.
+SRCH-198,SRCH-198,preserved,Re-executed benchmark case.
+SRCH-199,SRCH-199,preserved,Re-executed benchmark case.
+SRCH-200,SRCH-200,preserved,Re-executed benchmark case.
+SRCH-201,SRCH-201,preserved,Re-executed benchmark case.
+SRCH-202,SRCH-202,preserved,Re-executed benchmark case.
+SRCH-203,SRCH-203,preserved,Re-executed benchmark case.
+SRCH-204,SRCH-204,preserved,Re-executed benchmark case.
+SRCH-205,SRCH-205,preserved,Re-executed benchmark case.
+SRCH-206,SRCH-206,preserved,Re-executed benchmark case.
+SRCH-207,SRCH-207,preserved,Re-executed benchmark case.
+SRCH-208,SRCH-208,preserved,Re-executed benchmark case.
+SRCH-209,SRCH-209,preserved,Re-executed benchmark case.
+SRCH-210,SRCH-210,preserved,Re-executed benchmark case.
+SRCH-211,SRCH-211,preserved,Re-executed benchmark case.
+SRCH-212,SRCH-212,preserved,Re-executed benchmark case.
+SRCH-213,SRCH-213,preserved,Re-executed benchmark case.
+SRCH-214,SRCH-214,preserved,Re-executed benchmark case.
+SRCH-215,SRCH-215,preserved,Re-executed benchmark case.
+SRCH-216,SRCH-216,preserved,Re-executed benchmark case.
+SRCH-217,SRCH-217,preserved,Re-executed benchmark case.
+SRCH-218,SRCH-218,preserved,Re-executed benchmark case.
+SRCH-219,SRCH-219,preserved,Re-executed benchmark case.
+SRCH-220,SRCH-220,preserved,Re-executed benchmark case.
+SRCH-221,SRCH-221,preserved,Re-executed benchmark case.
+SRCH-222,SRCH-222,preserved,Re-executed benchmark case.
+SRCH-223,SRCH-223,preserved,Re-executed benchmark case.
+SRCH-224,SRCH-224,preserved,Re-executed benchmark case.
+SRCH-225,SRCH-225,preserved,Re-executed benchmark case.
+SRCH-226,SRCH-226,preserved,Re-executed benchmark case.
+SRCH-227,SRCH-227,preserved,Re-executed benchmark case.
+SRCH-228,SRCH-228,preserved,Re-executed benchmark case.
+SRCH-229,SRCH-229,preserved,Re-executed benchmark case.
+SRCH-230,SRCH-230,preserved,Re-executed benchmark case.
+SRCH-231,SRCH-231,preserved,Re-executed benchmark case.
+SRCH-232,SRCH-232,preserved,Re-executed benchmark case.
+SRCH-233,SRCH-233,preserved,Re-executed benchmark case.
+SRCH-234,SRCH-234,preserved,Re-executed benchmark case.
+SRCH-235,SRCH-235,preserved,Re-executed benchmark case.
+SRCH-236,SRCH-236,preserved,Re-executed benchmark case.
+SRCH-237,SRCH-237,preserved,Re-executed benchmark case.
+TR-001,TR-001,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-002,TR-002,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-003,TR-003,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-004,TR-004,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-005,TR-005,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-006,TR-006,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-007,TR-007,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-008,TR-008,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-009,TR-009,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-010,TR-010,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-011,TR-011,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-012,TR-012,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-013,TR-013,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-014,TR-014,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-015,TR-015,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-016,TR-016,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-017,TR-017,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-018,TR-018,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-019,TR-019,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-020,TR-020,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-021,TR-021,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-022,TR-022,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-023,TR-023,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-024,TR-024,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-025,TR-025,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-026,TR-026,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-027,TR-027,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-028,TR-028,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-029,TR-029,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+TR-030,TR-030,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-001,RT-001,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-002,RT-002,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-003,RT-003,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-004,RT-004,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-005,RT-005,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-006,RT-006,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-007,RT-007,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-008,RT-008,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-009,RT-009,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-010,RT-010,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-011,RT-011,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-012,RT-012,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-013,RT-013,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-014,RT-014,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-015,RT-015,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-016,RT-016,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-017,RT-017,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-018,RT-018,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-019,RT-019,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-020,RT-020,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-021,RT-021,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-022,RT-022,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-023,RT-023,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-024,RT-024,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+RT-025,RT-025,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+NEW-UT-001,NEW-UT-001,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+NEW-UT-002,NEW-UT-002,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+NEW-UT-003,NEW-UT-003,preserved,"Benchmark wrapper is satisfied by the fresh 237-case benchmark run, not by a Vitest title."
+NEW-UT-004,NEW-UT-004,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+NEW-UT-005,NEW-UT-005,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+NEW-UT-006,NEW-UT-006,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+NEW-UT-007,NEW-UT-007,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+NEW-UT-008,NEW-UT-008,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+NEW-UT-009,NEW-UT-009,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+NEW-UT-010,NEW-UT-010,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+NEW-UT-011,NEW-UT-011,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+NEW-UT-012,NEW-UT-012,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+NEW-UT-013,NEW-UT-013,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+NEW-UT-014,NEW-UT-014,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+NEW-UT-015,NEW-UT-015,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+NEW-UT-016,NEW-UT-016,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+NEW-UT-017,NEW-UT-017,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+NEW-UT-018,NEW-UT-018,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+NEW-UT-019,NEW-UT-019,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+NEW-UT-020,NEW-UT-020,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+NEW-UT-021,NEW-UT-021,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+NEW-UT-022,NEW-UT-022,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+NEW-UT-023,NEW-UT-023,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+NEW-UT-024,NEW-UT-024,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+NEW-UT-025,NEW-UT-025,preserved,Exact test title re-executed in the fresh 2.5 Vitest run.
+NEW-E2E-001,NEW-E2E-001,preserved,Exact test title re-executed on Chromium in 2.5.
+NEW-E2E-002,NEW-E2E-002,preserved,Exact test title re-executed on Chromium in 2.5.
+NEW-QA-022,NEW-QA-022,preserved,Reconciled by current QA ID/title to fresh case 'QA-022 keeping the original plan after staging leaves no mutation'.
+NEW-QA-023,NEW-QA-023,preserved,Reconciled by current QA ID/title to fresh case 'QA-023 200 percent text zoom reflows across all required widths'.
+NEW-TR-031,NEW-TR-031,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+NEW-TR-032,NEW-TR-032,preserved,Preserved 2.3 Southern Railway probe outcome; not re-executed in 2.5 because the RailRadar credential is still unavailable. Not counted as a fresh 2.5 pass.
+,NEW-UT-026,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-027,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-028,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-029,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-030,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-031,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-032,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-033,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-034,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-035,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-036,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-037,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-038,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-039,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-040,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-041,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-042,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-043,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-044,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-045,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-046,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-047,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-048,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-049,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-050,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-051,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-052,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-053,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-054,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-055,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-056,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-057,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UT-058,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-E2E-003,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-E2E-004,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-E2E-005,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-QA-101,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-QA-102,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-QA-103,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-QA-104,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-QA-105,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-QA-106,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-QA-107,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-001,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-002,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-003,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-004,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-005,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-006,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-007,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-008,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-009,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-010,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-011,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-012,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-013,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-014,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-015,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-016,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-017,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-018,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-019,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-020,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-021,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-022,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-023,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-024,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-025,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-026,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-027,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-028,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-029,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-HO-030,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UI-001,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UI-002,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UI-003,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UI-004,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UI-005,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UI-006,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UI-007,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UI-008,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UI-009,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UI-010,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UI-011,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UI-012,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-UI-013,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-001,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-002,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-003,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-004,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-005,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-006,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-007,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-008,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-009,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-010,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-011,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-012,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-013,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-014,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-015,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-016,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-017,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-018,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-019,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-020,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-021,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-022,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-023,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-024,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-025,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-026,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-027,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-RW-028,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-LIVE-001,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-LIVE-002,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
+,NEW-LIVE-003,new,Fresh 2.5 evidence added with a non-colliding canonical ID.
