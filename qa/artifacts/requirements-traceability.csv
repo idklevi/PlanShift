@@ -1,5 +1,5 @@
 requirement_id,requirement,source,test_ids,status,evidence,gap,release_gate
-R-01,Deployed site identity and bundle match the reviewed commit,2.4 brief,DEPLOY-2.4,PENDING,Deployment receipt,Awaiting publish,Release smoke
+R-01,Deployed site identity and bundle match the reviewed commit,2.4 brief,DEPLOY-2.4,PASS,Public 200; bundle index-DoEdELHM.js; live QA 27/27,None,Release smoke
 R-02,Resolve real train identities by number and name,2.4 brief,BENCH-237; HOLDOUT-30,PASS,237/237 and 30/30,Curated plus national identity coverage,Search gate
 R-03,Return direct dated services for station pairs,2.4 brief,LOKO-LIVE; E2E,PASS,Loko live 22 results for one bounded query,RailRadar still unconfigured; Loko direct path works,Live rail gate
 R-04,"Partial, typo, alias and multilingual matching",2.4 brief,BENCH-237,PASS,All frozen categories pass,National index is historical identity only,Search gate
@@ -15,7 +15,7 @@ R-13,"Kochi Metro, Water Metro, KSRTC and bus feeds integrated",2.4 brief,Transi
 R-14,Automated WCAG 2.2 A/AA serious/critical violations zero,2.4 brief,QA-010; E2E-014,PASS,Axe scans pass,Human audit absent,Accessibility gate
 R-15,No horizontal reflow at 320 px and 200% text zoom,WCAG 1.4.10/1.4.4,QA-018; QA-023,PASS,320/390/768 pass,Other OS text scaling not tested,Accessibility gate
 R-16,"PWA manifest, service worker and offline shell work",2.4 brief,QA-014; E2E-007/017,PASS,Local QA and E2E,Physical install unverified,Offline gate
-R-17,Security headers and privacy posture are production-appropriate,2.4 brief,QA-011; DEPLOY-2.4,PENDING,2.3 live pass; 2.4 receipt pending,CSP allows only the Loko origin,Security gate
+R-17,Security headers and privacy posture are production-appropriate,2.4 brief,QA-011; DEPLOY-2.4,PASS,Public security headers pass; live QA 27/27,Public host adds platform analytics origin,Security gate
 R-18,First load is usable on a mobile connection,2.4 brief,QA-012,PARTIAL,Build/performance artifact,Single main chunk remains,Performance gate
 R-19,Plans remain local and privacy statement reachable,2.4 brief,QA-021,PASS,Local QA pass,No independent privacy review,Privacy gate
 R-20,Every public route is listed in the route manifest,2.4 brief,QA-002; QA-019/020,PASS,Manifest tests,None,Release gate

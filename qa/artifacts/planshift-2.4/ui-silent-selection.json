@@ -1,6 +1,6 @@
 {
   "measured": true,
-  "measuredAt": "2026-12-12T18:13:38.215Z",
+  "measuredAt": "2026-12-12T18:22:09.575Z",
   "source": "tests/qa/silent-selection-2.4.spec.ts driving the actual production UI",
   "method": "After Interpret description, no service row may be marked selected, no chosen-identity card may appear and the service-number field must stay empty.",
   "cases": [

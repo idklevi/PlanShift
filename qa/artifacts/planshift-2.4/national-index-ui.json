@@ -1,8 +1,8 @@
 {
-  "measuredAt": "2026-12-12T18:13:33.734Z",
+  "measuredAt": "2026-12-12T18:22:01.243Z",
   "lazyRequestsBeforeOpen": 0,
   "indexRequests": [
-    "http://127.0.0.1:4176/data/railway-index.v1.json.gz"
+    "https://planshift-aswqea7c.manus.space/data/railway-index.v1.json.gz"
   ],
   "searchTerms": [
     "Kollam",

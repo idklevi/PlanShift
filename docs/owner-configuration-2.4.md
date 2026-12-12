@@ -32,7 +32,7 @@ Capabilities must report the provider as enabled. A journey response must be JSO
 
 ## Loko
 
-No key or environment variable is required. The browser calls `https://lokox.devh.in` only after an explicit search action. Keep the CSP allowance to that origin. Do not add a server proxy, scheduled polling, a scraper or a mirror. Do not run automated live batches against Loko; use the fixture suites for regression.
+No key or environment variable is required. The browser calls `https://lokox.devh.in` only after an explicit search action. Keep the application CSP allowance to that origin. Public hosting may add its own analytics origin to the HTML response. Do not add a server proxy, scheduled polling, a scraper or a mirror. Do not run automated live batches against Loko; use the fixture suites for regression.
 
 The client-side rate guard enforces at least 300 ms between calls. This is a client courtesy, not a server quota guarantee. If Loko changes its terms or origin, update `src/integrations/loko.ts`, the CSP and `docs/providers-loko.md` together.
 

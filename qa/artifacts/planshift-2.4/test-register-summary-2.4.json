@@ -43,6 +43,11 @@
       "wrong": 0,
       "measured": true,
       "status": "PASS"
+    },
+    "live_qa": {
+      "tests": 27,
+      "status": "PASS",
+      "base": "https://planshift-aswqea7c.manus.space"
     }
   },
   "blocked": [
@@ -53,5 +58,7 @@
     "No guaranteed background push scheduler",
     "Loko live-status adapter has no production UI action"
   ],
-  "note": "Counts are suite executions, not a deduplicated total. Evidence files are in this directory."
+  "note": "Counts are suite executions, not a deduplicated total. Evidence files are in this directory.",
+  "servedBundle": "assets/index-DoEdELHM.js",
+  "publicUrl": "https://planshift-aswqea7c.manus.space"
 }

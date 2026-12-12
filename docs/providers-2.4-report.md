@@ -31,7 +31,7 @@ The adapter's fixture suite covers schedule, status, segment, date, rate-limit a
 
 ## Content security policy
 
-The production CSP allows the Loko origin `https://lokox.devh.in` and no other third-party API origin. The server also serves the national index with the gzip MIME type. No Loko call is made on page load, in the service worker or from the server.
+The application CSP adds only the Loko origin `https://lokox.devh.in`. Public hosting also injects its own analytics origin into the HTML response; the observed header is recorded in `qa/artifacts/security-headers.json`. The server serves the national index as `application/gzip` with `no-cache` and `nosniff`. No Loko call is made on page load, in the service worker or from the server.
 
 ## Recommendation
 

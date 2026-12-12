@@ -1,0 +1,18 @@
+HTTP/2 200 
+date: Sat, 12 Dec 2026 18:20:22 GMT
+content-type: text/html; charset=utf-8
+cf-ray: a68ebe1e5e4ba603-SIN
+cache-control: no-cache, no-store, must-revalidate
+expires: 0
+server: cloudflare
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+pragma: no-cache
+content-security-policy: default-src 'self'; script-src 'self' https://manus-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://lokox.devh.in https://manus-analytics.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+service-worker-allowed: /
+x-cloud-trace-context: 6867360268c0d3e7e4cbda771d3fe8e0
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-manus-proxy-mode: routed-server/1
+

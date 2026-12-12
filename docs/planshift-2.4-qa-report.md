@@ -43,7 +43,7 @@ QA_BASE_URL=http://127.0.0.1:4176 npx playwright test -c playwright.qa.config.ts
 npx vitest run tests/qa/benchmark-2.4.test.ts
 ```
 
-The QA server ran on `http://127.0.0.1:4176`. The production-shaped server mounts the transport gateway, serves the built SPA and applies the security header policy.
+The QA suite ran twice: once on `http://127.0.0.1:4176` and once against `https://planshift-aswqea7c.manus.space`. Both runs passed 27/27. The production-shaped server mounts the transport gateway, serves the built SPA and applies the security header policy.
 
 ## Automated suite results
 
@@ -55,6 +55,7 @@ The QA server ran on `http://127.0.0.1:4176`. The production-shaped server mount
 | Firefox E2E | 20 | 20 | 0 | Firefox 162 headless |
 | WebKit E2E | 20 | 20 | 0 | WebKit 27.2 headless |
 | Local QA | 27 | 27 | 0 | 23 audit plus 4 new 2.4 cases |
+| Live QA | 27 | 27 | 0 | Same suite against the public URL |
 | Benchmark | 237 | 237 | 0 | Frozen labels |
 | Holdouts | 30 | 30 | 0 | Hand-authored, outside original set |
 | Silent selection | 6 | 6 | 0 | Actual production UI |
@@ -146,9 +147,9 @@ No physical Android device, iPhone or branded Safari installation was tested. In
 
 ## Security and API contracts
 
-The container applies HSTS, `X-Content-Type-Options: nosniff`, frame denial, a restrictive CSP, `Referrer-Policy` and a minimal `Permissions-Policy`. The CSP allows only `https://lokox.devh.in` as a third-party API origin.
+The container applies HSTS, `X-Content-Type-Options: nosniff`, frame denial, a restrictive CSP, `Referrer-Policy` and a minimal `Permissions-Policy`. The application CSP adds only `https://lokox.devh.in`. Public hosting also injects `https://manus-analytics.com` for platform analytics; that origin is visible in the observed public header.
 
-`/health` returns JSON 200. `/api/transport/capabilities` returns JSON with the Loko browser capability and the RailRadar server state. An unknown API path returns JSON 404. An unconfigured journey search returns JSON 503. The national index is served as gzip with an immutable cache policy.
+`/health` returns JSON 200. `/api/transport/capabilities` returns JSON with the Loko browser capability and the RailRadar server state. An unknown API path returns JSON 404. An unconfigured journey search returns JSON 503. The national index is served as `application/gzip` with `no-cache` and `nosniff`.
 
 The post-publish checks are recorded in `PlanShift_2.4_Deployment_Receipt.json`.
 

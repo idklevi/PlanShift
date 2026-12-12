@@ -58,6 +58,7 @@ Transit records now persist operator/provider, source, retrieval date, schedule 
 | Chromium E2E | 20/20 PASS | Playwright output |
 | Firefox + WebKit | 40/40 PASS | Cross-browser Playwright projects |
 | Local QA | 27/27 PASS | QA server `127.0.0.1:4176` |
+| Live QA | 27/27 PASS | Public URL; `live-qa-run-2.4.txt` |
 | Benchmark | 237/237 PASS | `search-benchmark-2.4-summary.json` |
 | Holdouts | 30/30 PASS | `search-holdout-2.4-summary.json` |
 | Loko live | 22 dated results, 1 direct browser request, 0 proxy requests | `loko-live-integration.json` |
