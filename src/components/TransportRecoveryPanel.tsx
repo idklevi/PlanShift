@@ -246,7 +246,7 @@ export function TransportRecoveryPanel({
             ? ` The latest safe station arrival allows ${arrivalChainTotalMin} min for station exit, walking and road transfer${arrivalChain.breakdownUnknown ? ' (the user buffer is known, but its breakdown is not)' : ''}.`
             : ' The exit, walking or road transfer time is unknown, so PlanShift will not claim the final destination is reachable.'
           : ''}
-        PlanShift checks each provider result independently; a dated timetable is never presented as a guaranteed seat or a live train.
+        {' '}PlanShift checks each provider result independently; a dated timetable is never presented as a guaranteed seat or a live train.
       </p>
       {!demoMode && providerState?.preferred === 'loko' ? (
         <p className="faint">Using Loko directly from this browser because the RailRadar server key is not configured. No proxy, background polling or bulk lookup is used.</p>
