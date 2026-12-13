@@ -223,7 +223,7 @@ Calm does not display every advanced control. It uses contextual prioritisation:
 
 | Suite | Result |
 |---|---|
-| Vitest unit/integration/gateway | 211/211 |
+| Vitest unit/integration/gateway | 212/212 |
 | Chromium E2E | 23/23 |
 | Firefox E2E | 23/23 |
 | WebKit E2E | 23/23 |
@@ -239,7 +239,7 @@ Calm does not display every advanced control. It uses contextual prioritisation:
 | Holdout | 30/30 |
 | UI silent selection | 13/13 |
 
-Final deployed rerun after the railway identity correction (13 December 2026): QA audit 23/23; identity 3/3; hierarchy 4/4; parity 8/8; first-time UX 3/3; live-routes 1/1 covering five HTTP searches; live Loko gate 3/3. The two replacement-approval QA fixtures were also corrected to use an unknown number (`99991`) and the example day’s actual UTC departure window, so they test approval atomicity without colliding with a real catalog identity. Local typecheck, Vitest 211/211 and Chromium/Firefox/WebKit 23/23 each also passed.
+Final deployed rerun after the railway identity correction (13 December 2026): QA audit 23/23; identity 3/3; hierarchy 4/4; parity 8/8; first-time UX 3/3; live-routes 1/1 covering five HTTP searches; live Loko gate 3/3. The two replacement-approval QA fixtures were also corrected to use an unknown number (`99991`) and the example day’s actual UTC departure window, so they test approval atomicity without colliding with a real catalog identity. Local typecheck, Vitest 212/212 and Chromium/Firefox/WebKit 23/23 each also passed.
 
 ## 9. Defects
 

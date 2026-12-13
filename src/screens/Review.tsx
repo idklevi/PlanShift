@@ -2,10 +2,10 @@ import { useRef, useState } from 'react';
 import { navigate } from '../app/router';
 import { store, useApp } from '../app/store';
 import { Icon } from '../components/Icon';
-import { explainProposal } from '../domain/explain';
+import { explainProposal, recommendationReason } from '../domain/explain';
 import { optionsFor } from '../domain/planner';
 import { formatDuration, formatRange, formatTime } from '../domain/time';
-import type { Change, Proposal } from '../domain/schemas';
+import type { Change } from '../domain/schemas';
 
 function changeTitle(c: Change): string {
   return c.after?.title ?? c.before?.title ?? 'Activity';
@@ -51,19 +51,6 @@ const KIND_LABEL: Record<string, string> = {
   unchanged: 'Unchanged',
 };
 
-function recommendationReason(proposal: Proposal): string {
-  const changed = proposal.changes.filter((c) => c.kind !== 'unchanged' && c.kind !== 'conflict');
-  const fixedKept = proposal.changes.filter(
-    (c) => c.kind === 'unchanged' && (c.after?.flexibility === 'fixed' || c.after?.locked),
-  );
-  if (changed.length === 0) return 'Nothing needs to move. The current plan still fits.';
-  if (changed.length === 1) {
-    const c = changed[0];
-    return `Only ${changeTitle(c)} changes. ${fixedKept.length > 0 ? `${fixedKept.slice(0, 2).map((x) => changeTitle(x)).join(' and ')} ${fixedKept.length === 1 ? 'stays' : 'stay'} unchanged.` : 'Everything else stays as it is.'}`;
-  }
-  return `It changes ${changed.length} activities and keeps ${fixedKept.length} fixed ${fixedKept.length === 1 ? 'commitment' : 'commitments'} unchanged.`;
-}
-
 export function ReviewScreen() {
   const app = useApp();
   const [working, setWorking] = useState(false);
@@ -92,6 +79,7 @@ export function ReviewScreen() {
   const stale = selected ? plan.revision !== selected.baseRevision : false;
   const explanation = selected ? explainProposal(selected, plan.timeZone) : null;
   const changed = selected ? selected.changes.filter((c) => c.kind !== 'unchanged' && c.kind !== 'conflict') : [];
+  const conflicts = selected ? selected.changes.filter((c) => c.kind === 'conflict') : [];
   const noChanges = changed.length === 0 && (selected?.unresolved.length ?? 0) === 0;
   const protectedKept = selected
     ? selected.changes.filter((c) => c.kind === 'unchanged' && (c.after?.flexibility === 'fixed' || c.after?.locked))
@@ -210,8 +198,24 @@ export function ReviewScreen() {
           ) : null}
 
           <section className="stack-sm" aria-labelledby="changes-heading">
-            <h2 id="changes-heading">What changes</h2>
-            {changed.length === 0 ? <p className="muted">Nothing needs to move. The current plan still fits.</p> : null}
+            <h2 id="changes-heading">{conflicts.length > 0 && changed.length === 0 ? 'What needs your decision' : 'What changes'}</h2>
+            {changed.length === 0 && conflicts.length === 0 ? <p className="muted">Nothing needs to move. The current plan still fits.</p> : null}
+            {changed.length === 0 && conflicts.length > 0 ? <p className="muted">No activity times change. The overlap below is why this plan needs your decision.</p> : null}
+            {conflicts.map((c) => {
+              const text = explanation.perChange.find((x) => x.activityId === c.activityId)?.text;
+              const interval = c.after?.scheduled ?? c.before?.scheduled ?? null;
+              return (
+                <div key={c.activityId} className="diff-row" data-kind="conflict">
+                  <span className="diff-title">
+                    {changeTitle(c)} <span className="chip">Overlap</span>
+                  </span>
+                  <span className="diff-text">
+                    {interval ? formatRange(interval, plan.timeZone) : 'No time set'} · still overlaps another fixed commitment.
+                  </span>
+                  {text ? <span className="diff-text faint">{text}</span> : null}
+                </div>
+              );
+            })}
             {changed.map((c) => {
               const text = explanation.perChange.find((x) => x.activityId === c.activityId)?.text;
               return (
@@ -224,8 +228,8 @@ export function ReviewScreen() {
                 </div>
               );
             })}
-            {selected.changes.some((c) => c.kind === 'conflict') ? (
-              <p className="field-help">Rows marked “Overlap” still collide. Choose another option or edit the times before accepting.</p>
+            {conflicts.length > 0 ? (
+              <p className="field-help">These rows are the reason this plan cannot be accepted automatically. Choose another option or edit the times before accepting.</p>
             ) : null}
           </section>
 

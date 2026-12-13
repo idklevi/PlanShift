@@ -38,8 +38,39 @@ function timeText(interval: { start: number; end: number } | null, tz: string): 
   return interval ? formatRange(interval, tz) : 'unscheduled';
 }
 
+function changeTitle(c: Change): string {
+  return c.after?.title ?? c.before?.title ?? 'Activity';
+}
+
+/** Plain-language summary shown under the review headline. */
+export function recommendationReason(proposal: Proposal): string {
+  const changed = proposal.changes.filter((c) => c.kind !== 'unchanged' && c.kind !== 'conflict');
+  const conflicts = proposal.changes.filter((c) => c.kind === 'conflict');
+  const fixedKept = proposal.changes.filter(
+    (c) => c.kind === 'unchanged' && (c.after?.flexibility === 'fixed' || c.after?.locked),
+  );
+
+  if (proposal.status === 'infeasible') {
+    if (conflicts.length > 0) {
+      const names = conflicts.slice(0, 2).map(changeTitle);
+      return `${names.join(' and ')} ${names.length === 1 ? 'is' : 'are'} double-booked. No automatic change can fix that without moving a fixed commitment.`;
+    }
+    return 'No automatic change can make this valid without moving one of your fixed commitments.';
+  }
+  if (changed.length === 0 && proposal.unresolved.length > 0) {
+    return 'No activity has a workable time yet. Choose one of the options below.';
+  }
+  if (changed.length === 0) return 'Nothing needs to move. The current plan still fits.';
+  if (changed.length === 1) {
+    const c = changed[0];
+    return `Only ${changeTitle(c)} changes. ${fixedKept.length > 0 ? `${fixedKept.slice(0, 2).map(changeTitle).join(' and ')} ${fixedKept.length === 1 ? 'stays' : 'stay'} unchanged.` : 'Everything else stays as it is.'}`;
+  }
+  return `It changes ${changed.length} activities and keeps ${fixedKept.length} fixed ${fixedKept.length === 1 ? 'commitment' : 'commitments'} unchanged.`;
+}
+
 export function explainProposal(proposal: Proposal, tz: string): Explanation {
   const changed = proposal.changes.filter((c) => c.kind !== 'unchanged' && c.kind !== 'conflict');
+  const conflicts = proposal.changes.filter((c) => c.kind === 'conflict').length;
   const moved = changed.filter((c) => c.kind === 'move').length;
   const extended = changed.filter((c) => c.kind === 'extend').length;
   const shortened = changed.filter((c) => c.kind === 'shorten').length;
@@ -56,6 +87,7 @@ export function explainProposal(proposal: Proposal, tz: string): Explanation {
   if (cancelled) facts.push(`${cancelled} ${cancelled === 1 ? 'activity is' : 'activities are'} marked cancelled or missed`);
   if (added) facts.push(`${added} new ${added === 1 ? 'commitment is' : 'commitments are'} added`);
   if (replaced) facts.push(`${replaced} ${replaced === 1 ? 'activity uses' : 'activities use'} an approved alternative`);
+  if (conflicts) facts.push(`${conflicts} ${conflicts === 1 ? 'commitment still overlaps' : 'commitments still overlap'}`);
   if (facts.length === 0) facts.push('Nothing needs to move');
 
   const perChange: { activityId: string; text: string }[] = [];
