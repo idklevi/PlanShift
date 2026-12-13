@@ -5,6 +5,21 @@ import { computeRecovery } from '../../src/domain/planner';
 import { SAMPLE_FIXTURES, buildSample, sampleDisruptionFor, sampleRailAlternatives } from '../../src/data/seed';
 
 describe('overlapping example fixtures', () => {
+  it('offers a broad, labelled example library', () => {
+    expect(SAMPLE_FIXTURES).toHaveLength(13);
+    expect(SAMPLE_FIXTURES.every((fixture) => Boolean(fixture.tag))).toBe(true);
+    expect(SAMPLE_FIXTURES.map((fixture) => fixture.id)).toEqual(expect.arrayContaining([
+      'train-missed-preloaded',
+      'train-delay',
+      'train-cancelled-preloaded',
+      'dentist-rescheduled',
+      'urgent-errand',
+      'assignment-interrupted',
+      'resource-unknown',
+      'impossible',
+    ]));
+  });
+
   it('surfaces the clearest overlapping examples first', () => {
     const featured = SAMPLE_FIXTURES.filter((fixture) => fixture.featured).map((fixture) => fixture.id);
     expect(featured).toContain('impossible');
@@ -104,5 +119,63 @@ describe('overlapping example fixtures', () => {
     expect(alternatives[0].verified).toBe(false);
     expect(new Date(alternatives[0].departure!).toISOString()).toBe(new Date('2026-12-13T16:45:00+05:30').toISOString());
     expect(new Date(alternatives[0].arrival!).toISOString()).toBe(new Date('2026-12-13T18:20:00+05:30').toISOString());
+  });
+
+  it('preloads a replacement train for the cancelled-train example', () => {
+    let n = 0;
+    const now = new Date('2026-12-13T16:05:00+05:30').getTime();
+    const fixture = SAMPLE_FIXTURES.find((entry) => entry.id === 'train-cancelled-preloaded');
+    expect(fixture).toBeTruthy();
+    const plan = buildSample('train-cancelled-preloaded', '2026-12-13', now, () => `id-${++n}`, DEFAULT_PREFERENCES, 'Asia/Kolkata');
+    const report = sampleDisruptionFor(fixture!, plan);
+    expect(report?.kind).toBe('cancelled');
+    expect(report?.affectedIds).toHaveLength(1);
+    const alternatives = sampleRailAlternatives(plan);
+    expect(alternatives).toHaveLength(1);
+    expect(alternatives[0].serviceNumber).toBe('16629');
+    expect(alternatives[0].serviceName).toBe('Malabar Express');
+    expect(new Date(alternatives[0].departure!).toISOString()).toBe(new Date('2026-12-13T17:30:00+05:30').toISOString());
+  });
+
+  it('builds a known rescheduled appointment example', () => {
+    let n = 0;
+    const now = new Date('2026-12-13T13:15:00+05:30').getTime();
+    const fixture = SAMPLE_FIXTURES.find((entry) => entry.id === 'dentist-rescheduled');
+    expect(fixture).toBeTruthy();
+    const plan = buildSample('dentist-rescheduled', '2026-12-13', now, () => `id-${++n}`, DEFAULT_PREFERENCES, 'Asia/Kolkata');
+    const report = sampleDisruptionFor(fixture!, plan);
+    expect(report?.kind).toBe('rescheduled');
+    expect(report?.affectedIds).toHaveLength(1);
+    expect(report?.newInterval).toEqual({
+      start: new Date('2026-12-13T16:30:00+05:30').getTime(),
+      end: new Date('2026-12-13T17:15:00+05:30').getTime(),
+    });
+  });
+
+  it('builds an urgent new-commitment example at 2:00 PM', () => {
+    let n = 0;
+    const now = new Date('2026-12-13T13:40:00+05:30').getTime();
+    const fixture = SAMPLE_FIXTURES.find((entry) => entry.id === 'urgent-errand');
+    expect(fixture).toBeTruthy();
+    const plan = buildSample('urgent-errand', '2026-12-13', now, () => `id-${++n}`, DEFAULT_PREFERENCES, 'Asia/Kolkata');
+    const report = sampleDisruptionFor(fixture!, plan);
+    expect(report?.kind).toBe('new-commitment');
+    expect(report?.newActivity?.title).toBe('Urgent errand');
+    expect(report?.newActivity?.scheduled).toEqual({
+      start: new Date('2026-12-13T14:00:00+05:30').getTime(),
+      end: new Date('2026-12-13T14:45:00+05:30').getTime(),
+    });
+  });
+
+  it('builds an interrupted-assignment example with 60 minutes remaining', () => {
+    let n = 0;
+    const now = new Date('2026-12-13T10:30:00+05:30').getTime();
+    const fixture = SAMPLE_FIXTURES.find((entry) => entry.id === 'assignment-interrupted');
+    expect(fixture).toBeTruthy();
+    const plan = buildSample('assignment-interrupted', '2026-12-13', now, () => `id-${++n}`, DEFAULT_PREFERENCES, 'Asia/Kolkata');
+    const report = sampleDisruptionFor(fixture!, plan);
+    expect(report?.kind).toBe('interrupted');
+    expect(report?.affectedIds).toHaveLength(1);
+    expect(report?.replacementDurationMin).toBe(60);
   });
 });

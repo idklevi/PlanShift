@@ -611,7 +611,7 @@ export function TodayScreen() {
       {sampleOpen ? (
         <Sheet
           title="Try an example day"
-          description="Each example starts on a fixed example clock and opens at the moment something changes. Your real plans are never overwritten."
+          description="Choose a travel, time, resource, or uncertainty scenario. Each example starts on a fixed example clock and opens at the moment something changes. Your real plans are never overwritten."
           onClose={() => setSampleOpen(false)}
         >
           <div className="stack">
@@ -623,6 +623,7 @@ export function TodayScreen() {
               })
               .map((f) => (
               <div key={f.id} className="card card-flat stack-sm">
+                {f.tag ? <span className="eyebrow">{f.tag}</span> : null}
                 <strong>{f.name}</strong>
                 <span className="muted">{f.description}</span>
                 <span className="field-help">{f.outcomeHint}</span>

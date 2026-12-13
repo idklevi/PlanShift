@@ -1,0 +1,11 @@
+import { chromium } from '@playwright/test';
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 390, height: 844 }, timezoneId: 'Asia/Kolkata' });
+await page.goto('http://127.0.0.1:4176/', { waitUntil: 'networkidle' });
+const skip = page.getByRole('button', { name: 'Skip introduction' });
+if (await skip.isVisible().catch(() => false)) await skip.click();
+await page.getByRole('button', { name: 'Try an example day' }).click();
+await page.getByRole('dialog').waitFor();
+await page.screenshot({ path: '/home/ubuntu/planshift/qa/artifacts/planshift-2.5.1/example-picker-expanded.png', fullPage: true });
+console.log((await page.getByRole('dialog').locator('.card strong').allTextContents()).join('\n'));
+await browser.close();

@@ -93,11 +93,26 @@ function presetForm(app: ReturnType<typeof useApp>): FormState {
   const r = app.recovery;
   const f = { ...EMPTY_FORM };
   if (!r) return f;
+  const tz = app.plan?.timeZone ?? app.settings?.timeZone ?? 'UTC';
   if (r.presetKind) f.kind = r.presetKind;
   if (r.contextActivityId) f.targetIds = [r.contextActivityId];
   if (r.presetDelayMin) f.delayMin = String(r.presetDelayMin);
   if (r.presetResourceId) f.resourceId = r.presetResourceId;
   if (r.presetAvailabilityUnknown) f.availabilityUnknown = true;
+  if (r.disruption?.newInterval) {
+    f.newStart = formatTime(r.disruption.newInterval.start, tz);
+    f.newEnd = formatTime(r.disruption.newInterval.end, tz);
+  }
+  if (r.disruption?.newActivity) {
+    const added = r.disruption.newActivity;
+    f.newTitle = added.title;
+    f.newFlexibility = added.flexibility;
+    f.newDuration = String(added.durationMin);
+    if (added.scheduled) f.newStart2 = formatTime(added.scheduled.start, tz);
+  }
+  if (r.disruption?.replacementDurationMin !== undefined) {
+    f.remainingMin = String(r.disruption.replacementDurationMin);
+  }
   if (r.contextActivityId) {
     const a = app.plan?.activities.find((x) => x.id === r.contextActivityId);
     if (a && r.presetKind === 'overrun' && !r.presetDelayMin) f.durationUnknown = false;

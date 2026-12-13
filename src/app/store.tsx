@@ -1037,6 +1037,8 @@ export class PlanShiftStore {
       unavailableUntil: spec.unavailableUntil,
       availabilityUnknown: spec.availabilityUnknown,
       newInterval: spec.newInterval,
+      newActivity: spec.newActivity,
+      replacementDurationMin: spec.replacementDurationMin,
       source: 'manual',
       note: `Example: ${fixture.name}`,
     };
