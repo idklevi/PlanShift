@@ -1,8 +1,8 @@
 FROM node:22-bookworm-slim AS build
 WORKDIR /app
-COPY package*.json ./
-RUN npm ci --legacy-peer-deps || npm install --legacy-peer-deps
 COPY . .
+RUN test -f package.json && test -f package-lock.json
+RUN npm ci --legacy-peer-deps
 RUN npm run build
 
 FROM node:22-bookworm-slim AS runtime
