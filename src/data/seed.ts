@@ -20,6 +20,8 @@ export interface SampleFixture {
   description: string;
   /** Short, concrete outcome shown before the example starts. */
   outcomeHint: string;
+  /** Surface the clearest teaching examples first in the picker. */
+  featured?: boolean;
   /** The fixed example clock, in local wall time. */
   simulatedTime: string;
   disruption: SampleDisruption;
@@ -432,6 +434,7 @@ export const SAMPLE_FIXTURES: SampleFixture[] = [
     name: 'Two fixed commitments overlap',
     description: 'A rescheduled appointment lands on top of a client meeting. PlanShift must not invent a fix.',
     outcomeHint: 'The overlap is shown clearly. You choose what to change, or record it as it is.',
+    featured: true,
     simulatedTime: '13:45',
     disruption: { kind: 'rescheduled', targetTitle: 'Doctor appointment' },
     build: (localDate, tz, now, idGen, prefs) =>
@@ -468,6 +471,62 @@ export const SAMPLE_FIXTURES: SampleFixture[] = [
             flexibility: 'flexible',
             durationMin: 30,
             scheduled: withTimes(localDate, tz, '17:00', '17:30'),
+          },
+        ],
+      ),
+  },
+  {
+    id: 'meeting-school-pickup',
+    name: 'Prep runs over into school pickup',
+    description: 'A 3:00 PM presentation prep block runs 25 minutes over and collides with the 3:30 PM school pickup.',
+    outcomeHint: 'The pickup stays at 3:30. PlanShift moves the flexible prep after it and keeps dinner unchanged.',
+    featured: true,
+    simulatedTime: '15:35',
+    disruption: { kind: 'overrun', targetTitle: 'Prepare slides', delayMin: 25 },
+    build: (localDate, tz, now, idGen, prefs) =>
+      planFor(
+        localDate,
+        tz,
+        now,
+        idGen,
+        prefs,
+        'Example day: meeting overruns into school pickup',
+        'meeting-school-pickup',
+        '15:35',
+        [
+          {
+            title: 'Client call',
+            category: 'work',
+            priority: 'essential',
+            flexibility: 'fixed',
+            durationMin: 60,
+            scheduled: withTimes(localDate, tz, '14:00', '15:00'),
+          },
+          {
+            title: 'Prepare slides',
+            category: 'work',
+            priority: 'important',
+            flexibility: 'flexible',
+            durationMin: 30,
+            scheduled: withTimes(localDate, tz, '15:00', '15:30'),
+          },
+          {
+            title: 'School pickup',
+            category: 'social',
+            priority: 'essential',
+            flexibility: 'fixed',
+            locked: true,
+            durationMin: 20,
+            scheduled: withTimes(localDate, tz, '15:30', '15:50'),
+          },
+          {
+            title: 'Dinner',
+            category: 'rest',
+            priority: 'essential',
+            flexibility: 'fixed',
+            locked: true,
+            durationMin: 45,
+            scheduled: withTimes(localDate, tz, '19:00', '19:45'),
           },
         ],
       ),

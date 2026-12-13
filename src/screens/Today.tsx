@@ -615,7 +615,9 @@ export function TodayScreen() {
           onClose={() => setSampleOpen(false)}
         >
           <div className="stack">
-            {SAMPLE_FIXTURES.map((f) => (
+            {[...SAMPLE_FIXTURES]
+              .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
+              .map((f) => (
               <div key={f.id} className="card card-flat stack-sm">
                 <strong>{f.name}</strong>
                 <span className="muted">{f.description}</span>
@@ -646,7 +648,7 @@ export function TodayScreen() {
                   </button>
                 </div>
               </div>
-            ))}
+              ))}
           </div>
         </Sheet>
       ) : null}

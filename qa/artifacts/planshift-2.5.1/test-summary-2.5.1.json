@@ -5,8 +5,8 @@
  "deployed_url": "https://planshift-aswqea7c.manus.space",
  "executions": {
   "vitest_unit_integration_gateway": {
-   "passed": 209,
-   "total": 209
+   "passed": 211,
+   "total": 211
   },
   "chromium_e2e": {
    "passed": 23,
@@ -126,5 +126,6 @@
  "physical_device_validation": "PENDING - no physical Android/iPhone, TalkBack, VoiceOver or human participant available; browser emulation is not claimed as human AT validation.",
  "final_refinement": "Contextual check-in first below compact date header; date selection consolidated; Undo 56px; notifications in flow; factual actions equal; service names shown; Calm detail disclosed.",
  "railway_identity_integrity": "12602=Chennai Mail; 16629/16630=Malabar Express; exact-number canonicalization at persistence and display; conflicts disclosed; unknown numbers unverified.",
- "evidence_status": "PASS - final deployed rerun on 13 December 2026"
+ "evidence_status": "PASS - final deployed rerun on 13 December 2026",
+ "new_examples": "Featured overlapping examples: Prep runs over into school pickup (solvable), Two fixed commitments overlap (explicit conflict)."
 }
