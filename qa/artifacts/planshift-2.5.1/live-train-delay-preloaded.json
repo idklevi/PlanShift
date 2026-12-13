@@ -1,0 +1,22 @@
+{
+  "base": "https://planshift-aswqea7c.manus.space/",
+  "checks": {
+    "preloadedPanel": true,
+    "alternativeTrain": true,
+    "syntheticLabel": true,
+    "noProviderCall": true,
+    "emptyLiveFallbackNotice": true,
+    "fallbackStillHasTrain": true,
+    "fallbackStillSynthetic": true,
+    "reviewHasReplacement": true,
+    "reviewKeepsDinner": true,
+    "useEnabled": true,
+    "planApplied": true,
+    "undoWorks": true
+  },
+  "providerRequests": [
+    "https://lokox.devh.in/api/v1/search/route"
+  ],
+  "note": "Live deployed UI. The empty live route response is simulated locally so the fallback path is deterministic; no provider success is claimed.",
+  "ok": true
+}
