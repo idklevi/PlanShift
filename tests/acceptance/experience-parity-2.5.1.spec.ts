@@ -93,7 +93,7 @@ test('D-038: Calm shows the missed-train question and all four direct actions af
   await addMeeting(page);
   await addManualTrain(page, '12602', '10:00', '10:30');
   await atTime(page, '10:35');
-  await expect(page.getByRole('heading', { name: /What happened with your 12602 train/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /What happened with your 12602(?: Chennai Mail)? train/ })).toBeVisible();
   await expectJourneyActions(page);
   await expect(page.getByText('The scheduled departure has passed. That does not prove you missed it.', { exact: true })).toBeVisible();
 });
@@ -124,7 +124,7 @@ test('D-038: exact, just-before and just-after departure never auto-mark the tra
   for (const time of ['09:59', '10:00', '10:01', '10:31', '11:30']) {
     await atTime(page, time);
     await expectJourneyActions(page);
-    await expect(page.getByText(/12602 · Kasaragod → Kozhikode/).first()).toBeVisible();
+    await expect(page.getByText(/12602 · (?:Chennai Mail · )?Kasaragod → Kozhikode/).first()).toBeVisible();
   }
 });
 

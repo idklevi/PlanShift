@@ -95,6 +95,8 @@ export const TransportDetailsSchema = z.strictObject({
   to: TransportStationSchema,
   serviceNumber: z.string().min(1).max(20).optional(),
   serviceName: z.string().max(120).optional(),
+  /** Explains when a recorded name was superseded by the exact-number catalog identity. */
+  serviceIdentityNote: z.string().max(240).optional(),
   operator: z.string().max(80).optional(),
   /** Local date on which the service started, not necessarily the boarding date. */
   serviceStartDate: LocalDateSchema.optional(),

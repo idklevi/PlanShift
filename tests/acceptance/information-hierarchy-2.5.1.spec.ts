@@ -25,7 +25,7 @@ async function addNamedTrain(page: Page): Promise<void> {
   await page.getByLabel('Boarding station / stop').fill('Kasaragod');
   await page.locator('#toName').fill('Kozhikode');
   await page.getByLabel('Service number (optional)').fill('12602');
-  await page.getByLabel('Service name (optional)').fill('Malabar Express');
+  await page.getByLabel('Service name (optional)').fill('Chennai Mail');
   await page.getByLabel('Scheduled departure').fill('10:00');
   await page.getByLabel('Scheduled arrival').fill('10:30');
   await page.getByLabel('Total time from station to final destination (min)').fill('10');
@@ -70,7 +70,7 @@ for (const width of [390, 320]) {
     expect(geometry.overflow).toBeLessThanOrEqual(1);
 
     const card = page.locator('.checkin-card');
-    await expect(card.getByRole('heading', { name: /12602 Malabar Express train to Kozhikode/ })).toBeVisible();
+    await expect(card.getByRole('heading', { name: /12602 Chennai Mail train to Kozhikode/ })).toBeVisible();
     await expect(card.getByText('The scheduled departure has passed. That does not prove you missed it.', { exact: true })).toBeVisible();
     await expect(card.getByText('Full detail')).toBeVisible();
 

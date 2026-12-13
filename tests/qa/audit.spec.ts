@@ -69,7 +69,7 @@ test.describe('PlanShift QA audit', () => {
     await expect(page.getByRole('heading', { name: 'Find your train' })).toBeVisible();
     await page.getByLabel('Train number or name').fill('chennai mail');
     await expect(page.getByText(/identity matches — choose one/)).toBeVisible();
-    await page.getByRole('button', { name: /12602 · Mangalore Mail/ }).click();
+    await page.getByRole('button', { name: /12602 · Chennai Mail/ }).click();
     await expect(page.getByLabel('Boarding station on this route')).toBeVisible();
     await page.getByLabel('Boarding station on this route').selectOption('KGQ');
     await page.getByLabel('Destination after boarding').selectOption('CLT');
@@ -93,7 +93,7 @@ test.describe('PlanShift QA audit', () => {
           malayalamSearch: true,
           ambiguousCityDisclosed: true,
           providerConfigured: false,
-          identityCatalogVersion: '2026-12-12.1',
+          identityCatalogVersion: '2026-12-13.1',
         },
         null,
         2,

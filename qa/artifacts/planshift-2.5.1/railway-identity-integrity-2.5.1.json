@@ -1,0 +1,46 @@
+{
+  "release": "2.5.1",
+  "checkedAt": "2026-12-13T07:03:00+05:30",
+  "runtimeCommit": "PENDING_DEPLOY",
+  "servedBundle": "PENDING_DEPLOY",
+  "catalogVersion": "2026-12-13.1",
+  "finding": {
+    "observed": "12602 · Malabar Express in the 2.5.1 hierarchy fixture and QA screenshot",
+    "origin": "test fixture; not a Loko provider response",
+    "rootCause": "The fixture manually paired number 12602 with Malabar Express, and the persistence/display path trusted a denormalized serviceName for a known exact number.",
+    "secondaryGap": "No regression asserted the number-name relationship; the test only repeated the fixture text."
+  },
+  "canonicalIdentity": {
+    "12602": { "name": "Chennai Mail", "route": "Mangaluru Central → MGR Chennai Central" },
+    "16629": { "name": "Malabar Express", "route": "Thiruvananthapuram Central → Mangaluru Central" },
+    "16630": { "name": "Malabar Express", "route": "Mangaluru Central → Thiruvananthapuram Central" }
+  },
+  "rules": [
+    "Exact numbers resolve to the current catalog name at persistence and display.",
+    "Aliases are accepted as input but never shown as the current name.",
+    "A conflicting recorded or provider name is disclosed and replaced by the verified name.",
+    "Unknown numbers preserve a custom name and remain explicitly unverified.",
+    "Fuzzy name matching cannot overwrite an explicit exact-number identity."
+  ],
+  "checks": [
+    { "id": "ID-01", "case": "manual 12602 + Malabar Express", "expected": "12602 · Chennai Mail with conflict disclosure", "result": "PASS" },
+    { "id": "ID-02", "case": "saved journey after reload", "expected": "Chennai Mail retained", "result": "PASS" },
+    { "id": "ID-03", "case": "check-in card", "expected": "12602 Chennai Mail; no Malabar pairing", "result": "PASS" },
+    { "id": "ID-04", "case": "Focus screen", "expected": "12602 · Chennai Mail", "result": "PASS" },
+    { "id": "ID-05", "case": "fuzzy query malbar", "expected": "16629 Malabar Express", "result": "PASS" },
+    { "id": "ID-06", "case": "query 12602 Malabar Express", "expected": "exact 12602 Chennai Mail", "result": "PASS" },
+    { "id": "ID-07", "case": "historical alias Mangalore Mail", "expected": "accepted as input; Chennai Mail displayed", "result": "PASS" },
+    { "id": "ID-08", "case": "unknown 99999 + custom name", "expected": "preserved and unverified", "result": "PASS" },
+    { "id": "ID-09", "case": "provider returns 12602 Malabar Express", "expected": "provider card shows 12602 Chennai Mail", "result": "PASS" }
+  ],
+  "tests": {
+    "unit": { "passed": 7, "total": 7 },
+    "browserLocal": { "passed": 3, "total": 3 },
+    "browserDeployed": { "passed": 0, "total": 3, "status": "PENDING_DEPLOY" }
+  },
+  "screenshots": [
+    "identity-conflict-planner-2.5.1.png",
+    "identity-corrected-checkin-2.5.1.png"
+  ],
+  "unchanged": "Transport providers, scheduling, approval atomicity, Undo, offline behavior and the data model's existing fields remain unchanged. serviceIdentityNote is optional and backward-compatible."
+}

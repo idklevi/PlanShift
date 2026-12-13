@@ -5,6 +5,7 @@ import { Icon } from '../components/Icon';
 import { StationPicker } from '../components/StationPicker';
 import { addDaysLocal, formatDuration, formatTime, wallToEpoch } from '../domain/time';
 import { transportModeLabel } from '../domain/transport';
+import { resolveTrainIdentity, trainIdentityLabel } from '../domain/trainIdentity';
 import { RAIL_CATALOG, type RailService } from '../data/railCatalog';
 import { interpretRailQuery, searchServices, serviceDirectionLabel, stationForCode } from '../domain/railSearch';
 import { assessMultimodal, searchKochiMetro, searchWaterMetro, transitSnapshotInfo, transitStations, type MultimodalLeg, type TransitDeparture } from '../domain/transit';
@@ -192,6 +193,7 @@ export function JourneyPlanner() {
     [chosenIdentity, nationalNames],
   );
   const chosenFromIndex = chosenIdentity ? knownStops.indexOf(fromCode) : -1;
+  const manualIdentity = useMemo(() => resolveTrainIdentity(serviceNumber, serviceName), [serviceNumber, serviceName]);
   const destinationStops = chosenFromIndex >= 0 ? knownStops.slice(chosenFromIndex + 1) : knownStops;
   const horizonIssue = useMemo(() => {
     if (!plan) return null;
@@ -324,9 +326,10 @@ export function JourneyPlanner() {
         setError('The provider identity has no usable station order. Enter the journey manually.');
         return;
       }
+      const verifiedIdentity = resolveTrainIdentity(identity.number, identity.name);
       setChosenIdentity({
-        number: identity.number,
-        name: identity.name,
+        number: verifiedIdentity.number ?? identity.number,
+        name: verifiedIdentity.name ?? identity.name,
         description: `${first.name} → ${last.name}`,
         type: identity.type ?? 'Train',
         stops: stops.map((stop) => stop.code as string),
@@ -434,9 +437,10 @@ export function JourneyPlanner() {
       return;
     }
     const lastStop = stops[stops.length - 1];
+    const verifiedIdentity = resolveTrainIdentity(train.number, train.name);
     setChosenIdentity({
-      number: train.number,
-      name: train.name,
+      number: verifiedIdentity.number ?? train.number,
+      name: verifiedIdentity.name ?? train.name,
       description: `${nationalNames.get(stops[0]) ?? stops[0]} → ${nationalNames.get(lastStop) ?? lastStop}`,
       type: train.type ?? 'Train',
       stops,
@@ -517,8 +521,9 @@ export function JourneyPlanner() {
       mode,
       from,
       to,
-      ...(serviceNumber.trim() ? { serviceNumber: serviceNumber.trim().slice(0, 20) } : {}),
-      ...(serviceName.trim() ? { serviceName: serviceName.trim().slice(0, 120) } : {}),
+      ...(manualIdentity.number ? { serviceNumber: manualIdentity.number.slice(0, 20) } : {}),
+      ...(manualIdentity.name ? { serviceName: manualIdentity.name.slice(0, 120) } : {}),
+      ...(manualIdentity.conflict ? { serviceIdentityNote: manualIdentity.conflict } : {}),
       ...(selected?.serviceStartDate ? { serviceStartDate: selected.serviceStartDate } : manual ? { serviceStartDate: date } : {}),
       scheduledDeparture: dep,
       scheduledArrival: arr,
@@ -801,7 +806,7 @@ export function JourneyPlanner() {
                   {remoteIdentityError ? <p className="banner banner-warn" role="status">{remoteIdentityError} Manual entry still works.</p> : null}
                   {remoteIdentities.map((identity) => (
                     <button key={`provider-${identity.number}`} type="button" className="identity-result" onClick={() => void chooseProviderIdentity(identity)}>
-                      <strong>{identity.number} · {identity.name}</strong>
+                      <strong>{trainIdentityLabel(identity.number, identity.name)}</strong>
                       <span>{identity.source?.name ?? 'Origin'} → {identity.destination?.name ?? 'Destination'}{identity.type ? ` · ${identity.type}` : ''}</span>
                       <span className="faint">{identity.provider === 'loko' || !configured ? 'Loko browser-direct identity. ' : 'RailRadar provider identity. '}The dated route is loaded before any times can be used.</span>
                     </button>
@@ -839,7 +844,7 @@ export function JourneyPlanner() {
                           <p className="field-help">Train identities</p>
                           {nationalTrains.map((train) => (
                             <button key={train.number} type="button" className="identity-result" onClick={() => chooseNationalTrain(train)}>
-                              <strong>{train.number} · {train.name}</strong>
+                              <strong>{trainIdentityLabel(train.number, train.name)}</strong>
                               <span>{nationalNames.get(train.from ?? '') ?? train.from ?? 'Origin'} → {nationalNames.get(train.to ?? '') ?? train.to ?? 'Destination'} · {train.route.length} route stops</span>
                               <span className="faint">Historical route identity. Times are not a current timetable.</span>
                             </button>
@@ -897,7 +902,7 @@ export function JourneyPlanner() {
           {chosenIdentity ? (
             <div className="card card-flat stack-sm">
               <p className="transport-freshness">
-                Chosen identity: {chosenIdentity.number} {chosenIdentity.name}.{' '}
+                Chosen identity: {trainIdentityLabel(chosenIdentity.number, chosenIdentity.name, ' ')}.{' '}
                 {identitySource === 'provider'
                   ? `${identityProvider === 'loko' ? 'Loko' : 'RailRadar'} identity and dated schedule loaded; confirm times and ticket status before travel.`
                   : identitySource === 'national'
@@ -930,7 +935,7 @@ export function JourneyPlanner() {
                   {results.map((t) => (
                     <button key={t.id} type="button" className={`upcoming-row journey-result ${selected?.id === t.id ? 'is-selected' : ''}`} onClick={() => choose(t)} aria-pressed={selected?.id === t.id}>
                       <span className="upcoming-time">{t.departure ? formatTime(parseIso(t.departure)!, tz) : '—'}</span>
-                      <span className="upcoming-title"><strong>{t.serviceNumber} {t.serviceName}</strong><span className="field-help" style={{ display: 'block' }}>{t.from.name} → {t.to.name} · arrives {t.arrival ? formatTime(parseIso(t.arrival)!, tz) : 'unknown'} · {t.feasible ? 'feasible' : t.reasons?.[0]}</span></span>
+                      <span className="upcoming-title"><strong>{trainIdentityLabel(t.serviceNumber, t.serviceName, ' ')}</strong><span className="field-help" style={{ display: 'block' }}>{t.from.name} → {t.to.name} · arrives {t.arrival ? formatTime(parseIso(t.arrival)!, tz) : 'unknown'} · {t.feasible ? 'feasible' : t.reasons?.[0]}</span></span>
                       <span className="faint">{t.durationMin ? formatDuration(t.durationMin) : ''}</span>
                     </button>
                   ))}
@@ -960,9 +965,19 @@ export function JourneyPlanner() {
           <div className="field"><label htmlFor="toName">Destination</label><input id="toName" value={toName} maxLength={120} onChange={(e) => setToName(e.target.value)} placeholder="Kottayam" /></div>
         </div>
         <div className="grid-2">
-          <div className="field"><label htmlFor="serviceNumber">Service number (optional)</label><input id="serviceNumber" value={serviceNumber} maxLength={20} onChange={(e) => setServiceNumber(e.target.value)} placeholder="12625" /></div>
-          <div className="field"><label htmlFor="serviceName">Service name (optional)</label><input id="serviceName" value={serviceName} maxLength={120} onChange={(e) => setServiceName(e.target.value)} /></div>
+          <div className="field">
+            <label htmlFor="serviceNumber">Service number (optional)</label>
+            <input id="serviceNumber" value={serviceNumber} maxLength={20} onChange={(e) => { setServiceNumber(e.target.value); setChosenIdentity(null); if (selected && e.target.value.trim() !== selected.serviceNumber) { setSelected(null); setManual(true); } }} placeholder="12625" />
+          </div>
+          <div className="field">
+            <label htmlFor="serviceName">Service name (optional)</label>
+            <input id="serviceName" value={serviceName} maxLength={120} onChange={(e) => { setServiceName(e.target.value); setChosenIdentity(null); }} />
+          </div>
         </div>
+        {manualIdentity.verified && manualIdentity.number ? (
+          <p className="field-help" role="status">Verified identity: {manualIdentity.number} · {manualIdentity.name}. Exact numbers use the current catalog name.</p>
+        ) : null}
+        {manualIdentity.conflict ? <p className="banner banner-warn" role="status">{manualIdentity.conflict}</p> : null}
         {manual ? (
           <>
             <div className="grid-2">

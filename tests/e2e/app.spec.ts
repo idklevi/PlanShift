@@ -200,7 +200,7 @@ test('creates a manual metro journey without a provider key', async ({ page }) =
     'manual journey planner',
   ).toEqual([]);
   await page.getByRole('button', { name: 'Add journey to today' }).click();
-  await expect(page.getByRole('heading', { name: 'Metro: Vyttila → Maharajas College', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Metro: Vyttila → Maharajas College', exact: true }).first()).toBeVisible();
 });
 
 test('adds a Kochi Metro journey from the official timetable with ticket and source labels', async ({ page }) => {
@@ -219,7 +219,7 @@ test('adds a Kochi Metro journey from the official timetable with ticket and sou
   await expect(page.getByText(/Contains data provided by Kochi Metro Rail Limited/)).toBeVisible();
   await page.getByLabel('Reservation').selectOption('not-required');
   await page.getByRole('button', { name: 'Add journey to today' }).click();
-  await expect(page.getByRole('heading', { name: /Metro: Aluva → Edapally/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Metro: Aluva → Edapally/ }).first()).toBeVisible();
 });
 
 test('provider identity search hydrates a dated schedule without committing a plan', async ({ page }) => {
@@ -302,7 +302,7 @@ test('manual journey entry still works offline', async ({ page, context }) => {
   await page.getByLabel('Scheduled departure').fill('10:00');
   await page.getByLabel('Scheduled arrival').fill('10:20');
   await page.getByRole('button', { name: 'Add journey to today' }).click();
-  await expect(page.getByRole('heading', { name: 'Bus: Kakkanad → Infopark', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Bus: Kakkanad → Infopark', exact: true }).first()).toBeVisible();
   await context.setOffline(false);
 });
 

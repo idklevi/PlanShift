@@ -77,11 +77,11 @@ async function measureFlow(page: Page, mode: 'standard' | 'calm' | 'one-step') {
   await tap(journeyAction);
   await expect(page.getByRole('heading', { name: 'Plan a journey' })).toBeVisible();
   await type(page.getByLabel('Train number or name'), 'Chennai');
-  const identity = page.getByRole('button', { name: /12602 · Mangalore Mail/ }).first();
+  const identity = page.getByRole('button', { name: /12602 · Chennai Mail/ }).first();
   await expect(identity).toBeVisible();
   metrics.decisions += 1;
   await tap(identity);
-  await expect(page.getByText(/Chosen identity: 12602 Mangalore Mail/)).toBeVisible();
+  await expect(page.getByText(/Chosen identity: 12602 Chennai Mail/)).toBeVisible();
   await page.getByLabel('Boarding station on this route').selectOption('KGQ');
   await page.getByLabel('Destination after boarding').selectOption('CLT');
   await tap(page.getByRole('button', { name: 'Use this identity and enter times' }));

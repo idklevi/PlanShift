@@ -5,6 +5,7 @@ import type { AttentionAction, AttentionItem } from '../domain/attention';
 import { transportFreshness } from '../domain/attention';
 import type { Activity, Plan } from '../domain/schemas';
 import { formatRange, formatTime } from '../domain/time';
+import { trainIdentityLabel } from '../domain/trainIdentity';
 import { Icon } from './Icon';
 import { fetchRailLiveStatus } from '../integrations/providerManager';
 
@@ -16,8 +17,7 @@ interface Props {
 }
 
 function serviceIdentity(t: NonNullable<Activity['transport']>): string {
-  const name = t.serviceName && t.serviceName !== t.serviceNumber ? t.serviceName : null;
-  return [t.serviceNumber, name].filter(Boolean).join(' · ');
+  return trainIdentityLabel(t.serviceNumber, t.serviceName);
 }
 
 function calmMessage(item: AttentionItem): string {
@@ -182,6 +182,7 @@ export function CheckinCard({ plan, activity, item, now }: Props) {
               {transport.from.name} → {transport.to.name}
             </strong>
           </p>
+          {transport.serviceIdentityNote ? <p className="field-help">{transport.serviceIdentityNote}</p> : null}
           {transport.scheduledDeparture ? (
             <p className="muted">
               Scheduled {formatRange({ start: transport.scheduledDeparture, end: transport.scheduledArrival ?? transport.scheduledDeparture + 60000 }, plan.timeZone)}

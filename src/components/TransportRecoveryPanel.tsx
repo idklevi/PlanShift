@@ -3,6 +3,7 @@ import { navigate } from '../app/router';
 import { store } from '../app/store';
 import { formatTime } from '../domain/time';
 import { transportModeLabel } from '../domain/transport';
+import { trainIdentityLabel } from '../domain/trainIdentity';
 import { assessRailCandidates, type RailCandidateAssessment } from '../domain/railCandidates';
 import { assessMultimodal, type MultimodalLeg } from '../domain/transit';
 import type { Activity, Plan } from '../domain/schemas';
@@ -195,7 +196,7 @@ export function TransportRecoveryPanel({
       <div key={candidate.id} className={`upcoming-row journey-result${primary ? ' journey-result--recommended' : ''}`}>
         <span className="upcoming-time">{candidate.departure ? formatTime(epoch(candidate.departure)!, plan.timeZone) : '—'}</span>
         <span className="upcoming-title">
-          <strong>{candidate.serviceNumber} {candidate.serviceName}</strong>
+          <strong>{trainIdentityLabel(candidate.serviceNumber, candidate.serviceName, ' ')}</strong>
           <span className="field-help" style={{ display: 'block' }}>
             Arrives {candidate.arrival ? formatTime(epoch(candidate.arrival)!, plan.timeZone) : 'unknown'}
             {mustArriveBy ? ` · ${deadlineBasis === 'final-destination' ? 'final destination' : 'station'} deadline ${formatTime(mustArriveBy, plan.timeZone)}` : ''}
@@ -275,7 +276,7 @@ export function TransportRecoveryPanel({
               <div className="stack-sm">
                 {uncertain.slice(0, 4).map((entry) => (
                   <p key={entry.candidate.id} className="field-help">
-                    {entry.candidate.serviceNumber} {entry.candidate.serviceName}: {entry.assessment.reasons.join(' ')}
+                    {trainIdentityLabel(entry.candidate.serviceNumber, entry.candidate.serviceName, ' ')}: {entry.assessment.reasons.join(' ')}
                   </p>
                 ))}
               </div>

@@ -20,7 +20,9 @@ Two release-blocking product defects were found and fixed during this audit:
 
 The 2.5.1 targeted patch fixes both first-time usability defects. **D-037 (P2, fixed)** promotes journey creation to the primary Today surface in every mode; **D-038 (P1, fixed)** adds a deterministic passed-departure journey question with boarding, missed, waiting, delay and later actions; **D-039 (P2, fixed)** reduces arrival-chain entry to one total in Standard and keeps details in Advanced; **D-040 (P3, fixed)** corrects the arrival-deadline report to 3 minutes late.
 
-A final information-hierarchy refinement now places an active contextual check-in immediately below a compact date header, before banners, Undo and creation controls. Date selection is consolidated into the date strip; Undo is a 56px action row with a disclosure for safety details; notifications occupy their own row in document flow; factual boarding responses share the same visual weight; verified service names appear beside train numbers; and Calm explanations are shortened with full detail available on demand. The final deployed app passes all fresh automated suites. Physical-device and human screen-reader validation was not available and is not claimed.
+A final information-hierarchy refinement now places an active contextual check-in immediately below a compact date header, before banners, Undo and creation controls. Date selection is consolidated into the date strip; Undo is a 56px action row with a disclosure for safety details; notifications occupy their own row in document flow; factual boarding responses share the same visual weight; verified service names appear beside train numbers; and Calm explanations are shortened with full detail available on demand. **D-041 (P1, fixed)** corrects a railway identity-integrity defect found during final review. The hierarchy fixture had manually paired train 12602 with “Malabar Express”; 12602 is Chennai Mail (the Mangaluru Central–MGR Chennai Central Mail), while 16629/16630 are Malabar Express. The fixture exposed a real persistence gap: a saved manual name was trusted for a known exact number. PlanShift now resolves exact numbers to the catalog identity before persistence and on every display surface, preserves the corrected name after reload, and discloses any rejected recorded name. Malabar remains bound to 16629/16630.
+
+The final deployed app passes all fresh automated suites. Physical-device and human screen-reader validation was not available and is not claimed.
 
 ## 2. Corrected register
 
@@ -77,13 +79,35 @@ The 42 Southern Railway probe rows are **2.3 results**. They were not rerun in 2
 
 Evidence: `qa/artifacts/planshift-2.5/railway-matrix-2.5.json`, `live-route-acceptance-2.5.json`, `live-loko-identity-verification.json`.
 
-- **11 live Loko identity queries** returned HTTP 200, including 12602 Chennai/Mangalore Mail, Malabar, Maveli, Parasuram, Ernad, Netravati, Kerala Express, Vande Bharat, Jan Shatabdi and MEMU.
+- **11 live Loko identity queries** returned HTTP 200, including 12602 Chennai Mail (Mangaluru Central–MGR Chennai Central Mail), 16629/16630 Malabar Express, Maveli, Parasuram, Ernad, Netravati, Kerala Express, Vande Bharat, Jan Shatabdi and MEMU.
 - **5 live user-initiated route searches** returned HTTP 200: KGQ→CLT (22 exact), CAN→ERS (11 exact of 17 raw), CLT→KGQ (18), ERS→KTYM (7 of 27), SRR→PGT (13 of 26).
 - **28/28 deterministic matrix cases** pass, covering identities, typos, ambiguity, direction, Kerala and outside-Kerala routes, missed/delayed departure, wrong direction, last train, overnight, previous-date origin, cancellation/no replacement and unknown transfer.
 - Only RW-001 uses live identity evidence; the other 27 matrix cases are fixtures.
 - The app now excludes provider segments that do not serve the requested pair instead of presenting them as direct options.
 
 Detailed report: `docs/PLANSHIFT_2.5_RAILWAY_VALIDATION_REPORT.md`.
+
+### 3.1 Railway identity integrity
+
+Evidence: `qa/artifacts/planshift-2.5.1/railway-identity-integrity-2.5.1.json`, `tests/unit/trainIdentity.test.ts`, `tests/acceptance/railway-identity-integrity.spec.ts`.
+
+The incorrect “12602 · Malabar Express” pairing originated in the test fixture, not in a Loko response. The manual journey helper filled number 12602 and name “Malabar Express”. The UI rendered the saved text faithfully, but the persistence boundary did not validate a recorded name against an exact catalog number. The report therefore repeated the fixture error.
+
+The correction adds one exact-number identity resolver and uses it for persistence and every identity label. For a known number, the current catalog name wins over a manual, saved or provider-supplied name; aliases are accepted as input but never displayed as current names. A conflicting recorded name is disclosed on the check-in card instead of being silently discarded. Unknown numbers retain the user’s custom name and are not claimed as verified.
+
+| Check | Result |
+|---|---|
+| 12602 canonical identity | Chennai Mail, MAQ → MAS |
+| 16629 / 16630 canonical identity | Malabar Express |
+| Manual 12602 + Malabar | Stored and displayed as Chennai Mail; conflict disclosed |
+| Historical “Mangalore Mail” input | Accepted as an alias; stored and displayed as Chennai Mail |
+| Fuzzy query “malbar” | Selects 16629 Malabar Express, not 12602 |
+| Query “12602 Malabar Express” | Still resolves exact number 12602 as Chennai Mail |
+| Unknown 99999 + custom name | Custom name preserved, explicitly unverified |
+| Reload, check-in card and Focus | Same Chennai Mail identity; no Malabar text |
+| Conflict note | Persists after canonicalization and reload |
+
+The tests assert the number–name relationship, not merely that a name is present. The hierarchy fixture now uses Chennai Mail. Three browser regressions deliberately enter the conflicting name and prove the saved, reloaded and derived views cannot retain it.
 
 ## 4. Arrival deadlines
 
@@ -199,14 +223,15 @@ Calm does not display every advanced control. It uses contextual prioritisation:
 
 | Suite | Result |
 |---|---|
-| Vitest unit/integration/gateway | 202/202 |
+| Vitest unit/integration/gateway | 209/209 |
 | Chromium E2E | 23/23 |
 | Firefox E2E | 23/23 |
 | WebKit E2E | 23/23 |
 | Deployed QA audit | 23/23 |
-| Deployed acceptance suite | 16/16 |
+| Deployed acceptance suite | 19/19 |
 | Deployed 2.5.1 parity suite | 8/8 |
 | Deployed information hierarchy | 4/4 |
+| Deployed railway identity integrity | 3/3 |
 | Deployed live Loko gate | 3/3 |
 | Live route searches | 5/5 HTTP 200 |
 | Railway matrix | 28/28 |
@@ -216,7 +241,7 @@ Calm does not display every advanced control. It uses contextual prioritisation:
 
 ## 9. Defects
 
-The defect register has 40 entries. 2.5.1 entries:
+The defect register has 41 entries. 2.5.1 entries:
 
 - **D-037 (P2, fixed):** hidden journey action.
 - **D-038 (P1, fixed):** non-deterministic Calm missed-train recovery.
@@ -280,7 +305,7 @@ This is a conditional verdict, not a claim of failure in the tested paths.
 ## 12. Limitations
 
 - The live route sample is five pairs on one date, not a national audit.
-- Loko is a dated timetable, not live tracking; it can be incomplete or stale.
+- Loko supplies dated route/timetable data for the workflows described here. Separately, PlanShift offers an optional user-initiated running-status refresh, tested in the live gate and E2E suite. Neither capability is continuous background tracking, and both can be incomplete or stale.
 - The 42 Southern Railway probe passes are historical 2.3 results.
 - Physical-device and human screen-reader testing was not executed.
 - The first-time flows are scripted clean-profile flows, not moderated usability sessions.

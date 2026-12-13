@@ -8,6 +8,7 @@ import type {
   TransportDetails,
   TransportMode,
 } from './schemas';
+import { trainIdentityLabel } from './trainIdentity';
 
 /**
  * Attention is derived, never persisted as a second source of truth.
@@ -133,8 +134,7 @@ function transportNoun(mode: TransportMode): string {
 }
 
 function serviceText(t: TransportDetails): string {
-  const name = t.serviceName && t.serviceName !== t.serviceNumber ? t.serviceName : null;
-  const label = [t.serviceNumber, name].filter(Boolean).join(' ');
+  const label = trainIdentityLabel(t.serviceNumber, t.serviceName, ' ');
   return label ? `${label} ` : '';
 }
 

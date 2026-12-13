@@ -5,12 +5,12 @@ import { Icon } from '../components/Icon';
 import { nextActionFor, progressOf } from '../domain/planner';
 import { detectConflicts } from '../domain/validate';
 import { formatDuration, formatRange, formatTime } from '../domain/time';
+import { trainIdentityLabel } from '../domain/trainIdentity';
 import { usePlanNow } from '../hooks/usePlanNow';
 import type { Activity } from '../domain/schemas';
 
 function serviceIdentity(t: NonNullable<Activity['transport']>): string {
-  const name = t.serviceName && t.serviceName !== t.serviceNumber ? t.serviceName : null;
-  return [t.serviceNumber, name].filter(Boolean).join(' · ');
+  return trainIdentityLabel(t.serviceNumber, t.serviceName);
 }
 
 export function FocusScreen() {

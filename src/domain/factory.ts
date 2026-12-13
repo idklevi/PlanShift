@@ -1,4 +1,5 @@
 import type { Activity, Category, ID, Interval, Plan, Priority, TransportDetails } from './schemas';
+import { canonicalizeTransportIdentity } from './trainIdentity';
 
 export interface NewActivityInput {
   title: string;
@@ -27,6 +28,7 @@ export interface NewActivityInput {
 
 export function newActivity(plan: Plan, input: NewActivityInput, now: number, id: ID): Activity {
   const duration = Math.max(1, Math.round(input.durationMin ?? 30));
+  const transport = input.transport ? canonicalizeTransportIdentity(input.transport) : undefined;
   return {
     id,
     planId: plan.id,
@@ -58,7 +60,7 @@ export function newActivity(plan: Plan, input: NewActivityInput, now: number, id
     actualEnd: null,
     blocks: [],
     source: input.source ?? 'manual',
-    ...(input.transport ? { transport: input.transport } : {}),
+    ...(transport ? { transport } : {}),
     ...(input.transportDownstreamIds?.length ? { transportDownstreamIds: input.transportDownstreamIds } : {}),
     createdAt: now,
     updatedAt: now,

@@ -1,114 +1,124 @@
 {
-  "release": "2.5.1-final",
-  "runtime_commit": "67bf9f2ce64b16d1f9912c71e9094179d16d1f21",
-  "served_bundle": "assets/index-CD9WQgik.js",
-  "deployed_url": "https://planshift-aswqea7c.manus.space",
-  "executions": {
-    "vitest_unit_integration_gateway": {
-      "passed": 202,
-      "total": 202
-    },
-    "chromium_e2e": {
-      "passed": 23,
-      "total": 23
-    },
-    "firefox_e2e": {
-      "passed": 23,
-      "total": 23
-    },
-    "webkit_e2e": {
-      "passed": 23,
-      "total": 23
-    },
-    "deployed_qa_audit": {
-      "passed": 23,
-      "total": 23
-    },
-    "deployed_live_loko_gate": {
-      "passed": 3,
-      "total": 3
-    },
-    "live_route_searches": {
-      "passed": 5,
-      "total": 5
-    },
-    "railway_matrix": {
-      "passed": 28,
-      "total": 28
-    },
-    "benchmark": {
-      "passed": 237,
-      "total": 237
-    },
-    "holdout": {
-      "passed": 30,
-      "total": 30
-    },
-    "ui_silent_selection": {
-      "passed": 13,
-      "total": 13
-    },
-    "d037_d038_d039_parity_deployed": {
-      "passed": 8,
-      "total": 8
-    },
-    "information_hierarchy_local": {
-      "passed": 4,
-      "total": 4
-    },
-    "information_hierarchy_deployed": {
-      "passed": 4,
-      "total": 4
-    },
-    "deployed_acceptance_total": {
-      "passed": 16,
-      "total": 16
-    }
+ "release": "2.5.1-final",
+ "runtime_commit": "67bf9f2ce64b16d1f9912c71e9094179d16d1f21",
+ "served_bundle": "assets/index-CD9WQgik.js",
+ "deployed_url": "https://planshift-aswqea7c.manus.space",
+ "executions": {
+  "vitest_unit_integration_gateway": {
+   "passed": 209,
+   "total": 209
   },
-  "first_time_ux": {
-    "standard": {
-      "taps": 11,
-      "typingCharacters": 36,
-      "navigation": 2,
-      "decisions": 3,
-      "repeatedQuestions": 0,
-      "terminologyIssues": 0
-    },
-    "calm": {
-      "taps": 12,
-      "typingCharacters": 36,
-      "navigation": 2,
-      "decisions": 3,
-      "repeatedQuestions": 0,
-      "terminologyIssues": 0
-    },
-    "one_step": {
-      "taps": 13,
-      "typingCharacters": 36,
-      "navigation": 3,
-      "decisions": 3,
-      "repeatedQuestions": 0,
-      "terminologyIssues": 0
-    }
+  "chromium_e2e": {
+   "passed": 23,
+   "total": 23
   },
-  "canonical_register": {
-    "preserved_rows": 622,
-    "distinct_ids": 622,
-    "duplicate_ids": 0,
-    "fresh_2_5_rows": 558,
-    "historical_probe_rows": 42,
-    "blocked_rows": 15,
-    "superseded_rows": 7,
-    "not_tested_rows": 0,
-    "note": "The 622-row 2.5 register is preserved unchanged. The eight 2.5.1 parity regressions are additional evidence and are not mixed into the historical execution classes."
+  "firefox_e2e": {
+   "passed": 23,
+   "total": 23
   },
-  "defects": {
-    "total": 40,
-    "d037": "P2 FIXED",
-    "d038": "P1 FIXED",
-    "d039": "P2 FIXED",
-    "d040": "P3 FIXED"
+  "webkit_e2e": {
+   "passed": 23,
+   "total": 23
   },
-  "physical_device_validation": "PENDING - no physical Android/iPhone, TalkBack, VoiceOver or human participant available; browser emulation is not claimed as human AT validation.",
-  "final_refinement": "Contextual check-in first below compact date header; date selection consolidated; Undo 56px; notifications in flow; factual actions equal; service names shown; Calm detail disclosed."
+  "deployed_qa_audit": {
+   "passed": 23,
+   "total": 23
+  },
+  "deployed_live_loko_gate": {
+   "passed": 3,
+   "total": 3
+  },
+  "live_route_searches": {
+   "passed": 5,
+   "total": 5
+  },
+  "railway_matrix": {
+   "passed": 28,
+   "total": 28
+  },
+  "benchmark": {
+   "passed": 237,
+   "total": 237
+  },
+  "holdout": {
+   "passed": 30,
+   "total": 30
+  },
+  "ui_silent_selection": {
+   "passed": 13,
+   "total": 13
+  },
+  "d037_d038_d039_parity_deployed": {
+   "passed": 8,
+   "total": 8
+  },
+  "information_hierarchy_local": {
+   "passed": 4,
+   "total": 4
+  },
+  "information_hierarchy_deployed": {
+   "passed": 4,
+   "total": 4
+  },
+  "deployed_acceptance_total": {
+   "passed": 19,
+   "total": 19
+  },
+  "railway_identity_integrity_local": {
+   "passed": 3,
+   "total": 3
+  },
+  "railway_identity_integrity_deployed": {
+   "passed": 3,
+   "total": 3
+  }
+ },
+ "first_time_ux": {
+  "standard": {
+   "taps": 11,
+   "typingCharacters": 36,
+   "navigation": 2,
+   "decisions": 3,
+   "repeatedQuestions": 0,
+   "terminologyIssues": 0
+  },
+  "calm": {
+   "taps": 12,
+   "typingCharacters": 36,
+   "navigation": 2,
+   "decisions": 3,
+   "repeatedQuestions": 0,
+   "terminologyIssues": 0
+  },
+  "one_step": {
+   "taps": 13,
+   "typingCharacters": 36,
+   "navigation": 3,
+   "decisions": 3,
+   "repeatedQuestions": 0,
+   "terminologyIssues": 0
+  }
+ },
+ "canonical_register": {
+  "preserved_rows": 622,
+  "distinct_ids": 622,
+  "duplicate_ids": 0,
+  "fresh_2_5_rows": 558,
+  "historical_probe_rows": 42,
+  "blocked_rows": 15,
+  "superseded_rows": 7,
+  "not_tested_rows": 0,
+  "note": "The 622-row 2.5 register is preserved unchanged. The eight 2.5.1 parity regressions are additional evidence and are not mixed into the historical execution classes."
+ },
+ "defects": {
+  "total": 41,
+  "d037": "P2 FIXED",
+  "d038": "P1 FIXED",
+  "d039": "P2 FIXED",
+  "d040": "P3 FIXED",
+  "d041": "P1 FIXED"
+ },
+ "physical_device_validation": "PENDING - no physical Android/iPhone, TalkBack, VoiceOver or human participant available; browser emulation is not claimed as human AT validation.",
+ "final_refinement": "Contextual check-in first below compact date header; date selection consolidated; Undo 56px; notifications in flow; factual actions equal; service names shown; Calm detail disclosed.",
+ "railway_identity_integrity": "12602=Chennai Mail; 16629/16630=Malabar Express; exact-number canonicalization at persistence and display; conflicts disclosed; unknown numbers unverified."
 }
