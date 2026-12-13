@@ -680,6 +680,7 @@ export class PlanShiftStore {
     const now = this.nowForPlan(plan);
     const fetchedAt = meta?.fetchedAt ?? Date.now();
     const dataIsCached = cached || Boolean(meta?.cached);
+    const demo = Boolean(meta?.demo);
     const replacementId = this.idGen();
     const t = original.transport;
     const downstream = plan.activities.filter(
@@ -713,28 +714,32 @@ export class PlanShiftStore {
           scheduledArrival: arrival,
           status: 'scheduled',
           reservation: { status: 'unknown' },
-          provenance: dataIsCached ? 'cached-provider' : 'live-provider',
-          provider: candidate.provider,
+          provenance: demo ? 'synthetic' : dataIsCached ? 'cached-provider' : 'live-provider',
+          provider: demo ? 'PlanShift example' : candidate.provider,
           providerServiceId: candidate.id,
           fetchedAt,
           validUntil: meta?.expiresAt ?? fetchedAt + 15 * 60000,
           sourceUrl: candidate.sourceUrl,
-          scheduleQuality: candidate.dataQuality === 'dated-timetable' ? 'dated-provider' : 'manual',
+          scheduleQuality: demo ? 'manual' : candidate.dataQuality === 'dated-timetable' ? 'dated-provider' : 'manual',
           scheduleVersion: meta?.provider ?? candidate.provider,
           dataRetrievedAt: fetchedAt,
           serviceReference: candidate.id,
-          attribution: `${candidate.provider} dated provider response${dataIsCached ? ' (cached)' : ''}`,
-          stale: dataIsCached || Boolean(meta?.cacheAgeMs && meta.cacheAgeMs > 15 * 60000),
+          attribution: demo
+            ? 'Preloaded example timetable; synthetic demonstration data, not a provider response'
+            : `${candidate.provider} dated provider response${dataIsCached ? ' (cached)' : ''}`,
+          stale: demo ? false : dataIsCached || Boolean(meta?.cacheAgeMs && meta.cacheAgeMs > 15 * 60000),
           providerTimestamp: meta?.sourceUpdatedAt ?? candidate.providerUpdatedAt ?? null,
           cacheAgeMs: meta?.cacheAgeMs ?? 0,
           cacheExpiresAt: meta?.expiresAt ?? fetchedAt + 15 * 60000,
           dataQuality: candidate.dataQuality ?? 'dated-timetable',
           serviceOriginDateConfirmed: candidate.serviceOriginDateConfirmed ?? candidate.serviceStartDate === candidate.boardingDate,
-          uncertaintyNote: meta?.uncertainty
-            ?? (candidate.serviceOriginDateConfirmed === false
-              ? 'Service-origin date is derived from the provider day number. Confirm the run before travel.'
-              : 'Dated timetable only; this is not live tracking or a seat guarantee.'),
-          candidateFeasibility: candidate.feasible ? 'conditionally-feasible' : 'uncertain',
+          uncertaintyNote: demo
+            ? 'Example data for demonstration only; confirm any real journey with the operator.'
+            : meta?.uncertainty
+              ?? (candidate.serviceOriginDateConfirmed === false
+                ? 'Service-origin date is derived from the provider day number. Confirm the run before travel.'
+                : 'Dated timetable only; this is not live tracking or a seat guarantee.'),
+          candidateFeasibility: demo ? 'conditionally-feasible' : candidate.feasible ? 'conditionally-feasible' : 'uncertain',
           boardingBufferMin: t.boardingBufferMin ?? 30,
           transferBufferMin: t.transferBufferMin ?? 0,
           downstreamActivityIds: downstream.map((a) => a.id),

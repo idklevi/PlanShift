@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULT_PREFERENCES, type Disruption } from '../../src/domain/schemas';
 import { explainProposal, recommendationReason } from '../../src/domain/explain';
 import { computeRecovery } from '../../src/domain/planner';
-import { SAMPLE_FIXTURES, buildSample, sampleDisruptionFor } from '../../src/data/seed';
+import { SAMPLE_FIXTURES, buildSample, sampleDisruptionFor, sampleRailAlternatives } from '../../src/data/seed';
 
 describe('overlapping example fixtures', () => {
   it('surfaces the clearest overlapping examples first', () => {
@@ -13,7 +13,7 @@ describe('overlapping example fixtures', () => {
       .filter((fixture) => fixture.featured)
       .sort((a, b) => (a.featuredRank ?? 99) - (b.featuredRank ?? 99))
       .map((fixture) => fixture.id);
-    expect(ranked.slice(0, 2)).toEqual(['meeting-school-pickup', 'impossible']);
+    expect(ranked.slice(0, 3)).toEqual(['train-missed-preloaded', 'meeting-school-pickup', 'impossible']);
   });
 
   it('builds a solvable prep-overrun collision without inventing a provider response', () => {
@@ -65,5 +65,24 @@ describe('overlapping example fixtures', () => {
     const explanation = explainProposal(proposal, plan.timeZone);
     expect(explanation.facts.join(' ')).not.toContain('Nothing needs to move');
     expect(explanation.facts.join(' ')).toMatch(/overlap/i);
+  });
+
+  it('preloads a later replacement train for the missed-train example', () => {
+    let n = 0;
+    const now = new Date('2026-12-13T16:40:00+05:30').getTime();
+    const fixture = SAMPLE_FIXTURES.find((entry) => entry.id === 'train-missed-preloaded');
+    expect(fixture).toBeTruthy();
+    const plan = buildSample('train-missed-preloaded', '2026-12-13', now, () => `id-${++n}`, DEFAULT_PREFERENCES, 'Asia/Kolkata');
+    const report = sampleDisruptionFor(fixture!, plan);
+    expect(report?.kind).toBe('missed');
+    expect(plan.activities.find((activity) => activity.id === report?.affectedIds[0])?.transport?.serviceNumber).toBe('12625');
+
+    const alternatives = sampleRailAlternatives(plan);
+    expect(alternatives).toHaveLength(1);
+    expect(alternatives[0].serviceNumber).toBe('16629');
+    expect(alternatives[0].serviceName).toBe('Malabar Express');
+    expect(Date.parse(alternatives[0].departure!)).toBeLessThan(Date.parse(alternatives[0].arrival!));
+    expect(alternatives[0].verified).toBe(false);
+    expect(alternatives[0].provider).toBe('PlanShift example');
   });
 });

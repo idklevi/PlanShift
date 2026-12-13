@@ -1,6 +1,7 @@
 import { newActivity, type NewActivityInput } from '../domain/factory';
 import type { Activity, DisruptionKind, Plan, Preferences } from '../domain/schemas';
 import { dayHorizon, wallToEpoch } from '../domain/time';
+import type { TrainService } from '../integrations/transport';
 
 /** A report the example starts from, expressed against the built plan. */
 export interface SampleDisruption {
@@ -536,6 +537,67 @@ export const SAMPLE_FIXTURES: SampleFixture[] = [
       ),
   },
   {
+    id: 'train-missed-preloaded',
+    name: 'Missed train, replacement preloaded',
+    description: 'You miss the 12625 Kerala Express. A later 16629 Malabar Express is already loaded as an example replacement; no network lookup is needed.',
+    outcomeHint: 'Review the preloaded replacement. The 19:00 dinner stays fixed, and nothing changes until you approve it.',
+    featured: true,
+    featuredRank: 0,
+    simulatedTime: '16:40',
+    disruption: { kind: 'missed', targetTitle: '12625 Train: Ernakulam → Kottayam' },
+    build: (localDate, tz, now, idGen, prefs) => {
+      const plan = planFor(
+        localDate,
+        tz,
+        now,
+        idGen,
+        prefs,
+        'Example day: missed train with a preloaded replacement',
+        'train-missed-preloaded',
+        '16:40',
+        [
+          {
+            title: '12625 Train: Ernakulam → Kottayam',
+            category: 'travel',
+            priority: 'essential',
+            flexibility: 'fixed',
+            durationMin: 120,
+            scheduled: withTimes(localDate, tz, '16:30', '18:30'),
+            transport: {
+              mode: 'train',
+              from: { code: 'ERS', name: 'Ernakulam Junction' },
+              to: { code: 'KTYM', name: 'Kottayam' },
+              serviceNumber: '12625',
+              serviceName: 'Kerala Express',
+              serviceStartDate: localDate,
+              scheduledDeparture: at(localDate, tz, '16:30'),
+              scheduledArrival: at(localDate, tz, '18:30'),
+              status: 'scheduled',
+              reservation: { status: 'confirmed', coach: 'S4', seat: '32' },
+              provenance: 'synthetic',
+              boardingBufferMin: 30,
+              transferBufferMin: 15,
+            },
+          },
+          {
+            title: 'Dinner with family',
+            category: 'social',
+            priority: 'essential',
+            flexibility: 'fixed',
+            locked: true,
+            durationMin: 60,
+            scheduled: withTimes(localDate, tz, '19:00', '20:00'),
+          },
+        ],
+      );
+      const train = plan.activities[0];
+      const dinner = plan.activities[1];
+      train.transportDownstreamIds = [dinner.id];
+      dinner.dependencyIds = [train.id];
+      return plan;
+    },
+  },
+  {
     id: 'train-delay',
     name: 'Train delayed before boarding',
     description: 'A reported 25-minute train delay leaves a fixed dinner connection too tight. The example never invents live data.',
@@ -598,6 +660,39 @@ export const SAMPLE_FIXTURES: SampleFixture[] = [
     },
   },
 ];
+
+/**
+ * Preloaded demonstration data for the missed-train example. This is
+ * deliberately synthetic and never presented as a live provider response.
+ */
+export function sampleRailAlternatives(plan: Plan): TrainService[] {
+  if (plan.demoScenario !== 'train-missed-preloaded') return [];
+  const departure = at(plan.localDate, plan.timeZone, '17:30');
+  const arrival = at(plan.localDate, plan.timeZone, '18:30');
+  return [
+    {
+      id: `example-16629-${plan.localDate}`,
+      provider: 'PlanShift example',
+      mode: 'train',
+      serviceNumber: '16629',
+      serviceName: 'Malabar Express',
+      runDays: ['daily'],
+      from: { code: 'ERS', name: 'Ernakulam Junction' },
+      to: { code: 'KTYM', name: 'Kottayam' },
+      boardingDate: plan.localDate,
+      serviceStartDate: plan.localDate,
+      departure: new Date(departure).toISOString(),
+      arrival: new Date(arrival).toISOString(),
+      durationMin: 60,
+      distanceKm: null,
+      verified: false,
+      provenance: 'cached-provider',
+      feasible: true,
+      serviceOriginDateConfirmed: true,
+      dataQuality: 'schedule',
+    },
+  ];
+}
 
 export function buildSample(
   fixtureId: string,

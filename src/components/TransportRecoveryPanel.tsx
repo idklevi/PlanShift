@@ -9,6 +9,7 @@ import { assessMultimodal, type MultimodalLeg } from '../domain/transit';
 import type { Activity, Plan } from '../domain/schemas';
 import type { TrainService, TransportMeta } from '../integrations/transport';
 import { getRailProviderState, searchRailReplacements, type RailProviderState } from '../integrations/providerManager';
+import { sampleRailAlternatives } from '../data/seed';
 import { usePlanNow } from '../hooks/usePlanNow';
 
 function epoch(value: string | null): number | null {
@@ -75,6 +76,7 @@ export function TransportRecoveryPanel({
   const mustArriveBy = finalDestinationDeadline ?? stationDeadline;
   const deadlineBasis: 'final-destination' | 'station' = finalDestinationDeadline !== null ? 'final-destination' : 'station';
   const boardingDate = plan.localDate;
+  const isDemo = plan.demoScenario === 'train-missed-preloaded';
 
   useEffect(() => {
     void getRailProviderState().then(setProviderState);
@@ -117,15 +119,30 @@ export function TransportRecoveryPanel({
   useEffect(() => {
     if (kind !== 'missed' || autoStarted.current || !t?.from.code || !t.to.code) return;
     autoStarted.current = true;
+    if (isDemo) {
+      setAlternatives(sampleRailAlternatives(plan));
+      setMeta({
+        provider: 'PlanShift example',
+        fetchedAt: Date.now(),
+        cached: false,
+        dataKind: 'schedule',
+        quality: 'schedule',
+        demo: true,
+        uncertainty: 'Preloaded example timetable; no live provider lookup was made.',
+      });
+      setSearched(true);
+      return;
+    }
     void search('missed');
     // The explicit "I missed it" action starts exactly one permitted provider
     // search. Provider state is intentionally read inside that action.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [kind, t?.from.code, t?.to.code]);
+  }, [kind, t?.from.code, t?.to.code, isDemo, plan.id]);
 
   if (!t) return null;
 
-  const assessments = assessRailCandidates(alternatives, {
+  const demoMode = Boolean(meta?.demo);
+  const assessments = demoMode ? [] : assessRailCandidates(alternatives, {
     now,
     fromCode: t.from.code ?? '',
     toCode: t.to.code ?? '',
@@ -231,14 +248,19 @@ export function TransportRecoveryPanel({
           : ''}
         PlanShift checks each provider result independently; a dated timetable is never presented as a guaranteed seat or a live train.
       </p>
-      {providerState?.preferred === 'loko' ? (
+      {!demoMode && providerState?.preferred === 'loko' ? (
         <p className="faint">Using Loko directly from this browser because the RailRadar server key is not configured. No proxy, background polling or bulk lookup is used.</p>
       ) : null}
       <button type="button" className="btn btn-secondary" disabled={loading} onClick={() => void search()}>
-        {loading ? 'Searching real services…' : searched ? 'Search again' : 'Search for alternatives'}
+        {loading ? 'Searching real services…' : demoMode ? 'Search live services instead' : searched ? 'Search again' : 'Search for alternatives'}
       </button>
+      {demoMode ? (
+        <p className="transport-freshness is-warn">
+          Preloaded example timetable — synthetic data, not a live provider result. No network lookup was made.
+        </p>
+      ) : null}
       {meta?.cached ? <p className="transport-freshness is-stale">These are cached provider results from {new Date(meta.fetchedAt).toLocaleString()}; they are not live. Refresh when you have a connection.</p> : null}
-      {meta && !meta.cached ? (
+      {meta && !meta.cached && !demoMode ? (
         <p className="transport-freshness is-good">
           {meta.provider === 'loko' ? 'Loko' : 'RailRadar'} returned this dated timetable at {new Date(meta.fetchedAt).toLocaleTimeString()}.
           {meta.sourceUpdatedAt ? ` Provider timestamp ${new Date(meta.sourceUpdatedAt).toLocaleTimeString()}.` : ' No provider update timestamp was returned.'}
@@ -248,6 +270,39 @@ export function TransportRecoveryPanel({
       {notice ? <div className="banner banner-info" role="status">{notice}</div> : null}
       {searched && !loading && alternatives.length === 0 && !error ? (
         <p className="muted">No direct service was returned. Check the official enquiry link, another station pair, or keep the rest of the day unchanged.</p>
+      ) : null}
+      {demoMode && alternatives.length > 0 ? (
+        <div className="stack-sm" aria-live="polite">
+          <h3>Preloaded replacement</h3>
+          {alternatives.map((candidate) => {
+            const departure = epoch(candidate.departure);
+            const arrival = epoch(candidate.arrival);
+            return (
+              <div key={candidate.id} className="card card-flat stack-sm">
+                <div className="row-between">
+                  <span className="upcoming-time">{departure ? formatTime(departure, plan.timeZone) : '—'}</span>
+                  <span className="transport-freshness is-warn">Example timetable — not live</span>
+                </div>
+                <strong>{trainIdentityLabel(candidate.serviceNumber, candidate.serviceName, ' ')}</strong>
+                <span className="field-help">
+                  Arrives {arrival ? formatTime(arrival, plan.timeZone) : 'unknown'}
+                  {mustArriveBy ? ` · ${deadlineBasis === 'final-destination' ? 'final destination' : 'station'} deadline ${formatTime(mustArriveBy, plan.timeZone)}` : ''}
+                </span>
+                <span className="field-help">Synthetic demonstration data. Confirm any real journey with the operator.</span>
+                <button type="button" className="btn btn-sm btn-primary" style={{ alignSelf: 'flex-start' }} disabled={Boolean(applying)} onClick={() => void useAlternative(candidate)}>
+                  {applying === candidate.id ? 'Staging…' : 'Review this replacement'}
+                </button>
+              </div>
+            );
+          })}
+          {downstream.length > 0 ? (
+            <div className="banner banner-info" role="status">
+              <div>
+                <strong>Downstream impact:</strong> {downstream.map((a) => a.title).join(', ')} will be recalculated in review. Nothing changes until you approve.
+              </div>
+            </div>
+          ) : null}
+        </div>
       ) : null}
       {recommended ? (
         <div className="stack-sm" aria-live="polite">
@@ -285,7 +340,9 @@ export function TransportRecoveryPanel({
           {excluded.length > 0 ? <p className="faint">{excluded.length} departed, unreachable or otherwise ineligible service(s) excluded.</p> : null}
           {downstream.length > 0 ? (
             <div className="banner banner-info" role="status">
-              <strong>Downstream impact:</strong> {downstream.map((a) => a.title).join(', ')} will be recalculated in review. Nothing changes until you approve.
+              <div>
+                <strong>Downstream impact:</strong> {downstream.map((a) => a.title).join(', ')} will be recalculated in review. Nothing changes until you approve.
+              </div>
             </div>
           ) : null}
         </div>

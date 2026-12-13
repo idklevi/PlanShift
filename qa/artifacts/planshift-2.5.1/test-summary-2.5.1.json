@@ -5,8 +5,8 @@
  "deployed_url": "https://planshift-aswqea7c.manus.space",
  "executions": {
   "vitest_unit_integration_gateway": {
-   "passed": 212,
-   "total": 212
+   "passed": 213,
+   "total": 213
   },
   "chromium_e2e": {
    "passed": 23,

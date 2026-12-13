@@ -33,6 +33,8 @@ export interface TransportMeta {
   expiresAt?: number;
   quality?: 'dated-timetable' | 'live-status' | 'schedule' | 'identity';
   uncertainty?: string;
+  /** Synthetic data preloaded by a guided example; never a provider response. */
+  demo?: boolean;
 }
 
 export interface ApiStation {
