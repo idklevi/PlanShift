@@ -600,8 +600,8 @@ export const SAMPLE_FIXTURES: SampleFixture[] = [
   {
     id: 'train-delay',
     name: 'Train delayed before boarding',
-    description: 'A reported 25-minute train delay leaves a fixed dinner connection too tight. The example never invents live data.',
-    outcomeHint: 'The check-in shows the reported delay and flags the fixed connection; nothing moves until you approve it.',
+    description: 'A reported 25-minute train delay leaves a fixed dinner connection too tight. A 16629 Malabar Express replacement is preloaded as an example; no network lookup is needed.',
+    outcomeHint: 'The check-in flags the fixed connection and shows a preloaded replacement. Nothing moves until you approve it.',
     simulatedTime: '16:00',
     disruption: { kind: 'delay', targetTitle: '12625 Train: Ernakulam → Kottayam', delayMin: 25 },
     build: (localDate, tz, now, idGen, prefs) => {
@@ -666,9 +666,10 @@ export const SAMPLE_FIXTURES: SampleFixture[] = [
  * deliberately synthetic and never presented as a live provider response.
  */
 export function sampleRailAlternatives(plan: Plan): TrainService[] {
-  if (plan.demoScenario !== 'train-missed-preloaded') return [];
-  const departure = at(plan.localDate, plan.timeZone, '17:30');
-  const arrival = at(plan.localDate, plan.timeZone, '18:30');
+  if (plan.demoScenario !== 'train-missed-preloaded' && plan.demoScenario !== 'train-delay') return [];
+  const delayed = plan.demoScenario === 'train-delay';
+  const departure = at(plan.localDate, plan.timeZone, delayed ? '16:45' : '17:30');
+  const arrival = at(plan.localDate, plan.timeZone, delayed ? '18:20' : '18:30');
   return [
     {
       id: `example-16629-${plan.localDate}`,

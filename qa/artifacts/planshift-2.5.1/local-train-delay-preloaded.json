@@ -1,0 +1,21 @@
+{
+  "base": "http://127.0.0.1:4176/",
+  "checks": {
+    "preloadedPanel": true,
+    "alternativeTrain": true,
+    "syntheticLabel": true,
+    "noProviderCall": true,
+    "emptyLiveFallbackNotice": true,
+    "fallbackStillHasTrain": true,
+    "fallbackStillSynthetic": true,
+    "reviewHasReplacement": true,
+    "reviewKeepsDinner": true,
+    "useEnabled": true,
+    "planApplied": true,
+    "undoWorks": true
+  },
+  "providerRequests": [
+    "https://lokox.devh.in/api/v1/search/route"
+  ],
+  "ok": true
+}

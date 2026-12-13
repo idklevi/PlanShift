@@ -85,4 +85,24 @@ describe('overlapping example fixtures', () => {
     expect(alternatives[0].verified).toBe(false);
     expect(alternatives[0].provider).toBe('PlanShift example');
   });
+
+  it('preloads a replacement train for the delayed-train example', () => {
+    let n = 0;
+    const now = new Date('2026-12-13T16:00:00+05:30').getTime();
+    const fixture = SAMPLE_FIXTURES.find((entry) => entry.id === 'train-delay');
+    expect(fixture).toBeTruthy();
+    const plan = buildSample('train-delay', '2026-12-13', now, () => `id-${++n}`, DEFAULT_PREFERENCES, 'Asia/Kolkata');
+    const train = plan.activities.find((activity) => activity.transport?.mode === 'train');
+    expect(train?.transport?.serviceNumber).toBe('12625');
+    expect(train?.transport?.expectedArrival).toBe(new Date('2026-12-13T18:55:00+05:30').getTime());
+
+    const alternatives = sampleRailAlternatives(plan);
+    expect(alternatives).toHaveLength(1);
+    expect(alternatives[0].serviceNumber).toBe('16629');
+    expect(alternatives[0].serviceName).toBe('Malabar Express');
+    expect(alternatives[0].provider).toBe('PlanShift example');
+    expect(alternatives[0].verified).toBe(false);
+    expect(new Date(alternatives[0].departure!).toISOString()).toBe(new Date('2026-12-13T16:45:00+05:30').toISOString());
+    expect(new Date(alternatives[0].arrival!).toISOString()).toBe(new Date('2026-12-13T18:20:00+05:30').toISOString());
+  });
 });

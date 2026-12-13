@@ -24,6 +24,18 @@ function assessmentClass(assessment: RailCandidateAssessment): string {
   return 'is-stale';
 }
 
+function demoMeta(): TransportMeta {
+  return {
+    provider: 'PlanShift example',
+    fetchedAt: Date.now(),
+    cached: false,
+    dataKind: 'schedule',
+    quality: 'schedule',
+    demo: true,
+    uncertainty: 'Preloaded example timetable; no live provider lookup was made.',
+  };
+}
+
 export function TransportRecoveryPanel({
   plan,
   activity,
@@ -76,7 +88,7 @@ export function TransportRecoveryPanel({
   const mustArriveBy = finalDestinationDeadline ?? stationDeadline;
   const deadlineBasis: 'final-destination' | 'station' = finalDestinationDeadline !== null ? 'final-destination' : 'station';
   const boardingDate = plan.localDate;
-  const isDemo = plan.demoScenario === 'train-missed-preloaded';
+  const isOfflineDemo = plan.demoScenario === 'train-missed-preloaded';
 
   useEffect(() => {
     void getRailProviderState().then(setProviderState);
@@ -90,6 +102,7 @@ export function TransportRecoveryPanel({
     setLoading(true);
     setError('');
     setNotice('');
+    const preloaded = sampleRailAlternatives(plan);
     try {
       const state = providerState ?? await getRailProviderState();
       setProviderState(state);
@@ -100,16 +113,24 @@ export function TransportRecoveryPanel({
         mustArriveBy,
         boardingBufferMin: t.boardingBufferMin ?? 30,
       }, state);
-      setAlternatives(res.trains);
-      setMeta(res.meta);
+      setAlternatives(res.trains.length === 0 && preloaded.length > 0 ? preloaded : res.trains);
+      setMeta(res.trains.length === 0 && preloaded.length > 0 ? demoMeta() : res.meta);
       setSearched(true);
       if (res.trains.length === 0) {
-        setNotice(reason === 'missed'
-          ? 'No dated direct replacement was returned for today. Keep the rest of the day unchanged, try another boarding station, or use the official enquiry link.'
-          : 'No dated direct replacement was returned for today.');
+        setNotice(preloaded.length > 0
+          ? 'No live replacement was returned. Showing the preloaded example timetable so you can still review the recovery flow.'
+          : reason === 'missed'
+            ? 'No dated direct replacement was returned for today. Keep the rest of the day unchanged, try another boarding station, or use the official enquiry link.'
+            : 'No dated direct replacement was returned for today.');
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not search for alternatives. Manual recovery is still available.');
+      if (preloaded.length > 0) {
+        setAlternatives(preloaded);
+        setMeta(demoMeta());
+        setError('Live lookup failed. Showing a preloaded example timetable instead; no provider result was used.');
+      } else {
+        setError(err instanceof Error ? err.message : 'Could not search for alternatives. Manual recovery is still available.');
+      }
       setSearched(true);
     } finally {
       setLoading(false);
@@ -117,27 +138,22 @@ export function TransportRecoveryPanel({
   };
 
   useEffect(() => {
+    const preloaded = sampleRailAlternatives(plan);
+    if (preloaded.length === 0) return;
+    setAlternatives(preloaded);
+    setMeta(demoMeta());
+    setSearched(true);
+  }, [plan.id, plan.demoScenario, plan.localDate, plan.timeZone]);
+
+  useEffect(() => {
     if (kind !== 'missed' || autoStarted.current || !t?.from.code || !t.to.code) return;
     autoStarted.current = true;
-    if (isDemo) {
-      setAlternatives(sampleRailAlternatives(plan));
-      setMeta({
-        provider: 'PlanShift example',
-        fetchedAt: Date.now(),
-        cached: false,
-        dataKind: 'schedule',
-        quality: 'schedule',
-        demo: true,
-        uncertainty: 'Preloaded example timetable; no live provider lookup was made.',
-      });
-      setSearched(true);
-      return;
-    }
+    if (isOfflineDemo) return;
     void search('missed');
     // The explicit "I missed it" action starts exactly one permitted provider
     // search. Provider state is intentionally read inside that action.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [kind, t?.from.code, t?.to.code, isDemo, plan.id]);
+  }, [kind, t?.from.code, t?.to.code, isOfflineDemo, plan.id]);
 
   if (!t) return null;
 
