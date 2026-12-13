@@ -3,8 +3,8 @@
 **Release:** 2.5.1 (targeted patch on the accepted 2.5 runtime)  
 **Final audit date:** 13 December 2026  
 **Deployed URL:** https://planshift-aswqea7c.manus.space  
-**Runtime commit:** `67bf9f2ce64b16d1f9912c71e9094179d16d1f21`  
-**Served bundle:** `assets/index-CD9WQgik.js`  
+**Runtime commit:** `32900d429195e58199e15744498abd4e8b04061b` (`32900d4`)  
+**Served bundle:** `assets/index-sir1Eun6.js`  
 **Health:** HTTP 200
 
 ## 1. Executive summary
@@ -166,7 +166,7 @@ On a populated Calm day at 10:35 with a passed 10:00 train, the old Today order 
 | Notifications | Static row inside `main`, y=76–131; bottom navigation begins at y=764, so there is no overlap |
 | Calm wording | Short uncertainty message visible; full explanation collapsed under Full detail |
 | Factual responses | All five buttons use `btn-secondary`; none is visually promoted as the expected answer |
-| Train identity | “12602 · Malabar Express” appears in the heading and transport summary |
+| Train identity | “12602 · Chennai Mail” appears in the heading and transport summary; Malabar Express remains bound to 16629/16630 |
 | Narrow screens | No horizontal overflow at 320px or 390px; all buttons clear 44px touch targets |
 
 Four focused tests pass locally and on the deployment: hierarchy at 390px, hierarchy at 320px, in-flow notifications, and compact Undo with its safety disclosure.
@@ -228,7 +228,7 @@ Calm does not display every advanced control. It uses contextual prioritisation:
 | Firefox E2E | 23/23 |
 | WebKit E2E | 23/23 |
 | Deployed QA audit | 23/23 |
-| Deployed acceptance suite | 19/19 |
+| Deployed acceptance suite (18 targeted + 1 live-routes test) | 19/19 |
 | Deployed 2.5.1 parity suite | 8/8 |
 | Deployed information hierarchy | 4/4 |
 | Deployed railway identity integrity | 3/3 |
@@ -238,6 +238,8 @@ Calm does not display every advanced control. It uses contextual prioritisation:
 | Benchmark | 237/237 |
 | Holdout | 30/30 |
 | UI silent selection | 13/13 |
+
+Final deployed rerun after the railway identity correction (13 December 2026): QA audit 23/23; identity 3/3; hierarchy 4/4; parity 8/8; first-time UX 3/3; live-routes 1/1 covering five HTTP searches; live Loko gate 3/3. The two replacement-approval QA fixtures were also corrected to use an unknown number (`99991`) and the example day’s actual UTC departure window, so they test approval atomicity without colliding with a real catalog identity. Local typecheck, Vitest 209/209 and Chromium/Firefox/WebKit 23/23 each also passed.
 
 ## 9. Defects
 
@@ -286,6 +288,10 @@ This is a conditional verdict, not a claim of failure in the tested paths.
 - `qa/artifacts/planshift-2.5/deployment-2.5.json`
 - `qa/artifacts/planshift-2.5.1/deployment-2.5.1.json`
 - `qa/artifacts/planshift-2.5.1/deployment-2.5.1-final.json`
+- `qa/artifacts/planshift-2.5.1/deployment-2.5.1-identity-final.json`
+- `qa/artifacts/planshift-2.5.1/railway-identity-integrity-2.5.1.json`
+- `qa/artifacts/planshift-2.5.1/identity-conflict-planner-2.5.1.png`
+- `qa/artifacts/planshift-2.5.1/identity-corrected-checkin-2.5.1.png`
 - `qa/artifacts/planshift-2.5.1/hierarchy-results-2.5.1.json`
 - `qa/artifacts/planshift-2.5.1/first-time-ux-2.5.1.json`
 - `qa/artifacts/planshift-2.5.1/before-2.5-d037-populated.png`

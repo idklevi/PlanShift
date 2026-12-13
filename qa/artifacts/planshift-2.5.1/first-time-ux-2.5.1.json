@@ -1,6 +1,6 @@
 {
   "release": "2.5.1",
-  "measuredAt": "2026-12-12T22:58:55.733Z",
+  "measuredAt": "2026-12-13T01:51:57.802Z",
   "base": "https://planshift-aswqea7c.manus.space/",
   "note": "Clean Playwright browser contexts; no saved storage. Loko route response mocked only to make the recovery fixture deterministic.",
   "results": [

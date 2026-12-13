@@ -1,5 +1,11 @@
 {
   "url": "https://planshift-aswqea7c.manus.space",
   "status": 200,
-  "bundle": "index-CD9WQgik.js"
+  "commit": "32900d429195e58199e15744498abd4e8b04061b",
+  "bundle": "index-sir1Eun6.js",
+  "health": "HTTP 200",
+  "manifest": "HTTP 200 application/manifest+json",
+  "routes": "HTTP 200",
+  "checkedAt": "2026-12-13T07:28:28+05:30",
+  "note": "Final railway identity integrity deployment. QA audit 23/23; targeted acceptance 18/18; live-routes 1/1; live Loko gate 3/3."
 }

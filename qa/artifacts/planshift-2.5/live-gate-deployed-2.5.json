@@ -1,3 +1,11 @@
+
+Running 3 tests using 1 worker
+
+  ✓  1 tests/qa/live-2.5.spec.ts:29:1 › live Loko dated search can be selected and saved as a real journey (7.4s)
+  ✓  2 tests/qa/live-2.5.spec.ts:73:1 › live missed-train recovery uses Loko, stages one replacement and Undo restores the day (8.8s)
+  ✓  3 tests/qa/live-2.5.spec.ts:138:1 › live-status action performs one permitted Loko status lookup and never invents boarding (7.9s)
+
+  3 passed (25.0s)
 {
   "config": {
     "argv": [
@@ -126,12 +134,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 9341,
+                  "duration": 7424,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-12T20:22:34.922Z",
+                  "startTime": "2026-12-13T01:53:03.925Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -160,12 +168,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 9793,
+                  "duration": 8789,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-12T20:22:44.471Z",
+                  "startTime": "2026-12-13T01:53:11.515Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -194,12 +202,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 10678,
+                  "duration": 7894,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-12T20:22:54.268Z",
+                  "startTime": "2026-12-13T01:53:20.309Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -209,7 +217,7 @@
           ],
           "id": "5af392a7f8de0d54da40-e79021de1261da333ee0",
           "file": "live-2.5.spec.ts",
-          "line": 136,
+          "line": 138,
           "column": 1
         }
       ]
@@ -217,8 +225,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-12T20:22:34.067Z",
-    "duration": 30932.555,
+    "startTime": "2026-12-13T01:53:03.259Z",
+    "duration": 24994.545,
     "expected": 3,
     "skipped": 0,
     "unexpected": 0,

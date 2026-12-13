@@ -131,7 +131,7 @@ test.describe('PlanShift QA audit', () => {
     );
     await page.screenshot({ path: path.join(artifacts, 'screenshots', 'qa-004-early-journey-warning.png'), fullPage: true });
     await page.getByRole('button', { name: 'Add journey to today' }).click();
-    await expect(page.getByRole('heading', { name: '12602 Train: Kasaragod → Kozhikode', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '12602 Train: Kasaragod → Kozhikode', exact: true }).first()).toBeVisible();
     const plans = await readPlans(page);
     const activity = (plans[0]?.activities as Array<Record<string, unknown>>).find((a) => String(a.title).includes('12602'));
     expect(activity).toBeTruthy();
@@ -232,18 +232,18 @@ test.describe('PlanShift QA audit', () => {
           data: {
             trains: [
               {
-                id: 'qa-later-12627',
+                id: 'qa-later-99991',
                 provider: 'railradar',
                 mode: 'train',
-                serviceNumber: '12627',
+                serviceNumber: '99991',
                 serviceName: 'QA Later Train',
                 runDays: [],
                 from: { code: 'ERS', name: 'Ernakulam Junction' },
                 to: { code: 'KTYM', name: 'Kottayam' },
-                boardingDate: '2026-12-12',
-                serviceStartDate: '2026-12-12',
-                departure: '2026-12-12T18:15:00Z',
-                arrival: '2026-12-12T18:40:00Z',
+                boardingDate: '2026-12-13',
+                serviceStartDate: '2026-12-13',
+                departure: '2026-12-13T18:15:00Z',
+                arrival: '2026-12-13T18:40:00Z',
                 durationMin: 25,
                 distanceKm: null,
                 verified: true,
@@ -264,7 +264,7 @@ test.describe('PlanShift QA audit', () => {
     await loadSample(page, 'Train delayed before boarding');
     await page.getByRole('button', { name: 'Show my other options' }).click();
     await page.getByRole('button', { name: 'Search for alternatives' }).click();
-    await expect(page.getByText(/12627 QA Later Train/)).toBeVisible();
+    await expect(page.getByText(/99991 QA Later Train/)).toBeVisible();
     const baselinePlans = await readPlans(page);
     const baseRevision = Number(baselinePlans[0]?.revision);
     await page.getByRole('button', { name: 'Review this replacement' }).click();
@@ -272,10 +272,10 @@ test.describe('PlanShift QA audit', () => {
     const before = await readPlans(page);
     const beforeActivities = before[0]?.activities as Array<Record<string, unknown>>;
     expect(beforeActivities.find((a) => String(a.title).includes('12625'))?.status).toBe('planned');
-    expect(beforeActivities.find((a) => String(a.title).includes('12627'))).toBeUndefined();
+    expect(beforeActivities.find((a) => String(a.title).includes('99991'))).toBeUndefined();
     expect(before[0]?.revision).toBe(baseRevision);
     await page.getByRole('button', { name: 'Use this plan' }).click();
-    await expect(page.getByRole('heading', { name: /12627 Train/ }).first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: /99991 Train/ }).first()).toBeVisible();
     await expect
       .poll(async () => {
         const plans = await readPlans(page);
@@ -286,7 +286,7 @@ test.describe('PlanShift QA audit', () => {
     const plans = await readPlans(page);
     const activities = plans[0]?.activities as Array<Record<string, unknown>>;
     const original = activities.find((a) => String(a.title).includes('12625'));
-    const replacement = activities.find((a) => String(a.title).includes('12627'));
+    const replacement = activities.find((a) => String(a.title).includes('99991'));
     expect(replacement).toBeTruthy();
     expect(plans[0]?.revision).toBe(baseRevision + 1);
     fs.writeFileSync(
@@ -335,18 +335,18 @@ test.describe('PlanShift QA audit', () => {
           data: {
             trains: [
               {
-                id: 'qa-later-12627',
+                id: 'qa-later-99991',
                 provider: 'railradar',
                 mode: 'train',
-                serviceNumber: '12627',
+                serviceNumber: '99991',
                 serviceName: 'QA Later Train',
                 runDays: [],
                 from: { code: 'ERS', name: 'Ernakulam Junction' },
                 to: { code: 'KTYM', name: 'Kottayam' },
-                boardingDate: '2026-12-12',
-                serviceStartDate: '2026-12-12',
-                departure: '2026-12-12T18:15:00Z',
-                arrival: '2026-12-12T18:40:00Z',
+                boardingDate: '2026-12-13',
+                serviceStartDate: '2026-12-13',
+                departure: '2026-12-13T18:15:00Z',
+                arrival: '2026-12-13T18:40:00Z',
                 durationMin: 25,
                 distanceKm: null,
                 verified: true,
@@ -367,7 +367,7 @@ test.describe('PlanShift QA audit', () => {
     await loadSample(page, 'Train delayed before boarding');
     await page.getByRole('button', { name: 'Show my other options' }).click();
     await page.getByRole('button', { name: 'Search for alternatives' }).click();
-    await expect(page.getByText(/12627 QA Later Train/)).toBeVisible();
+    await expect(page.getByText(/99991 QA Later Train/)).toBeVisible();
     const before = await readPlans(page);
     await page.getByRole('button', { name: 'Review this replacement' }).click();
     await expect(page.getByRole('heading', { name: 'Here is a way forward' })).toBeVisible();

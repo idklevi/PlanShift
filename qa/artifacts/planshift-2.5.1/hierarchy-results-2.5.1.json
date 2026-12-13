@@ -1,8 +1,8 @@
 {
   "release": "2.5.1-final",
-  "measuredAt": "2026-12-12T23:03:36+00:00",
-  "runtime_commit": "67bf9f2ce64b16d1f9912c71e9094179d16d1f21",
-  "served_bundle": "assets/index-CD9WQgik.js",
+  "measuredAt": "2026-12-13T01:58:28+00:00",
+  "runtime_commit": "32900d429195e58199e15744498abd4e8b04061b",
+  "served_bundle": "assets/index-sir1Eun6.js",
   "deployed_url": "https://planshift-aswqea7c.manus.space",
   "viewport_top_positions_px": {
     "390": {
@@ -68,7 +68,7 @@
     "Answer later."
   ],
   "factual_action_style": "all btn-secondary; no primary emphasis",
-  "train_identity": "12602 \u00b7 Malabar Express",
+  "train_identity": "12602 \u00b7 Chennai Mail",
   "calm_wording": {
     "visible": "The scheduled departure has passed. That does not prove you missed it.",
     "full_detail": "collapsed disclosure"
@@ -91,5 +91,7 @@
     "before-2.5.1-notification-390.png",
     "after-2.5.1-notification-390.png",
     "after-2.5.1-compact-undo-390.png"
-  ]
+  ],
+  "checked_at": "2026-12-13T07:28:28+05:30",
+  "identity_note": "Hierarchy fixture corrected from Malabar Express to Chennai Mail; 16629/16630 remain Malabar Express."
 }

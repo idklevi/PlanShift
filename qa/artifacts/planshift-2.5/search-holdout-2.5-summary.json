@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T01:33:06.456Z",
+  "generatedAt": "2026-12-13T01:53:54.525Z",
   "implementation": "local 36-service catalog plus national index available lazily in the UI; benchmark measures domain identity/intent only",
   "denominator": 30,
   "pass": 30,

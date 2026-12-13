@@ -1,17 +1,17 @@
 {
   "release": "2.5.1-final",
-  "deployedAt": "2026-12-12T23:03:07+00:00",
+  "deployedAt": "2026-12-13T01:58:28+00:00",
   "url": "https://planshift-aswqea7c.manus.space",
-  "commit": "67bf9f2ce64b16d1f9912c71e9094179d16d1f21",
-  "servedBundle": "assets/index-CD9WQgik.js",
-  "health": "{\"status\":\"ok\",\"service\":\"planshift\",\"transport\":\"gateway-ready\"} HTTP:200",
+  "commit": "32900d429195e58199e15744498abd4e8b04061b",
+  "servedBundle": "assets/index-sir1Eun6.js",
+  "health": "HTTP 200; root HTML, manifest, API capabilities and transport capabilities all 200",
   "manifestOk": true,
   "routesOk": true,
   "headers": [
     "HTTP/2 200 ",
-    "date: Sat, 12 Dec 2026 23:03:06 GMT",
+    "date: Sun, 13 Dec 2026 01:58:28 GMT",
     "content-type: text/html; charset=utf-8",
-    "cf-ray: a6905c48cc0ace53-SIN",
+    "cf-ray: a6915d2aef5b1e38-SIN",
     "cache-control: no-cache, no-store, must-revalidate",
     "expires: 0",
     "server: cloudflare",
@@ -21,11 +21,11 @@
     "permissions-policy: camera=(), microphone=(), geolocation=()",
     "referrer-policy: strict-origin-when-cross-origin",
     "service-worker-allowed: /",
-    "x-cloud-trace-context: e443de2b742929adc3cd03c1c92300eb",
+    "x-cloud-trace-context: 9830cb2be0ce76644537b502be0c698b;o=1",
     "x-content-type-options: nosniff",
     "x-frame-options: DENY",
     "x-manus-proxy-mode: routed-server/1",
     ""
   ],
-  "note": "Captured from the public URL after automatic publication of the final information-hierarchy refinement."
+  "note": "Updated after the final railway identity-integrity correction was pushed and automatically published. Deployed QA audit 23/23; targeted acceptance 18/18 plus live-routes 1/1; live Loko gate 3/3."
 }

@@ -1,6 +1,6 @@
 {
   "release": "2.5",
-  "measuredAt": "2026-12-12T22:59:22.094Z",
+  "measuredAt": "2026-12-13T01:58:14.677Z",
   "base": "https://planshift-aswqea7c.manus.space/journey/new",
   "note": "Five bounded user-initiated live Loko route searches. No proxy, polling or bulk automation.",
   "results": [
@@ -10,8 +10,8 @@
       "to": "CLT",
       "label": "Kasaragod → Kozhikode",
       "status": 200,
-      "count": 22,
-      "renderedCards": 22,
+      "count": 21,
+      "renderedCards": 21,
       "first": [
         {
           "number": "16649",
@@ -47,17 +47,9 @@
       "to": "ERS",
       "label": "Kannur → Ernakulam",
       "status": 200,
-      "count": 17,
-      "renderedCards": 11,
+      "count": 16,
+      "renderedCards": 12,
       "first": [
-        {
-          "number": "12081",
-          "name": "Kannur - Thiruvananthapuram Ctrl Jan Shatabdi Express",
-          "departure": "04:50",
-          "duration": "4h 40m",
-          "from": "CAN",
-          "to": "ERN"
-        },
         {
           "number": "16308",
           "name": "Kannur - Alappuzha Executive Express",
@@ -73,6 +65,14 @@
           "duration": "6h 45m",
           "from": "CAN",
           "to": "ERN"
+        },
+        {
+          "number": "20631",
+          "name": "Mangaluru Ctrl - Thiruvananthapuram Ctrl Vande Bharat Express",
+          "departure": "07:57",
+          "duration": "3h 48m",
+          "from": "CAN",
+          "to": "ERS"
         }
       ],
       "live": true,
@@ -84,8 +84,8 @@
       "to": "KGQ",
       "label": "Kozhikode → Kasaragod",
       "status": 200,
-      "count": 18,
-      "renderedCards": 18,
+      "count": 19,
+      "renderedCards": 19,
       "first": [
         {
           "number": "20634",
@@ -121,8 +121,8 @@
       "to": "KTYM",
       "label": "Ernakulam Junction → Kottayam",
       "status": 200,
-      "count": 27,
-      "renderedCards": 7,
+      "count": 25,
+      "renderedCards": 6,
       "first": [
         {
           "number": "16303",
@@ -158,8 +158,8 @@
       "to": "PGT",
       "label": "Shoranur → Palakkad",
       "status": 200,
-      "count": 26,
-      "renderedCards": 13,
+      "count": 27,
+      "renderedCards": 11,
       "first": [
         {
           "number": "56604",

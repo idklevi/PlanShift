@@ -1,7 +1,7 @@
 {
  "release": "2.5.1-final",
- "runtime_commit": "67bf9f2ce64b16d1f9912c71e9094179d16d1f21",
- "served_bundle": "assets/index-CD9WQgik.js",
+ "runtime_commit": "32900d429195e58199e15744498abd4e8b04061b",
+ "served_bundle": "assets/index-sir1Eun6.js",
  "deployed_url": "https://planshift-aswqea7c.manus.space",
  "executions": {
   "vitest_unit_integration_gateway": {
@@ -62,7 +62,8 @@
   },
   "deployed_acceptance_total": {
    "passed": 19,
-   "total": 19
+   "total": 19,
+   "breakdown": "18 targeted acceptance tests (identity 3, hierarchy 4, parity 8, first-time UX 3) + 1 live-routes test covering 5 HTTP searches"
   },
   "railway_identity_integrity_local": {
    "passed": 3,
@@ -71,6 +72,10 @@
   "railway_identity_integrity_deployed": {
    "passed": 3,
    "total": 3
+  },
+  "deployed_live_route_test": {
+   "passed": 1,
+   "total": 1
   }
  },
  "first_time_ux": {
@@ -120,5 +125,6 @@
  },
  "physical_device_validation": "PENDING - no physical Android/iPhone, TalkBack, VoiceOver or human participant available; browser emulation is not claimed as human AT validation.",
  "final_refinement": "Contextual check-in first below compact date header; date selection consolidated; Undo 56px; notifications in flow; factual actions equal; service names shown; Calm detail disclosed.",
- "railway_identity_integrity": "12602=Chennai Mail; 16629/16630=Malabar Express; exact-number canonicalization at persistence and display; conflicts disclosed; unknown numbers unverified."
+ "railway_identity_integrity": "12602=Chennai Mail; 16629/16630=Malabar Express; exact-number canonicalization at persistence and display; conflicts disclosed; unknown numbers unverified.",
+ "evidence_status": "PASS - final deployed rerun on 13 December 2026"
 }

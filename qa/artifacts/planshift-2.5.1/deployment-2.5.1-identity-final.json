@@ -1,0 +1,34 @@
+{
+  "release": "2.5.1 identity-integrity final",
+  "capturedAt": "2026-12-13T07:28:28+05:30",
+  "url": "https://planshift-aswqea7c.manus.space",
+  "commit": "32900d429195e58199e15744498abd4e8b04061b",
+  "commitShort": "32900d4",
+  "commitSubject": "fix(rail): enforce exact train identity integrity",
+  "servedBundle": "assets/index-sir1Eun6.js",
+  "health": "HTTP 200",
+  "manifest": "HTTP 200 application/manifest+json",
+  "routes": {
+    "root": "200",
+    "manifest": "200",
+    "apiCapabilities": "200",
+    "transportCapabilities": "200"
+  },
+  "deployedResults": {
+    "qaAudit": "23/23",
+    "railwayIdentity": "3/3",
+    "informationHierarchy": "4/4",
+    "parity": "8/8",
+    "firstTimeUx": "3/3",
+    "liveRoutes": "1/1 (5/5 searches)",
+    "liveLokoGate": "3/3"
+  },
+  "localResults": {
+    "typecheck": "PASS",
+    "vitest": "209/209",
+    "chromium": "23/23",
+    "firefox": "23/23",
+    "webkit": "23/23"
+  },
+  "note": "Physical-device and human screen-reader validation remains pending and is not claimed."
+}
