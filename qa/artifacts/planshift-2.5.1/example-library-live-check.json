@@ -1,0 +1,52 @@
+{
+  "base": "https://planshift-aswqea7c.manus.space",
+  "checks": {},
+  "examples": [
+    {
+      "name": "Train cancelled, replacement preloaded",
+      "checks": {
+        "pickerCard": true,
+        "recoveryScreen": true,
+        "preloadedReplacement": true,
+        "reviewOpened": true,
+        "reviewHasExpectedText": true,
+        "noPreparationError": true
+      },
+      "ok": true
+    },
+    {
+      "name": "Dentist moved to 4:30 PM",
+      "checks": {
+        "pickerCard": true,
+        "recoveryScreen": true,
+        "reviewOpened": true,
+        "reviewHasExpectedText": true,
+        "noPreparationError": true
+      },
+      "ok": true
+    },
+    {
+      "name": "Urgent errand lands at 2:00 PM",
+      "checks": {
+        "pickerCard": true,
+        "recoveryScreen": true,
+        "reviewOpened": true,
+        "reviewHasExpectedText": true,
+        "noPreparationError": true
+      },
+      "ok": true
+    },
+    {
+      "name": "Assignment stopped halfway",
+      "checks": {
+        "pickerCard": true,
+        "recoveryScreen": true,
+        "reviewOpened": true,
+        "reviewHasExpectedText": true,
+        "noPreparationError": true
+      },
+      "ok": true
+    }
+  ],
+  "ok": true
+}
