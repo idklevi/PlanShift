@@ -80,6 +80,12 @@ export function ReviewScreen() {
   const explanation = selected ? explainProposal(selected, plan.timeZone) : null;
   const changed = selected ? selected.changes.filter((c) => c.kind !== 'unchanged' && c.kind !== 'conflict') : [];
   const conflicts = selected ? selected.changes.filter((c) => c.kind === 'conflict') : [];
+  const conflictsMoved = conflicts.some(
+    (c) =>
+      c.before?.scheduled &&
+      c.after?.scheduled &&
+      (c.before.scheduled.start !== c.after.scheduled.start || c.before.scheduled.end !== c.after.scheduled.end),
+  );
   const noChanges = changed.length === 0 && (selected?.unresolved.length ?? 0) === 0;
   const protectedKept = selected
     ? selected.changes.filter((c) => c.kind === 'unchanged' && (c.after?.flexibility === 'fixed' || c.after?.locked))
@@ -176,7 +182,7 @@ export function ReviewScreen() {
                       <li key={v}>{v}</li>
                     ))}
                   </ul>
-                  <p>PlanShift will not pretend a broken schedule is valid. You can record what happened, or edit the times yourself.</p>
+                  <p>PlanShift will not pretend a broken schedule is valid. Edit one of the conflicting activities, or record what happened.</p>
                 </div>
               </div>
             ) : null}
@@ -200,19 +206,39 @@ export function ReviewScreen() {
           <section className="stack-sm" aria-labelledby="changes-heading">
             <h2 id="changes-heading">{conflicts.length > 0 && changed.length === 0 ? 'What needs your decision' : 'What changes'}</h2>
             {changed.length === 0 && conflicts.length === 0 ? <p className="muted">Nothing needs to move. The current plan still fits.</p> : null}
-            {changed.length === 0 && conflicts.length > 0 ? <p className="muted">No activity times change. The overlap below is why this plan needs your decision.</p> : null}
+            {changed.length === 0 && conflicts.length > 0 ? (
+              <p className="muted">
+                {conflictsMoved
+                  ? 'The attempted change still leaves an overlap. Edit one of the commitments below.'
+                  : 'No activity times change. The overlap below is why this plan needs your decision.'}
+              </p>
+            ) : null}
             {conflicts.map((c) => {
               const text = explanation.perChange.find((x) => x.activityId === c.activityId)?.text;
               const interval = c.after?.scheduled ?? c.before?.scheduled ?? null;
+              const intervalText =
+                c.before?.scheduled &&
+                c.after?.scheduled &&
+                (c.before.scheduled.start !== c.after.scheduled.start || c.before.scheduled.end !== c.after.scheduled.end)
+                  ? `${formatRange(c.before.scheduled, plan.timeZone)} → ${formatRange(c.after.scheduled, plan.timeZone)}`
+                  : interval
+                    ? formatRange(interval, plan.timeZone)
+                    : 'No time set';
               return (
                 <div key={c.activityId} className="diff-row" data-kind="conflict">
                   <span className="diff-title">
                     {changeTitle(c)} <span className="chip">Overlap</span>
                   </span>
-                  <span className="diff-text">
-                    {interval ? formatRange(interval, plan.timeZone) : 'No time set'} · still overlaps another fixed commitment.
-                  </span>
+                  <span className="diff-text">{intervalText} · still overlaps another fixed commitment.</span>
                   {text ? <span className="diff-text faint">{text}</span> : null}
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-secondary"
+                    style={{ justifySelf: 'start', marginTop: 6 }}
+                    onClick={() => navigate(`/activity/${c.activityId}`)}
+                  >
+                    Edit {changeTitle(c)}
+                  </button>
                 </div>
               );
             })}
