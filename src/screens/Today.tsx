@@ -616,7 +616,11 @@ export function TodayScreen() {
         >
           <div className="stack">
             {[...SAMPLE_FIXTURES]
-              .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
+              .sort((a, b) => {
+                const rank = (fixture: (typeof SAMPLE_FIXTURES)[number]) =>
+                  fixture.featured ? (fixture.featuredRank ?? 99) : 1000;
+                return rank(a) - rank(b);
+              })
               .map((f) => (
               <div key={f.id} className="card card-flat stack-sm">
                 <strong>{f.name}</strong>

@@ -22,6 +22,8 @@ export interface SampleFixture {
   outcomeHint: string;
   /** Surface the clearest teaching examples first in the picker. */
   featured?: boolean;
+  /** Lower ranks appear before other featured examples. */
+  featuredRank?: number;
   /** The fixed example clock, in local wall time. */
   simulatedTime: string;
   disruption: SampleDisruption;
@@ -435,6 +437,7 @@ export const SAMPLE_FIXTURES: SampleFixture[] = [
     description: 'A rescheduled appointment lands on top of a client meeting. PlanShift must not invent a fix.',
     outcomeHint: 'The overlap is shown clearly. You choose what to change, or record it as it is.',
     featured: true,
+    featuredRank: 2,
     simulatedTime: '13:45',
     disruption: { kind: 'rescheduled', targetTitle: 'Doctor appointment' },
     build: (localDate, tz, now, idGen, prefs) =>
@@ -481,6 +484,7 @@ export const SAMPLE_FIXTURES: SampleFixture[] = [
     description: 'A 3:00 PM presentation prep block runs 25 minutes over and collides with the 3:30 PM school pickup.',
     outcomeHint: 'The pickup stays at 3:30. PlanShift moves the flexible prep after it and keeps dinner unchanged.',
     featured: true,
+    featuredRank: 1,
     simulatedTime: '15:35',
     disruption: { kind: 'overrun', targetTitle: 'Prepare slides', delayMin: 25 },
     build: (localDate, tz, now, idGen, prefs) =>

@@ -9,6 +9,11 @@ describe('overlapping example fixtures', () => {
     const featured = SAMPLE_FIXTURES.filter((fixture) => fixture.featured).map((fixture) => fixture.id);
     expect(featured).toContain('impossible');
     expect(featured).toContain('meeting-school-pickup');
+    const ranked = [...SAMPLE_FIXTURES]
+      .filter((fixture) => fixture.featured)
+      .sort((a, b) => (a.featuredRank ?? 99) - (b.featuredRank ?? 99))
+      .map((fixture) => fixture.id);
+    expect(ranked.slice(0, 2)).toEqual(['meeting-school-pickup', 'impossible']);
   });
 
   it('builds a solvable prep-overrun collision without inventing a provider response', () => {
